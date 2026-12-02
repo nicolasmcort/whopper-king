@@ -42,7 +42,7 @@ const font_Manrope: React.CSSProperties = {
   fontFamily: "'Manrope', system-ui, sans-serif"
 };
 const text4: React.CSSProperties = {
-  fontSize: 12,
+  fontSize: 16,
   lineHeight: "16px"
 };
 const font_Inter: React.CSSProperties = {
@@ -50,7 +50,7 @@ const font_Inter: React.CSSProperties = {
   fontFamily: "'Manrope', system-ui, sans-serif"
 };
 const text6: React.CSSProperties = {
-  fontSize: 14,
+  fontSize: 16,
   lineHeight: "20px"
 };
 const row1: React.CSSProperties = {
@@ -79,7 +79,7 @@ const text2: React.CSSProperties = {
   fontVariationSettings: "\"wght\" 600"
 };
 const text5: React.CSSProperties = {
-  fontSize: 11,
+  fontSize: 16,
   lineHeight: "14px",
   letterSpacing: "0.44px"
 };
@@ -90,7 +90,7 @@ const text7: React.CSSProperties = {
 };
 const text8: React.CSSProperties = {
   color: "#434655",
-  fontSize: 12,
+  fontSize: 16,
   lineHeight: "15.12px"
 };
 const surface2: React.CSSProperties = {
@@ -134,7 +134,7 @@ const surface4: React.CSSProperties = {
   borderRadius: 90
 };
 const text9: React.CSSProperties = {
-  fontSize: 12,
+  fontSize: 16,
   fontWeight: 500,
   lineHeight: "18px",
   textAlign: "center",
@@ -348,7 +348,7 @@ export function Frame1NMerosDelNegocio() {
         <path id="figma-derived-339" d="M12 16L12 9L16 9L16 16L12 16L12 16M6 16L6 0L10 0L10 16L6 16L6 16M0 16L0 5L4 5L4 16L0 16L0 16" fillRule="nonzero" />
       </defs>
     </svg>
-  <div data-figma-id="586:2000" style={rootLayer("100%", 1810, {
+  <div data-figma-id="586:2000" style={rootLayer("100%", "auto", {
       overflow: "visible",
       position: "relative",
 
@@ -392,12 +392,16 @@ export function Frame1NMerosDelNegocio() {
             <use href="#figma-derived-stroke-302" fill="#eff1f5" />
           </svg>
         </div>
-        <div data-figma-id="404:2119" style={fixedLayer("max-content", 28, {
+        <div data-figma-id="404:2119" style={{
             ...row1,
-            maxWidth: 200,
+            flex: 1,
+            minWidth: 0,
+            height: 28,
             overflow: "hidden",
-            flexDirection: "column"
-          })}>
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+          }}>
           <span data-figma-id="404:2120" style={{
               ...font_Manrope,
               color: "#000000",
@@ -426,7 +430,7 @@ export function Frame1NMerosDelNegocio() {
             <span data-figma-id="404:785" style={{
                 ...font_Manrope,
                 color: "#000000",
-                fontSize: 10,
+                fontSize: 16,
                 fontWeight: 800,
                 lineHeight: "15px",
                 position: "relative",
@@ -447,7 +451,7 @@ export function Frame1NMerosDelNegocio() {
         boxSizing: "border-box",
         flexDirection: "column",
         position: "relative",
-        height: 1582,
+        height: "auto",
         flexShrink: 0,
         alignSelf: "stretch"
       }}>
@@ -457,10 +461,10 @@ export function Frame1NMerosDelNegocio() {
           padding: "14px 20px",
           boxSizing: "border-box",
           flexDirection: "column",
-          justifyContent: "center",
+          justifyContent: "flex-start",
           gap: 30,
           position: "relative",
-          height: 1563,
+          height: "auto",
           flexShrink: 0,
           alignSelf: "stretch"
         }}>
@@ -541,7 +545,7 @@ export function Frame1NMerosDelNegocio() {
             <div data-figma-id="586:2068" style={{
                 minWidth: 0,
                 display: "flex",
-                justifyContent: "space-between",
+                justifyContent: "flex-start",
                 position: "relative",
                 height: "max-content",
                 flexShrink: 0,
@@ -966,7 +970,7 @@ export function Frame1NMerosDelNegocio() {
                 <span data-figma-id="738:9001" style={{
                     ...font_Manrope,
                     color: "#2457c5",
-                    fontSize: 12,
+                    fontSize: 16,
                     fontWeight: 800,
                     lineHeight: "17px",
                     position: "relative",
@@ -983,7 +987,7 @@ export function Frame1NMerosDelNegocio() {
                 <span data-figma-id="738:9003" style={{
                     ...font_Manrope,
                     color: "#111827",
-                    fontSize: 12,
+                    fontSize: 16,
                     fontWeight: 600,
                     lineHeight: "17px",
                     position: "relative",
@@ -1228,7 +1232,7 @@ export function Frame1NMerosDelNegocio() {
                 <span data-figma-id="738:9001~2" style={{
                     ...font_Manrope,
                     color: "#2457c5",
-                    fontSize: 12,
+                    fontSize: 16,
                     fontWeight: 800,
                     lineHeight: "17px",
                     position: "relative",
@@ -1245,7 +1249,7 @@ export function Frame1NMerosDelNegocio() {
                 <span data-figma-id="738:9003~2" style={{
                     ...font_Manrope,
                     color: "#111827",
-                    fontSize: 12,
+                    fontSize: 16,
                     fontWeight: 600,
                     lineHeight: "17px",
                     position: "relative",

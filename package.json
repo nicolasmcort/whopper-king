@@ -4,12 +4,21 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "vite --mode client",
+    "dev:client": "vite --mode client",
+    "dev:admin": "vite --mode admin",
+    "build": "npm run build:client",
+    "build:client": "tsc -b && vite build --mode client",
+    "build:admin": "tsc -b && vite build --mode admin",
+    "build:both": "npm run build:client && npm run build:admin",
     "lint": "eslint .",
-    "preview": "vite preview",
+    "preview": "vite preview --outDir dist-client",
+    "preview:client": "vite preview --outDir dist-client",
+    "preview:admin": "vite preview --outDir dist-admin",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:neon": "node scripts/check-neon.mjs",
+    "optimize:images": "node scripts/optimize-figma-assets.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
@@ -18,8 +27,12 @@
     "@headless-tree/core": "^1.4.0",
     "@headless-tree/react": "^1.4.0",
     "@hookform/resolvers": "^5.2.1",
+    "@neon/config": "^1.14.5",
+    "@neon/env": "^2.1.8",
+    "@neondatabase/serverless": "^1.2.1",
     "@react-three/drei": "^10.0.6",
     "@react-three/fiber": "^9.1.2",
+    "amazon-cognito-identity-js": "^6.3.22",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
@@ -46,6 +59,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.21.0",
+    "@fontsource/manrope": "^5.3.0",
     "@tailwindcss/vite": "^4.0.9",
     "@types/node": "^22.13.9",
     "@types/react": "^19.0.10",
@@ -56,10 +70,12 @@
     "eslint-plugin-react-refresh": "^0.4.19",
     "globals": "^15.15.0",
     "prettier": "3.5.3",
+    "sharp": "^0.35.5",
     "tailwindcss": "^4.0.9",
     "tw-animate-css": "^1.3.7",
     "typescript": "~5.7.2",
     "typescript-eslint": "^8.24.1",
-    "vite": "^6.2.0"
+    "vite": "^6.2.0",
+    "vite-plugin-pwa": "^2.0.0"
   }
 }

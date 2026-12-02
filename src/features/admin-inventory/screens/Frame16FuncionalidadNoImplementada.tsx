@@ -34,7 +34,7 @@ const text2: React.CSSProperties = {
   fontWeight: 800
 };
 const text3: React.CSSProperties = {
-  fontSize: 20,
+  fontSize: 16,
   lineHeight: "28px"
 };
 const text4: React.CSSProperties = {
@@ -97,7 +97,7 @@ const col2: React.CSSProperties = {
 const font_PlusJakartaS_11: React.CSSProperties = {
   whiteSpace: "pre",
   fontFamily: "'Manrope', system-ui, sans-serif",
-  fontSize: 11,
+  fontSize: 16,
   lineHeight: "14px",
   letterSpacing: "0.44px"
 };
@@ -314,7 +314,7 @@ export function Frame16FuncionalidadNoImplementada() {
                   ...font_Manrope,
                   ...text2,
                   whiteSpace: "pre",
-                  fontSize: 10,
+                  fontSize: 16,
                   lineHeight: "15px",
                   position: "relative",
                   flexShrink: 0
@@ -524,7 +524,7 @@ export function Frame16FuncionalidadNoImplementada() {
                   width: 68,
                   flexShrink: 0
                 }}>
-                {"Todos · 6"}
+                {"Todos - 6"}
               </span>
             </div>
             <div data-figma-id="404:2146" style={fixedLayer(116, "max-content", {
@@ -541,7 +541,7 @@ export function Frame16FuncionalidadNoImplementada() {
                   width: 88,
                   flexShrink: 0
                 }}>
-                {"En alerta · 5"}
+                {"En alerta - 5"}
               </span>
             </div>
             <div data-figma-id="404:2148" style={fixedLayer(44, "max-content", {
@@ -803,7 +803,7 @@ export function Frame16FuncionalidadNoImplementada() {
               lineHeight: "24px",
               left: 0,
               textAlign: "left"
-            }}>{"6 productos · Selecciona una fila para ver el \ndetalle."}</span>
+            }}>{"6 productos - Selecciona una fila para ver el \ndetalle."}</span>
         </span>
       </div>
       <div data-figma-id="404:3979" style={{
@@ -923,7 +923,7 @@ export function Frame16FuncionalidadNoImplementada() {
       })}>
       <div data-figma-id="404:700" style={fixedLayer(263, 233)}>
         <div data-figma-id="404:701" style={absoluteLayer("calc(50% + -116.5px)", "calc(50% + -101.5px)", 234, 203, {
-            background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/3861982d-f491-4a52-a5c8-44f702544947.png\")",
+            background: "url(\"/figma-assets/3861982d-f491-4a52-a5c8-44f702544947.png\")",
             backgroundSize: "cover",
             backgroundPosition: "center",
             backgroundRepeat: "no-repeat",

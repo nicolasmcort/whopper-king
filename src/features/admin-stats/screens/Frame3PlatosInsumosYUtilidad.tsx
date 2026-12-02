@@ -47,7 +47,7 @@ const font_Inter: React.CSSProperties = {
   fontFamily: "'Manrope', system-ui, sans-serif"
 };
 const text4: React.CSSProperties = {
-  fontSize: 11,
+  fontSize: 16,
   lineHeight: "14px"
 };
 const row1: React.CSSProperties = {
@@ -71,13 +71,13 @@ const surface5: React.CSSProperties = {
   borderRadius: 12
 };
 const text3: React.CSSProperties = {
-  fontSize: 14,
+  fontSize: 16,
   fontWeight: 600,
   lineHeight: "20px"
 };
 const text5: React.CSSProperties = {
   color: "#0037b0",
-  fontSize: 14,
+  fontSize: 16,
   lineHeight: "22px"
 };
 const layout1: React.CSSProperties = {
@@ -127,7 +127,7 @@ const row8: React.CSSProperties = {
   justifyContent: "flex-end"
 };
 const text6: React.CSSProperties = {
-  fontSize: 12,
+  fontSize: 16,
   fontWeight: 500,
   lineHeight: "18px",
   textAlign: "center",
@@ -146,7 +146,7 @@ const row3: React.CSSProperties = {
   boxSizing: "border-box"
 };
 const surface4: React.CSSProperties = {
-  background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/995f152c-6ad0-425d-8860-d45247369bcf.jpg\")",
+  background: "url(\"/figma-assets/995f152c-6ad0-425d-8860-d45247369bcf.jpg\")",
   backgroundSize: "183.513% 100%",
   backgroundPosition: "50% 0%",
   backgroundRepeat: "no-repeat"
@@ -210,7 +210,7 @@ const font_PlusJakartaS_16: React.CSSProperties = {
 const font_PlusJakartaS_12: React.CSSProperties = {
   ...font_PlusJakartaS,
   color: "#001551",
-  fontSize: 12,
+  fontSize: 16,
   fontWeight: 400,
   lineHeight: "16px",
   letterSpacing: "0.24px"
@@ -240,7 +240,7 @@ const font_PlusJakartaS_12b: React.CSSProperties = {
   ...font_PlusJakartaS,
   ...text1,
   ...text2,
-  fontSize: 12,
+  fontSize: 16,
   lineHeight: "15.12px"
 };
 const font_PlusJakartaS_14b: React.CSSProperties = {
@@ -445,7 +445,7 @@ export function Frame3PlatosInsumosYUtilidad() {
             <span data-figma-id="404:785" style={{
                 ...font_Manrope,
                 color: "#000000",
-                fontSize: 10,
+                fontSize: 16,
                 fontWeight: 800,
                 lineHeight: "15px",
                 position: "relative",
@@ -566,7 +566,7 @@ export function Frame3PlatosInsumosYUtilidad() {
               <span data-figma-id="738:9001" style={{
                   ...font_Manrope,
                   color: "#2457c5",
-                  fontSize: 12,
+                  fontSize: 16,
                   fontWeight: 800,
                   lineHeight: "17px",
                   position: "relative",
@@ -583,7 +583,7 @@ export function Frame3PlatosInsumosYUtilidad() {
               <span data-figma-id="738:9003" style={{
                   ...font_Manrope,
                   color: "#111827",
-                  fontSize: 12,
+                  fontSize: 16,
                   fontWeight: 600,
                   lineHeight: "17px",
                   position: "relative",
@@ -600,7 +600,7 @@ export function Frame3PlatosInsumosYUtilidad() {
               <span data-figma-id="738:9005" style={{
                   ...font_Manrope,
                   color: "#111827",
-                  fontSize: 12,
+                  fontSize: 16,
                   fontWeight: 600,
                   lineHeight: "17px",
                   position: "relative",

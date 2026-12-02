@@ -1,8 +1,21 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import {
+  ADDR_SEP,
+  splitAddrParts,
+  takeAddressForEdit,
+  upsertAddress,
+  type SavedAddress,
+} from '@/shared/account/addresses';
+import {
+  ADDRESS_HINT,
+  ADDRESS_PLACEHOLDER,
+  validateColombianStreetAddress,
+} from '@/shared/account/addressValidation';
 import {
   ClientBackIcon,
   ClientPinIcon,
 } from '@/shared/components/ui/ClientUiIcons';
+import { navigateApp } from '@/shared/nav/navigateApp';
 
 const font_Inter: React.CSSProperties = {
   fontFamily: "'Inter', system-ui, sans-serif",
@@ -37,7 +50,7 @@ const inputStyle: React.CSSProperties = {
   border: 'none',
   outline: 'none',
   background: 'transparent',
-  fontSize: 14,
+  fontSize: 16,
   lineHeight: '17px',
   fontWeight: 400,
   color: '#29241f',
@@ -45,48 +58,158 @@ const inputStyle: React.CSSProperties = {
   margin: 0,
 };
 
-const placeholderColor = '#82776e';
+const placeholderColor = '#635a52';
 
 function Field({
   label,
   value,
   onChange,
   placeholder,
-  filled,
+  required,
+  hint,
+  invalid,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
   placeholder: string;
-  filled?: boolean;
+  required?: boolean;
+  hint?: string;
+  invalid?: boolean;
 }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignSelf: 'stretch', width: '100%' }}>
-      <div style={labelStyle}>{label}</div>
-      <div style={fieldShell}>
+      <div style={labelStyle}>
+        {label}
+        {required ? (
+          <span
+            style={{ color: '#b83d2c', marginLeft: 4, userSelect: 'none' }}
+            aria-hidden="true"
+            data-proto-dead="1"
+          >
+            *
+          </span>
+        ) : null}
+      </div>
+      <div
+        style={{
+          ...fieldShell,
+          boxShadow: invalid
+            ? 'inset 0 0 0 1.5px #b83d2c'
+            : fieldShell.boxShadow,
+        }}
+        data-proto-field-shell="1"
+      >
         <input
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          style={{
-            ...inputStyle,
-            color: filled && value ? '#29241f' : undefined,
-            opacity: !value ? 0.85 : 1,
-          }}
+          className="proto-field"
+          required={required}
+          aria-required={required || undefined}
+          aria-invalid={invalid || undefined}
+          style={inputStyle}
         />
       </div>
+      {hint ? (
+        <span
+          style={{
+            ...font_Inter,
+            marginTop: 8,
+            fontSize: 16,
+            lineHeight: '16px',
+            color: invalid ? '#a50d0d' : '#635a52',
+          }}
+        >
+          {hint}
+        </span>
+      ) : null}
     </div>
   );
 }
 
 export function AgregarDirecciN() {
-  const [nombre, setNombre] = useState('Casa');
+  const [editId, setEditId] = useState<string | null>(null);
+  const [nombre, setNombre] = useState('');
   const [direccion, setDireccion] = useState('');
   const [barrio, setBarrio] = useState('');
   const [apto, setApto] = useState('');
   const [indicaciones, setIndicaciones] = useState('');
   const [predeterminada, setPredeterminada] = useState(true);
+  const [kind, setKind] = useState<SavedAddress['kind']>('home');
+  const [error, setError] = useState('');
+  const [dirError, setDirError] = useState('');
+
+  useEffect(() => {
+    const existing = takeAddressForEdit();
+    if (!existing) return;
+    setEditId(existing.id);
+    setNombre(existing.name);
+    const lineParts = splitAddrParts(existing.line);
+    const detailParts = splitAddrParts(existing.detail);
+    setDireccion(lineParts[0] || existing.line);
+    setBarrio(lineParts.slice(1).join(ADDR_SEP) || '');
+    setApto(detailParts[0] || '');
+    setIndicaciones(detailParts.slice(1).join(ADDR_SEP) || '');
+    setPredeterminada(existing.isDefault);
+    setKind(existing.kind);
+  }, []);
+
+  const inferKind = (name: string, fallback: SavedAddress['kind']): SavedAddress['kind'] => {
+    const n = name.trim().toLowerCase();
+    if (/trabajo|oficina|office|work/.test(n)) return 'work';
+    if (/casa|home|hogar/.test(n)) return 'home';
+    return fallback || 'other';
+  };
+
+  const onDireccionChange = (v: string) => {
+    setDireccion(v);
+    setError('');
+    if (!v.trim()) {
+      setDirError('');
+      return;
+    }
+    const check = validateColombianStreetAddress(v);
+    setDirError(check.ok ? '' : check.message);
+  };
+
+  const save = async (e?: React.MouseEvent | React.FormEvent) => {
+    e?.preventDefault?.();
+    e?.stopPropagation?.();
+    if (!nombre.trim() || !direccion.trim() || !barrio.trim()) {
+      setError('Completa los campos obligatorios (nombre, dirección y barrio).');
+      return;
+    }
+    const streetCheck = validateColombianStreetAddress(direccion);
+    if (!streetCheck.ok) {
+      setDirError(streetCheck.message);
+      setError(streetCheck.message);
+      return;
+    }
+    setError('');
+    setDirError('');
+    const line = [direccion.trim(), barrio.trim()].filter(Boolean).join(ADDR_SEP);
+    const detail = [apto.trim(), indicaciones.trim()].filter(Boolean).join(ADDR_SEP);
+    const id = editId || `dir-${Date.now()}`;
+    const nextKind = editId ? kind : inferKind(nombre, kind);
+    const local: SavedAddress = {
+      id,
+      name: nombre.trim(),
+      line,
+      detail: detail || '',
+      kind: nextKind,
+      isDefault: predeterminada,
+    };
+    upsertAddress(local);
+    try {
+      const { pushSavedAddress } = await import('@/shared/account/addressSync');
+      await pushSavedAddress(local);
+    } catch {
+      /* local ya quedó; API best-effort */
+    }
+    navigateApp('mis-direcciones', true);
+  };
 
   return (
     <div
@@ -120,9 +243,15 @@ export function AgregarDirecciN() {
           data-figma-id="342:1305"
           role="button"
           aria-label="Volver"
+          data-proto-live-ui="1"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            navigateApp('mis-direcciones', true);
+          }}
           style={{
-            width: 40,
-            height: 40,
+            width: 44,
+            height: 44,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -148,7 +277,7 @@ export function AgregarDirecciN() {
               letterSpacing: '-0.4px',
             }}
           >
-            Agregar dirección
+            {editId ? 'Editar dirección' : 'Agregar dirección'}
           </span>
         </div>
       </div>
@@ -173,32 +302,43 @@ export function AgregarDirecciN() {
         <Field
           label="Nombre de la dirección"
           value={nombre}
-          onChange={setNombre}
+          onChange={(v) => {
+            setNombre(v);
+            setError('');
+          }}
           placeholder="Ej: Casa"
-          filled
+          required
         />
         <Field
           label="Dirección"
           value={direccion}
-          onChange={setDireccion}
-          placeholder="Ej: Calle 18 # 25-40"
+          onChange={onDireccionChange}
+          placeholder={ADDRESS_PLACEHOLDER}
+          required
+          invalid={!!dirError}
+          hint={dirError || ADDRESS_HINT}
         />
         <Field
           label="Barrio"
           value={barrio}
-          onChange={setBarrio}
+          onChange={(v) => {
+            setBarrio(v);
+            setError('');
+          }}
           placeholder="Ej: Las Cuadras"
+          required
         />
         <Field
-          label="Apartamento, torre o conjunto (opcional)"
+          label="Apartamento, torre o conjunto"
           value={apto}
           onChange={setApto}
           placeholder="Ej: Apto 302, Torre B"
         />
 
         <div style={{ display: 'flex', flexDirection: 'column', alignSelf: 'stretch', width: '100%' }}>
-          <div style={labelStyle}>Indicaciones para el domiciliario (opcional)</div>
+          <div style={labelStyle}>Indicaciones para el domiciliario</div>
           <div
+            data-proto-field-shell="1"
             style={{
               ...fieldShell,
               height: 'auto',
@@ -208,6 +348,7 @@ export function AgregarDirecciN() {
             }}
           >
             <textarea
+              className="proto-field"
               value={indicaciones}
               onChange={(e) => setIndicaciones(e.target.value)}
               placeholder="Ej: Casa esquinera de rejas negras, timbre de la izquierda"
@@ -216,7 +357,6 @@ export function AgregarDirecciN() {
                 ...inputStyle,
                 resize: 'none',
                 lineHeight: '19.6px',
-                opacity: !indicaciones ? 0.85 : 1,
                 minHeight: 68,
               }}
             />
@@ -237,14 +377,14 @@ export function AgregarDirecciN() {
           }}
         >
           <div style={{ width: 20, height: 20, marginTop: 2, flexShrink: 0 }}>
-            <ClientPinIcon size={20} color="#ed6047" />
+            <ClientPinIcon size={20} color="#b83d2c" />
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
             <span
               style={{
                 ...font_Inter,
                 color: '#29241f',
-                fontSize: 14,
+                fontSize: 16,
                 lineHeight: '17px',
                 fontWeight: 600,
                 fontVariationSettings: '"wght" 600',
@@ -255,8 +395,8 @@ export function AgregarDirecciN() {
             <span
               style={{
                 ...font_Inter,
-                color: '#82776e',
-                fontSize: 12.5,
+                color: '#635a52',
+                fontSize: 16,
                 lineHeight: '15.128px',
                 fontWeight: 400,
               }}
@@ -303,7 +443,7 @@ export function AgregarDirecciN() {
               border: 'none',
               padding: 3,
               boxSizing: 'border-box',
-              background: predeterminada ? '#ed6047' : '#d6cfc6',
+              background: predeterminada ? '#b83d2c' : '#d6cfc6',
               display: 'flex',
               alignItems: 'center',
               justifyContent: predeterminada ? 'flex-end' : 'flex-start',
@@ -333,6 +473,7 @@ export function AgregarDirecciN() {
             'linear-gradient(180deg, rgba(255, 252, 248, 0) 0%, rgba(255, 252, 248, 0.95) 18%, #fffcf8 100%)',
           display: 'flex',
           flexDirection: 'column',
+          gap: 8,
           padding: '16px 20px 20px',
           boxSizing: 'border-box',
           position: 'absolute',
@@ -342,36 +483,48 @@ export function AgregarDirecciN() {
           zIndex: 20,
         }}
       >
-        <div
+        {error ? (
+          <span
+            style={{
+              ...font_Inter,
+              fontSize: 16,
+              fontWeight: 600,
+              color: '#a50d0d',
+              textAlign: 'center',
+            }}
+          >
+            {error}
+          </span>
+        ) : null}
+        <button
+          type="button"
           data-figma-id="342:1373"
-          role="button"
+          aria-label="Guardar dirección"
+          data-proto-live-ui="1"
+          onClick={save}
+          onPointerDown={(ev) => ev.stopPropagation()}
           style={{
-            background: '#ed6047',
+            border: 'none',
+            background: '#b83d2c',
             borderRadius: 12,
-            filter: 'drop-shadow(0px 4px 12px rgba(237, 96, 71, 0.25))',
+            boxShadow: '0 4px 12px rgba(237, 96, 71, 0.25)',
             height: 52,
             alignSelf: 'stretch',
+            width: '100%',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             cursor: 'pointer',
+            color: '#ffffff',
+            fontFamily: "'Manrope', system-ui, sans-serif",
+            fontSize: 16,
+            fontWeight: 800,
+            fontVariationSettings: '"wght" 800',
+            lineHeight: '22px',
           }}
         >
-          <span
-            data-figma-id="342:1374"
-            style={{
-              color: '#ffffff',
-              fontFamily: "'Manrope', system-ui, sans-serif",
-              fontSize: 16,
-              fontWeight: 800,
-              fontVariationSettings: '"wght" 800',
-              lineHeight: '22px',
-              textAlign: 'center',
-            }}
-          >
-            Guardar dirección
-          </span>
-        </div>
+          Guardar dirección
+        </button>
       </div>
 
       <style>{`

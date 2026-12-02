@@ -112,7 +112,7 @@
     "id": "eliminaci-n-de-cuenta"
   },
   {
-    "name": "Menú· Whopper King",
+    "name": "Menú- Whopper King",
     "generatedName": "kindly-winter-9943",
     "file": "MenWhopperKing.tsx",
     "export": "MenWhopperKing",
@@ -120,7 +120,7 @@
     "id": "men"
   },
   {
-    "name": "Almuerzo· Whopper King",
+    "name": "Almuerzo- Whopper King",
     "generatedName": "zesty-town-8432",
     "file": "AlmuerzoWhopperKing.tsx",
     "export": "AlmuerzoWhopperKing",
@@ -128,7 +128,7 @@
     "id": "almuerzo"
   },
   {
-    "name": "Burgers · Whopper King",
+    "name": "Burgers - Whopper King",
     "generatedName": "coolly-flood-7262",
     "file": "BurgersWhopperKing.tsx",
     "export": "BurgersWhopperKing",
@@ -136,7 +136,7 @@
     "id": "burgers"
   },
   {
-    "name": "Burgers · Whopper King 00",
+    "name": "Burgers - Whopper King 00",
     "generatedName": "sweet-winter-3504",
     "file": "BurgersWhopperKing00.tsx",
     "export": "BurgersWhopperKing00",
@@ -144,7 +144,7 @@
     "id": "burgers--00"
   },
   {
-    "name": "Pollo· Whopper King",
+    "name": "Pollo- Whopper King",
     "generatedName": "breezily-lake-1263",
     "file": "PolloWhopperKing.tsx",
     "export": "PolloWhopperKing",
@@ -152,7 +152,7 @@
     "id": "pollo"
   },
   {
-    "name": "Carne · Whopper King",
+    "name": "Carne - Whopper King",
     "generatedName": "richly-month-4897",
     "file": "CarneWhopperKing.tsx",
     "export": "CarneWhopperKing",
@@ -160,7 +160,7 @@
     "id": "carne"
   },
   {
-    "name": "Pescado· Whopper King",
+    "name": "Pescado- Whopper King",
     "generatedName": "zestily-gulf-5345",
     "file": "PescadoWhopperKing.tsx",
     "export": "PescadoWhopperKing",
@@ -200,7 +200,7 @@
     "id": "tu-carrito-local"
   },
   {
-    "name": "Tu carrito · A domicilio",
+    "name": "Tu carrito - A domicilio",
     "generatedName": "wondrously-evening-4437",
     "file": "TuCarritoADomicilio.tsx",
     "export": "TuCarritoADomicilio",
@@ -224,7 +224,7 @@
     "id": "pantalla-de-escaneo-de-qr"
   },
   {
-    "name": "Pedido Enviado · Local",
+    "name": "Pedido Enviado - Local",
     "generatedName": "mightily-sun-8248",
     "file": "PedidoEnviadoLocal.tsx",
     "export": "PedidoEnviadoLocal",
@@ -232,7 +232,7 @@
     "id": "pedido-enviado-local"
   },
   {
-    "name": "Pedido Enviado · Domicilio",
+    "name": "Pedido Enviado - Domicilio",
     "generatedName": "fiercely-house-1347",
     "file": "PedidoEnviadoDomicilio.tsx",
     "export": "PedidoEnviadoDomicilio",
@@ -304,7 +304,7 @@
     "id": "descripci-n-texana"
   },
   {
-    "name": "Whopper · Personaliza tu pedido",
+    "name": "Whopper - Personaliza tu pedido",
     "generatedName": "sparkling-hill-5712",
     "file": "WhopperPersonalizaTuPedido.tsx",
     "export": "WhopperPersonalizaTuPedido",
@@ -312,7 +312,7 @@
     "id": "whopper-personaliza-tu-pedido"
   },
   {
-    "name": "Whopper · Mini Combo · Personaliza tu pedido",
+    "name": "Whopper - Mini Combo - Personaliza tu pedido",
     "generatedName": "fresh-door-4332",
     "file": "WhopperMiniComboPersonalizaTuPedido.tsx",
     "export": "WhopperMiniComboPersonalizaTuPedido",
@@ -320,7 +320,7 @@
     "id": "whopper-mini-combo-personaliza-tu-pedido"
   },
   {
-    "name": "Whopper · Maxi Combo · Personaliza tu pedido",
+    "name": "Whopper - Maxi Combo - Personaliza tu pedido",
     "generatedName": "deeply-cave-6493",
     "file": "WhopperMaxiComboPersonalizaTuPedido.tsx",
     "export": "WhopperMaxiComboPersonalizaTuPedido",
@@ -328,7 +328,7 @@
     "id": "whopper-maxi-combo-personaliza-tu-pedido"
   },
   {
-    "name": "Texana Especial · Maxi Combo · Personaliza tu pedido",
+    "name": "Texana Especial - Maxi Combo - Personaliza tu pedido",
     "generatedName": "calmly-creek-6375",
     "file": "TexanaEspecialMaxiComboPersonalizaTuPedido.tsx",
     "export": "TexanaEspecialMaxiComboPersonalizaTuPedido",
@@ -336,7 +336,7 @@
     "id": "texana-especial-maxi-combo-personaliza-tu-pedido"
   },
   {
-    "name": "Texana Especial · Mini Combo · Personaliza tu pedido",
+    "name": "Texana Especial - Mini Combo - Personaliza tu pedido",
     "generatedName": "clever-brook-5227",
     "file": "TexanaEspecialMiniComboPersonalizaTuPedido.tsx",
     "export": "TexanaEspecialMiniComboPersonalizaTuPedido",
@@ -344,7 +344,7 @@
     "id": "texana-especial-mini-combo-personaliza-tu-pedido"
   },
   {
-    "name": "Elige cómo pagar · A domicilio  · Bre-B",
+    "name": "Elige cómo pagar - A domicilio  - Bre-B",
     "generatedName": "wild-valley-3041",
     "file": "EligeCMoPagarADomicilioBreB.tsx",
     "export": "EligeCMoPagarADomicilioBreB",
@@ -352,7 +352,7 @@
     "id": "elige-c-mo-pagar-a-domicilio-bre-b"
   },
   {
-    "name": "Elige cómo pagar · A domicilio · Efectivo",
+    "name": "Elige cómo pagar - A domicilio - Efectivo",
     "generatedName": "readily-park-6801",
     "file": "EligeCMoPagarADomicilioEfectivo.tsx",
     "export": "EligeCMoPagarADomicilioEfectivo",
@@ -360,7 +360,7 @@
     "id": "elige-c-mo-pagar-a-domicilio-efectivo"
   },
   {
-    "name": "Elige cómo pagar · A domicilio · Nequi",
+    "name": "Elige cómo pagar - A domicilio - Nequi",
     "generatedName": "steadily-coast-9990",
     "file": "EligeCMoPagarADomicilioNequi.tsx",
     "export": "EligeCMoPagarADomicilioNequi",
@@ -368,7 +368,7 @@
     "id": "elige-c-mo-pagar-a-domicilio-nequi"
   },
   {
-    "name": "Elige cómo pagar · A domicilio · Tarjeta",
+    "name": "Elige cómo pagar - A domicilio - Tarjeta",
     "generatedName": "keen-second-7075",
     "file": "EligeCMoPagarADomicilioTarjeta.tsx",
     "export": "EligeCMoPagarADomicilioTarjeta",
@@ -376,7 +376,7 @@
     "id": "elige-c-mo-pagar-a-domicilio-tarjeta"
   },
   {
-    "name": "Elige cómo pagar · En el local · Bre-B",
+    "name": "Elige cómo pagar - En el local - Bre-B",
     "generatedName": "bravely-morning-1027",
     "file": "EligeCMoPagarEnElLocalBreB.tsx",
     "export": "EligeCMoPagarEnElLocalBreB",
@@ -384,7 +384,7 @@
     "id": "elige-c-mo-pagar-en-el-local-bre-b"
   },
   {
-    "name": "Elige cómo pagar · En el local · Efectivo",
+    "name": "Elige cómo pagar - En el local - Efectivo",
     "generatedName": "sparkling-second-1138",
     "file": "EligeCMoPagarEnElLocalEfectivo.tsx",
     "export": "EligeCMoPagarEnElLocalEfectivo",
@@ -392,7 +392,7 @@
     "id": "elige-c-mo-pagar-en-el-local-efectivo"
   },
   {
-    "name": "Elige cómo pagar · En el local · Nequi",
+    "name": "Elige cómo pagar - En el local - Nequi",
     "generatedName": "vibrantly-city-8949",
     "file": "EligeCMoPagarEnElLocalNequi.tsx",
     "export": "EligeCMoPagarEnElLocalNequi",
@@ -400,7 +400,7 @@
     "id": "elige-c-mo-pagar-en-el-local-nequi"
   },
   {
-    "name": "Elige cómo pagar · En el local · Tarjeta",
+    "name": "Elige cómo pagar - En el local - Tarjeta",
     "generatedName": "kind-forest-5816",
     "file": "EligeCMoPagarEnElLocalTarjeta.tsx",
     "export": "EligeCMoPagarEnElLocalTarjeta",

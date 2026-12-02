@@ -1,5 +1,6 @@
 import React from 'react';
-import { ClientCartIcon, ClientCartIconOutline } from '@/shared/components/ui/ClientCartIcon';
+import { ClientBottomTabBar } from '@/shared/components/layout/ClientBottomTabBar';
+import { ClientCartIcon } from '@/shared/components/ui/ClientCartIcon';
 import { ClientWhatsAppIcon, ClientInstagramIcon } from '@/shared/components/ui/ClientUiIcons';
 type LayerValue = string | number;
 const absoluteLayer = (left: LayerValue, top: LayerValue, width: LayerValue, height: LayerValue, style: React.CSSProperties = {}): React.CSSProperties => ({
@@ -46,18 +47,20 @@ const surface1: React.CSSProperties = {
   background: "#f5efe7",
   borderRadius: 18
 };
+/** Meta / pie / legal (no es “texto base” del RNF-02). */
 const text2: React.CSSProperties = {
   whiteSpace: "pre",
   fontSize: 12,
   lineHeight: "18px"
 };
+/** Badge / tab label microcopy. */
 const text4: React.CSSProperties = {
   whiteSpace: "pre",
   fontSize: 10,
   lineHeight: "12.102px"
 };
 const layout1: React.CSSProperties = {
-  overflow: "hidden",
+  overflow: "visible",
   flexDirection: "column",
   gap: 7
 };
@@ -65,9 +68,10 @@ const row3: React.CSSProperties = {
   ...row1,
   justifyContent: "center"
 };
+/** Etiquetas bajo íconos de categoría. */
 const text3: React.CSSProperties = {
   color: "#29241f",
-  fontSize: 11,
+  fontSize: 10,
   fontWeight: 500,
   lineHeight: "13.313px"
 };
@@ -113,39 +117,6 @@ function Link(p: {
       </span>
     </div>;
 }
-function Destino(p: {
-  "data-figma-id": string;
-  viewBox: string;
-  left: string;
-  top: string;
-  width: string;
-  height: string;
-  d: string;
-  stroke: string;
-  color: string;
-  fontWeight: number;
-  text: string;
-}) {
-  return <div data-figma-id={p["data-figma-id"]} style={fixedLayer(78, 39, col2)}>
-      <div data-figma-id="342:1200" style={fixedLayer(22, 22, {
-      overflow: "hidden"
-    })}>
-        <svg data-figma-id="342:1201" viewBox={p.viewBox} preserveAspectRatio="none" style={absoluteLayer(p.left, p.top, p.width, p.height)}>
-          <path d={p.d} fill="transparent" fillRule="nonzero" stroke={p.stroke} strokeWidth={1.8} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="miter" />
-        </svg>
-      </div>
-      <span data-figma-id="342:1202" style={{
-      ...font_Inter,
-      ...text4,
-      color: p.color,
-      fontWeight: p.fontWeight,
-      position: "relative",
-      flexShrink: 0
-    }}>
-        {p.text}
-      </span>
-    </div>;
-}
 export function WHOPPERINICIO() {
   return <>
     <svg aria-hidden="true" data-mp-layer-tree-ignore="true" style={{
@@ -181,67 +152,16 @@ export function WHOPPERINICIO() {
       display: "flex",
       flexDirection: "column"
     })}>
-    <div data-figma-id="342:1115" style={{
-        ...row1,
-        minWidth: 402,
-        overflow: "hidden",
-        padding: "0 26px",
-        boxSizing: "border-box",
-        justifyContent: "space-between",
-        position: "relative",
-        height: 48,
-        flexShrink: 0,
-        alignSelf: "stretch"
-      }}>
-      <span data-figma-id="342:1116" style={{
-          ...font_Inter,
-          color: "#29241f",
-          whiteSpace: "pre",
-          fontSize: 14,
-          fontWeight: 600,
-          lineHeight: "17px",
-          position: "relative",
-          flexShrink: 0
-        }}>
-        {"9:41"}
-      </span>
-      <div data-figma-id="342:1117" style={fixedLayer(71, "max-content", {
-          ...row1,
-          overflow: "hidden",
-          gap: 5
-        })}>
-        <div data-figma-id="342:1118" style={fixedLayer(18, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="342:1119" viewBox="0 0 19.2 12.226" preserveAspectRatio="none" style={absoluteLayer("0%", "21.93%", "96%", "61.14%")}>
-            <use href="#figma-vector-4-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-        <div data-figma-id="342:1120" style={fixedLayer(18, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="342:1121" viewBox="0 0 17.142 12.328" preserveAspectRatio="none" style={absoluteLayer("5%", "16.68%", "85.709%", "61.641%")}>
-            <use href="#figma-vector-5-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-        <div data-figma-id="342:1122" style={fixedLayer(25, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="342:1123" viewBox="0 0 27.328 13" preserveAspectRatio="none" style={absoluteLayer("0%", "20%", "97.6%", "65%")}>
-            <use href="#figma-vector-6-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-      </div>
-    </div>
-    <div data-figma-id="342:1125" style={fixedLayer(402, "auto", {
+    {/* Status bar Figma (9:41 / batería) retirada a propósito */}
+    <div data-figma-id="342:1125" data-proto-scroll="1" style={fixedLayer(402, "auto", {
         minWidth: 0,
         minHeight: 0,
         overflow: "hidden",
         display: "flex",
-        padding: "8px 20px 12px",
+        padding: "8px 20px 0",
         boxSizing: "border-box",
         flexDirection: "column",
-        gap: 18
+        gap: 10
       })}>
       <div data-figma-id="342:1126" style={{
           ...row2,
@@ -293,49 +213,65 @@ export function WHOPPERINICIO() {
             <ClientCartIcon size={21} color="#29241f" />
           </div>
               </div>
-              <div data-figma-id="679:1642" style={{
-                  background: "#ed6047",
+              <div data-figma-id="679:1642" data-proto-cart-badge="1" style={{
+                  background: "#b83d2c",
                   boxShadow: "inset 0 0 0 2px #fffcf8",
                   borderRadius: 9999,
                   ...row1,
-                  padding: "3px 2px 4px",
+                  padding: "0 5px",
                   boxSizing: "border-box",
                   justifyContent: "center",
+                  alignItems: "center",
                   position: "absolute",
-                  top: -4,
-                  width: 18,
+                  top: -6,
+                  minWidth: 18,
                   height: 18,
-                  right: -4
+                  width: "auto",
+                  right: -6
                 }}>
                 <span data-figma-id="679:1643" style={{
                     ...font_Inter,
                     color: "#ffffff",
-                    whiteSpace: "pre",
-                    fontSize: 11,
+                    whiteSpace: "nowrap",
+                    fontSize: 10,
                     fontWeight: 700,
                     fontVariationSettings: "\"wght\" 700",
-                    lineHeight: "11px",
+                    lineHeight: "12px",
                     textAlign: "center",
                     ...row3,
                     position: "relative",
                     flexShrink: 0
                   }}>
-                  {"3"}
+                  {"0"}
                 </span>
               </div>
             </div>
           </div>
-          <div data-figma-id="342:1130" style={fixedLayer(44, 44, {
+          <div
+            data-figma-id="342:1130"
+            data-proto-action="guia"
+            data-guide="client-guide"
+            role="button"
+            aria-label="Guía de la app"
+            title="Guía"
+            style={fixedLayer(44, 44, {
               background: "#ffffff",
               boxShadow: "inset 0 0 0 1px #ebe4dc",
               borderRadius: 100,
-              ...row4
-            })}>
-            <div data-figma-id="342:1131" style={fixedLayer(20, 20, {
-                overflow: "hidden"
+              ...row4,
+              cursor: "pointer",
+            })}
+          >
+            <div data-figma-id="342:1131" style={fixedLayer(22, 22, {
+                overflow: "hidden",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
               })}>
-              <svg data-figma-id="342:1132" viewBox="-1.08 -1.08 20.16 22.16" preserveAspectRatio="none" style={absoluteLayer("calc(12.5% - 0.9px)", "calc(8.33% - 0.9px)", "calc(75% + 1.8px)", "calc(83.34% + 1.8px)")}>
-                <path d="M7.267 19C7.442 19.304 7.695 19.556 7.999 19.732C8.303 19.908 8.648 20 8.999 20C9.35 20 9.695 19.908 9.999 19.732C10.303 19.556 10.555 19.304 10.731 19M0.261 13.326C0.131 13.469 0.044 13.647 0.013 13.839C-0.018 14.03 0.007 14.226 0.085 14.403C0.163 14.581 0.291 14.732 0.454 14.837C0.616 14.943 0.805 15 0.999 15L16.999 15C17.193 15 17.383 14.944 17.545 14.838C17.708 14.732 17.836 14.582 17.914 14.405C17.993 14.227 18.018 14.031 17.987 13.84C17.956 13.648 17.87 13.47 17.739 13.327C16.409 11.956 14.999 10.499 14.999 6C14.999 4.409 14.367 2.883 13.242 1.757C12.117 0.632 10.591 0 8.999 0C7.408 0 5.882 0.632 4.757 1.757C3.631 2.883 2.999 4.409 2.999 6C2.999 10.499 1.588 11.956 0.261 13.326Z" fill="transparent" fillRule="nonzero" stroke="#29241f" strokeWidth={1.8} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="miter" />
+              <svg data-figma-id="342:1132" viewBox="0 0 24 24" width={22} height={22} aria-hidden>
+                <circle cx="12" cy="12" r="9" fill="none" stroke="#29241f" strokeWidth="1.8" />
+                <path d="M9.6 9.5a2.5 2.5 0 1 1 3.7 2.2c-.75.42-1.3.95-1.3 1.9" fill="none" stroke="#29241f" strokeWidth="1.8" strokeLinecap="round" />
+                <circle cx="12" cy="17" r="1.1" fill="#29241f" />
               </svg>
             </div>
           </div>
@@ -355,54 +291,34 @@ export function WHOPPERINICIO() {
         }}>
         {"Quítate las ganas..."}
       </span>
-      <div data-figma-id="342:1134" style={{
-          background: "#f94144",
-          boxShadow: "inset 0 0 0 1px #ebe4dc",
-          borderRadius: 14,
-          ...row1,
-          minWidth: 0,
-          overflow: "hidden",
-          padding: "0 15px",
-          boxSizing: "border-box",
-          gap: 10,
-          position: "relative",
-          height: 50,
-          flexShrink: 0,
-          alignSelf: "stretch"
-        }}>
-        <svg data-figma-id="375:435" viewBox="-0.9 -0.9 19.8 19.8" preserveAspectRatio="xMidYMid meet" style={{ width: 18, height: 18, flexShrink: 0, display: 'block' }}>
-          <use href="#figma-vector-526-corners-2-0" fill="transparent" stroke="#ffffff" strokeWidth={1.8} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        <span data-figma-id="342:1136" style={{
-            ...font_Inter,
-            color: "#ffffff",
-            whiteSpace: "pre",
-            fontSize: 16,
-            fontWeight: 400,
-            lineHeight: "19.364px",
-            minWidth: 0,
-            position: "relative",
-            flexShrink: 1,
-            flexGrow: 1,
-            flexBasis: 0
-          }}>
-          {"¿Qué se te antoja hoy?"}
-        </span>
-      </div>
+      {/* Barra de búsqueda retirada: no hay panel Buscar en cliente */}
       <div data-figma-id="342:1137" style={{
           minWidth: 0,
           overflow: "hidden",
           display: "flex",
           justifyContent: "space-between",
+          alignItems: "flex-start",
+          gap: 4,
           position: "relative",
           height: "max-content",
           flexShrink: 0,
-          alignSelf: "stretch"
+          alignSelf: "stretch",
+          width: "100%"
         }}>
-        <div data-figma-id="342:1138" style={fixedLayer(65, 87, {
-            ...row1,
-            ...layout1
-          })}>
+        <div
+          data-figma-id="342:1138"
+          data-guide="client-cat-example"
+          style={{
+            ...fixedLayer(65, "auto", {
+              ...row1,
+              ...layout1
+            }),
+            flex: "1 1 0",
+            minWidth: 0,
+            width: "auto",
+            maxWidth: "100%",
+            alignItems: "center"
+          }}>
           <div data-figma-id="342:1139" style={fixedLayer(54, 54, {
               ...surface1,
               ...row4
@@ -425,10 +341,17 @@ export function WHOPPERINICIO() {
             {"Whoppers"}
           </span>
         </div>
-        <div data-figma-id="342:1143" style={fixedLayer(65, 87, {
-            ...row1,
-            ...layout1
-          })}>
+        <div data-figma-id="342:1143" style={{
+            ...fixedLayer(65, "auto", {
+              ...row1,
+              ...layout1
+            }),
+            flex: "1 1 0",
+            minWidth: 0,
+            width: "auto",
+            maxWidth: "100%",
+            alignItems: "center"
+          }}>
           <div data-figma-id="342:1144" style={fixedLayer(54, 54, {
               ...surface1,
               ...row4
@@ -442,28 +365,30 @@ export function WHOPPERINICIO() {
               </svg>
             </div>
           </div>
-          <span data-figma-id="342:1147" style={fixedLayer(56, 26, {
+          <span data-figma-id="342:1147" style={{
               ...font_Inter,
               ...text3,
               whiteSpace: "normal",
-              textAlign: "center"
-            })}>
-            <span style={{
-                position: "absolute",
-                top: 0,
-                whiteSpace: "pre",
-                lineHeight: "13px",
-                left: "50%",
-                transform: "translateX(-50%)",
-                width: 56,
-                textAlign: "center"
-              }}>{"Almuerzos\ny menús"}</span>
+              textAlign: "center",
+              display: "block",
+              width: "100%",
+              lineHeight: "12px",
+              paddingTop: 2,
+            }}>
+            {"Almuerzos y menús"}
           </span>
         </div>
-        <div data-figma-id="342:1148" style={fixedLayer(65, 87, {
-            ...row1,
-            ...layout1
-          })}>
+        <div data-figma-id="342:1148" style={{
+            ...fixedLayer(65, "auto", {
+              ...row1,
+              ...layout1
+            }),
+            flex: "1 1 0",
+            minWidth: 0,
+            width: "auto",
+            maxWidth: "100%",
+            alignItems: "center"
+          }}>
           <div data-figma-id="342:1149" style={fixedLayer(54, 54, {
               ...surface1,
               ...row4
@@ -484,40 +409,27 @@ export function WHOPPERINICIO() {
               textAlign: "center",
               minWidth: 0,
               position: "relative",
-              height: 26,
+              height: "auto",
               flexShrink: 0,
-              alignSelf: "stretch"
+              alignSelf: "stretch",
+              lineHeight: "12px",
+              display: "block",
+              paddingTop: 2,
             }}>
-            <span data-figma-text-line="0" style={{
-                position: "absolute",
-                left: "calc(50% + 1.456px)",
-                transform: "translateX(-50%)",
-                top: 0,
-                width: 66.161,
-                height: 13,
-                display: "block",
-                whiteSpace: "pre",
-                lineHeight: "13px",
-                textAlign: "left"
-              }}>{"Pollo, Carne "}</span>
-            <span data-figma-text-line="1" style={{
-                position: "absolute",
-                left: "50%",
-                transform: "translateX(-50%)",
-                top: 13,
-                width: 54.474,
-                height: 13,
-                display: "block",
-                whiteSpace: "pre",
-                lineHeight: "13px",
-                textAlign: "left"
-              }}>{"y Pescado"}</span>
+            {"Pollo, Carne y Pescado"}
           </span>
         </div>
-        <div data-figma-id="342:1153" style={fixedLayer(65, 74, {
-            ...row1,
-            ...layout1
-          })}>
+        <div data-figma-id="342:1153" style={{
+            ...fixedLayer(65, "auto", {
+              ...row1,
+              ...layout1
+            }),
+            flex: "1 1 0",
+            minWidth: 0,
+            width: "auto",
+            maxWidth: "100%",
+            alignItems: "center"
+          }}>
           <div data-figma-id="342:1154" style={fixedLayer(54, 54, {
               ...surface1,
               ...row4
@@ -544,10 +456,12 @@ export function WHOPPERINICIO() {
       <div data-figma-id="342:1169" style={{
           ...row1,
           minWidth: 0,
-          overflow: "hidden",
+          overflow: "visible",
           padding: "20px 0 0",
           boxSizing: "border-box",
           justifyContent: "space-between",
+          alignItems: "center",
+          gap: 10,
           position: "relative",
           height: "max-content",
           flexShrink: 0,
@@ -556,40 +470,41 @@ export function WHOPPERINICIO() {
         <span data-figma-id="342:1170" style={{
             ...font_Manrope,
             color: "#29241f",
-            whiteSpace: "pre",
+            whiteSpace: "normal",
             fontSize: 20,
-            lineHeight: "27.32px",
+            lineHeight: "26px",
             letterSpacing: "-0.6px",
             position: "relative",
-            flexShrink: 0
+            flex: "1 1 auto",
+            minWidth: 0
           }}>
-          {"Enamorate de nuestra #1"}
+          {"Enamórate de nuestra #1"}
         </span>
         <span data-figma-id="342:1171" style={{
             ...font_Inter,
-            color: "#bd412d",
-            whiteSpace: "pre",
-            fontSize: 12,
+            color: "#b83d2c",
+            whiteSpace: "nowrap",
+            fontSize: 14,
             fontWeight: 700,
-            lineHeight: "15px",
+            lineHeight: "20px",
             position: "relative",
             flexShrink: 0
           }}>
           {"Ver todos"}
         </span>
       </div>
-      <div data-figma-id="342:1172" style={{
+      <div data-figma-id="342:1172" data-guide="client-product-example" style={{
           background: "#ffffff",
           boxShadow: "inset 0 0 0 1px #ebe4dc",
           borderRadius: 20,
           minWidth: 0,
           overflow: "hidden",
           display: "flex",
-          padding: "0 0 20px",
+          padding: "0 0 12px",
           boxSizing: "border-box",
           flexDirection: "column",
           position: "relative",
-          height: 280,
+          height: "auto",
           flexShrink: 0,
           alignSelf: "stretch"
         }}>
@@ -599,7 +514,7 @@ export function WHOPPERINICIO() {
             display: "flex",
             flexDirection: "column",
             position: "relative",
-            height: 157,
+            height: "auto",
             flexShrink: 0,
             alignSelf: "stretch"
           }}>
@@ -607,18 +522,33 @@ export function WHOPPERINICIO() {
               minWidth: 0,
               overflow: "hidden",
               position: "relative",
-              height: 169,
+              height: 168,
               flexShrink: 0,
               alignSelf: "stretch"
             }}>
-            <div data-figma-id="342:1175" style={absoluteLayer(-24, -28, 386, 197, {
-                background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/a86a1986-9af3-483e-8ba2-ce441b5ed50f.png\")",
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                backgroundRepeat: "no-repeat",
-                aspectRatio: "371 / 189"
-              })} />
-            <div data-figma-id="342:1176" style={absoluteLayer(12, 12, 74, "max-content", {
+            <img
+              data-figma-id="342:1175"
+              src="/figma-assets/a86a1986-9af3-483e-8ba2-ce441b5ed50f.webp"
+              alt="Whopper King"
+              width={402}
+              height={169}
+              decoding="async"
+              loading="eager"
+              fetchPriority="high"
+              style={{
+                position: "absolute",
+                left: 0,
+                top: 0,
+                right: 0,
+                bottom: 0,
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: "center",
+                display: "block",
+              }}
+            />
+            <div data-figma-id="342:1176" style={absoluteLayer(12, 12, "max-content", "max-content", {
                 background: "#ffffff",
                 borderRadius: 8,
                 ...row1,
@@ -631,7 +561,7 @@ export function WHOPPERINICIO() {
                   overflow: "hidden"
                 })}>
                 <svg data-figma-id="342:1178" viewBox="-1.8 -1.8 17.6 22.6" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(12.5% - 0.9px)", "calc(58.34% + 1.8px)", "calc(79.17% + 1.8px)")}>
-                  <path d="M7 0C7.667 2.667 9 4.833 11 6.5C13 8.167 14 10 14 12C14 13.857 13.263 15.637 11.95 16.95C10.637 18.263 8.857 19 7 19C5.143 19 3.363 18.263 2.05 16.95C0.737 15.637 0 13.857 0 12C0 10.918 0.351 9.865 1 9C1 9.663 1.263 10.299 1.732 10.768C2.201 11.237 2.837 11.5 3.5 11.5C4.163 11.5 4.799 11.237 5.268 10.768C5.737 10.299 6 9.663 6 9C6 7 4.5 6 4.5 4C4.5 2.667 5.333 1.333 7 0Z" fill="transparent" fillRule="nonzero" stroke="#ed6047" strokeWidth={1.8} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="miter" />
+                  <path d="M7 0C7.667 2.667 9 4.833 11 6.5C13 8.167 14 10 14 12C14 13.857 13.263 15.637 11.95 16.95C10.637 18.263 8.857 19 7 19C5.143 19 3.363 18.263 2.05 16.95C0.737 15.637 0 13.857 0 12C0 10.918 0.351 9.865 1 9C1 9.663 1.263 10.299 1.732 10.768C2.201 11.237 2.837 11.5 3.5 11.5C4.163 11.5 4.799 11.237 5.268 10.768C5.737 10.299 6 9.663 6 9C6 7 4.5 6 4.5 4C4.5 2.667 5.333 1.333 7 0Z" fill="transparent" fillRule="nonzero" stroke="#b83d2c" strokeWidth={1.8} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="miter" />
                 </svg>
               </div>
               <span data-figma-id="342:1179" style={{
@@ -646,61 +576,48 @@ export function WHOPPERINICIO() {
               </span>
             </div>
           </div>
-          <div data-figma-id="342:1183" style={{
-              minWidth: 0,
-              position: "relative",
-              height: 147,
-              flexShrink: 0,
-              alignSelf: "stretch"
-            }} />
         </div>
         <div data-figma-id="342:1184" style={{
-            ...layout1,
             minWidth: 0,
             display: "flex",
-            padding: 13,
+            flexDirection: "column",
+            padding: "10px 14px 0",
             boxSizing: "border-box",
             position: "relative",
-            height: 103,
+            height: "auto",
             flexShrink: 0,
-            alignSelf: "stretch"
+            alignSelf: "stretch",
+            overflow: "visible",
+            gap: 2,
           }}>
-          <div data-figma-id="342:1185" style={{
-              ...row2,
+          <span data-figma-id="342:1186" style={{
+              ...font_Manrope,
+              color: "#29241f",
+              whiteSpace: "nowrap",
+              fontSize: 28,
+              fontWeight: 800,
+              fontVariationSettings: '"wght" 800',
+              lineHeight: "34px",
+              letterSpacing: "-0.5px",
               position: "relative",
-              height: "max-content",
               flexShrink: 0,
-              alignSelf: "stretch"
+              alignSelf: "stretch",
             }}>
-            <span data-figma-id="342:1186" style={{
-                ...font_Manrope,
-                color: "#29241f",
-                whiteSpace: "pre",
-                fontSize: 18,
-                lineHeight: "25px",
-                position: "relative",
-                flexShrink: 0
-              }}>
-              {"Whopper King"}
-            </span>
-          </div>
-          <span data-figma-id="342:1192" style={fixedLayer(344, 45, {
+            {"Whopper King"}
+          </span>
+          <span data-figma-id="342:1192" style={{
               ...font_Inter,
-              color: "#82776e",
+              color: "#635a52",
               whiteSpace: "normal",
-              fontSize: 12,
+              fontSize: 13,
               fontWeight: 400,
-              lineHeight: "15px",
-              letterSpacing: "0.03em"
-            })}>
-            <span style={{
-                position: "absolute",
-                top: 0,
-                whiteSpace: "pre",
-                lineHeight: "15px",
-                left: 0,
-                textAlign: "left"
-              }}>{"Hamburguesa gigante · Ensalada de huevo · Papas a la \nfrancesa · Anillos cebolla · Carne de res · Ensalada · \nSalsas tradicionales"}</span>
+              lineHeight: "18px",
+              letterSpacing: "0.01em",
+              position: "relative",
+              width: "100%",
+              display: "block",
+            }}>
+            {"Hamburguesa gigante - Ensalada de huevo - Papas a la francesa - Anillos cebolla - Carne de res - Ensalada - Salsas tradicionales"}
           </span>
         </div>
       </div>
@@ -708,28 +625,35 @@ export function WHOPPERINICIO() {
           ...font_Inter_12,
           ...row3,
           position: "relative",
-          width: 358,
+          width: "100%",
+          maxWidth: 358,
+          alignSelf: "center",
           flexShrink: 0,
           paddingTop: 4,
-          paddingBottom: 8
+          paddingBottom: 8,
+          textAlign: "center",
+          justifyContent: "center",
+          display: "flex",
         }}>
-        {"Ingredientes Artesanales "}
+        {"Ingredientes Artesanales"}
       </span>
-    </div>
-    <div data-figma-id="597:2842" style={{
+      <div data-figma-id="597:2842" style={{
         background: "#ffffff",
         ...row1,
-        padding: "20px 20px 24px",
+        padding: "12px 20px 12px",
         boxSizing: "border-box",
         flexDirection: "column",
         justifyContent: "flex-start",
-        gap: 10,
+        gap: 8,
         position: "relative",
         left: 0,
-        width: 402,
+        width: "100%",
+        maxWidth: 402,
         height: "auto",
         minHeight: 0,
-        flexShrink: 0
+        flexShrink: 0,
+        alignSelf: "center",
+        margin: "0 auto",
       }}>
       <div data-figma-id="595:2632" style={{
           ...row1,
@@ -740,11 +664,17 @@ export function WHOPPERINICIO() {
           flexShrink: 0,
           alignSelf: "stretch"
         }}>
-        <div data-figma-id="595:2635" style={fixedLayer(248, 60, {
-            display: "flex",
-            flexDirection: "column",
-            gap: 4
-          })}>
+        <div data-figma-id="595:2635" style={{
+            ...fixedLayer(248, 60, {
+              display: "flex",
+              flexDirection: "column",
+              gap: 4
+            }),
+            width: "100%",
+            maxWidth: 248,
+            minWidth: 0,
+            flex: 1
+          }}>
           <div data-figma-id="595:2638" style={{
               minWidth: 0,
               display: "flex",
@@ -777,7 +707,7 @@ export function WHOPPERINICIO() {
           </div>
         </div>
         <div data-figma-id="595:2634" style={fixedLayer(90, 90, {
-            background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/2cdb9c09-53d1-4add-b286-f23aace567d4.png\")",
+            background: "url(\"/figma-assets/2cdb9c09-53d1-4add-b286-f23aace567d4.png\")",
             backgroundSize: "100% 86.752%",
             backgroundPosition: "0% 50%",
             backgroundRepeat: "no-repeat",
@@ -787,81 +717,74 @@ export function WHOPPERINICIO() {
       <div data-figma-id="595:2640" style={{
           minWidth: 0,
           display: "flex",
-          padding: "4px 0 8px",
+          padding: "4px 0 10px",
           boxSizing: "border-box",
           flexDirection: "column",
           position: "relative",
-          height: 52,
+          height: "max-content",
           flexShrink: 0,
           alignSelf: "stretch"
         }}>
-        <span data-figma-id="595:2641" style={{
+        <p
+          data-figma-id="595:2641"
+          style={{
+            margin: 0,
             ...font_Inter,
             ...text1,
             color: "rgba(0, 0, 0, 0.65)",
             whiteSpace: "normal",
-            fontSize: 14,
-            lineHeight: "20px",
+            fontSize: 16,
+            lineHeight: 1.35,
             minWidth: 0,
+            maxWidth: "100%",
             position: "relative",
-            height: 40,
             flexShrink: 0,
-            alignSelf: "stretch"
-          }}>
-          <span style={{
-              position: "absolute",
-              top: 0,
-              whiteSpace: "pre",
-              lineHeight: "20px",
-              left: 0,
-              textAlign: "left"
-            }}>{"Hamburguesas artesanales a la parrilla en el barrio Las \nCuadras."}</span>
-        </span>
+            alignSelf: "stretch",
+          }}
+        >
+          Hamburguesas artesanales a la parrilla en el barrio Las Cuadras.
+        </p>
       </div>
       <div data-figma-id="595:2642" style={{
-          background: "#ed6047",
+          background: "#b83d2c",
           borderRadius: 12,
-          ...row1,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
           minWidth: 0,
-          padding: "0 20px",
+          padding: "0 16px",
           boxSizing: "border-box",
-          justifyContent: "space-between",
           position: "relative",
           height: 56,
           flexShrink: 0,
-          alignSelf: "stretch"
+          alignSelf: "stretch",
+          width: "100%",
         }}>
-        <div data-figma-id="595:2644" style={absoluteLayer("calc(50% + -118px)", "calc(50% + -12px)", "max-content", 24, {
-            ...row1,
-            flexDirection: "column",
-            justifyContent: "center"
-          })}>
-          <span data-figma-id="595:2645" style={{
-              ...font_Inter,
-              color: "#ffffff",
-              whiteSpace: "pre",
-              fontSize: 16,
-              fontWeight: 700,
-              fontVariationSettings: "\"wght\" 700",
-              lineHeight: "24px",
-              textAlign: "center",
-              ...row3,
-              position: "relative",
-              flexShrink: 0
-            }}>
-            {"¡Da clic aquí para conocernos!"}
-          </span>
-        </div>
+        <span data-figma-id="595:2645" style={{
+            ...font_Inter,
+            color: "#ffffff",
+            whiteSpace: "normal",
+            fontSize: 15,
+            fontWeight: 700,
+            fontVariationSettings: "\"wght\" 700",
+            lineHeight: "20px",
+            textAlign: "center",
+            position: "relative",
+            flexShrink: 1,
+            minWidth: 0,
+          }}>
+          {"¡Da clic aquí para conocernos!"}
+        </span>
       </div>
       <div data-figma-id="595:2648" style={{
           minWidth: 0,
           display: "flex",
-          padding: "15px 0 8px",
+          padding: "12px 0 4px",
           boxSizing: "border-box",
           flexDirection: "column",
           gap: 4,
           position: "relative",
-          height: 135,
+          height: "auto",
           flexShrink: 0,
           alignSelf: "stretch"
         }}>
@@ -885,25 +808,40 @@ export function WHOPPERINICIO() {
             {"Contáctanos por acá"}
           </span>
         </div>
-        <div data-figma-id="596:2758" style={fixedLayer(350, 86, col1)}>
+        <div data-figma-id="596:2758" style={{
+            ...col1,
+            position: "relative",
+            width: "100%",
+            height: "auto",
+            flexShrink: 0,
+            alignSelf: "stretch",
+            alignItems: "center",
+          }}>
           <div data-figma-id="596:2759" style={{
               ...row1,
               minWidth: 0,
-              minHeight: 56,
-              padding: "12px 0",
+              minHeight: 0,
+              padding: "8px 0",
               boxSizing: "border-box",
-              justifyContent: "space-between",
+              justifyContent: "center",
               position: "relative",
               height: "max-content",
               flexShrink: 0,
-              alignSelf: "stretch"
+              alignSelf: "stretch",
+              width: "100%",
             }}>
-            <div data-figma-id="596:2760" style={fixedLayer(350, "max-content", {
+            <div data-figma-id="596:2760" style={{
                 ...row1,
-                padding: "10px 20px",
+                position: "relative",
+                width: "100%",
+                maxWidth: 320,
+                height: "max-content",
+                flexShrink: 0,
+                padding: "4px 8px",
                 boxSizing: "border-box",
-                justifyContent: "space-between"
-              })}>
+                justifyContent: "space-between",
+                margin: "0 auto",
+              }}>
               <div data-figma-id="596:2761" style={fixedLayer(40, 40, {
                   background: "#ebf7ee",
                   borderRadius: 9999,
@@ -941,7 +879,7 @@ export function WHOPPERINICIO() {
                       alignItems: "center",
                       justifyContent: "center"
                     })}>
-                    <ClientInstagramIcon size={20} color="#ed6047" />
+                    <ClientInstagramIcon size={20} color="#b83d2c" />
                   </div>
                 </div>
               </div>
@@ -952,7 +890,7 @@ export function WHOPPERINICIO() {
                 })}>
                 <div data-figma-id="720:2635" style={fixedLayer("max-content", 20, col1)}>
                   <svg data-figma-id="720:2636" viewBox="0 0 14 20" preserveAspectRatio="none" style={fixedLayer(14, 20)}>
-                    <use href="#figma-vector-613" fill="#ed6047" />
+                    <use href="#figma-vector-613" fill="#b83d2c" />
                   </svg>
                 </div>
               </div>
@@ -964,22 +902,15 @@ export function WHOPPERINICIO() {
               position: "relative",
               height: 1,
               flexShrink: 0,
-              alignSelf: "stretch"
-            }} />
-          <div data-figma-id="597:2840" style={{
-              background: "#ebe4dc",
-              minWidth: 0,
-              position: "relative",
-              height: 1,
-              flexShrink: 0,
-              alignSelf: "stretch"
+              alignSelf: "stretch",
+              marginTop: 4,
             }} />
         </div>
       </div>
       <div data-figma-id="595:2693" style={{
           ...row1,
           minWidth: 0,
-          padding: "8px 0",
+          padding: "6px 0",
           boxSizing: "border-box",
           justifyContent: "center",
           gap: 6,
@@ -989,7 +920,7 @@ export function WHOPPERINICIO() {
           alignSelf: "stretch"
         }}>
         <Link data-figma-id="595:2694" color="rgba(0, 0, 0, 0.65)" text="Política de tratamiento de datos" />
-        <Link data-figma-id="595:2696" color="rgba(0, 0, 0, 0.65)" text="·" />
+        <Link data-figma-id="595:2696" color="rgba(0, 0, 0, 0.65)" text="-" />
         <Link data-figma-id="595:2698" color="#bd412d" text="Términos y condiciones" />
       </div>
       <div data-figma-id="595:2700" style={{
@@ -998,7 +929,7 @@ export function WHOPPERINICIO() {
           flexDirection: "column",
           gap: 4,
           position: "relative",
-          height: 40,
+          height: "auto",
           flexShrink: 0,
           alignSelf: "stretch"
         }}>
@@ -1026,7 +957,7 @@ export function WHOPPERINICIO() {
             })}>
             <span data-figma-id="595:2704" style={{
                 ...text2,
-                color: "#ed6047",
+                color: "#b83d2c",
                 fontFamily: "'Liberation Sans', system-ui, sans-serif",
                 fontWeight: 400,
                 textAlign: "center",
@@ -1053,97 +984,23 @@ export function WHOPPERINICIO() {
               position: "relative",
               flexShrink: 0
             }}>
-            {"© 2026 Whopper King · Pasto, Nariño"}
+            {"© 2026 Whopper King - Pasto, Nariño"}
           </span>
         </div>
       </div>
-      <div data-figma-id="595:2757" style={absoluteLayer("calc(50% + -201px)", 0, 402.061, 0, {
-          borderTop: "1px solid #ebe4dc"
-        })} />
+      <div data-figma-id="595:2757" style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          top: 0,
+          height: 0,
+          borderTop: "1px solid #ebe4dc",
+          pointerEvents: "none",
+        }} />
+      </div>
     </div>
   </div>
-    {/* Tab bar fuera del root overflow: fija al phone-frame en todo el scroll */}
-    <div data-figma-id="505:1853" data-proto-fixed-tabbar="1" style={{
-        background: "#ffffff",
-        boxShadow: "inset 0 1px 0 0 #ebe4dc",
-        overflow: "hidden",
-        display: "flex",
-        flexDirection: "column",
-        position: "fixed",
-        left: 0,
-        right: 0,
-        width: "100%",
-        maxWidth: 402,
-        height: 79,
-        bottom: 0,
-        zIndex: 60
-      }}>
-      <div data-figma-id="342:1198" style={{
-          ...row1,
-          minWidth: 0,
-          overflow: "hidden",
-          padding: "0 14px",
-          boxSizing: "border-box",
-          justifyContent: "space-between",
-          position: "relative",
-          height: 55,
-          flexShrink: 0,
-          alignSelf: "stretch"
-        }}>
-        <Destino data-figma-id="342:1199" viewBox="-0.982 -0.982 19.964 20.964" left="calc(12.5% - 0.9px)" top="calc(8.33% - 0.9px)" width="calc(75% + 1.8px)" height="calc(79.169% + 1.8px)" d="M12 19L12 11C12 10.735 11.895 10.48 11.707 10.293C11.52 10.105 11.265 10 11 10L7 10C6.735 10 6.48 10.105 6.293 10.293C6.105 10.48 6 10.735 6 11L6 19M0 8C0 7.71 0.063 7.422 0.186 7.158C0.308 6.894 0.487 6.66 0.709 6.472L7.709 0.472C8.07 0.167 8.527 0 9 0C9.473 0 9.93 0.167 10.291 0.472L17.291 6.472C17.513 6.66 17.692 6.894 17.814 7.158C17.937 7.422 18 7.71 18 8L18 17C18 17.531 17.789 18.04 17.414 18.415C17.039 18.79 16.53 19 16 19L2 19C1.47 19 0.961 18.79 0.586 18.415C0.211 18.04 0 17.531 0 17L0 8Z" stroke="#ed6047" color="#ed6047" fontWeight={700} text="Inicio" />
-        <Destino data-figma-id="342:1203" viewBox="-0.982 -0.982 19.964 19.964" left="calc(12.5% - 0.9px)" top="calc(12.5% - 0.9px)" width="calc(75.001% + 1.8px)" height="calc(75.001% + 1.8px)" d="M18 18L13.66 13.66M16 8C16 12.418 12.418 16 8 16C3.582 16 0 12.418 0 8C0 3.582 3.582 0 8 0C12.418 0 16 3.582 16 8Z" stroke="#82776e" color="#82776e" fontWeight={500} text="Buscar" />
-        <div data-figma-id="818:3495" style={fixedLayer(78, 39, {
-            ...row1,
-            flexDirection: "column"
-          })}>
-          <div data-figma-id="818:3496" style={fixedLayer(20, 20, {
-              overflow: "hidden",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center"
-            })}>
-            <ClientCartIconOutline size={20} color="#82776e" />
-          </div>
-          <div data-figma-id="818:3500" style={fixedLayer("max-content", 19, {
-              display: "flex",
-              padding: "4px 0 0",
-              boxSizing: "border-box",
-              flexDirection: "column"
-            })}>
-            <span data-figma-id="818:3501" style={{
-                ...font_Inter,
-                color: "#82776e",
-                whiteSpace: "pre",
-                fontSize: 10,
-                fontWeight: 500,
-                lineHeight: "15px",
-                ...row1,
-                position: "relative",
-                flexShrink: 0
-              }}>
-              {"Carrito"}
-            </span>
-          </div>
-        </div>
-        <Destino data-figma-id="342:1211" viewBox="-0.982 -0.982 17.964 19.964" left="calc(16.67% - 0.9px)" top="calc(12.5% - 0.9px)" width="calc(66.66% + 1.8px)" height="calc(75% + 1.8px)" d="M8 10C10.761 10 13 7.761 13 5C13 2.239 10.761 0 8 0C5.239 0 3 2.239 3 5C3 7.761 5.239 10 8 10C10.122 10 12.157 10.843 13.657 12.343C15.157 13.843 16 15.878 16 18M8 10C5.878 10 3.843 10.843 2.343 12.343C0.843 13.843 0 15.878 0 18" stroke="#82776e" color="#82776e" fontWeight={500} text="Mi cuenta" />
-      </div>
-      <div data-figma-id="342:1215" style={{
-          ...row1,
-          minWidth: 0,
-          overflow: "hidden",
-          flexDirection: "column",
-          justifyContent: "center",
-          position: "relative",
-          height: 24,
-          flexShrink: 0,
-          alignSelf: "stretch"
-        }}>
-        <div data-figma-id="342:1216" style={fixedLayer(126, 4, {
-            background: "#29241f",
-            borderRadius: 4
-          })} />
-      </div>
-    </div>
+    <ClientBottomTabBar active="inicio" />
   </>;
 }
 export default WHOPPERINICIO;

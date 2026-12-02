@@ -243,7 +243,7 @@ export function Frame11PedidoAAdirProducto() {
             display: "flex"
           })}>
           <div data-figma-id="404:3566" style={fixedLayer(64, 64, {
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/de29e1bf-948b-4994-946e-3b3870681171.jpg\")",
+              background: "url(\"/figma-assets/de29e1bf-948b-4994-946e-3b3870681171.jpg\")",
               backgroundSize: "cover",
               backgroundPosition: "center",
               backgroundRepeat: "no-repeat",
@@ -318,7 +318,7 @@ export function Frame11PedidoAAdirProducto() {
             display: "flex"
           })}>
           <div data-figma-id="404:3573" style={fixedLayer(64, 64, {
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/96434108-c0c6-4b34-8743-b24cd659aa6b.jpg\")",
+              background: "url(\"/figma-assets/96434108-c0c6-4b34-8743-b24cd659aa6b.jpg\")",
               backgroundSize: "cover",
               backgroundPosition: "center",
               backgroundRepeat: "no-repeat",

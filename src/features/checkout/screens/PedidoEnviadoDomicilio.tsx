@@ -79,7 +79,7 @@ const font_Manrope: React.CSSProperties = {
 };
 const text2: React.CSSProperties = {
   whiteSpace: "pre",
-  fontSize: 14,
+  fontSize: 16,
   fontWeight: 500,
   fontVariationSettings: "\"wght\" 500",
   lineHeight: "20px"
@@ -88,7 +88,7 @@ const font_Inter_14: React.CSSProperties = {
   ...font_Inter,
   ...text1,
   color: "#29241f",
-  fontSize: 14,
+  fontSize: 16,
   lineHeight: "20px"
 };
 function Item1(p: {
@@ -161,57 +161,8 @@ export function PedidoEnviadoDomicilio() {
         flexShrink: 0,
         alignSelf: "stretch"
       }}>
-      <div data-figma-id="369:1784" style={{
-          ...row1,
-          ...layout1,
-          overflow: "hidden",
-          padding: "0 26px",
-          boxSizing: "border-box",
-          position: "relative",
-          height: 48,
-          flexShrink: 0,
-          alignSelf: "stretch"
-        }}>
-        <span data-figma-id="369:1785" style={{
-            ...font_Inter,
-            color: "#29241f",
-            whiteSpace: "pre",
-            fontSize: 14,
-            fontWeight: 600,
-            lineHeight: "17px",
-            position: "relative",
-            flexShrink: 0
-          }}>
-          {"9:41"}
-        </span>
-        <div data-figma-id="369:1786" style={fixedLayer(71, "max-content", {
-            ...row1,
-            overflow: "hidden",
-            gap: 5
-          })}>
-          <div data-figma-id="369:1787" style={fixedLayer(18, 18, {
-              overflow: "hidden"
-            })}>
-            <svg data-figma-id="369:1788" viewBox="0 0 19.2 12.226" preserveAspectRatio="none" style={absoluteLayer("0%", "21.93%", "96%", "61.14%")}>
-              <use href="#figma-vector-115-corners-3-0" fill="#29241f" />
-            </svg>
-          </div>
-          <div data-figma-id="369:1789" style={fixedLayer(18, 18, {
-              overflow: "hidden"
-            })}>
-            <svg data-figma-id="369:1790" viewBox="0 0 17.142 12.328" preserveAspectRatio="none" style={absoluteLayer("5%", "16.68%", "85.709%", "61.641%")}>
-              <use href="#figma-vector-116-corners-3-0" fill="#29241f" />
-            </svg>
-          </div>
-          <div data-figma-id="369:1791" style={fixedLayer(25, 18, {
-              overflow: "hidden"
-            })}>
-            <svg data-figma-id="369:1792" viewBox="0 0 27.328 13" preserveAspectRatio="none" style={absoluteLayer("0%", "20%", "97.6%", "65%")}>
-              <use href="#figma-vector-117-corners-3-0" fill="#29241f" />
-            </svg>
-          </div>
-        </div>
-      </div>
+      <div data-figma-id="369:1784" data-proto-status-bar="1" aria-hidden="true" style={{ display: "none" }} />
+
       <div data-figma-id="369:1793" style={{
           ...row1,
           minWidth: 0,
@@ -251,7 +202,7 @@ export function PedidoEnviadoDomicilio() {
             flexShrink: 0,
             alignSelf: "stretch"
           }}>
-          <div data-figma-id="369:1799" style={fixedLayer(64, "max-content", {
+          <div data-figma-id="369:1799" data-guide="client-order-status" style={fixedLayer(64, "max-content", {
               background: "#34745c",
               borderRadius: 9999,
               filter: "drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.05))",
@@ -298,9 +249,9 @@ export function PedidoEnviadoDomicilio() {
             })}>
             <span data-figma-id="369:1805" style={fixedLayer(276, 46, {
                 ...font_Inter,
-                color: "#82776e",
+                color: "#635a52",
                 whiteSpace: "normal",
-                fontSize: 14,
+                fontSize: 16,
                 fontWeight: 400,
                 fontVariationSettings: "\"wght\" 400",
                 lineHeight: "22.75px",
@@ -368,13 +319,13 @@ export function PedidoEnviadoDomicilio() {
               <div data-figma-id="369:1811" style={fixedLayer(14, 14, {
                   overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
                 })}>
-                <ClientLockIcon size={14} color="#82776e" />
+                <ClientLockIcon size={14} color="#635a52" />
           </div>
               <span data-figma-id="369:1813" style={{
                   ...font_Inter,
                   ...text1,
                   color: "#34745c",
-                  fontSize: 12,
+                  fontSize: 16,
                   lineHeight: "16px",
                   ...row1,
                   position: "relative",
@@ -409,7 +360,7 @@ export function PedidoEnviadoDomicilio() {
                 <div data-figma-id="369:1817" style={fixedLayer(20, 20, {
                     overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
                   })}>
-                  <ClientPinIcon size={20} color="#ed6047" />
+                  <ClientPinIcon size={20} color="#b83d2c" />
           </div>
               </div>
               <div data-figma-id="369:1819" style={fixedLayer("max-content", 20, col1)}>
@@ -419,7 +370,7 @@ export function PedidoEnviadoDomicilio() {
                     position: "relative",
                     flexShrink: 0
                   }}>
-                  {"Calle 18 # 25-40 · Barrio Las Cuadras"}
+                  {"Calle 18 # 25-40 - Barrio Las Cuadras"}
                 </span>
               </div>
             </div>
@@ -506,8 +457,8 @@ export function PedidoEnviadoDomicilio() {
               flexShrink: 0,
               alignSelf: "stretch"
             }}>
-            <Item1 data-figma-id="369:1832" text="1 × Whopper · Sencilla" text2="$ 10.400" />
-            <Item1 data-figma-id="522:2472" text="2 × Texana Especial · Sencilla" text2="$ 47.000" />
+            <Item1 data-figma-id="369:1832" text="1 × Whopper - Sencilla" text2="$ 10.400" />
+            <Item1 data-figma-id="522:2472" text="2 × Texana Especial - Sencilla" text2="$ 47.000" />
             <Item1 data-figma-id="369:1842" text="Domicilio" text2="$ 4.000" />
             <div data-figma-id="369:1847" style={{
                 borderTop: "1px solid #ebe4dc",
@@ -587,9 +538,9 @@ export function PedidoEnviadoDomicilio() {
             })}>
             <span data-figma-id="369:1857" style={fixedLayer(269, 39, {
                 ...font_Inter,
-                color: "#82776e",
+                color: "#635a52",
                 whiteSpace: "normal",
-                fontSize: 12,
+                fontSize: 16,
                 fontWeight: 400,
                 fontVariationSettings: "\"wght\" 400",
                 lineHeight: "19.5px"
@@ -621,7 +572,7 @@ export function PedidoEnviadoDomicilio() {
         alignSelf: "stretch"
       }}>
       <div data-figma-id="369:1859" style={{
-          background: "#ed6047",
+          background: "#b83d2c",
           borderRadius: 14,
           filter: "drop-shadow(0px 4px 12px rgba(237, 96, 71, 0.25))",
           ...row1,

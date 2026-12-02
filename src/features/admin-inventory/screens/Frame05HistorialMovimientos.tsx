@@ -62,7 +62,7 @@ const surface2: React.CSSProperties = {
 const font_PlusJakartaS_11: React.CSSProperties = {
   whiteSpace: "pre",
   fontFamily: "'Manrope', system-ui, sans-serif",
-  fontSize: 11,
+  fontSize: 16,
   lineHeight: "14px",
   letterSpacing: "0.44px"
 };
@@ -197,7 +197,7 @@ export function Frame05HistorialMovimientos() {
             <span data-figma-id="404:785" style={{
                 ...font_Manrope,
                 color: "#000000",
-                fontSize: 10,
+                fontSize: 16,
                 fontWeight: 800,
                 lineHeight: "15px",
                 position: "relative",
@@ -281,7 +281,7 @@ export function Frame05HistorialMovimientos() {
           <span data-figma-id="713:1668" style={{
               ...font_Manrope,
               color: "#29241f",
-              fontSize: 14,
+              fontSize: 16,
               fontWeight: 500,
               lineHeight: "20px",
               minWidth: 0,
@@ -572,8 +572,9 @@ export function Frame05HistorialMovimientos() {
         backdropFilter: "blur(48px)",
         ...col1,
         position: "absolute",
-        left: "calc(50% + -201px)",
-        width: 402,
+        left: 0,
+        right: 0,
+        width: "100%",
         height: 63,
         bottom: 0
       }}>

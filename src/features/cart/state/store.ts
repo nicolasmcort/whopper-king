@@ -5,22 +5,46 @@ export type CartItem = {
   unitPrice: number;
   qty: number;
   image: string;
+  /** Nombre exacto en Neon/API (combo o plato). */
+  apiName?: string;
 };
 
-export type Fulfillment = 'local' | 'domicilio';
+export type Fulfillment = 'local' | 'domicilio' | 'para_llevar';
 
 export const DELIVERY_FEE = 4000;
 export const TABLE_COUNT = 16;
+/** Máximo de unidades de un mismo ítem (línea) en el carrito. */
+export const MAX_PER_PRODUCT = 20;
+/** Máximo de unidades (suma de qty) por pedido. */
+export const MAX_CART_UNITS = 80;
+
+export type CartLimitReason = 'ok' | 'order' | 'product';
+
+export function cartLimitMessage(reason: Exclude<CartLimitReason, 'ok'>): string {
+  if (reason === 'product') {
+    return `Límite: máximo ${MAX_PER_PRODUCT} unidades de este producto. Quite algunas o elija otro plato.`;
+  }
+  return `Límite: máximo ${MAX_CART_UNITS} unidades por pedido. Quite algunas para continuar.`;
+}
 
 /**
- * Códigos impresos en la placa junto al QR de cada mesa (no es el número).
- * Formato prototipo: WK-M##-XXXX
+ * Códigos cortos de mesa (impresos junto al QR).
+ * Formato fijo: WK-01 … WK-16 (solo cambia el número al final).
  */
+export const TABLE_PLATE_PREFIX = 'WK-';
+
 export const TABLE_PLATE_CODES: Record<number, string> = Object.fromEntries(
   Array.from({ length: TABLE_COUNT }, (_, i) => {
     const n = i + 1;
-    const suffix = ['A7K2', 'B3M9', 'C1P4', 'D8R5', 'E2T6', 'F9V1', 'G4W8', 'H6X3'][i % 8];
-    return [n, `WK-M${String(n).padStart(2, '0')}-${suffix}`];
+    return [n, `${TABLE_PLATE_PREFIX}${String(n).padStart(2, '0')}`];
+  }),
+) as Record<number, string>;
+
+/** Códigos viejos (compatibilidad con placas anteriores WK-M01-A7K2). */
+const LEGACY_TABLE_PLATE_CODES: Record<number, string> = Object.fromEntries(
+  Array.from({ length: TABLE_COUNT }, (_, i) => {
+    const n = i + 1;
+    return [n, `WK-M${String(n).padStart(2, '0')}-A7K2`];
   }),
 ) as Record<number, string>;
 
@@ -32,6 +56,26 @@ export function normalizePlateCode(raw: string): string {
     .replace(/[_]/g, '-');
 }
 
+export function plateCodeForTable(tableNumber: number): string {
+  return TABLE_PLATE_CODES[tableNumber] ?? TABLE_PLATE_CODES[1];
+}
+
+/** Extrae un código de mesa (WK-01 o legado) desde texto/URL. */
+export function extractPlateCode(raw: string): string | null {
+  const text = String(raw || '');
+  const legacy = text.match(/\bWK-M(\d{2})-[A-Z0-9]+\b/i);
+  if (legacy) {
+    const n = Number(legacy[1]);
+    if (n >= 1 && n <= TABLE_COUNT) return plateCodeForTable(n);
+  }
+  const modern = text.match(/\bWK-?0*([1-9]|1[0-6])\b/i);
+  if (modern) {
+    const n = Number(modern[1]);
+    if (n >= 1 && n <= TABLE_COUNT) return plateCodeForTable(n);
+  }
+  return null;
+}
+
 /** Resuelve el código de placa → número de mesa, o null si no existe. */
 export function tableNumberFromPlateCode(raw: string): number | null {
   const code = normalizePlateCode(raw);
@@ -39,11 +83,15 @@ export function tableNumberFromPlateCode(raw: string): number | null {
   for (const [n, plate] of Object.entries(TABLE_PLATE_CODES)) {
     if (normalizePlateCode(plate) === code) return Number(n);
   }
+  for (const [n, plate] of Object.entries(LEGACY_TABLE_PLATE_CODES)) {
+    if (normalizePlateCode(plate) === code) return Number(n);
+  }
+  const extracted = extractPlateCode(raw);
+  if (!extracted) return null;
+  for (const [n, plate] of Object.entries(TABLE_PLATE_CODES)) {
+    if (normalizePlateCode(plate) === normalizePlateCode(extracted)) return Number(n);
+  }
   return null;
-}
-
-export function plateCodeForTable(tableNumber: number): string {
-  return TABLE_PLATE_CODES[tableNumber] ?? TABLE_PLATE_CODES[1];
 }
 
 export type CartState = {
@@ -65,11 +113,11 @@ export type OrderSnapshot = {
 };
 
 const WHOPPER_IMG =
-  'https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/961948be-e1a8-485b-bc9d-b272387ae3a6.jpg';
+  '/figma-assets/961948be-e1a8-485b-bc9d-b272387ae3a6.jpg';
 const TEXANA_IMG =
-  'https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/787e0899-fa0d-4dd6-9659-85d325bcf7a8.jpg';
+  '/figma-assets/787e0899-fa0d-4dd6-9659-85d325bcf7a8.jpg';
 
-/** Catálogo por pantalla de personalización / detalle. */
+/** Catálogo por pantalla de personalización / detalle (apiName = fila en menú Neon). */
 export const PRODUCT_BY_SCREEN: Record<
   string,
   Omit<CartItem, 'qty'>
@@ -80,41 +128,47 @@ export const PRODUCT_BY_SCREEN: Record<
     variant: 'Sencilla',
     unitPrice: 10400,
     image: WHOPPER_IMG,
+    apiName: 'Whopper',
   },
   'personaliza-whopper-mini': {
     id: 'whopper-mini',
     name: 'Whopper',
     variant: 'Mini Combo',
-    unitPrice: 17100,
+    unitPrice: 24900,
     image: WHOPPER_IMG,
+    apiName: 'Mini Combo Whopper',
   },
   'personaliza-whopper-maxi': {
     id: 'whopper-maxi',
     name: 'Whopper',
     variant: 'Maxi Combo',
-    unitPrice: 19600,
+    unitPrice: 29900,
     image: WHOPPER_IMG,
+    apiName: 'Maxi Combo Whopper',
   },
   'desc-texana': {
     id: 'texana-sencilla',
     name: 'Texana Especial',
     variant: 'Sencilla',
-    unitPrice: 23500,
+    unitPrice: 21900,
     image: TEXANA_IMG,
+    apiName: 'Texana Especial',
   },
   'personaliza-texana-mini': {
     id: 'texana-mini',
     name: 'Texana Especial',
     variant: 'Mini Combo',
-    unitPrice: 30200,
+    unitPrice: 28900,
     image: TEXANA_IMG,
+    apiName: 'Mini Combo Texana',
   },
   'personaliza-texana-maxi': {
     id: 'texana-maxi',
     name: 'Texana Especial',
     variant: 'Maxi Combo',
-    unitPrice: 32700,
+    unitPrice: 33900,
     image: TEXANA_IMG,
+    apiName: 'Maxi Combo Texana',
   },
 };
 
@@ -122,63 +176,127 @@ const INITIAL: CartState = {
   fulfillment: 'local',
   tableNumber: 0,
   tablePlateCode: '',
-  items: [
-    {
-      id: 'whopper-sencilla',
-      name: 'Whopper',
-      variant: 'Sencilla',
-      unitPrice: 10400,
-      qty: 1,
-      image: WHOPPER_IMG,
-    },
-    {
-      id: 'texana-sencilla',
-      name: 'Texana Especial',
-      variant: 'Sencilla',
-      unitPrice: 23500,
-      qty: 2,
-      image: TEXANA_IMG,
-    },
-  ],
+  items: [],
 };
 
-let state: CartState = structuredClone(INITIAL);
-let lastOrder: OrderSnapshot | null = null;
-const listeners = new Set<() => void>();
+const STORAGE_KEY = 'wk-cart-v1';
+
+function loadPersistedCart(): CartState | null {
+  try {
+    if (typeof sessionStorage === 'undefined') return null;
+    const raw = sessionStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<CartState>;
+    if (!parsed || !Array.isArray(parsed.items)) return null;
+    const fulfillment: Fulfillment =
+      parsed.fulfillment === 'domicilio' || parsed.fulfillment === 'para_llevar'
+        ? parsed.fulfillment
+        : 'local';
+    const tableNumber = Math.max(
+      0,
+      Math.min(TABLE_COUNT, Number(parsed.tableNumber) || 0),
+    );
+    const items: CartItem[] = parsed.items
+      .filter(
+        (i): i is CartItem =>
+          !!i &&
+          typeof i === 'object' &&
+          typeof (i as CartItem).id === 'string' &&
+          typeof (i as CartItem).name === 'string' &&
+          typeof (i as CartItem).unitPrice === 'number' &&
+          typeof (i as CartItem).qty === 'number',
+      )
+      .map((i) => ({
+        id: i.id,
+        name: i.name,
+        variant: String(i.variant || ''),
+        unitPrice: Math.max(0, Number(i.unitPrice) || 0),
+        qty: Math.max(1, Math.min(MAX_PER_PRODUCT, Math.round(Number(i.qty) || 1))),
+        image: String(i.image || ''),
+        ...(i.apiName ? { apiName: String(i.apiName) } : {}),
+      }));
+    const tablePlateCode =
+      typeof parsed.tablePlateCode === 'string' && parsed.tablePlateCode
+        ? parsed.tablePlateCode
+        : tableNumber >= 1
+          ? plateCodeForTable(tableNumber)
+          : '';
+    return { fulfillment, tableNumber, tablePlateCode, items };
+  } catch {
+    return null;
+  }
+}
+
+function persistCart(state: CartState) {
+  try {
+    if (typeof sessionStorage === 'undefined') return;
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    /* private mode / quota */
+  }
+}
+
+/** Singleton en globalThis: evita carritos duplicados tras HMR de Vite. */
+type CartBag = {
+  state: CartState;
+  lastOrder: OrderSnapshot | null;
+  listeners: Set<() => void>;
+};
+
+const CART_KEY = '__wk_cart_bag__';
+const bag: CartBag = (() => {
+  const g = globalThis as typeof globalThis & { [CART_KEY]?: CartBag };
+  if (!g[CART_KEY]) {
+    g[CART_KEY] = {
+      state: loadPersistedCart() ?? structuredClone(INITIAL),
+      lastOrder: null,
+      listeners: new Set(),
+    };
+  }
+  return g[CART_KEY]!;
+})();
 
 function emit() {
-  listeners.forEach((l) => l());
+  persistCart(bag.state);
+  bag.listeners.forEach((l) => l());
 }
 
 export function getCart(): CartState {
-  return state;
+  return bag.state;
 }
 
 export function getLastOrder(): OrderSnapshot | null {
-  return lastOrder;
+  return bag.lastOrder;
 }
 
-/** Congela el carrito actual como pedido confirmado. */
+/** Congela el carrito actual como pedido confirmado y vacía el carrito vivo. */
 export function commitOrder(): OrderSnapshot {
   const { subtotal, delivery, total } = cartTotals();
-  lastOrder = {
-    items: state.items.map((i) => ({ ...i })),
-    fulfillment: state.fulfillment,
+  bag.lastOrder = {
+    items: bag.state.items.map((i) => ({ ...i })),
+    fulfillment: bag.state.fulfillment,
     subtotal,
     delivery,
     total,
   };
+  // El resumen usa lastOrder; el carrito vivo debe quedar vacío (badge → 0).
+  bag.state = {
+    ...bag.state,
+    items: [],
+    tableNumber: 0,
+    tablePlateCode: '',
+  };
   emit();
-  return lastOrder;
+  return bag.lastOrder;
 }
 
 /** Resumen a mostrar en pantallas de pedido (snapshot o carrito vivo). */
 export function getOrderForSummary(): OrderSnapshot {
-  if (lastOrder) return lastOrder;
+  if (bag.lastOrder) return bag.lastOrder;
   const { subtotal, delivery, total } = cartTotals();
   return {
-    items: state.items.map((i) => ({ ...i })),
-    fulfillment: state.fulfillment,
+    items: bag.state.items.map((i) => ({ ...i })),
+    fulfillment: bag.state.fulfillment,
     subtotal,
     delivery,
     total,
@@ -186,8 +304,8 @@ export function getOrderForSummary(): OrderSnapshot {
 }
 
 export function subscribeCart(listener: () => void): () => void {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
+  bag.listeners.add(listener);
+  return () => bag.listeners.delete(listener);
 }
 
 export function formatCOP(n: number): string {
@@ -195,8 +313,8 @@ export function formatCOP(n: number): string {
 }
 
 export function cartTotals(
-  items = state.items,
-  fulfillment = state.fulfillment,
+  items = bag.state.items,
+  fulfillment = bag.state.fulfillment,
 ) {
   const count = items.reduce((s, i) => s + i.qty, 0);
   const subtotal = items.reduce((s, i) => s + i.unitPrice * i.qty, 0);
@@ -205,36 +323,36 @@ export function cartTotals(
 }
 
 function invalidateLastOrder() {
-  lastOrder = null;
+  bag.lastOrder = null;
 }
 
 export function setFulfillment(fulfillment: Fulfillment) {
-  if (state.fulfillment === fulfillment) return;
+  if (bag.state.fulfillment === fulfillment) return;
   invalidateLastOrder();
-  state = { ...state, fulfillment };
+  bag.state = { ...bag.state, fulfillment };
   emit();
 }
 
 export function setTableNumber(tableNumber: number) {
   const n = Math.min(TABLE_COUNT, Math.max(1, Math.round(tableNumber)));
   const plate = plateCodeForTable(n);
-  if (state.tableNumber === n && state.tablePlateCode === plate) return;
-  state = { ...state, tableNumber: n, tablePlateCode: plate };
+  if (bag.state.tableNumber === n && bag.state.tablePlateCode === plate) return;
+  bag.state = { ...bag.state, tableNumber: n, tablePlateCode: plate };
   emit();
 }
 
 export function getTableNumber(): number {
-  return state.tableNumber;
+  return bag.state.tableNumber;
 }
 
 /** True cuando ya hay mesa 1–16 asociada (código / selección). */
 export function hasTableAssigned(): boolean {
-  return state.tableNumber >= 1 && state.tableNumber <= TABLE_COUNT;
+  return bag.state.tableNumber >= 1 && bag.state.tableNumber <= TABLE_COUNT;
 }
 
 export function getTablePlateCode(): string {
-  if (state.tablePlateCode) return state.tablePlateCode;
-  if (hasTableAssigned()) return plateCodeForTable(state.tableNumber);
+  if (bag.state.tablePlateCode) return bag.state.tablePlateCode;
+  if (hasTableAssigned()) return plateCodeForTable(bag.state.tableNumber);
   return '';
 }
 
@@ -243,64 +361,112 @@ export function setTableFromPlateCode(raw: string): boolean {
   const n = tableNumberFromPlateCode(raw);
   if (n == null) return false;
   const plate = plateCodeForTable(n);
-  if (state.tableNumber === n && state.tablePlateCode === plate) return true;
-  state = { ...state, tableNumber: n, tablePlateCode: plate };
+  if (bag.state.tableNumber === n && bag.state.tablePlateCode === plate) return true;
+  bag.state = { ...bag.state, tableNumber: n, tablePlateCode: plate };
   emit();
   return true;
 }
 
-export function payScreenForCart(method = 'nequi'): string {
-  const prefix = state.fulfillment === 'domicilio' ? 'pago-dom' : 'pago-local';
-  return `${prefix}-${method}`;
+/** Normaliza id de método → sufijo de ruta (`bre-b` → `breb`). */
+export function normalizePayMethod(method = 'nequi'): string {
+  const m = method.trim().toLowerCase().replace(/\s+/g, '');
+  if (m === 'bre-b' || m === 'breb') return 'breb';
+  if (m === 'efectivo') return 'efectivo';
+  if (m === 'tarjeta') return 'tarjeta';
+  return 'nequi';
 }
 
-export function addProductFromScreen(screenId: string, qty = 1) {
+export function payScreenForCart(method = 'nequi'): string {
+  const prefix = bag.state.fulfillment === 'domicilio' ? 'pago-dom' : 'pago-local';
+  return `${prefix}-${normalizePayMethod(method)}`;
+}
+
+export function cartUnitCount(items = bag.state.items): number {
+  return items.reduce((s, i) => s + i.qty, 0);
+}
+
+/** Unidades que aún caben en el pedido (0 = lleno). */
+export function cartUnitsRemaining(): number {
+  return Math.max(0, MAX_CART_UNITS - cartUnitCount());
+}
+
+/** Unidades que aún caben para un ítem concreto (respeta tope por producto y por pedido). */
+export function productUnitsRemaining(id: string, items = bag.state.items): number {
+  const current = items.find((i) => i.id === id)?.qty ?? 0;
+  const perProduct = Math.max(0, MAX_PER_PRODUCT - current);
+  return Math.min(perProduct, cartUnitsRemaining());
+}
+
+export function addProductFromScreen(screenId: string, qty = 1): CartLimitReason {
   const product = PRODUCT_BY_SCREEN[screenId];
   if (!product) {
     // Fallback: si vienen de menú de burgers sin personalizar, suma Whopper sencilla
     const fallback = PRODUCT_BY_SCREEN['personaliza-whopper'];
-    if (!fallback) return;
-    addOrInc({ ...fallback, qty });
-    return;
+    if (!fallback) return 'order';
+    return addOrInc({ ...fallback, qty });
   }
-  addOrInc({ ...product, qty });
+  return addOrInc({ ...product, qty });
 }
 
-function addOrInc(item: CartItem) {
+/** Agrega un ítem armado desde ficha de producto + presentación. */
+export function addCartProduct(
+  item: Omit<CartItem, 'qty'>,
+  qty = 1,
+): CartLimitReason {
+  return addOrInc({ ...item, qty });
+}
+
+function addOrInc(item: CartItem): CartLimitReason {
+  const wanted = Math.max(1, item.qty);
+  const existing = bag.state.items.find((i) => i.id === item.id);
+  const currentQty = existing?.qty ?? 0;
+  const perProductRoom = Math.max(0, MAX_PER_PRODUCT - currentQty);
+  const orderRoom = cartUnitsRemaining();
+  if (orderRoom <= 0) return 'order';
+  if (perProductRoom <= 0) return 'product';
+  const qty = Math.min(wanted, perProductRoom, orderRoom);
   invalidateLastOrder();
-  const existing = state.items.find((i) => i.id === item.id);
   if (existing) {
-    state = {
-      ...state,
-      items: state.items.map((i) =>
-        i.id === item.id ? { ...i, qty: i.qty + item.qty } : i,
+    bag.state = {
+      ...bag.state,
+      items: bag.state.items.map((i) =>
+        i.id === item.id ? { ...i, qty: i.qty + qty } : i,
       ),
     };
   } else {
-    state = { ...state, items: [...state.items, item] };
+    bag.state = { ...bag.state, items: [...bag.state.items, { ...item, qty }] };
   }
   emit();
+  if (qty < wanted) {
+    return perProductRoom < orderRoom ? 'product' : 'order';
+  }
+  return 'ok';
 }
 
-export function incItem(id: string) {
+export function incItem(id: string): CartLimitReason {
+  const existing = bag.state.items.find((i) => i.id === id);
+  if (!existing) return 'order';
+  if (existing.qty >= MAX_PER_PRODUCT) return 'product';
+  if (cartUnitsRemaining() <= 0) return 'order';
   invalidateLastOrder();
-  state = {
-    ...state,
-    items: state.items.map((i) => (i.id === id ? { ...i, qty: i.qty + 1 } : i)),
+  bag.state = {
+    ...bag.state,
+    items: bag.state.items.map((i) => (i.id === id ? { ...i, qty: i.qty + 1 } : i)),
   };
   emit();
+  return 'ok';
 }
 
 export function decItem(id: string) {
-  const target = state.items.find((i) => i.id === id);
+  const target = bag.state.items.find((i) => i.id === id);
   if (!target) return;
   invalidateLastOrder();
   if (target.qty <= 1) {
-    state = { ...state, items: state.items.filter((i) => i.id !== id) };
+    bag.state = { ...bag.state, items: bag.state.items.filter((i) => i.id !== id) };
   } else {
-    state = {
-      ...state,
-      items: state.items.map((i) => (i.id === id ? { ...i, qty: i.qty - 1 } : i)),
+    bag.state = {
+      ...bag.state,
+      items: bag.state.items.map((i) => (i.id === id ? { ...i, qty: i.qty - 1 } : i)),
     };
   }
   emit();
@@ -308,6 +474,6 @@ export function decItem(id: string) {
 
 export function removeItem(id: string) {
   invalidateLastOrder();
-  state = { ...state, items: state.items.filter((i) => i.id !== id) };
+  bag.state = { ...bag.state, items: bag.state.items.filter((i) => i.id !== id) };
   emit();
 }

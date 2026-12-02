@@ -411,7 +411,7 @@ export function Frame02DetalleCarneDeRes() {
           ...font_Manrope,
           ...text2,
           whiteSpace: "normal",
-          fontSize: 14,
+          fontSize: 16,
           fontWeight: 500
         })}>
         <span style={{

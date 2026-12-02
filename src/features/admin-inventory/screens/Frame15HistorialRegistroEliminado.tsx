@@ -65,7 +65,7 @@ const surface1: React.CSSProperties = {
 const font_PlusJakartaS_11: React.CSSProperties = {
   whiteSpace: "pre",
   fontFamily: "'Manrope', system-ui, sans-serif",
-  fontSize: 11,
+  fontSize: 16,
   lineHeight: "14px",
   letterSpacing: "0.44px"
 };
@@ -199,7 +199,7 @@ export function Frame15HistorialRegistroEliminado() {
             <span data-figma-id="404:785" style={{
                 ...font_Manrope,
                 ...text1,
-                fontSize: 10,
+                fontSize: 16,
                 lineHeight: "15px",
                 position: "relative",
                 flexShrink: 0
@@ -280,7 +280,7 @@ export function Frame15HistorialRegistroEliminado() {
           <span data-figma-id="713:2356" style={{
               ...font_Manrope,
               color: "#29241f",
-              fontSize: 14,
+              fontSize: 16,
               fontWeight: 500,
               lineHeight: "20px",
               minWidth: 0,
@@ -477,7 +477,7 @@ export function Frame15HistorialRegistroEliminado() {
             <span data-figma-id="713:1117" style={{
                 ...font_Manrope,
                 color: "#a50d0d",
-                fontSize: 14,
+                fontSize: 16,
                 fontWeight: 800,
                 lineHeight: "20px",
                 minWidth: 0,
@@ -490,7 +490,7 @@ export function Frame15HistorialRegistroEliminado() {
             <span data-figma-id="713:1118" style={{
                 ...font_Manrope,
                 color: "#5c6270",
-                fontSize: 12,
+                fontSize: 16,
                 fontWeight: 500,
                 lineHeight: "20px",
                 minWidth: 0,
@@ -566,7 +566,7 @@ export function Frame15HistorialRegistroEliminado() {
             <span data-figma-id="713:1126" style={{
                 ...font_Manrope,
                 ...text1,
-                fontSize: 14,
+                fontSize: 16,
                 lineHeight: "20px",
                 minWidth: 0,
                 position: "relative",
@@ -578,7 +578,7 @@ export function Frame15HistorialRegistroEliminado() {
             <span data-figma-id="713:1127" style={{
                 ...font_Manrope,
                 color: "#5c6270",
-                fontSize: 14,
+                fontSize: 16,
                 fontWeight: 500,
                 lineHeight: "20px",
                 minWidth: 0,

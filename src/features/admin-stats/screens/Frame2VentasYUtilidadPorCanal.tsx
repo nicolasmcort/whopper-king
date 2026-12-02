@@ -47,7 +47,7 @@ const text2: React.CSSProperties = {
   lineHeight: "22px"
 };
 const text3: React.CSSProperties = {
-  fontSize: 11,
+  fontSize: 16,
   lineHeight: "14px"
 };
 const col1: React.CSSProperties = {
@@ -79,7 +79,7 @@ const row5: React.CSSProperties = {
   minWidth: 0
 };
 const text4: React.CSSProperties = {
-  fontSize: 12,
+  fontSize: 16,
   fontWeight: 500,
   lineHeight: "18px",
   textAlign: "center",
@@ -117,7 +117,7 @@ const font_PlusJakartaS_16: React.CSSProperties = {
 const font_PlusJakartaS_12: React.CSSProperties = {
   ...font_PlusJakartaS,
   color: "#434655",
-  fontSize: 12,
+  fontSize: 16,
   fontWeight: 400,
   fontVariationSettings: "\"wght\" 400",
   lineHeight: "16px"
@@ -133,7 +133,7 @@ const font_PlusJakartaS_12b: React.CSSProperties = {
   ...font_PlusJakartaS,
   ...text1,
   color: "#434655",
-  fontSize: 12,
+  fontSize: 16,
   lineHeight: "15.12px",
   letterSpacing: "0.44px"
 };
@@ -249,7 +249,7 @@ export function Frame2VentasYUtilidadPorCanal() {
             <span data-figma-id="404:785" style={{
                 ...font_Manrope,
                 color: "#000000",
-                fontSize: 10,
+                fontSize: 16,
                 fontWeight: 800,
                 lineHeight: "15px",
                 position: "relative",
@@ -653,7 +653,7 @@ export function Frame2VentasYUtilidadPorCanal() {
             <span data-figma-id="738:9001" style={{
                 ...font_Manrope,
                 color: "#2457c5",
-                fontSize: 12,
+                fontSize: 16,
                 fontWeight: 800,
                 lineHeight: "17px",
                 position: "relative",
@@ -670,7 +670,7 @@ export function Frame2VentasYUtilidadPorCanal() {
             <span data-figma-id="738:9003" style={{
                 ...font_Manrope,
                 color: "#111827",
-                fontSize: 12,
+                fontSize: 16,
                 fontWeight: 600,
                 lineHeight: "17px",
                 position: "relative",
@@ -907,7 +907,7 @@ export function Frame2VentasYUtilidadPorCanal() {
             <span data-figma-id="586:2688" style={{
                 ...font_PlusJakartaS,
                 color: "#ffffff",
-                fontSize: 14,
+                fontSize: 16,
                 fontWeight: 600,
                 fontVariationSettings: "\"wght\" 600",
                 lineHeight: "20px",

@@ -152,7 +152,7 @@ export function ConfirmarEliminaciNNuevaPropuesta() {
       <span data-figma-id="713:2374" style={{
           ...font_Manrope,
           color: "#5c6270",
-          fontSize: 12,
+          fontSize: 16,
           fontWeight: 500,
           lineHeight: "20px",
           minWidth: 0,
@@ -166,7 +166,7 @@ export function ConfirmarEliminaciNNuevaPropuesta() {
     <span data-figma-id="713:2375" style={{
         ...font_Manrope,
         color: "#5c6270",
-        fontSize: 12,
+        fontSize: 16,
         fontWeight: 500,
         lineHeight: "20px",
         minWidth: 0,

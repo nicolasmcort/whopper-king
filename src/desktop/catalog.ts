@@ -10,6 +10,19 @@ export type DeskProduct = {
   category: string;
 };
 
+/** Opción de «Elige tu presentación» en la ficha del plato. */
+export type DeskPresentation = {
+  id: string;
+  label: string;
+  hint: string;
+  /** Precio absoluto de fallback (si no hay offset). */
+  unitPrice: number;
+  /** Suma/resta sobre el precio base del plato (API o catálogo). */
+  priceOffset?: number;
+  /** Nombre exacto en Neon/API cuando existe (combos). */
+  apiName?: string;
+};
+
 export type DeskCategory = {
   id: string;
   label: string;
@@ -19,7 +32,7 @@ export type DeskCategory = {
 };
 
 const A = (id: string) =>
-  `https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/${id}`;
+  `${import.meta.env.BASE_URL}figma-assets/${id.replace(/\.(png|jpe?g)$/i, '.webp')}`;
 
 /** Logo hamburguesa con pulgar (mismo asset del inicio móvil). */
 export const RESTAURANT_LOGO = A('2cdb9c09-53d1-4add-b286-f23aace567d4.png');
@@ -81,7 +94,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'whopper-king',
     name: 'Whopper King',
     price: 21400,
-    desc: 'Hamburguesa gigante · Ensalada de huevo · Papas · Anillos de cebolla',
+    desc: 'Hamburguesa gigante - Ensalada de huevo - Papas - Anillos de cebolla',
     image: IMG.whopperKing,
     screen: 'personaliza-whopper',
     category: 'menu-burgers',
@@ -90,7 +103,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'whopper',
     name: 'Whopper',
     price: 10400,
-    desc: '150 gr de res · Lechuga · Tomate · Pepino',
+    desc: '150 gr de res - Lechuga - Tomate - Pepino',
     image: IMG.whopper,
     screen: 'personaliza-whopper',
     category: 'menu-burgers',
@@ -99,7 +112,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'whopper-bbq',
     name: 'Whopper BBQ',
     price: 17400,
-    desc: 'Tocineta · Queso doble crema · Salsa BBQ',
+    desc: 'Tocineta - Queso doble crema - Salsa BBQ',
     image: IMG.whopperBbq,
     screen: 'personaliza-whopper',
     category: 'menu-burgers',
@@ -108,7 +121,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'whopper-hawaiana',
     name: 'Whopper Hawaiana',
     price: 19000,
-    desc: 'Jamón · Queso · Tocineta',
+    desc: 'Jamón - Queso - Tocineta',
     image: IMG.whopperHawaiana,
     screen: 'personaliza-whopper',
     category: 'menu-burgers',
@@ -117,7 +130,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'cow-boy',
     name: 'Cow Boy',
     price: 30000,
-    desc: 'Cubierta con frijoles · Carne de res · Salsas de la casa',
+    desc: 'Cubierta con frijoles - Carne de res - Salsas de la casa',
     image: IMG.cowBoy,
     screen: 'personaliza-whopper',
     category: 'menu-burgers',
@@ -126,7 +139,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'pollo-milanesa',
     name: 'Whopper Pollo Milanesa',
     price: 15000,
-    desc: 'Pollo apanado · Ensalada de verduras',
+    desc: 'Pollo apanado - Ensalada de verduras',
     image: IMG.polloMilanesa,
     screen: 'personaliza-whopper',
     category: 'menu-burgers',
@@ -135,7 +148,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'cheese-whopper',
     name: 'Cheese Whopper',
     price: 11600,
-    desc: '150 gr de res · Queso doble crema',
+    desc: '150 gr de res - Queso doble crema',
     image: IMG.cheeseWhopper,
     screen: 'personaliza-whopper',
     category: 'menu-burgers',
@@ -144,7 +157,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'big-boy',
     name: 'Big Boy',
     price: 20000,
-    desc: 'Pollo apanado · Ensalada de verduras',
+    desc: 'Pollo apanado - Ensalada de verduras',
     image: IMG.bigBoy,
     screen: 'personaliza-whopper',
     category: 'menu-burgers',
@@ -153,7 +166,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'whopper-criolla',
     name: 'Whopper Criolla',
     price: 18000,
-    desc: '150 gr de res · Queso doble crema · Toque criollo',
+    desc: '150 gr de res - Queso doble crema - Toque criollo',
     image: IMG.whopperCriolla,
     screen: 'personaliza-whopper',
     category: 'menu-burgers',
@@ -162,7 +175,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'todo-terreno',
     name: 'Todo Terreno Especial',
     price: 31900,
-    desc: '150 gr de res · 140 gr de pollo · Jamón',
+    desc: '150 gr de res - 140 gr de pollo - Jamón',
     image: IMG.todoTerreno,
     screen: 'desc-texana',
     category: 'menu-burgers',
@@ -171,7 +184,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'texana',
     name: 'Texana Especial',
     price: 23500,
-    desc: 'Todo terreno especial · Picante suave',
+    desc: 'Todo terreno especial - Picante suave',
     image: IMG.texana,
     screen: 'desc-texana',
     category: 'menu-burgers',
@@ -180,7 +193,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'alm-carne-sudada',
     name: 'Almuerzo Carne Sudada',
     price: 14500,
-    desc: 'Arroz · Papa · Bebida · Principio · Sopa · Ensalada',
+    desc: 'Arroz - Papa - Bebida - Principio - Sopa - Ensalada',
     image: IMG.almuerzoCarneSudada,
     screen: 'personaliza-whopper',
     category: 'menu-almuerzo',
@@ -189,7 +202,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'alm-carne-asada',
     name: 'Almuerzo Carne Asada',
     price: 14500,
-    desc: 'Arroz · Papa · Bebida · Principio · Sopa · Ensalada',
+    desc: 'Arroz - Papa - Bebida - Principio - Sopa - Ensalada',
     image: IMG.almuerzoCarneAsada,
     screen: 'personaliza-whopper',
     category: 'menu-almuerzo',
@@ -198,7 +211,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'alm-higado-asado',
     name: 'Almuerzo Hígado Asado',
     price: 14500,
-    desc: 'Arroz · Papa · Bebida · Principio · Sopa · Ensalada',
+    desc: 'Arroz - Papa - Bebida - Principio - Sopa - Ensalada',
     image: IMG.almuerzoHigadoAsado,
     screen: 'personaliza-whopper',
     category: 'menu-almuerzo',
@@ -207,7 +220,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'alm-higado-sudado',
     name: 'Almuerzo Hígado Sudado',
     price: 14500,
-    desc: 'Arroz · Papa · Bebida · Principio · Sopa · Ensalada',
+    desc: 'Arroz - Papa - Bebida - Principio - Sopa - Ensalada',
     image: IMG.almuerzoHigadoSudado,
     screen: 'personaliza-whopper',
     category: 'menu-almuerzo',
@@ -216,7 +229,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'alm-chuleta-cerdo',
     name: 'Chuleta de Cerdo',
     price: 14500,
-    desc: 'Chuleta apanada · Arroz · Papa · Bebida · Sopa',
+    desc: 'Chuleta apanada - Arroz - Papa - Bebida - Sopa',
     image: IMG.chuletaCerdo,
     screen: 'personaliza-whopper',
     category: 'menu-almuerzo',
@@ -225,7 +238,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'alm-pescado',
     name: 'Pescado Apanado',
     price: 14500,
-    desc: 'Basa apanada · Arroz · Papa · Bebida · Sopa',
+    desc: 'Basa apanada - Arroz - Papa - Bebida - Sopa',
     image: IMG.pescadoApanado,
     screen: 'personaliza-whopper',
     category: 'menu-almuerzo',
@@ -234,7 +247,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'alm-chuleta-pollo',
     name: 'Almuerzo Chuleta Pollo',
     price: 14500,
-    desc: 'Chuleta de pollo · Arroz · Papa · Bebida · Sopa',
+    desc: 'Chuleta de pollo - Arroz - Papa - Bebida - Sopa',
     image: IMG.almuerzoChuletaPollo,
     screen: 'personaliza-whopper',
     category: 'menu-almuerzo',
@@ -243,7 +256,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'alm-broster',
     name: 'Almuerzo Pollo Broster',
     price: 14500,
-    desc: 'Pollo broster · Arroz · Papa · Bebida · Sopa',
+    desc: 'Pollo broster - Arroz - Papa - Bebida - Sopa',
     image: IMG.almuerzoBroster,
     screen: 'personaliza-whopper',
     category: 'menu-almuerzo',
@@ -252,7 +265,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'alm-cordon',
     name: 'Almuerzo Cordon Bleu',
     price: 18000,
-    desc: 'Cordon bleu · Arroz · Papa · Bebida · Sopa',
+    desc: 'Cordon bleu - Arroz - Papa - Bebida - Sopa',
     image: IMG.almuerzoCordon,
     screen: 'personaliza-whopper',
     category: 'menu-almuerzo',
@@ -261,7 +274,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'alm-trucha',
     name: 'Almuerzo Trucha',
     price: 18000,
-    desc: 'Trucha frita · Arroz · Papa · Bebida · Sopa',
+    desc: 'Trucha frita - Arroz - Papa - Bebida - Sopa',
     image: IMG.almuerzoTrucha,
     screen: 'personaliza-whopper',
     category: 'menu-almuerzo',
@@ -270,7 +283,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'pollo-familiar',
     name: 'Pollo Familiar',
     price: 58000,
-    desc: 'Pollo familiar · Papas fritas',
+    desc: 'Pollo familiar - Papas fritas',
     image: IMG.polloFamiliar,
     screen: 'personaliza-whopper',
     category: 'menu-pollo',
@@ -279,7 +292,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'pollo-grillet',
     name: 'Pollo Grillet o Chuleta',
     price: 29000,
-    desc: 'Papas fritas · Arroz · Ensalada',
+    desc: 'Papas fritas - Arroz - Ensalada',
     image: IMG.polloGrillet,
     screen: 'personaliza-whopper',
     category: 'menu-pollo',
@@ -288,7 +301,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'bandeja-broaster',
     name: 'Bandeja Broaster',
     price: 20000,
-    desc: 'Dos presas · Ensalada · Arroz · Papa francesa',
+    desc: 'Dos presas - Ensalada - Arroz - Papa francesa',
     image: IMG.bandejaBroaster,
     screen: 'personaliza-whopper',
     category: 'menu-pollo',
@@ -297,7 +310,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'arroz-pollo',
     name: 'Arroz con Pollo',
     price: 24000,
-    desc: 'Papas fritas · Rodajas de tomate',
+    desc: 'Papas fritas - Rodajas de tomate',
     image: IMG.arrozPollo,
     screen: 'personaliza-whopper',
     category: 'menu-pollo',
@@ -306,7 +319,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'steak-mixto-1',
     name: 'Steak Mixto 1',
     price: 22100,
-    desc: 'Carne de res · Pollo a la plancha',
+    desc: 'Carne de res - Pollo a la plancha',
     image: IMG.steakMixto,
     screen: 'personaliza-whopper',
     category: 'menu-carne',
@@ -315,7 +328,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'churrasco',
     name: 'Churrasco',
     price: 30700,
-    desc: 'Carne · Acompañamientos de la casa',
+    desc: 'Carne - Acompañamientos de la casa',
     image: IMG.churrasco,
     screen: 'personaliza-whopper',
     category: 'menu-carne',
@@ -324,7 +337,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'steak-mixto-2',
     name: 'Steak Mixto 2',
     price: 22100,
-    desc: 'Carne de res · Cerdo a la plancha',
+    desc: 'Carne de res - Cerdo a la plancha',
     image: IMG.steakMixto2,
     screen: 'personaliza-whopper',
     category: 'menu-carne',
@@ -333,7 +346,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'filete-pescado',
     name: 'Filete Pescado',
     price: 30700,
-    desc: 'Basa apanada · Salsa tártara · Arroz · Papa · Ensalada',
+    desc: 'Basa apanada - Salsa tártara - Arroz - Papa - Ensalada',
     image: IMG.filetePescado,
     screen: 'personaliza-whopper',
     category: 'menu-pescado',
@@ -342,7 +355,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'trucha-arcoiris',
     name: 'Trucha Arco Iris',
     price: 30000,
-    desc: 'Apanada o frita · Salsa tártara · Arroz · Papa · Ensalada',
+    desc: 'Apanada o frita - Salsa tártara - Arroz - Papa - Ensalada',
     image: IMG.trucha,
     screen: 'personaliza-whopper',
     category: 'menu-pescado',
@@ -351,7 +364,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'jugos',
     name: 'Jugos en Agua',
     price: 6500,
-    desc: 'Mora · Mango · Fresa · Maracuyá',
+    desc: 'Mora - Mango - Fresa - Maracuyá',
     image: IMG.jugos,
     screen: 'personaliza-whopper',
     category: 'menu-bebidas',
@@ -360,7 +373,7 @@ export const PRODUCTS: DeskProduct[] = [
     id: 'gaseosas',
     name: 'Gaseosas 300 c.c',
     price: 3000,
-    desc: 'Postobón · Coca-Cola · Sprite · Colombiana',
+    desc: 'Postobón - Coca-Cola - Sprite - Colombiana',
     image: IMG.gaseosas,
     screen: 'personaliza-whopper',
     category: 'menu-bebidas',
@@ -380,7 +393,91 @@ export function productByScreen(screenId: string): DeskProduct | undefined {
   if (screenId.includes('texana') || screenId.includes('terreno')) {
     return PRODUCTS.find((p) => p.id === 'texana') ?? PRODUCTS.find((p) => p.id === 'todo-terreno');
   }
-  return PRODUCTS.find((p) => p.id === 'whopper');
+  if (screenId.startsWith('personaliza-whopper') || screenId === 'producto-ficha') {
+    return PRODUCTS.find((p) => p.id === 'whopper');
+  }
+  return undefined;
+}
+
+const NAME_ALIASES: Record<string, string> = {
+  'filete pescado': 'filete-pescado',
+  'chesse whopper': 'cheese-whopper',
+  'cheese whopper': 'cheese-whopper',
+  'trucha arcoiris': 'trucha-arcoiris',
+  'truca arcoiris': 'trucha-arcoiris',
+  'jugos': 'jugos',
+  'jugos en agua': 'jugos',
+  'gaseosas': 'gaseosas',
+  'gaseosas 300 c.c': 'gaseosas',
+  'gaseosas 300 cc': 'gaseosas',
+};
+
+/** Resuelve un plato por id o por título visible en el menú Figma. */
+export function resolveProduct(ref: string | null | undefined): DeskProduct | undefined {
+  if (!ref) return undefined;
+  const raw = ref.trim();
+  if (!raw) return undefined;
+  const byId = PRODUCTS.find((p) => p.id === raw);
+  if (byId) return byId;
+  const fold = (s: string) =>
+    s
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  /** «Menú Carne Asada» y «Almuerzo Carne Asada» → mismo núcleo. */
+  const dishCore = (s: string) =>
+    fold(s)
+      .replace(/^(menu|almuerzo|almuerzos)\s+/, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  const key = fold(raw);
+  const core = dishCore(raw);
+  const aliasId = NAME_ALIASES[key] || NAME_ALIASES[core];
+  if (aliasId) return PRODUCTS.find((p) => p.id === aliasId);
+  const exact = PRODUCTS.find((p) => fold(p.name) === key);
+  if (exact) return exact;
+  if (core.length >= 3) {
+    const byCore = PRODUCTS.find((p) => dishCore(p.name) === core);
+    if (byCore) return byCore;
+  }
+  // Preferir el nombre más largo que coincida (evita «Whopper King» → «Whopper»)
+  let best: DeskProduct | undefined;
+  let bestLen = 0;
+  for (const p of PRODUCTS) {
+    const n = fold(p.name);
+    const nc = dishCore(p.name);
+    const hit =
+      key.includes(n) ||
+      n.includes(key) ||
+      (core.length >= 3 && (core.includes(nc) || nc.includes(core)));
+    if (!hit) continue;
+    const score = Math.max(n.length, nc.length);
+    if (score > bestLen) {
+      best = p;
+      bestLen = score;
+    }
+  }
+  return best;
+}
+
+export const PRODUCT_STORAGE_KEY = 'wk-product-id';
+
+export function readStoredProductId(): string | null {
+  try {
+    return sessionStorage.getItem(PRODUCT_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function storeProductId(id: string) {
+  try {
+    sessionStorage.setItem(PRODUCT_STORAGE_KEY, id);
+  } catch {
+    /* ignore */
+  }
 }
 
 /** Imagen grande de detalle según pantalla. */
@@ -388,4 +485,174 @@ export function detailImageFor(screenId: string, fallback: string): string {
   if (screenId.includes('texana')) return IMG.texana;
   if (screenId.startsWith('personaliza-whopper')) return IMG.whopperDetail;
   return fallback;
+}
+
+function offs(
+  id: string,
+  label: string,
+  hint: string,
+  base: number,
+  priceOffset = 0,
+  apiName?: string,
+): DeskPresentation {
+  return {
+    id,
+    label,
+    hint,
+    unitPrice: Math.max(0, base + priceOffset),
+    priceOffset,
+    apiName,
+  };
+}
+
+/**
+ * Presentaciones por plato (no reutiliza siempre Sencilla/Mini/Maxi de hamburguesa).
+ * Los precios base se recalculan en UI con el menú vivo cuando hay match.
+ */
+export function presentationsFor(product: DeskProduct): DeskPresentation[] {
+  const p = product.price;
+
+  if (product.id === 'whopper-king') {
+    return [
+      offs('sencilla', 'Sencilla', 'Solo la hamburguesa', p, 0, 'Whopper King'),
+      offs('mini', 'Mini Combo', '+ papas + bebida', p, 14500, 'Mini Combo Whopper King'),
+      offs('maxi', 'Maxi Combo', '+ papas grandes + bebida', p, 19500, 'Maxi Combo Whopper King'),
+    ];
+  }
+  if (product.id === 'whopper') {
+    return [
+      offs('sencilla', 'Sencilla', 'Solo la hamburguesa', p, 0, 'Whopper'),
+      offs('mini', 'Mini Combo', '+ papas + bebida', p, 14500, 'Mini Combo Whopper'),
+      offs('maxi', 'Maxi Combo', '+ papas grandes + bebida', p, 19500, 'Maxi Combo Whopper'),
+    ];
+  }
+  if (product.id === 'texana') {
+    return [
+      offs('sencilla', 'Sencilla', 'Solo la hamburguesa', p, 0, 'Texana Especial'),
+      offs('mini', 'Mini Combo', '+ papas + bebida', p, 7000, 'Mini Combo Texana'),
+      offs('maxi', 'Maxi Combo', '+ papas grandes + bebida', p, 12000, 'Maxi Combo Texana'),
+    ];
+  }
+  if (product.category === 'menu-burgers') {
+    return [
+      offs('sencilla', 'Sencilla', 'Solo la hamburguesa', p, 0, product.name),
+      offs('con-papas', 'Con papas', '+ porción de papas', p, 4500),
+      offs('combo', 'Combo casa', '+ papas + gaseosa 300 ml', p, 7500),
+    ];
+  }
+
+  if (product.category === 'menu-almuerzo') {
+    return [
+      offs('completo', 'Completo', 'Con sopa, principio y bebida', p, 0, product.name),
+      offs('sin-sopa', 'Sin sopa', 'Plato + principio + bebida', p, -1500),
+      offs('solo-plato', 'Solo plato', 'Proteína y acompañamientos', p, -3500),
+    ];
+  }
+
+  if (product.id === 'pollo-familiar') {
+    return [
+      offs('entero', 'Pollo entero', 'Familiar + papas', p, 0, product.name),
+      offs('medio', 'Medio pollo', 'Mitad + papas', p, Math.round(p * -0.45)),
+      offs('presas', '8 presas', 'Solo presas, sin papas', p, Math.round(p * -0.3)),
+    ];
+  }
+  if (product.id === 'pollo-grillet') {
+    return [
+      offs('grillet', 'Grillet', 'Pollo a la plancha + guarnición', p, 0, product.name),
+      offs('chuleta', 'Chuleta', 'Chuleta de pollo + guarnición', p, 0),
+      offs('combo', 'Con bebida', '+ gaseosa 300 ml', p, 3000),
+    ];
+  }
+  if (product.id === 'bandeja-broaster') {
+    return [
+      offs('dos', '2 presas', 'Bandeja clásica', p, 0, product.name),
+      offs('tres', '3 presas', '+ 1 presa extra', p, 5000),
+      offs('mega', 'Mega bandeja', '4 presas + papas extra', p, 10000),
+    ];
+  }
+  if (product.id === 'arroz-pollo') {
+    return [
+      offs('normal', 'Normal', 'Porción individual', p, 0, product.name),
+      offs('grande', 'Grande', 'Para compartir', p, 6000),
+      offs('combo', 'Con gaseosa', '+ gaseosa 300 ml', p, 3000),
+    ];
+  }
+  if (product.category === 'menu-pollo') {
+    return [
+      offs('normal', 'Normal', 'Porción de la carta', p, 0, product.name),
+      offs('extra', 'Extra papas', '+ porción de papas', p, 4500),
+      offs('combo', 'Combo bebida', '+ gaseosa 300 ml', p, 3000),
+    ];
+  }
+
+  if (product.category === 'menu-carne') {
+    return [
+      offs('punto', 'Término 3/4', 'Jugosa, punto casa', p, 0, product.name),
+      offs('medio', 'Término medio', 'Más cocida al centro', p, 0),
+      offs('combo', 'Con bebida', '+ gaseosa 300 ml', p, 3000),
+    ];
+  }
+
+  if (product.id === 'trucha-arcoiris' || product.id === 'alm-trucha') {
+    return [
+      offs('apanada', 'Apanada', 'Crujiente + salsa tártara', p, 0, product.name),
+      offs('frita', 'Frita', 'Trucha frita al estilo casa', p, 0),
+      offs('ajillo', 'Al ajillo', 'Con ajo y limón', p, 2000),
+    ];
+  }
+  if (product.id === 'filete-pescado' || product.id === 'alm-pescado') {
+    return [
+      offs('apanado', 'Apanado', 'Basa apanada + tártara', p, 0, product.name),
+      offs('plancha', 'A la plancha', 'Más ligero, sin apanar', p, 0),
+      offs('combo', 'Con bebida', '+ gaseosa 300 ml', p, 3000),
+    ];
+  }
+  if (product.category === 'menu-pescado') {
+    return [
+      offs('normal', 'De la casa', 'Preparación clásica', p, 0, product.name),
+      offs('limon', 'Con limón extra', 'Más cítrico', p, 1000),
+      offs('combo', 'Con bebida', '+ gaseosa 300 ml', p, 3000),
+    ];
+  }
+
+  if (product.id === 'jugos') {
+    return [
+      offs('mora', 'Mora', 'En agua - vaso', p, 0, product.name),
+      offs('mango', 'Mango', 'En agua - vaso', p, 0),
+      offs('maracuya', 'Maracuyá', 'En agua - vaso', p, 0),
+    ];
+  }
+  if (product.id === 'gaseosas') {
+    return [
+      offs('postobon', 'Postobón', '300 c.c.', p, 0, product.name),
+      offs('coca', 'Coca-Cola', '300 c.c.', p, 0),
+      offs('sprite', 'Sprite', '300 c.c.', p, 0),
+      offs('colombiana', 'Colombiana', '300 c.c.', p, 0),
+    ];
+  }
+  if (product.category === 'menu-bebidas') {
+    return [
+      offs('vaso', 'Vaso', 'Porción individual', p, 0, product.name),
+      offs('jarra', 'Jarra', 'Para compartir', p, 8000),
+    ];
+  }
+
+  return [offs('normal', 'Normal', 'Porción de la carta', p, 0, product.name)];
+}
+
+export function badgeForCategory(category: string): string {
+  switch (category) {
+    case 'menu-pescado':
+      return 'Del mar';
+    case 'menu-pollo':
+      return 'Pollo';
+    case 'menu-carne':
+      return 'A la parrilla';
+    case 'menu-almuerzo':
+      return 'Menú del día';
+    case 'menu-bebidas':
+      return 'Bebida';
+    default:
+      return 'A la parrilla';
+  }
 }

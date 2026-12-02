@@ -55,7 +55,7 @@ const font_Manrope: React.CSSProperties = {
   fontFamily: "'Manrope', system-ui, sans-serif"
 };
 const text5: React.CSSProperties = {
-  fontSize: 13,
+  fontSize: 16,
   lineHeight: "19.5px"
 };
 const surface1: React.CSSProperties = {
@@ -84,7 +84,7 @@ const text1: React.CSSProperties = {
   fontVariationSettings: "\"wght\" 700"
 };
 const text2: React.CSSProperties = {
-  color: "#82776e",
+  color: "#635a52",
   fontWeight: 400,
   fontVariationSettings: "\"wght\" 400"
 };
@@ -258,7 +258,7 @@ export function WhopperPersonalizaTuPedido() {
                 whiteSpace: "nowrap",
                 overflow: "hidden",
                 textOverflow: "ellipsis",
-                fontSize: 12,
+                fontSize: 16,
                 lineHeight: "18px",
                 ...row2,
                 position: "relative",
@@ -306,7 +306,7 @@ export function WhopperPersonalizaTuPedido() {
             alignSelf: "stretch"
           }}>
             <div data-figma-id="556:4014" style={fixedLayer(354, 264, {
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/5cdef993-0dbb-4774-9e93-d1809f98a59d.png\")",
+              background: "url(\"/figma-assets/5cdef993-0dbb-4774-9e93-d1809f98a59d.png\")",
               backgroundSize: "cover",
               backgroundPosition: "center",
               backgroundRepeat: "no-repeat",
@@ -380,9 +380,9 @@ export function WhopperPersonalizaTuPedido() {
                 })}>
                   <span data-figma-id="552:3614" style={{
                     ...font_Inter,
-                    color: "#82776e",
+                    color: "#635a52",
                     whiteSpace: "pre",
-                    fontSize: 12,
+                    fontSize: 16,
                     fontWeight: 500,
                     fontVariationSettings: "\"wght\" 500",
                     lineHeight: "12px",
@@ -409,7 +409,7 @@ export function WhopperPersonalizaTuPedido() {
                 ...font_Inter,
                 ...text2,
                 whiteSpace: "normal",
-                fontSize: 14,
+                fontSize: 16,
                 lineHeight: "18.9px",
                 minWidth: 0,
                 position: "relative",
@@ -424,7 +424,7 @@ export function WhopperPersonalizaTuPedido() {
                   lineHeight: "18.9px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Hamburguesa gigante americano · 150 gr de res ·\nLechuga · Tomate · Pepino"}</span>
+                }}>{"Hamburguesa gigante americano - 150 gr de res -\nLechuga - Tomate - Pepino"}</span>
               </span>
             </div>
           </div>
@@ -482,8 +482,8 @@ export function WhopperPersonalizaTuPedido() {
                 <span data-figma-id="552:3623" style={{
                   ...font_Inter,
                   ...text4,
-                  color: "#82776e",
-                  fontSize: 12,
+                  color: "#635a52",
+                  fontSize: 16,
                   lineHeight: "16px",
                   ...row2,
                   position: "relative",
@@ -504,7 +504,7 @@ export function WhopperPersonalizaTuPedido() {
                 ...font_Inter,
                 ...text2,
                 whiteSpace: "pre",
-                fontSize: 14,
+                fontSize: 16,
                 lineHeight: "21px",
                 ...row4,
                 position: "relative",
@@ -527,7 +527,7 @@ export function WhopperPersonalizaTuPedido() {
             }}>
               <div data-figma-id="552:3627" data-proto-action="sencilla" style={{
                 background: "#fff1eb",
-                boxShadow: "inset 0 0 0 1px #ed6047",
+                boxShadow: "inset 0 0 0 1px #b83d2c",
                 borderRadius: 16,
                 ...row5,
                 position: "relative",
@@ -557,7 +557,7 @@ export function WhopperPersonalizaTuPedido() {
                       ...layout1
                     })}>
                       <div data-figma-id="552:3631" style={fixedLayer(20, 20, {
-                        boxShadow: "inset 0 0 0 2px #ed6047",
+                        boxShadow: "inset 0 0 0 2px #b83d2c",
                         borderRadius: 9999,
                         display: "flex",
                         padding: 2,
@@ -566,7 +566,7 @@ export function WhopperPersonalizaTuPedido() {
                         justifyContent: "center"
                       })}>
                         <div data-figma-id="552:3632" style={fixedLayer(10, 10, {
-                          background: "#ed6047",
+                          background: "#b83d2c",
                           borderRadius: 9999
                         })} />
                       </div>
@@ -936,90 +936,8 @@ export function WhopperPersonalizaTuPedido() {
           </div>
         </div>
       </div>
-      <div data-figma-id="552:3676" style={{
-        ...row1,
-        padding: "12px 28px 0",
-        boxSizing: "border-box",
-        position: "absolute",
-        left: 0,
-        top: 0,
-        height: "max-content",
-        right: 0
-      }}>
-        <div data-figma-id="552:3677" style={fixedLayer(28.73, 22.5)}>
-          <span data-figma-id="552:3678" style={{
-            ...font_Inter,
-            ...text4,
-            color: "#29241f",
-            fontSize: 15,
-            lineHeight: "22.5px",
-            letterSpacing: "-0.375px",
-            ...row2,
-            position: "absolute",
-            left: 0,
-            top: -1
-          }}>
-            {"9:41"}
-          </span>
-        </div>
-        <div data-figma-id="552:3679" style={fixedLayer(72, "max-content", {
-          display: "flex",
-          alignItems: "center",
-          gap: 6
-        })}>
-          <div data-figma-id="552:3680" style={fixedLayer(16, 14, {
-            overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
-          })}>
-            <ClientBackIcon size={16} color="#29241f" />
-          </div>
-          <div data-figma-id="552:3685" style={fixedLayer(18, 14, {
-            ...col1,
-            padding: "0 0 0 2px",
-            boxSizing: "border-box"
-          })}>
-            <div data-figma-id="552:3686" style={fixedLayer(16, 14, {
-              ...col1,
-              overflow: "hidden",
-              justifyContent: "center"
-            })}>
-              <div data-figma-id="552:3687" style={{
-                minHeight: 0,
-                overflow: "hidden",
-                position: "relative",
-                width: 16,
-                flexShrink: 1,
-                flexGrow: 1,
-                flexBasis: 0
-              }}>
-                <svg viewBox="0 0 19 12" width="100%" height="100%" fill="none" aria-hidden><rect x="0" y="8" width="3" height="4" rx="0.5" fill="#29241f"/><rect x="5" y="5.5" width="3" height="6.5" rx="0.5" fill="#29241f"/><rect x="10" y="3" width="3" height="9" rx="0.5" fill="#29241f"/><rect x="15" y="0.5" width="3" height="11.5" rx="0.5" fill="#29241f"/></svg>
-                </div>
-            </div>
-          </div>
-          <div data-figma-id="552:3689" style={fixedLayer(26, 14, {
-            ...col1,
-            padding: "0 0 0 2px",
-            boxSizing: "border-box"
-          })}>
-            <div data-figma-id="552:3690" style={fixedLayer(24, 14, {
-              ...col1,
-              overflow: "hidden",
-              justifyContent: "center"
-            })}>
-              <div data-figma-id="552:3691" style={{
-                minHeight: 0,
-                overflow: "hidden",
-                position: "relative",
-                width: 24,
-                flexShrink: 1,
-                flexGrow: 1,
-                flexBasis: 0
-              }}>
-                <svg viewBox="0 0 27 13" width="100%" height="100%" fill="none" aria-hidden><rect x="0.7" y="1.2" width="22.5" height="10.6" rx="2.2" stroke="#29241f" strokeWidth="1.3"/><rect x="2.4" y="2.9" width="17" height="7.2" rx="1.2" fill="#29241f"/><path d="M24.2 4.2h1.6a1.2 1.2 0 0 1 1.2 1.2v2.2a1.2 1.2 0 0 1-1.2 1.2h-1.6" stroke="#29241f" strokeWidth="1.3" strokeLinecap="round"/></svg>
-                </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div data-figma-id="552:3676" data-proto-status-bar="1" aria-hidden="true" style={{ display: "none" }} />
+
     </div>
     <div data-figma-id="552:3695" style={{
       background: "#fffcf8",
@@ -1070,7 +988,7 @@ export function WhopperPersonalizaTuPedido() {
                 ...font_Inter,
                 ...text1,
                 color: "#29241f",
-                fontSize: 15,
+                fontSize: 16,
                 lineHeight: "18.75px",
                 ...row2,
                 position: "relative",
@@ -1101,14 +1019,14 @@ export function WhopperPersonalizaTuPedido() {
                   whiteSpace: "nowrap",
                   overflow: "hidden",
                   textOverflow: "ellipsis",
-                  fontSize: 12,
+                  fontSize: 16,
                   lineHeight: "18px",
                   ...row4,
                   position: "relative",
                   flexShrink: 0,
                   alignSelf: "stretch"
                 }}>
-                  {"Sin bebida ni papas · Precios en COP"}
+                  {"Sin bebida ni papas - Precios en COP"}
                 </span>
               </div>
             </div>
@@ -1141,7 +1059,7 @@ export function WhopperPersonalizaTuPedido() {
               <span data-figma-id="552:3706" style={{
                 ...font_Inter,
                 ...text4,
-                color: "#82776e",
+                color: "#635a52",
                 fontSize: 16,
                 lineHeight: "16px",
                 textAlign: "center",
@@ -1166,7 +1084,7 @@ export function WhopperPersonalizaTuPedido() {
                 ...font_Inter,
                 ...text1,
                 color: "#29241f",
-                fontSize: 15,
+                fontSize: 16,
                 lineHeight: "22.5px",
                 textAlign: "center"
               }}>
@@ -1181,7 +1099,7 @@ export function WhopperPersonalizaTuPedido() {
               <span data-figma-id="552:3710" style={{
                 ...font_Inter,
                 ...text1,
-                color: "#ed6047",
+                color: "#b83d2c",
                 fontSize: 16,
                 lineHeight: "16px",
                 textAlign: "center",
@@ -1196,7 +1114,7 @@ export function WhopperPersonalizaTuPedido() {
         </div>
       </div>
       <div data-figma-id="552:3711" style={{
-        background: "#ed6047",
+        background: "#b83d2c",
         borderRadius: 16,
         ...row1,
         minWidth: 0,

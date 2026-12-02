@@ -43,7 +43,7 @@ export function EliminaciNDeCuenta() {
           marginBottom: 16,
         }}
       >
-        <ClientTrashIcon size={24} color="#ed6047" />
+        <ClientTrashIcon size={24} color="#b83d2c" />
       </div>
       <span
         data-figma-id="342:1725"
@@ -64,8 +64,8 @@ export function EliminaciNDeCuenta() {
         data-figma-id="342:1728"
         style={{
           fontFamily: "'Inter', system-ui, sans-serif",
-          color: '#82776e',
-          fontSize: 14.5,
+          color: '#635a52',
+          fontSize: 16,
           fontWeight: 400,
           lineHeight: '22px',
           textAlign: 'center',
@@ -79,7 +79,7 @@ export function EliminaciNDeCuenta() {
         data-figma-id="342:1729"
         data-proto-action="si, eliminar"
         style={{
-          background: '#ed6047',
+          background: '#b83d2c',
             borderRadius: 16,
           width: '100%',
           minHeight: 52,
@@ -126,7 +126,7 @@ export function EliminaciNDeCuenta() {
           data-figma-id="342:1733"
           style={{
             fontFamily: "'Inter', system-ui, sans-serif",
-            color: '#82776e',
+            color: '#635a52',
                 fontSize: 16,
                 fontWeight: 500,
             lineHeight: '22px',

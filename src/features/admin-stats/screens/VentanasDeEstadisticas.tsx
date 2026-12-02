@@ -38,7 +38,7 @@ const layout2: React.CSSProperties = {
   boxSizing: "border-box"
 };
 const text1: React.CSSProperties = {
-  fontSize: 12,
+  fontSize: 16,
   fontWeight: 500,
   lineHeight: "15px",
   textAlign: "center"

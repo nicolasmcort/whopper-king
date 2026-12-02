@@ -1,4 +1,4 @@
-import { useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
+import { useSyncExternalStore, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import {
   cartTotals,
@@ -6,30 +6,36 @@ import {
   DELIVERY_FEE,
   formatCOP,
   getCart,
+  cartLimitMessage,
   incItem,
   setFulfillment,
   subscribeCart,
   type CartItem,
   type Fulfillment,
 } from '@/features/cart/state/store';
-import { ClientUtensilsIcon } from '@/shared/components/ui/ClientUiIcons';
+import { showAuthToast } from '@/shared/auth/uiToast';
+import {
+  ClientBagIcon,
+  ClientUtensilsIcon,
+} from '@/shared/components/ui/ClientUiIcons';
+import { QtyStepper } from '@/shared/components/ui/QtyStepper';
 
-const CORAL = '#ed6047';
+const CORAL = '#b83d2c';
 const CORAL_SOFT = '#fff1eb';
 const CORAL_ICON_BG = '#ffe5da';
 const INK = '#29241f';
-const MUTED = '#82776e';
+const MUTED = '#635a52';
 const PILL_BG = '#f7ebe7';
 const BORDER = '#ebe4dc';
 const DELIVERY_LABEL = '#bd412d';
 
 function TrashIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden style={{ overflow: 'visible' }}>
       <path
         d="M3.5 4.5h9M6.5 4.5V3.5a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v1M5 4.5l.5 8.5a1 1 0 0 0 1 .9h3a1 1 0 0 0 1-.9L11 4.5"
         stroke={CORAL}
-        strokeWidth="1.333"
+        strokeWidth="1.7"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -39,20 +45,20 @@ function TrashIcon() {
 
 function ScooterIcon({ color = CORAL }: { color?: string }) {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <circle cx="6.5" cy="17.5" r="2.25" stroke={color} strokeWidth="1.5" />
-      <circle cx="17.5" cy="17.5" r="2.25" stroke={color} strokeWidth="1.5" />
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden style={{ overflow: 'visible' }}>
+      <circle cx="6.5" cy="17.5" r="2.25" stroke={color} strokeWidth="1.85" />
+      <circle cx="17.5" cy="17.5" r="2.25" stroke={color} strokeWidth="1.85" />
       <path
         d="M8.5 17.5h5.2L16 10.5h2.5M16 10.5l-1.8-4H11"
         stroke={color}
-        strokeWidth="1.5"
+        strokeWidth="1.85"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
         d="M8.5 17.5 10 11h3"
         stroke={color}
-        strokeWidth="1.5"
+        strokeWidth="1.85"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -63,77 +69,22 @@ function ScooterIcon({ color = CORAL }: { color?: string }) {
 function QtyPill({ item }: { item: CartItem }) {
   const isTrash = item.qty <= 1;
   return (
-    <div
-      style={{
-        width: 122,
-        height: 42,
-        background: PILL_BG,
-        borderRadius: 999,
-        display: 'flex',
-        alignItems: 'center',
-        padding: '1px 5px',
-        boxSizing: 'border-box',
-        flexShrink: 0,
+    <QtyStepper
+      data-live-stepper="1"
+      value={item.qty}
+      pillBg={PILL_BG}
+      symbolColor={CORAL}
+      decLabel={isTrash ? 'Quitar' : 'Disminuir'}
+      incLabel="Aumentar"
+      decContent={isTrash ? <TrashIcon /> : undefined}
+      onDec={() => decItem(item.id)}
+      onInc={() => {
+        const limit = incItem(item.id);
+        if (limit !== 'ok') showAuthToast(cartLimitMessage(limit));
       }}
-    >
-      <button
-        type="button"
-        aria-label={isTrash ? 'Quitar' : 'Disminuir'}
-        onClick={(e) => {
-          e.stopPropagation();
-          decItem(item.id);
-        }}
-        style={btnStyle}
-      >
-        {isTrash ? <TrashIcon /> : <span style={symStyle}>−</span>}
-      </button>
-      <span
-        style={{
-          flex: 1,
-          textAlign: 'center',
-          fontFamily: "'Manrope', system-ui, sans-serif",
-          fontWeight: 700,
-          fontSize: 15,
-          color: INK,
-        }}
-      >
-        {item.qty}
-      </span>
-      <button
-        type="button"
-        aria-label="Aumentar"
-        onClick={(e) => {
-          e.stopPropagation();
-          incItem(item.id);
-        }}
-        style={btnStyle}
-      >
-        <span style={symStyle}>+</span>
-      </button>
-    </div>
+    />
   );
 }
-
-const btnStyle: CSSProperties = {
-  width: 44,
-  height: 44,
-  border: 'none',
-  background: 'transparent',
-  cursor: 'pointer',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  padding: 0,
-  color: CORAL,
-};
-
-const symStyle: CSSProperties = {
-  fontFamily: "'Inter', system-ui, sans-serif",
-  fontWeight: 700,
-  fontSize: 18,
-  color: CORAL,
-  lineHeight: 1,
-};
 
 function CartRow({ item }: { item: CartItem }) {
   return (
@@ -164,7 +115,7 @@ function CartRow({ item }: { item: CartItem }) {
             style={{
               fontFamily: "'Manrope', system-ui, sans-serif",
               fontWeight: 700,
-              fontSize: 15,
+              fontSize: 20,
               color: INK,
               lineHeight: '20.63px',
             }}
@@ -174,18 +125,29 @@ function CartRow({ item }: { item: CartItem }) {
           <span
             style={{
               fontFamily: "'Inter', system-ui, sans-serif",
-              fontSize: 12.5,
+              fontSize: 16,
               color: MUTED,
               lineHeight: '18.75px',
             }}
           >
-            {item.variant} · {formatCOP(item.unitPrice)} c/u
+            {item.variant}
+          </span>
+          <span
+            style={{
+              fontFamily: "'Inter', system-ui, sans-serif",
+              fontSize: 20,
+              fontWeight: 600,
+              color: MUTED,
+              lineHeight: '24px',
+            }}
+          >
+            {formatCOP(item.unitPrice)} c/u
           </span>
           <span
             style={{
               fontFamily: "'Manrope', system-ui, sans-serif",
               fontWeight: 800,
-              fontSize: 16,
+              fontSize: 20,
               color: INK,
               lineHeight: '24px',
               marginTop: 2,
@@ -207,6 +169,7 @@ function FulfillmentCard({
   subtitleColor,
   icon,
   onSelect,
+  guideId,
 }: {
   selected: boolean;
   title: string;
@@ -214,11 +177,13 @@ function FulfillmentCard({
   subtitleColor?: string;
   icon: ReactNode;
   onSelect: () => void;
+  guideId?: string;
 }) {
   return (
     <button
       type="button"
       data-proto-fulfillment="1"
+      {...(guideId ? { 'data-guide': guideId } : {})}
       onPointerDown={(e) => {
         e.stopPropagation();
       }}
@@ -228,9 +193,10 @@ function FulfillmentCard({
         onSelect();
       }}
       style={{
-        flex: 1,
-        minWidth: 0,
-        height: 104,
+        flex: '1 1 100px',
+        minWidth: 100,
+        minHeight: 120,
+        height: 'auto',
         border: 'none',
         cursor: 'pointer',
         textAlign: 'left',
@@ -238,7 +204,7 @@ function FulfillmentCard({
         boxShadow: selected ? `inset 0 0 0 1px ${CORAL}` : `inset 0 0 0 1px ${BORDER}`,
         borderRadius: 16,
         filter: selected ? 'drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.05))' : undefined,
-        padding: 12,
+        padding: '12px 12px 18px',
         boxSizing: 'border-box',
         display: 'flex',
         flexDirection: 'column',
@@ -247,9 +213,11 @@ function FulfillmentCard({
         zIndex: 2,
         pointerEvents: 'auto',
         WebkitTapHighlightColor: 'transparent',
+        overflow: 'visible',
+        alignSelf: 'stretch',
       }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexShrink: 0 }}>
         <div
           style={{
             width: 32,
@@ -259,6 +227,7 @@ function FulfillmentCard({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
+            flexShrink: 0,
           }}
         >
           {icon}
@@ -275,6 +244,7 @@ function FulfillmentCard({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
+            flexShrink: 0,
           }}
         >
           {selected ? (
@@ -282,14 +252,14 @@ function FulfillmentCard({
           ) : null}
         </div>
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0, flex: '1 1 auto' }}>
         <span
           style={{
             fontFamily: "'Inter', system-ui, sans-serif",
             fontWeight: 700,
-            fontSize: 14,
+            fontSize: 20,
             color: INK,
-            lineHeight: '17.5px',
+            lineHeight: 1.25,
           }}
         >
           {title}
@@ -298,9 +268,12 @@ function FulfillmentCard({
           style={{
             fontFamily: "'Inter', system-ui, sans-serif",
             fontWeight: selected && subtitleColor ? 500 : 400,
-            fontSize: 11,
+            fontSize: 16,
             color: subtitleColor ?? MUTED,
-            lineHeight: '16.5px',
+            lineHeight: 1.4,
+            whiteSpace: 'normal',
+            overflowWrap: 'break-word',
+            wordBreak: 'break-word',
           }}
         >
           {subtitle}
@@ -323,27 +296,43 @@ function FulfillmentPicker({
         style={{
           fontFamily: "'Manrope', system-ui, sans-serif",
           fontWeight: 800,
-          fontSize: 18,
+          fontSize: 20,
           color: INK,
           lineHeight: '27px',
         }}
       >
         ¿Dónde quieres tu pedido?
       </span>
-      <div style={{ display: 'flex', gap: 12, width: '100%' }}>
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: 12,
+          width: '100%',
+          alignItems: 'stretch',
+        }}
+      >
         <FulfillmentCard
           selected={value === 'local'}
           title="En el local"
           subtitle="Escanea el QR de tu mesa"
-          icon={<ClientUtensilsIcon size={16} color={CORAL} />}
+          icon={<ClientUtensilsIcon size={18} color={CORAL} />}
           onSelect={() => onChange('local')}
+          guideId="client-fulfill-example"
+        />
+        <FulfillmentCard
+          selected={value === 'para_llevar'}
+          title="Para llevar"
+          subtitle="Recoges en el local"
+          icon={<ClientBagIcon size={18} color={CORAL} />}
+          onSelect={() => onChange('para_llevar')}
         />
         <FulfillmentCard
           selected={value === 'domicilio'}
           title="A domicilio"
           subtitle={
             value === 'domicilio'
-              ? `Pasto · Envío ${formatCOP(DELIVERY_FEE)}`
+              ? `Pasto - Envío ${formatCOP(DELIVERY_FEE)}`
               : 'Pasto'
           }
           subtitleColor={value === 'domicilio' ? DELIVERY_LABEL : undefined}
@@ -366,7 +355,10 @@ function LiveCartBody({
   const { count } = cartTotals(cart.items, cart.fulfillment);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, width: '100%' }}>
+    <div
+      data-proto-live-ui="cart"
+      style={{ display: 'flex', flexDirection: 'column', gap: 16, width: '100%' }}
+    >
       <div
         style={{
           display: 'flex',
@@ -390,7 +382,7 @@ function LiveCartBody({
           style={{
             fontFamily: "'Inter', system-ui, sans-serif",
             fontWeight: 500,
-            fontSize: 13,
+            fontSize: 16,
             color: MUTED,
           }}
         >
@@ -403,7 +395,7 @@ function LiveCartBody({
           style={{
             margin: 0,
             fontFamily: "'Inter', system-ui, sans-serif",
-            fontSize: 14,
+            fontSize: 16,
             color: MUTED,
             lineHeight: 1.4,
           }}
@@ -427,7 +419,7 @@ function LiveCartBody({
           padding: '8px 0 0 28px',
           fontFamily: "'Inter', system-ui, sans-serif",
           fontWeight: 600,
-          fontSize: 14,
+          fontSize: 16,
           color: CORAL,
           alignSelf: 'flex-start',
         }}
@@ -439,6 +431,35 @@ function LiveCartBody({
       <FulfillmentPicker value={cart.fulfillment} onChange={onFulfillment} />
     </div>
   );
+}
+
+const CTA_CORAL_GLOW =
+  '0px 2px 4px -2px rgba(237, 96, 71, 0.25), 0px 4px 6px -1px rgba(237, 96, 71, 0.25)';
+
+/** Fondo + cursor del CTA y apaga el glow naranja Figma cuando no hay platos. */
+function setCtaDisabledLook(el: HTMLElement, disabled: boolean) {
+  el.style.background = disabled ? '#d9cfc7' : '#b83d2c';
+  el.style.cursor = disabled ? 'not-allowed' : 'pointer';
+  el.style.opacity = disabled ? '0.85' : '1';
+  el.setAttribute('aria-disabled', disabled ? 'true' : 'false');
+  if (disabled) {
+    el.setAttribute('title', 'Añade al menos un plato para continuar');
+  } else {
+    el.removeAttribute('title');
+  }
+
+  const nodes = [el, ...Array.from(el.querySelectorAll<HTMLElement>('*'))];
+  for (const node of nodes) {
+    const shadow = node.style.boxShadow || '';
+    const isCoralGlow =
+      /237\s*,\s*96\s*,\s*71/.test(shadow) || node.dataset.protoCtaGlow === '1';
+    if (!isCoralGlow) continue;
+    if (!node.dataset.protoCtaGlow) {
+      node.dataset.protoCtaGlow = '1';
+      node.dataset.protoCtaGlowOn = shadow || CTA_CORAL_GLOW;
+    }
+    node.style.boxShadow = disabled ? 'none' : node.dataset.protoCtaGlowOn || CTA_CORAL_GLOW;
+  }
 }
 
 /** Monto ($) hermano del label en la misma fila space-between. */
@@ -522,8 +543,8 @@ function ensureDeliveryRow(root: HTMLElement, delivery: number) {
     'margin-top:6px',
   ].join(';');
   deliveryRow.innerHTML = `
-    <span style="font-family:'Inter',system-ui,sans-serif;font-size:14px;font-weight:400;color:${MUTED};line-height:21px">Domicilio</span>
-    <span data-proto-delivery-amount style="font-family:'Inter',system-ui,sans-serif;font-size:14px;font-weight:500;color:${INK};line-height:21px">${formatCOP(delivery)}</span>
+    <span style="font-family:'Inter',system-ui,sans-serif;font-size: 16px;font-weight:400;color:${MUTED};line-height:21px">Domicilio</span>
+    <span data-proto-delivery-amount style="font-family:'Inter',system-ui,sans-serif;font-size:14px;font-weight:600;color:${INK};line-height:18px">${formatCOP(delivery)}</span>
   `;
   row.insertAdjacentElement('afterend', deliveryRow);
 }
@@ -567,7 +588,12 @@ function patchCartFooter(root: HTMLElement) {
   });
   if (ctaLabel) {
     let node: HTMLElement | null = ctaLabel.parentElement;
+    let ctaBtn: HTMLElement | null = null;
     for (let i = 0; i < 5 && node; i++) {
+      const bg = (node.style.background || '').toLowerCase();
+      if (bg.includes('#b83d2c') || bg.includes('237, 96, 71') || bg.includes('#d9cfc7')) {
+        ctaBtn = node;
+      }
       // Buscar el span de precio blanco del CTA (hermanos del label, no el total de arriba)
       const candidates = Array.from(node.querySelectorAll('span')).filter((s) =>
         /^\$\s*[\d.]+$/.test((s.textContent || '').trim()),
@@ -576,8 +602,10 @@ function patchCartFooter(root: HTMLElement) {
       const inButton = candidates.find((s) => {
         let p: HTMLElement | null = s.parentElement;
         for (let j = 0; j < 6 && p; j++) {
-          const bg = (p.style.background || '').toLowerCase();
-          if (bg.includes('#ed6047') || bg.includes('237, 96, 71')) return true;
+          const b = (p.style.background || '').toLowerCase();
+          if (b.includes('#b83d2c') || b.includes('237, 96, 71') || b.includes('#d9cfc7')) {
+            return true;
+          }
           p = p.parentElement;
         }
         return false;
@@ -585,10 +613,24 @@ function patchCartFooter(root: HTMLElement) {
       const money = inButton || candidates[candidates.length - 1];
       if (money) {
         money.textContent = grandMoney;
+        if (!ctaBtn) {
+          let p: HTMLElement | null = money.parentElement;
+          for (let j = 0; j < 6 && p; j++) {
+            const b = (p.style.background || '').toLowerCase();
+            if (b.includes('#b83d2c') || b.includes('237, 96, 71') || b.includes('#d9cfc7')) {
+              ctaBtn = p;
+              break;
+            }
+            p = p.parentElement;
+          }
+        }
         break;
       }
       node = node.parentElement;
     }
+
+    // Sin platos: CTA apagado (el clic también se bloquea en enhanceDom)
+    if (ctaBtn) setCtaDisabledLook(ctaBtn, count === 0);
   }
 
   // Fallback por figma-id conocidos (Tu carrito local)
@@ -599,6 +641,9 @@ function patchCartFooter(root: HTMLElement) {
   if (subAmt) subAmt.textContent = subMoney;
   if (totAmt) totAmt.textContent = grandMoney;
   if (ctaAmt) ctaAmt.textContent = grandMoney;
+
+  const ctaShell = byId('650:2898') || byId('650:2698') || byId('650:2700')?.parentElement;
+  if (ctaShell) setCtaDisabledLook(ctaShell, count === 0);
 }
 
 const mountAttr = 'data-proto-live-cart';
@@ -630,6 +675,13 @@ export function mountLiveCart(
   section.style.minHeight = '0';
   section.style.overflow = 'visible';
   section.style.flexShrink = '0';
+
+  // Evitar «Tu carrito» duplicado (h1 sr-only del App + título Figma)
+  root.querySelectorAll('span').forEach((el) => {
+    if ((el.textContent || '').trim() !== 'Tu carrito') return;
+    if (el.closest(`[${mountAttr}]`)) return;
+    el.setAttribute('aria-hidden', 'true');
+  });
 
   // Liberar ancestros Figma que recortan el selector local/domicilio.
   // NUNCA tocar el shell (.phone-frame / scroll / scaler): height:auto + absolute → pantalla en blanco.
@@ -679,7 +731,43 @@ export function mountLiveCart(
   const host = document.createElement('div');
   host.setAttribute(mountAttr, 'host');
   host.style.cssText =
-    'width:100%;position:relative;z-index:3;overflow:visible;pointer-events:auto;';
+    'width:100%;position:relative;z-index:30;overflow:visible;pointer-events:auto;isolation:isolate;';
+
+  // Ancestros Figma + tarjeta de estado: no interceptar toques (zoom CSS / hit-testing)
+  const isChrome = (el: HTMLElement) =>
+    el.classList.contains('phone-frame') ||
+    el.classList.contains('phone-scroll') ||
+    el.classList.contains('app-shell__scaler') ||
+    el.classList.contains('app-shell__stage') ||
+    el.classList.contains('app-shell') ||
+    el.hasAttribute('data-proto-scroll') ||
+    el === root;
+  const unlockPointer = (el: HTMLElement | null) => {
+    if (!el || isChrome(el)) return;
+    el.style.pointerEvents = 'none';
+    el.style.overflow = 'visible';
+  };
+  unlockPointer(section);
+  let peParent: HTMLElement | null = section.parentElement;
+  for (let i = 0; i < 6 && peParent && !isChrome(peParent); i++) {
+    unlockPointer(peParent);
+    peParent = peParent.parentElement;
+  }
+  root
+    .querySelectorAll<HTMLElement>(
+      '[data-figma-id="650:2727"], [data-figma-id="650:2726"], [data-figma-id="650:2725"]',
+    )
+    .forEach((el) => unlockPointer(el));
+  // Footer de totales / CTA sí debe recibir clics
+  root
+    .querySelectorAll<HTMLElement>(
+      '[data-figma-id="650:2802"], [data-figma-id="650:2881"], [data-figma-id="650:2882"]',
+    )
+    .forEach((el) => {
+      el.style.pointerEvents = 'auto';
+      el.style.position = el.style.position === 'absolute' ? 'relative' : el.style.position;
+      el.style.zIndex = '25';
+    });
 
   Array.from(section.children).forEach((child) => {
     (child as HTMLElement).style.display = 'none';
@@ -706,7 +794,7 @@ export function mountLiveCart(
           navigate('whopper-inicio');
         }}
         onFulfillment={(next) => {
-          // Solo cambia modo en sitio (sin remount) para que el clic responda
+          // Solo cambia modo en el carrito vivo (no saltar a la UI Figma de domicilio)
           setFulfillment(next);
         }}
       />,
@@ -791,33 +879,65 @@ export function syncMenuCartBars(root: HTMLElement) {
     });
 }
 
+function formatCartBadgeLabel(count: number): string {
+  if (count <= 0) return '0';
+  if (count > 99) return '99+';
+  return String(count);
+}
+
+function fitCartBadge(el: HTMLElement, span: HTMLElement, count: number) {
+  const label = formatCartBadgeLabel(count);
+  span.textContent = label;
+  span.style.whiteSpace = 'nowrap';
+  span.style.fontSize = count > 9 ? '9px' : '10px';
+  span.style.lineHeight = '12px';
+  el.style.display = count === 0 ? 'none' : 'flex';
+  el.style.alignItems = 'center';
+  el.style.justifyContent = 'center';
+  el.style.width = 'auto';
+  el.style.minWidth = count > 9 ? '22px' : '18px';
+  el.style.height = '18px';
+  el.style.padding = count > 9 ? '0 6px' : '0 5px';
+  el.style.boxSizing = 'border-box';
+  el.style.borderRadius = '9999px';
+}
+
 /** Badge numérico del ícono carrito en Inicio (y similares). */
 export function syncHeaderCartBadge(root: HTMLElement) {
   const { count } = cartTotals();
-  const label = String(count);
+
+  const marked = root.querySelectorAll<HTMLElement>('[data-proto-cart-badge="1"]');
+  marked.forEach((el) => {
+    const span =
+      el.querySelector<HTMLElement>('[data-figma-id="679:1643"]') ||
+      el.querySelector('span');
+    if (span) fitCartBadge(el, span, count);
+  });
 
   const byId = root.querySelector<HTMLElement>('[data-figma-id="679:1643"]');
   if (byId) {
-    byId.textContent = label;
+    const shell =
+      byId.closest<HTMLElement>('[data-proto-cart-badge="1"]') ||
+      byId.parentElement;
+    if (shell) fitCartBadge(shell, byId, count);
   }
 
   // Badge coral del header (círculo rojo con número)
   root.querySelectorAll<HTMLElement>('div').forEach((el) => {
+    if (el.hasAttribute('data-proto-cart-badge')) return;
     const bg = (el.style.background || '').toLowerCase();
     const isBadge =
-      (bg.includes('#ed6047') || bg.includes('237, 96, 71')) &&
+      (bg.includes('#b83d2c') || bg.includes('237, 96, 71') || bg.includes('rgb(237, 96, 71)')) &&
       (el.style.borderRadius.includes('9999') ||
         el.style.borderRadius.includes('50%') ||
         el.style.borderRadius === '9999px');
     if (!isBadge) return;
-    const w = el.offsetWidth || Number.parseFloat(el.style.width) || 0;
     const h = el.offsetHeight || Number.parseFloat(el.style.height) || 0;
-    if (w > 28 || h > 28 || (w > 0 && w < 12)) return;
+    if (h > 28 || (h > 0 && h < 12)) return;
     const span = el.querySelector('span');
     if (!span || span.childElementCount > 0) return;
     const t = (span.textContent || '').trim();
-    if (t && !/^\d{1,3}$/.test(t)) return;
-    span.textContent = label;
-    el.style.display = count === 0 ? 'none' : '';
+    if (t && !/^(\d{1,3}\+?)$/.test(t)) return;
+    fitCartBadge(el, span, count);
   });
 }

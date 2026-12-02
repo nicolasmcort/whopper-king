@@ -97,27 +97,33 @@ export function PantallaDeEscaneoDeQR() {
       right: 0,
       bottom: 303
     }}>
-      <div data-figma-id="646:2339" style={absoluteLayer("calc(50% + -135px)", 7.375, "max-content", 58, {
-        ...row1,
+      <div data-figma-id="646:2339" style={{
+        position: "absolute",
+        left: "50%",
+        top: 7.375,
+        transform: "translateX(-50%)",
+        width: "min(270px, calc(100% - 32px))",
         maxWidth: 270,
-        padding: "0 0.73px 0 0.72px",
+        height: "auto",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
         boxSizing: "border-box",
-        flexDirection: "column"
-      })}>
+      }}>
         <span data-figma-id="646:2340" style={{
           color: "#ffffff",
-          whiteSpace: "pre",
+          whiteSpace: "normal",
           fontFamily: "'Manrope', system-ui, sans-serif",
-          fontSize: 23,
+          fontSize: 22,
           fontWeight: 700,
           fontVariationSettings: "\"wght\" 700",
-          lineHeight: "28.75px",
+          lineHeight: "28px",
           textAlign: "center",
-          ...row2,
           position: "relative",
-          flexShrink: 0
+          width: "100%",
+          display: "block",
         }}>
-          {"Escanea el código QR de\ntu mesa"}
+          {"Escanea el código QR de tu mesa"}
         </span>
       </div>
       <div data-figma-id="646:2341" style={absoluteLayer(71.45, 307.5, "max-content", 45, col1)}>
@@ -128,7 +134,7 @@ export function PantallaDeEscaneoDeQR() {
           <span data-figma-id="646:2343" style={{
             ...font_Inter,
             color: "rgba(250, 248, 245, 0.9)",
-            fontSize: 13.5,
+            fontSize: 16,
             fontWeight: 400,
             fontVariationSettings: "\"wght\" 400",
             lineHeight: "20.25px",
@@ -144,13 +150,13 @@ export function PantallaDeEscaneoDeQR() {
       <div data-figma-id="646:2344" style={absoluteLayer(86, 65.5, 218, 242, col1)}>
         <div data-figma-id="646:2345" style={fixedLayer(218, 218, row2)}>
           <div data-figma-id="646:2346" style={absoluteLayer(-2, -2, 32, 32, {
-            borderTop: "4px solid #ed6047",
-            borderLeft: "4px solid #ed6047",
+            borderTop: "4px solid #b83d2c",
+            borderLeft: "4px solid #b83d2c",
             borderRadius: "16px 0 0 0"
           })} />
           <div data-figma-id="646:2347" style={{
-            borderTop: "4px solid #ed6047",
-            borderRight: "4px solid #ed6047",
+            borderTop: "4px solid #b83d2c",
+            borderRight: "4px solid #b83d2c",
             borderRadius: "0 16px 0 0",
             position: "absolute",
             top: -2,
@@ -159,8 +165,8 @@ export function PantallaDeEscaneoDeQR() {
             right: -2
           }} />
           <div data-figma-id="646:2348" style={{
-            borderBottom: "4px solid #ed6047",
-            borderLeft: "4px solid #ed6047",
+            borderBottom: "4px solid #b83d2c",
+            borderLeft: "4px solid #b83d2c",
             borderRadius: "0 0 0 16px",
             position: "absolute",
             left: -2,
@@ -169,8 +175,8 @@ export function PantallaDeEscaneoDeQR() {
             bottom: -2
           }} />
           <div data-figma-id="646:2349" style={{
-            borderRight: "4px solid #ed6047",
-            borderBottom: "4px solid #ed6047",
+            borderRight: "4px solid #b83d2c",
+            borderBottom: "4px solid #b83d2c",
             borderRadius: "0 0 16px 0",
             position: "absolute",
             width: 32,
@@ -197,103 +203,7 @@ export function PantallaDeEscaneoDeQR() {
         </div>
       </div>
     </div>
-    <div data-figma-id="646:2353" style={{
-      ...row1,
-      padding: "12px 32px 0",
-      boxSizing: "border-box",
-      justifyContent: "space-between",
-      position: "absolute",
-      left: 0,
-      top: 0,
-      height: "max-content",
-      right: 0
-    }}>
-      <div data-figma-id="646:2354" style={fixedLayer("max-content", 20, {
-        display: "flex",
-        padding: "0 0 0 4px",
-        boxSizing: "border-box",
-        flexDirection: "column"
-      })}>
-        <span data-figma-id="646:2355" style={{
-          ...font_Inter,
-          color: "#ffffff",
-          fontSize: 14,
-          fontWeight: 600,
-          fontVariationSettings: "\"wght\" 600",
-          lineHeight: "20px",
-          letterSpacing: "-0.35px",
-          ...row1,
-          position: "relative",
-          flexShrink: 0
-        }}>
-          {"9:41"}
-        </span>
-      </div>
-      <div data-figma-id="646:2356" style={fixedLayer(70.5, "max-content", row1)}>
-        <div data-figma-id="646:2357" style={fixedLayer(16, 14, {
-          overflow: "hidden"
-        })}>
-          <div data-figma-id="646:2358" style={absoluteLayer("0%", "63.445%", "17.647%", "26.891%")} />
-          <div data-figma-id="646:2359" style={absoluteLayer("26.471%", "46.639%", "17.647%", "43.697%")} />
-          <div data-figma-id="646:2360" style={absoluteLayer("52.941%", "29.832%", "17.647%", "60.504%")} />
-          <div data-figma-id="646:2361" style={absoluteLayer("79.412%", "9.664%", "17.647%", "80.672%")} />
-        </div>
-        <div data-figma-id="646:2362" style={fixedLayer(24, 14, col2)}>
-          <div data-figma-id="646:2363" style={fixedLayer(16, 14, {
-            overflow: "hidden",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center"
-          })}>
-            <div data-figma-id="646:2364" style={{
-              minHeight: 0,
-              overflow: "hidden",
-              position: "relative",
-              width: 16,
-              flexShrink: 1,
-              flexGrow: 1,
-              flexBasis: 0
-            }}>
-              <svg viewBox="0 0 19 12" width="100%" height="100%" fill="none" aria-hidden><rect x="0" y="8" width="3" height="4" rx="0.5" fill="#29241f"/><rect x="5" y="5.5" width="3" height="6.5" rx="0.5" fill="#29241f"/><rect x="10" y="3" width="3" height="9" rx="0.5" fill="#29241f"/><rect x="15" y="0.5" width="3" height="11.5" rx="0.5" fill="#29241f"/></svg>
-                </div>
-          </div>
-        </div>
-        <div data-figma-id="646:2366" style={fixedLayer("max-content", 12, col2)}>
-          <div data-figma-id="646:2367" style={fixedLayer(22.5, "max-content", row1)}>
-            <div data-figma-id="646:2368" style={fixedLayer(20, 12, {
-              boxShadow: "inset 0 0 0 1px #ffffff",
-              borderRadius: 3,
-              ...row1,
-              padding: 2.5,
-              boxSizing: "border-box"
-            })}>
-              <div data-figma-id="646:2369" style={{
-                background: "#ffffff",
-                borderRadius: 1.5,
-                minWidth: 0,
-                minHeight: 0,
-                position: "relative",
-                flexShrink: 1,
-                flexGrow: 1,
-                flexBasis: 0,
-                alignSelf: "stretch"
-              }} />
-            </div>
-            <div data-figma-id="646:2370" style={fixedLayer(2.5, 6, {
-              display: "flex",
-              padding: "0 0 0 1px",
-              boxSizing: "border-box",
-              flexDirection: "column"
-            })}>
-              <div data-figma-id="646:2371" style={fixedLayer(1.5, 6, {
-                background: "#ffffff",
-                borderRadius: "0 1px 1px 0"
-              })} />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <div data-figma-id="646:2353" data-proto-status-bar="1" aria-hidden="true" style={{ display: "none" }} />
     <div data-figma-id="646:2372" style={{
       display: "flex",
       padding: "8px 24px 4px",
@@ -359,7 +269,7 @@ export function PantallaDeEscaneoDeQR() {
           <span data-figma-id="646:2382" style={{
             ...font_Inter,
             color: "#29241f",
-            fontSize: 13,
+            fontSize: 16,
             fontWeight: 600,
             fontVariationSettings: "\"wght\" 600",
             lineHeight: "19.5px",
@@ -367,13 +277,13 @@ export function PantallaDeEscaneoDeQR() {
             position: "relative",
             flexShrink: 0
           }}>
-            {"Número de mesa"}
+            {"Código de la placa"}
           </span>
         </div>
       </div>
       <div data-figma-id="646:2383" style={{
         background: "#ffffff",
-        boxShadow: "inset 0 0 0 1px #ed6047",
+        boxShadow: "inset 0 0 0 1px #b83d2c",
         borderRadius: 14,
         filter: "drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.05))",
         ...row1,
@@ -385,30 +295,25 @@ export function PantallaDeEscaneoDeQR() {
         height: 52,
         right: 20
       }}>
-        <div data-figma-id="646:2384" style={fixedLayer(20, 20, {
-          overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
-        })}>
-          <ClientBackIcon size={20} color="#29241f" />
-          </div>
         <div data-figma-id="646:2389" style={fixedLayer("max-content", 22, {
           display: "flex",
-          padding: "1.5px 0 0.5px 10px",
+          padding: "1.5px 0 0.5px 0",
           boxSizing: "border-box",
           flexDirection: "column"
         })}>
           <span data-figma-id="646:2390" style={{
-            color: "#29241f",
+            color: "#635a52",
             whiteSpace: "pre",
             fontFamily: "'Manrope', system-ui, sans-serif",
-            fontSize: 20,
-            fontWeight: 800,
-            fontVariationSettings: "\"wght\" 800",
+            fontSize: 16,
+            fontWeight: 700,
+            fontVariationSettings: "\"wght\" 700",
             lineHeight: "20px",
             ...row1,
             position: "relative",
             flexShrink: 0
           }}>
-            {"7"}
+            {"Ej. WK-01"}
           </span>
         </div>
       </div>
@@ -434,8 +339,8 @@ export function PantallaDeEscaneoDeQR() {
         }}>
           <span data-figma-id="646:2393" style={{
             ...font_Inter,
-            color: "#82776e",
-            fontSize: 12,
+            color: "#635a52",
+            fontSize: 16,
             fontWeight: 400,
             fontVariationSettings: "\"wght\" 400",
             lineHeight: "18px",
@@ -445,7 +350,7 @@ export function PantallaDeEscaneoDeQR() {
             flexShrink: 0,
             alignSelf: "stretch"
           }}>
-            {"Está en la placa del centro de tu mesa (1 a 16)."}
+            {"Está impreso junto al QR en el centro de tu mesa."}
           </span>
         </div>
       </div>
@@ -497,8 +402,8 @@ export function PantallaDeEscaneoDeQR() {
           <div data-figma-id="646:2399" style={fixedLayer(170.33, 19.5)}>
             <span data-figma-id="646:2400" style={{
               ...font_Inter,
-              color: "#82776e",
-              fontSize: 13,
+              color: "#635a52",
+              fontSize: 16,
               fontWeight: 500,
               fontVariationSettings: "\"wght\" 500",
               lineHeight: "19.5px",
@@ -523,7 +428,7 @@ export function PantallaDeEscaneoDeQR() {
         </div>
       </div>
       <div data-figma-id="646:2402" style={{
-        background: "#ed6047",
+        background: "#b83d2c",
         borderRadius: 16,
         ...row2,
         position: "absolute",
@@ -582,7 +487,7 @@ export function PantallaDeEscaneoDeQR() {
           <span data-figma-id="646:2407" style={{
             ...font_Inter,
             color: "#bd412d",
-            fontSize: 12,
+            fontSize: 16,
             fontWeight: 500,
             fontVariationSettings: "\"wght\" 500",
             lineHeight: "18px",

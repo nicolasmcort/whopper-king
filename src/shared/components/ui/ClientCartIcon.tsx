@@ -1,4 +1,4 @@
-/** Ícono de carrito — paths exactos del SVG Figma WHOPPER INICIO. */
+/** Ícono de carrito — SVG de diseño (viewBox 21×21, stroke 1.575). */
 import type { CSSProperties } from 'react';
 
 type Props = {
@@ -7,70 +7,73 @@ type Props = {
   style?: CSSProperties;
 };
 
-/** Relleno/header (stroke #29241F, sw 1.575) — coords absolutas del export normalizadas. */
-export function ClientCartIcon({ size = 21, color = '#29241f', style }: Props) {
+const svgStyle = (style?: CSSProperties): CSSProperties => ({
+  display: 'block',
+  flexShrink: 0,
+  overflow: 'visible',
+  ...style,
+});
+
+function CartPaths({ color }: { color: string }) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="275.294 75.294 17.535 17.456"
-      fill="none"
-      aria-hidden
-      style={style}
-    >
+    <>
       <path
-        d="M275.294 75.2937H277.044L279.371 86.1612C279.547 86.9822 280.282 87.5624 281.121 87.5437H289.679C290.499 87.5424 291.209 86.9712 291.385 86.17L292.829 79.6687H277.98"
+        d="M6.125 18.375C6.125 18.8579 6.51707 19.25 7 19.25C7.48293 19.25 7.875 18.8579 7.875 18.375C7.875 17.8921 7.48293 17.5 7 17.5C6.51707 17.5 6.125 17.8921 6.125 18.375V18.375"
         stroke={color}
         strokeWidth={1.575}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
-        d="M279.625 91.875C279.625 92.3579 280.017 92.75 280.5 92.75C280.983 92.75 281.375 92.3579 281.375 91.875C281.375 91.3921 280.983 91 280.5 91C280.017 91 279.625 91.3921 279.625 91.875V91.875"
+        d="M15.75 18.375C15.75 18.8579 16.1421 19.25 16.625 19.25C17.1079 19.25 17.5 18.8579 17.5 18.375C17.5 17.8921 17.1079 17.5 16.625 17.5C16.1421 17.5 15.75 17.8921 15.75 18.375V18.375"
         stroke={color}
         strokeWidth={1.575}
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       <path
-        d="M289.25 91.875C289.25 92.3579 289.642 92.75 290.125 92.75C290.608 92.75 291 92.3579 291 91.875C291 91.3921 290.608 91 290.125 91C289.642 91 289.25 91.3921 289.25 91.875V91.875"
+        d="M1.7937 1.7937H3.5437L5.8712 12.6612C6.04732 13.4822 6.78174 14.0624 7.6212 14.0437H16.1787C16.9992 14.0424 17.7086 13.4712 17.885 12.67L19.3287 6.1687H4.47995"
         stroke={color}
         strokeWidth={1.575}
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
+    </>
+  );
+}
+
+/** Relleno/header. */
+export function ClientCartIcon({ size = 21, color = '#29241f', style }: Props) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 21 21"
+      fill="none"
+      aria-hidden
+      style={svgStyle(style)}
+    >
+      <CartPaths color={color} />
     </svg>
   );
 }
 
-/** Outline (nav inferior, stroke #82776E, sw 1.5). */
+/** Outline (nav inferior / desktop). */
 export function ClientCartIconOutline({
   size = 20,
-  color = '#82776e',
+  color = '#635a52',
   style,
 }: Props) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="241.167 1239.83 18.333 17.5"
+      viewBox="0 0 21 21"
       fill="none"
       aria-hidden
-      style={style}
+      style={svgStyle(style)}
     >
-      <path
-        d="M241.167 1239.83H244.5L246.733 1250.99C246.89 1251.78 247.593 1252.35 248.4 1252.33H256.5C257.307 1252.35 258.009 1251.78 258.167 1250.99L259.5 1244H245.333"
-        stroke={color}
-        strokeWidth={1.5}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M247 1256.5C247 1256.96 247.373 1257.33 247.833 1257.33C248.293 1257.33 248.667 1256.96 248.667 1256.5C248.667 1256.04 248.293 1255.67 247.833 1255.67C247.373 1255.67 247 1256.04 247 1256.5V1256.5"
-        stroke={color}
-        strokeWidth={1.5}
-      />
-      <path
-        d="M256.167 1256.5C256.167 1256.96 256.54 1257.33 257 1257.33C257.46 1257.33 257.833 1256.96 257.833 1256.5C257.833 1256.04 257.46 1255.67 257 1255.67C256.54 1255.67 256.167 1256.04 256.167 1256.5V1256.5"
-        stroke={color}
-        strokeWidth={1.5}
-      />
+      <CartPaths color={color} />
     </svg>
   );
 }

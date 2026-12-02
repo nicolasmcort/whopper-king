@@ -8,7 +8,7 @@ import {
 } from '@/features/cart/state/store';
 
 const INK = '#29241f';
-const MUTED = '#82776e';
+const MUTED = '#635a52';
 const BORDER = '#ebe4dc';
 
 function OrderSummaryView({ order }: { order: OrderSnapshot }) {
@@ -38,7 +38,7 @@ function OrderSummaryView({ order }: { order: OrderSnapshot }) {
           <span
             style={{
               fontFamily: "'Inter', system-ui, sans-serif",
-              fontSize: 13,
+              fontSize: 16,
               color: MUTED,
             }}
           >
@@ -59,22 +59,22 @@ function OrderSummaryView({ order }: { order: OrderSnapshot }) {
               <span
                 style={{
                   fontFamily: "'Inter', system-ui, sans-serif",
-                  fontSize: 13.5,
+                  fontSize: 16,
                   fontWeight: 500,
                   color: INK,
                   lineHeight: '20px',
                   minWidth: 0,
                 }}
               >
-                {item.qty} × {item.name} · {item.variant}
+                {item.qty} × {item.name} - {item.variant}
               </span>
               <span
                 style={{
                   fontFamily: "'Inter', system-ui, sans-serif",
-                  fontSize: 13.5,
+                  fontSize: 20,
                   fontWeight: 600,
                   color: INK,
-                  lineHeight: '20px',
+                  lineHeight: '24px',
                   flexShrink: 0,
                 }}
               >
@@ -97,7 +97,7 @@ function OrderSummaryView({ order }: { order: OrderSnapshot }) {
             <span
               style={{
                 fontFamily: "'Inter', system-ui, sans-serif",
-                fontSize: 13.5,
+                fontSize: 16,
                 fontWeight: 500,
                 color: INK,
                 lineHeight: '20px',
@@ -108,10 +108,10 @@ function OrderSummaryView({ order }: { order: OrderSnapshot }) {
             <span
               style={{
                 fontFamily: "'Inter', system-ui, sans-serif",
-                fontSize: 13.5,
+                fontSize: 20,
                 fontWeight: 600,
                 color: INK,
-                lineHeight: '20px',
+                lineHeight: '24px',
               }}
             >
               {formatCOP(order.delivery)}
@@ -134,7 +134,7 @@ function OrderSummaryView({ order }: { order: OrderSnapshot }) {
             style={{
               fontFamily: "'Manrope', system-ui, sans-serif",
               fontWeight: 800,
-              fontSize: 18,
+              fontSize: 20,
               lineHeight: '28px',
               color: INK,
             }}
@@ -195,11 +195,11 @@ export function mountOrderSummary(root: HTMLElement): () => void {
   const patchMesaLabels = () => {
     const table = getTableNumber();
     const localLabel =
-      table >= 1 ? `Mesa ${table} · Pedido en el local` : 'Pedido en el local';
+      table >= 1 ? `Mesa ${table} - Pedido en el local` : 'Pedido en el local';
     root.querySelectorAll('span').forEach((el) => {
       if (el.children.length > 0) return;
       const t = (el.textContent || '').replace(/\s+/g, ' ').trim();
-      if (/^Mesa\s+\d+\s*·\s*Pedido en el local$/i.test(t) || t === 'Pedido en el local') {
+      if (/^Mesa\s+\d+\s*-\s*Pedido en el local$/i.test(t) || t === 'Pedido en el local') {
         el.textContent = localLabel;
       }
       if (table >= 1 && (/Te lo llevamos\s*a la Mesa/i.test(t) || /a la Mesa\s+\d+/i.test(t))) {

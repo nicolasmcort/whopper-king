@@ -44,7 +44,7 @@ const text2: React.CSSProperties = {
   fontVariationSettings: "\"wght\" 700"
 };
 const text3: React.CSSProperties = {
-  fontSize: 13,
+  fontSize: 16,
   lineHeight: "16px"
 };
 const surface1: React.CSSProperties = {
@@ -64,7 +64,7 @@ const surface2: React.CSSProperties = {
   borderRadius: 20
 };
 const text1: React.CSSProperties = {
-  color: "#82776e",
+  color: "#635a52",
   fontWeight: 400,
   fontVariationSettings: "\"wght\" 400"
 };
@@ -121,7 +121,7 @@ const row5: React.CSSProperties = {
 const font_Inter_14: React.CSSProperties = {
   ...font_Inter,
   ...text1,
-  fontSize: 14,
+  fontSize: 16,
   lineHeight: "17px"
 };
 const font_Inter_16: React.CSSProperties = {
@@ -148,57 +148,8 @@ export function EligeCMoPagarADomicilioNequi() {
   <div data-figma-id="653:3688" style={rootLayer(402, 884, {
       background: "#fffcf8"
     })}>
-    <div data-figma-id="653:4213" style={{
-        ...row1,
-        overflow: "hidden",
-        padding: "0 26px",
-        boxSizing: "border-box",
-        justifyContent: "space-between",
-        position: "absolute",
-        left: 0,
-        top: 0,
-        height: 48,
-        right: 0
-      }}>
-      <span data-figma-id="653:4214" style={{
-          ...font_Inter,
-          color: "#29241f",
-          fontSize: 14,
-          fontWeight: 600,
-          lineHeight: "17px",
-          position: "relative",
-          flexShrink: 0
-        }}>
-        {"9:41"}
-      </span>
-      <div data-figma-id="653:4215" style={fixedLayer(71, "max-content", {
-          ...row1,
-          overflow: "hidden",
-          gap: 5
-        })}>
-        <div data-figma-id="653:4216" style={fixedLayer(18, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="653:4217" viewBox="0 0 19.2 12.226" preserveAspectRatio="none" style={absoluteLayer("0%", "21.93%", "96%", "61.14%")}>
-            <use href="#figma-vector-115-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-        <div data-figma-id="653:4218" style={fixedLayer(18, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="653:4219" viewBox="0 0 17.142 12.328" preserveAspectRatio="none" style={absoluteLayer("5%", "16.68%", "85.709%", "61.641%")}>
-            <use href="#figma-vector-116-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-        <div data-figma-id="653:4220" style={fixedLayer(25, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="653:4221" viewBox="0 0 27.328 13" preserveAspectRatio="none" style={absoluteLayer("0%", "20%", "97.6%", "65%")}>
-            <use href="#figma-vector-117-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-      </div>
-    </div>
+    <div data-figma-id="653:4213" data-proto-status-bar="1" aria-hidden="true" style={{ display: "none" }} />
+
     <div data-figma-id="653:3704" style={{
         display: "flex",
         padding: "0 20px 16px",
@@ -208,7 +159,7 @@ export function EligeCMoPagarADomicilioNequi() {
         left: 0,
         top: 90,
         right: 0,
-        bottom: 113
+        bottom: 100
       }}>
       <div data-figma-id="653:3705" style={{
           minWidth: 0,
@@ -246,7 +197,7 @@ export function EligeCMoPagarADomicilioNequi() {
               <div data-figma-id="653:3709" style={fixedLayer(20, 20, {
                   overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
                 })}>
-                <ClientPinIcon size={20} color="#ed6047" />
+                <ClientPinIcon size={20} color="#b83d2c" />
           </div>
             </div>
             <div data-figma-id="653:3714" style={fixedLayer("max-content", 19, {
@@ -258,13 +209,13 @@ export function EligeCMoPagarADomicilioNequi() {
                   ...font_Inter,
                   ...text2,
                   color: "#29241f",
-                  fontSize: 15,
+                  fontSize: 16,
                   lineHeight: "18px",
                   ...row1,
                   position: "relative",
                   flexShrink: 0
                 }}>
-                {"A domicilio · Barrio Las Cuadras, Pasto"}
+                {"A domicilio - Barrio Las Cuadras, Pasto"}
               </span>
             </div>
           </div>
@@ -402,7 +353,7 @@ export function EligeCMoPagarADomicilioNequi() {
                       ...font_Inter,
                       ...text2,
                       color: "#29241f",
-                      fontSize: 15,
+                      fontSize: 16,
                       lineHeight: "18px",
                       ...row1,
                       position: "relative",
@@ -512,7 +463,7 @@ export function EligeCMoPagarADomicilioNequi() {
           }}>
           <div data-figma-id="653:3749" style={{
               background: "#fff1eb",
-              boxShadow: "inset 0 0 0 1px #ed6047",
+              boxShadow: "inset 0 0 0 1px #b83d2c",
               borderRadius: 16,
               ...row5,
               position: "relative",
@@ -522,12 +473,12 @@ export function EligeCMoPagarADomicilioNequi() {
             }}>
             <div data-figma-id="653:3750" style={fixedLayer(20, 20, {
                 background: "#ffffff",
-                boxShadow: "inset 0 0 0 1px #ed6047",
+                boxShadow: "inset 0 0 0 1px #b83d2c",
                 borderRadius: 10,
                 ...row6
               })}>
               <div data-figma-id="653:3751" style={fixedLayer(10, 10, {
-                  background: "#ed6047",
+                  background: "#b83d2c",
                   borderRadius: 5
                 })} />
             </div>
@@ -604,7 +555,7 @@ export function EligeCMoPagarADomicilioNequi() {
               <div data-figma-id="653:3764" style={fixedLayer(20, 20, {
                   overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
                 })}>
-                <ClientBrebIcon size={20} color="#ed6047" />
+                <ClientBrebIcon size={20} color="#b83d2c" />
           </div>
             </div>
             <div data-figma-id="653:3769" style={{
@@ -670,7 +621,7 @@ export function EligeCMoPagarADomicilioNequi() {
               <div data-figma-id="653:3777" style={fixedLayer(20, 20, {
                   overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
                 })}>
-                <ClientCardIcon size={20} color="#ed6047" />
+                <ClientCardIcon size={20} color="#b83d2c" />
           </div>
             </div>
             <div data-figma-id="653:3780" style={{
@@ -739,7 +690,7 @@ export function EligeCMoPagarADomicilioNequi() {
               alignItems: "center",
               justifyContent: "center"
             })}>
-            <ClientCashIcon size={20} color="#ed6047" />
+            <ClientCashIcon size={20} color="#b83d2c" />
           </div>
             </div>
             <div data-figma-id="653:3792" style={{
@@ -793,7 +744,7 @@ export function EligeCMoPagarADomicilioNequi() {
       <div data-figma-id="653:3797" style={{
           minWidth: 0,
           display: "flex",
-          padding: "4px 0 16px",
+          padding: "4px 0 8px",
           boxSizing: "border-box",
           flexDirection: "column",
           position: "relative",
@@ -814,13 +765,13 @@ export function EligeCMoPagarADomicilioNequi() {
           <div data-figma-id="653:3799" style={fixedLayer(14, 14, {
               overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
             })}>
-            <ClientLockIcon size={14} color="#82776e" />
+            <ClientLockIcon size={14} color="#635a52" />
           </div>
           <div data-figma-id="653:3802" style={fixedLayer("max-content", 15, col2)}>
             <span data-figma-id="653:3803" style={{
                 ...font_Inter,
                 ...text1,
-                fontSize: 12,
+                fontSize: 16,
                 lineHeight: "15px",
                 ...row1,
                 position: "relative",
@@ -845,7 +796,7 @@ export function EligeCMoPagarADomicilioNequi() {
         bottom: 0
       }}>
       <div data-figma-id="653:3805" style={{
-          background: "#ed6047",
+          background: "#b83d2c",
           borderRadius: 16,
           filter: "drop-shadow(0px 2px 8px rgba(237, 96, 71, 0.2))",
           ...row1,

@@ -62,7 +62,7 @@ const col1: React.CSSProperties = {
 const text3: React.CSSProperties = {
   color: "#000000",
   whiteSpace: "pre",
-  fontSize: 20,
+  fontSize: 16,
   fontWeight: 800,
   lineHeight: "28px"
 };

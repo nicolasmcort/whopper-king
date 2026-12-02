@@ -9,8 +9,10 @@ const TITLE_BY_ID: Record<string, string> = {
   'whopper-inicio': 'Inicio',
   'whopper-inicio-na': 'Inicio',
   'no-disponible': 'Función no disponible',
+  buscar: 'Buscar',
   login: 'Iniciar sesión',
   registro: 'Crear cuenta',
+  'datos-cliente': 'Tus datos de contacto',
   'mi-cuenta': 'Mi cuenta',
   'mis-datos': 'Mis datos',
   'mis-direcciones': 'Mis direcciones',
@@ -35,6 +37,7 @@ const TITLE_BY_ID: Record<string, string> = {
   pqrs: 'PQRS',
   'pqrs-confirmacion': 'PQRS enviada',
   'pqrs-radicacion': 'Radicar PQRS',
+  'producto-ficha': 'Personaliza tu pedido',
   'desc-texana': 'Texana Especial',
   'personaliza-whopper': 'Personaliza Whopper',
   'personaliza-whopper-mini': 'Whopper Mini Combo',
@@ -49,6 +52,9 @@ const TITLE_BY_ID: Record<string, string> = {
   'detalle-carne': 'Detalle de insumo',
   'historial-movimientos': 'Historial de movimientos',
   'historial-pedidos': 'Historial de pedidos',
+  'fichas-tecnicas': 'Fichas técnicas',
+  cocina: 'Cocina',
+  'conteo-semana': 'Conteo semanal',
   'numeros-negocio': 'Números del negocio',
   'ventas-canal': 'Ventas por canal',
   'platos-insumos': 'Platos e insumos',
@@ -58,14 +64,14 @@ export function pageHeadingFor(screenId: string, fallbackName = ''): string {
   if (TITLE_BY_ID[screenId]) return TITLE_BY_ID[screenId];
   const clean = fallbackName
     .replace(/^\[Cliente\]\s*/i, '')
-    .replace(/^\d+\s*·\s*/, '')
-    .replace(/^Estadísticas\s*·\s*/i, '')
+    .replace(/^\d+\s*-\s*/, '')
+    .replace(/^Estadísticas\s*-\s*/i, '')
     .trim();
   return clean || 'Whopper King';
 }
 
 export function pageTitleFor(screenId: string, fallbackName = ''): string {
-  return `${pageHeadingFor(screenId, fallbackName)} · ${SITE}`;
+  return `${pageHeadingFor(screenId, fallbackName)} - ${SITE}`;
 }
 
 export function pageDescriptionFor(screenId: string): string {

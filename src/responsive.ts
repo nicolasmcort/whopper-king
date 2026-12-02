@@ -32,6 +32,10 @@ const ADMIN_IDS = new Set([
   'numeros-negocio',
   'ventas-canal',
   'platos-insumos',
+  'fichas-tecnicas',
+  'conteo-semana',
+  'atencion-pqrs',
+  'cocina',
   'no-implementada',
   'ajuste-mov-184',
   'ajuste-ped-1048',
@@ -66,6 +70,7 @@ const LAYOUT_BY_ID: Record<string, DesktopLayout> = {
   'menu-carne': 'menu',
   'menu-pescado': 'menu',
   'menu-bebidas': 'menu',
+  'producto-ficha': 'personaliza',
   'personaliza-whopper': 'personaliza',
   'personaliza-whopper-mini': 'personaliza',
   'personaliza-whopper-maxi': 'personaliza',
@@ -88,6 +93,7 @@ const LAYOUT_BY_ID: Record<string, DesktopLayout> = {
   'detalle-carne': 'inventario',
   'historial-movimientos': 'inventario',
   'historial-pedidos': 'inventario',
+  cocina: 'inventario',
   'numeros-negocio': 'stats',
   'ventas-canal': 'stats',
   'platos-insumos': 'stats',
@@ -111,13 +117,14 @@ export function clientTabFor(
   ) {
     return 'carrito';
   }
-  if (id === 'no-disponible') return 'buscar';
+  if (id === 'buscar' || id === 'no-disponible') return 'buscar';
   // Menú / personalización: no marcar también «Inicio»
   if (
     id === 'menu' ||
     id.startsWith('menu-') ||
     id.startsWith('personaliza') ||
-    id === 'desc-texana'
+    id === 'desc-texana' ||
+    id === 'producto-ficha'
   ) {
     return 'menu';
   }
@@ -125,6 +132,7 @@ export function clientTabFor(
 }
 
 export function adminNavFor(id: string): 'inventario' | 'historial' | 'estadisticas' {
+  if (id === 'fichas-tecnicas' || id === 'conteo-semana') return 'inventario';
   if (id === 'numeros-negocio' || id === 'ventas-canal' || id === 'platos-insumos') {
     return 'estadisticas';
   }

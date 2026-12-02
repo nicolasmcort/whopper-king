@@ -10,6 +10,7 @@ export * from './screens/MenuDeHamburguesas';
 export * from './screens/MenWhopperKing';
 export * from './screens/PescadoWhopperKing';
 export * from './screens/PolloWhopperKing';
+export * from './screens/ProductoFicha';
 export * from './screens/TexanaEspecialMaxiComboPersonalizaTuPedido';
 export * from './screens/TexanaEspecialMiniComboPersonalizaTuPedido';
 export * from './screens/WhopperMaxiComboPersonalizaTuPedido';

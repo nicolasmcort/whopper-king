@@ -1,4 +1,5 @@
 import React from 'react';
+import { ClientBackIcon } from '@/shared/components/ui/ClientUiIcons';
 type LayerValue = string | number;
 const absoluteLayer = (left: LayerValue, top: LayerValue, width: LayerValue, height: LayerValue, style: React.CSSProperties = {}): React.CSSProperties => ({
   position: "absolute",
@@ -29,7 +30,7 @@ const font_Manrope: React.CSSProperties = {
   fontFamily: "'Manrope', system-ui, sans-serif"
 };
 const text1: React.CSSProperties = {
-  fontSize: 13,
+  fontSize: 16,
   lineHeight: "16px"
 };
 const surface1: React.CSSProperties = {
@@ -87,7 +88,7 @@ const col2: React.CSSProperties = {
   boxSizing: "border-box"
 };
 const surface3: React.CSSProperties = {
-  background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/0bbd594b-e1d7-4028-bb33-455a522c1b50.png\")",
+  background: "url(\"/figma-assets/0bbd594b-e1d7-4028-bb33-455a522c1b50.png\")",
   backgroundSize: "122% 121.124%",
   backgroundPosition: "53.189% 29.79%",
   backgroundRepeat: "no-repeat",
@@ -108,7 +109,7 @@ const col3: React.CSSProperties = {
 const font_Manrope_14: React.CSSProperties = {
   ...font_Manrope,
   whiteSpace: "pre-wrap",
-  fontSize: 14,
+  fontSize: 16,
   fontWeight: 600,
   lineHeight: "19.124px"
 };
@@ -116,15 +117,15 @@ const font_Inter_16: React.CSSProperties = {
   ...font_Inter,
   color: "#29241f",
   whiteSpace: "pre",
-  fontSize: 16,
+  fontSize: 20,
   fontWeight: 600,
   lineHeight: "19.364px"
 };
 const font_Inter_10: React.CSSProperties = {
   ...font_Inter,
-  color: "#82776e",
+  color: "#635a52",
   whiteSpace: "normal",
-  fontSize: 10,
+  fontSize: 12,
   fontWeight: 400,
   lineHeight: "15px"
 };
@@ -184,62 +185,11 @@ export function CarneWhopperKing() {
       background: "#fffcf8",
       ...col1,
       minWidth: 0,
-      minHeight: 940,
+      minHeight: 0,
       overflow: "hidden"
     })}>
-    <div data-figma-id="425:3042" style={{
-        ...row1,
-        minWidth: 0,
-        overflow: "hidden",
-        padding: "0 26px",
-        boxSizing: "border-box",
-        alignItems: "center",
-        position: "relative",
-        height: 48,
-        flexShrink: 0,
-        alignSelf: "stretch"
-      }}>
-      <span data-figma-id="425:3043" style={{
-          ...font_Inter,
-          color: "#29241f",
-          whiteSpace: "pre",
-          fontSize: 14,
-          fontWeight: 600,
-          lineHeight: "17px",
-          position: "relative",
-          flexShrink: 0
-        }}>
-        {"9:41"}
-      </span>
-      <div data-figma-id="425:3044" style={fixedLayer(71, "max-content", {
-          overflow: "hidden",
-          display: "flex",
-          alignItems: "center",
-          gap: 5
-        })}>
-        <div data-figma-id="425:3045" style={fixedLayer(18, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="425:3046" viewBox="0 0 19.2 12.226" preserveAspectRatio="none" style={absoluteLayer("0%", "21.93%", "96%", "61.14%")}>
-            <use href="#figma-vector-4-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-        <div data-figma-id="425:3047" style={fixedLayer(18, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="425:3048" viewBox="0 0 17.142 12.328" preserveAspectRatio="none" style={absoluteLayer("5%", "16.68%", "85.709%", "61.641%")}>
-            <use href="#figma-vector-5-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-        <div data-figma-id="425:3049" style={fixedLayer(25, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="425:3050" viewBox="0 0 27.328 13" preserveAspectRatio="none" style={absoluteLayer("0%", "20%", "97.6%", "65%")}>
-            <use href="#figma-vector-6-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-      </div>
-    </div>
+    <div data-figma-id="425:3042" data-proto-status-bar="1" aria-hidden="true" style={{ display: "none" }} />
+
     <div data-figma-id="711:1526" style={fixedLayer(402, "max-content", {
         display: "flex",
         padding: "10px 15px",
@@ -272,13 +222,7 @@ export function CarneWhopperKing() {
             padding: "0 10px",
             boxSizing: "border-box"
           }}>
-          <div data-figma-id="711:1142" style={fixedLayer(20, 20, {
-              overflow: "hidden"
-            })}>
-            <svg data-figma-id="711:1143" viewBox="-1.273 -0.988 15.003 14.806" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 1.273px)", "calc(20.83% - 0.988px)", "calc(64.15% + 2.173px)", "calc(64.15% + 1.976px)")}>
-              <use href="#figma-derived-880" fill="#29241f" />
-            </svg>
-          </div>
+          <ClientBackIcon size={20} color="#29241f" />
         </div>
       </div>
     </div>
@@ -291,9 +235,9 @@ export function CarneWhopperKing() {
         alignItems: "center",
         gap: 20
       })}>
-      <Part data-figma-id="711:1498" boxShadow="inset 0 -3px 0 0 #ffffff" color="#82776e" text="Pollo" />
-      <Part data-figma-id="711:1508" boxShadow="inset 0 -3px 0 0 #ed6047" color="#bd412d" text="Carne" />
-      <Part data-figma-id="711:1512" boxShadow="inset 0 -3px 0 0 #ffffff" color="#82776e" text="Pescado" />
+      <Part data-figma-id="711:1498" boxShadow="inset 0 -3px 0 0 #ffffff" color="#635a52" text="Pollo" />
+      <Part data-figma-id="711:1508" boxShadow="inset 0 -3px 0 0 #b83d2c" color="#bd412d" text="Carne" />
+      <Part data-figma-id="711:1512" boxShadow="inset 0 -3px 0 0 #ffffff" color="#635a52" text="Pescado" />
       <div data-figma-id="711:1504" style={absoluteLayer(20, 0, "max-content", 39, {
           borderBottom: "3px solid #ffffff",
           ...col2
@@ -349,7 +293,7 @@ export function CarneWhopperKing() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -405,7 +349,7 @@ export function CarneWhopperKing() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Carne de Res  ·  Pollo a la Plancha  \n· "}</span>
+                }}>{"Carne de Res  -  Pollo a la Plancha  \n- "}</span>
             </span>
           </div>
         </div>
@@ -419,7 +363,7 @@ export function CarneWhopperKing() {
             overflow: "hidden"
           })}>
           <div data-figma-id="707:1856~2" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/8e989a88-e25f-4233-bb1e-908da8437e9a.png\")",
+              background: "url(\"/figma-assets/8e989a88-e25f-4233-bb1e-908da8437e9a.png\")",
               backgroundSize: "129% 128.073%",
               backgroundPosition: "64.107% 67.465%",
               backgroundRepeat: "no-repeat",
@@ -439,7 +383,7 @@ export function CarneWhopperKing() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~2" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -499,7 +443,7 @@ export function CarneWhopperKing() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Filete de pescado de basa \napanado  · Salsa tártara · Arroz · \nPapa a la francesa · Ensalada"}</span>
+                }}>{"Filete de pescado de basa \napanado  - Salsa tártara - Arroz - \nPapa a la francesa - Ensalada"}</span>
             </span>
           </div>
         </div>
@@ -531,7 +475,7 @@ export function CarneWhopperKing() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~3" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -587,7 +531,7 @@ export function CarneWhopperKing() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Carne de Res  ·  Pollo a la Plancha  \n· "}</span>
+                }}>{"Carne de Res  -  Pollo a la Plancha  \n- "}</span>
             </span>
           </div>
         </div>
@@ -601,7 +545,7 @@ export function CarneWhopperKing() {
             overflow: "hidden"
           })}>
           <div data-figma-id="707:1856~4" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/a0e18d9a-7759-4b5e-a7a4-d5abd6be529b.png\")",
+              background: "url(\"/figma-assets/a0e18d9a-7759-4b5e-a7a4-d5abd6be529b.png\")",
               backgroundSize: "115.115% 123%",
               backgroundPosition: "84.145% 44.635%",
               backgroundRepeat: "no-repeat",
@@ -621,7 +565,7 @@ export function CarneWhopperKing() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~4" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -681,7 +625,7 @@ export function CarneWhopperKing() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Carne de Res  ·  Carne de Cerdo a \nla Plancha  · "}</span>
+                }}>{"Carne de Res  -  Carne de Cerdo a \nla Plancha  - "}</span>
             </span>
           </div>
         </div>
@@ -704,7 +648,7 @@ export function CarneWhopperKing() {
         alignSelf: "stretch"
       }}>
       <div data-figma-id="425:3251" style={{
-          background: "#ed6047",
+          background: "#b83d2c",
           borderRadius: 14,
           ...row1,
           minWidth: 0,
@@ -735,7 +679,7 @@ export function CarneWhopperKing() {
         <span data-figma-id="425:3254" style={{
             ...font_Inter,
             ...text3,
-            fontSize: 15,
+            fontSize: 16,
             lineHeight: "18.153px",
             position: "relative",
             flexShrink: 0
@@ -745,7 +689,7 @@ export function CarneWhopperKing() {
         <span data-figma-id="425:3255" style={{
             ...font_Inter,
             ...text3,
-            fontSize: 15,
+            fontSize: 20,
             lineHeight: "18.153px",
             position: "relative",
             flexShrink: 0

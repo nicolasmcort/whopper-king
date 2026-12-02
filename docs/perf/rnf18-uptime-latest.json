@@ -1,0 +1,34 @@
+{
+  "when": "2026-12-01T01:50:21.467Z",
+  "api": "https://3-145-177-172.sslip.io",
+  "front": "https://whopper-king.pages.dev",
+  "samples": 15,
+  "interval_ms": 1000,
+  "summary": {
+    "api_health": {
+      "n": 15,
+      "ok": 15,
+      "fail": 0,
+      "uptime_pct": 100,
+      "p50_ms": 131,
+      "max_ms": 411
+    },
+    "api_menu": {
+      "n": 15,
+      "ok": 15,
+      "fail": 0,
+      "uptime_pct": 100,
+      "p50_ms": 135,
+      "max_ms": 348
+    },
+    "front_shell": {
+      "n": 15,
+      "ok": 15,
+      "fail": 0,
+      "uptime_pct": 100,
+      "p50_ms": 85,
+      "max_ms": 240
+    }
+  },
+  "verdict": "CUMPLE (peor uptime 100% ≥ 99% en ventana de sondeo)"
+}

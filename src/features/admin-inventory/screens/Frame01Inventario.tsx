@@ -69,7 +69,7 @@ const row3: React.CSSProperties = {
 const font_PlusJakartaS_11: React.CSSProperties = {
   whiteSpace: "pre",
   fontFamily: "'Manrope', system-ui, sans-serif",
-  fontSize: 11,
+  fontSize: 16,
   lineHeight: "14px",
   letterSpacing: "0.44px"
 };
@@ -179,7 +179,7 @@ export function Frame01Inventario() {
         <path id="figma-vector-205" d="M12 16L12 9L16 9L16 16L12 16L12 16M6 16L6 0L10 0L10 16L6 16L6 16M0 16L0 5L4 5L4 16L0 16L0 16" fillRule="nonzero" />
       </defs>
     </svg>
-  <div data-figma-id="404:3720" style={rootLayer("100%", 1027, {
+  <div data-figma-id="404:3720" style={rootLayer("100%", "auto", {
       background: "#f7f9fb",
       ...row1,
       minWidth: 0,
@@ -222,12 +222,16 @@ export function Frame01Inventario() {
             <use href="#figma-derived-stroke-302" fill="#eff1f5" />
           </svg>
         </div>
-        <div data-figma-id="404:2119" style={fixedLayer("max-content", 28, {
+        <div data-figma-id="404:2119" style={{
             ...row1,
-            maxWidth: 200,
+            flex: 1,
+            minWidth: 0,
+            height: 28,
             overflow: "hidden",
-            flexDirection: "column"
-          })}>
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+          }}>
           <span data-figma-id="404:2120" style={{
               ...font_Manrope,
               color: "#000000",
@@ -258,7 +262,7 @@ export function Frame01Inventario() {
                 ...font_Manrope,
                 color: "#000000",
                 whiteSpace: "pre",
-                fontSize: 10,
+                fontSize: 16,
                 fontWeight: 800,
                 lineHeight: "15px",
                 position: "relative",
@@ -270,7 +274,7 @@ export function Frame01Inventario() {
         </div>
       </div>
     </div>
-    <div data-figma-id="404:3722" style={fixedLayer(362, 827, {
+    <div data-figma-id="404:3722" style={fixedLayer(362, "auto", {
         ...row1,
         overflow: "hidden",
         flexDirection: "column",
@@ -340,7 +344,7 @@ export function Frame01Inventario() {
                 ...font_Manrope,
                 color: "#2457c5",
                 whiteSpace: "pre",
-                fontSize: 12,
+                fontSize: 16,
                 fontWeight: 800,
                 lineHeight: "17px",
                 position: "relative",
@@ -359,7 +363,7 @@ export function Frame01Inventario() {
                 ...font_Manrope,
                 color: "#111827",
                 whiteSpace: "pre",
-                fontSize: 12,
+                fontSize: 16,
                 fontWeight: 600,
                 lineHeight: "17px",
                 position: "relative",
@@ -442,7 +446,7 @@ export function Frame01Inventario() {
               ...text2,
               color: "#000000",
               whiteSpace: "pre-wrap",
-              fontSize: 12,
+              fontSize: 16,
               minWidth: 0,
               position: "relative",
               flexShrink: 0,
@@ -697,8 +701,9 @@ export function Frame01Inventario() {
         flexDirection: "column",
         justifyContent: "center",
         position: "absolute",
-        left: "calc(50% + -201px)",
-        width: 402,
+        left: 0,
+        right: 0,
+        width: "100%",
         height: 64,
         bottom: 0
       }}>

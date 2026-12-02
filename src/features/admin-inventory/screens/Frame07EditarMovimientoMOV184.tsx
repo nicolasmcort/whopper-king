@@ -537,7 +537,7 @@ export function Frame07EditarMovimientoMOV184() {
             ...font_Manrope,
             ...text2,
             color: "#000000",
-            fontSize: 12,
+            fontSize: 16,
             minWidth: 0,
             position: "relative",
             flexShrink: 0,

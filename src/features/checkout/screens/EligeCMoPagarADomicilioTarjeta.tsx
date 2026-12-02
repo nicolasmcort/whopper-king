@@ -44,7 +44,7 @@ const text2: React.CSSProperties = {
   fontVariationSettings: "\"wght\" 700"
 };
 const text3: React.CSSProperties = {
-  fontSize: 13,
+  fontSize: 16,
   lineHeight: "16px"
 };
 const surface1: React.CSSProperties = {
@@ -64,7 +64,7 @@ const surface3: React.CSSProperties = {
   borderRadius: 20
 };
 const text1: React.CSSProperties = {
-  color: "#82776e",
+  color: "#635a52",
   fontWeight: 400,
   fontVariationSettings: "\"wght\" 400"
 };
@@ -121,7 +121,7 @@ const row5: React.CSSProperties = {
 const font_Inter_14: React.CSSProperties = {
   ...font_Inter,
   ...text1,
-  fontSize: 14,
+  fontSize: 16,
   lineHeight: "17px"
 };
 const font_Inter_16: React.CSSProperties = {
@@ -148,57 +148,8 @@ export function EligeCMoPagarADomicilioTarjeta() {
   <div data-figma-id="653:3950" style={rootLayer(402, 884, {
       background: "#fffcf8"
     })}>
-    <div data-figma-id="653:4233" style={{
-        ...row1,
-        overflow: "hidden",
-        padding: "0 26px",
-        boxSizing: "border-box",
-        justifyContent: "space-between",
-        position: "absolute",
-        left: 0,
-        top: 0,
-        height: 48,
-        right: 0
-      }}>
-      <span data-figma-id="653:4234" style={{
-          ...font_Inter,
-          color: "#29241f",
-          fontSize: 14,
-          fontWeight: 600,
-          lineHeight: "17px",
-          position: "relative",
-          flexShrink: 0
-        }}>
-        {"9:41"}
-      </span>
-      <div data-figma-id="653:4235" style={fixedLayer(71, "max-content", {
-          ...row1,
-          overflow: "hidden",
-          gap: 5
-        })}>
-        <div data-figma-id="653:4236" style={fixedLayer(18, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="653:4237" viewBox="0 0 19.2 12.226" preserveAspectRatio="none" style={absoluteLayer("0%", "21.93%", "96%", "61.14%")}>
-            <use href="#figma-vector-115-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-        <div data-figma-id="653:4238" style={fixedLayer(18, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="653:4239" viewBox="0 0 17.142 12.328" preserveAspectRatio="none" style={absoluteLayer("5%", "16.68%", "85.709%", "61.641%")}>
-            <use href="#figma-vector-116-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-        <div data-figma-id="653:4240" style={fixedLayer(25, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="653:4241" viewBox="0 0 27.328 13" preserveAspectRatio="none" style={absoluteLayer("0%", "20%", "97.6%", "65%")}>
-            <use href="#figma-vector-117-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-      </div>
-    </div>
+    <div data-figma-id="653:4233" data-proto-status-bar="1" aria-hidden="true" style={{ display: "none" }} />
+
     <div data-figma-id="653:3966" style={{
         display: "flex",
         padding: "0 20px 16px",
@@ -208,7 +159,7 @@ export function EligeCMoPagarADomicilioTarjeta() {
         left: 0,
         top: 90,
         right: 0,
-        bottom: 113
+        bottom: 100
       }}>
       <div data-figma-id="653:3967" style={{
           minWidth: 0,
@@ -246,7 +197,7 @@ export function EligeCMoPagarADomicilioTarjeta() {
               <div data-figma-id="653:3971" style={fixedLayer(20, 20, {
                   overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
                 })}>
-                <ClientPinIcon size={20} color="#ed6047" />
+                <ClientPinIcon size={20} color="#b83d2c" />
           </div>
             </div>
             <div data-figma-id="653:3976" style={fixedLayer("max-content", 19, {
@@ -258,13 +209,13 @@ export function EligeCMoPagarADomicilioTarjeta() {
                   ...font_Inter,
                   ...text2,
                   color: "#29241f",
-                  fontSize: 15,
+                  fontSize: 16,
                   lineHeight: "18px",
                   ...row1,
                   position: "relative",
                   flexShrink: 0
                 }}>
-                {"A domicilio · Barrio Las Cuadras, Pasto"}
+                {"A domicilio - Barrio Las Cuadras, Pasto"}
               </span>
             </div>
           </div>
@@ -402,7 +353,7 @@ export function EligeCMoPagarADomicilioTarjeta() {
                       ...font_Inter,
                       ...text2,
                       color: "#29241f",
-                      fontSize: 15,
+                      fontSize: 16,
                       lineHeight: "18px",
                       ...row1,
                       position: "relative",
@@ -593,7 +544,7 @@ export function EligeCMoPagarADomicilioTarjeta() {
               <div data-figma-id="653:4025" style={fixedLayer(20, 20, {
                   overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
                 })}>
-                <ClientBrebIcon size={20} color="#ed6047" />
+                <ClientBrebIcon size={20} color="#b83d2c" />
           </div>
             </div>
             <div data-figma-id="653:4030" style={{
@@ -644,7 +595,7 @@ export function EligeCMoPagarADomicilioTarjeta() {
           </div>
           <div data-figma-id="653:4035" style={{
               background: "#fff1eb",
-              boxShadow: "inset 0 0 0 1px #ed6047",
+              boxShadow: "inset 0 0 0 1px #b83d2c",
               borderRadius: 16,
               ...row5,
               position: "relative",
@@ -654,12 +605,12 @@ export function EligeCMoPagarADomicilioTarjeta() {
             }}>
             <div data-figma-id="653:4036" style={fixedLayer(20, 20, {
                 background: "#ffffff",
-                boxShadow: "inset 0 0 0 1px #ed6047",
+                boxShadow: "inset 0 0 0 1px #b83d2c",
                 borderRadius: 10,
                 ...row6
               })}>
               <div data-figma-id="653:4037" style={fixedLayer(10, 10, {
-                  background: "#ed6047",
+                  background: "#b83d2c",
                   borderRadius: 5
                 })} />
             </div>
@@ -670,7 +621,7 @@ export function EligeCMoPagarADomicilioTarjeta() {
               <div data-figma-id="653:4039" style={fixedLayer(20, 20, {
                   overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
                 })}>
-                <ClientCardIcon size={20} color="#ed6047" />
+                <ClientCardIcon size={20} color="#b83d2c" />
           </div>
             </div>
             <div data-figma-id="653:4042" style={{
@@ -739,7 +690,7 @@ export function EligeCMoPagarADomicilioTarjeta() {
               alignItems: "center",
               justifyContent: "center"
             })}>
-            <ClientCashIcon size={20} color="#ed6047" />
+            <ClientCashIcon size={20} color="#b83d2c" />
           </div>
             </div>
             <div data-figma-id="653:4054" style={{
@@ -793,7 +744,7 @@ export function EligeCMoPagarADomicilioTarjeta() {
       <div data-figma-id="653:4059" style={{
           minWidth: 0,
           display: "flex",
-          padding: "4px 0 16px",
+          padding: "4px 0 8px",
           boxSizing: "border-box",
           flexDirection: "column",
           position: "relative",
@@ -814,13 +765,13 @@ export function EligeCMoPagarADomicilioTarjeta() {
           <div data-figma-id="653:4061" style={fixedLayer(14, 14, {
               overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
             })}>
-            <ClientLockIcon size={14} color="#82776e" />
+            <ClientLockIcon size={14} color="#635a52" />
           </div>
           <div data-figma-id="653:4064" style={fixedLayer("max-content", 15, col2)}>
             <span data-figma-id="653:4065" style={{
                 ...font_Inter,
                 ...text1,
-                fontSize: 12,
+                fontSize: 16,
                 lineHeight: "15px",
                 ...row1,
                 position: "relative",
@@ -845,7 +796,7 @@ export function EligeCMoPagarADomicilioTarjeta() {
         bottom: 0
       }}>
       <div data-figma-id="653:4067" style={{
-          background: "#ed6047",
+          background: "#b83d2c",
           borderRadius: 16,
           filter: "drop-shadow(0px 2px 8px rgba(237, 96, 71, 0.2))",
           ...row1,

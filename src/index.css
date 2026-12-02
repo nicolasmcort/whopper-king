@@ -1,4 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap');
+@import '@fontsource/manrope/400.css';
+@import '@fontsource/manrope/500.css';
+@import '@fontsource/manrope/600.css';
+@import '@fontsource/manrope/800.css';
 @import 'tailwindcss';
 
 @plugin "tailwindcss-animate";
@@ -15,6 +18,7 @@ body {
   box-sizing: border-box;
   overflow: auto;
   overscroll-behavior-x: none;
+  font-size: var(--text-base, 14px);
 }
 
 /* SEO / a11y: headings visibles para crawlers y lectores, ocultos visualmente */
@@ -73,6 +77,23 @@ body {
 }
 
 :root {
+  /* Hito 2 / RNF-05 tipografía: mínimo texto base 10px; datos clave (precios,
+     cantidades, totales) mínimo 12px. Jerarquía de diseño (propuesta Hito 2):
+     títulos ~22–24, subtítulos ~16–18, general ~14, secundario ~12–13, labels ~12. */
+  --text-base: 14px;
+  --text-key: 14px;
+  --text-title: 22px;
+  --text-section: 18px;
+  --text-sub: 16px;
+  --text-secondary: 13px;
+  --text-label: 12px;
+  --text-meta: 11px;
+  --text-micro: 10px;
+  /* RNF-04 WCAG AA 4.5:1 — brand y muted sobre cream/blanco */
+  --wk-cream: #fffcf8;
+  --wk-ink: #29241f;
+  --wk-muted: #635a52;
+  --wk-brand: #b83d2c;
   --radius: 0.625rem;
   --background: oklch(1.0000 0.0000 0);
   --foreground: oklch(0.145 0 0);
@@ -85,7 +106,7 @@ body {
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  --muted-foreground: #635a52;
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
@@ -193,6 +214,12 @@ img.broken-image-fallback {
   }
 }
 
+@keyframes wk-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* Prototipo interactivo sobre frames MagicPath */
 .proto-pressable {
   cursor: pointer !important;
@@ -212,12 +239,8 @@ img.broken-image-fallback {
 }
 
 /* Foco por Tab: visible para revisión del profesor */
+/* Solo anillo de foco con teclado; el clic/tap no debe “seleccionar” toda la caja */
 .proto-pressable:focus {
-  outline: 2px solid #2563eb;
-  outline-offset: 2px;
-}
-
-.proto-pressable:focus:not(:focus-visible) {
   outline: none;
 }
 
@@ -229,29 +252,196 @@ img.broken-image-fallback {
   position: relative;
 }
 
+/* RNF-09: foco visible y contraste no textual en controles */
+.phone-frame button:focus-visible,
+.phone-scroll button:focus-visible,
+.phone-frame a:focus-visible,
+.phone-scroll a:focus-visible,
+.phone-frame input:focus-visible,
+.phone-scroll input:focus-visible,
+.phone-frame textarea:focus-visible,
+.phone-scroll textarea:focus-visible,
+.phone-frame select:focus-visible,
+.phone-scroll select:focus-visible {
+  outline: 2.5px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.wk-field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 6px;
+  color: #9f1239;
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.wk-field-error::before {
+  content: '!';
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #9f1239;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.phone-frame,
+.phone-scroll,
+[data-proto-scroll],
+.app-shell__scaler,
+.phone-frame,
+.phone-scroll {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  caret-color: transparent;
+}
+
+/* Solo los campos reales muestran caret / selección de texto */
+.phone-frame input,
+.phone-frame textarea,
+.phone-frame .proto-field,
+.phone-scroll input,
+.phone-scroll textarea,
+.phone-scroll .proto-field,
+.phone-frame input.proto-field,
+.phone-scroll input.proto-field,
+.phone-frame textarea.proto-field,
+.phone-scroll textarea.proto-field {
+  user-select: text;
+  -webkit-user-select: text;
+  caret-color: #b83d2c;
+}
+
+/* Texto estático (labels, teléfonos, títulos): nunca caret ni foco de edición */
+.phone-frame label,
+.phone-frame h1,
+.phone-frame h2,
+.phone-frame h3,
+.phone-frame p,
+.phone-frame span:not(.proto-field),
+.phone-scroll label,
+.phone-scroll h1,
+.phone-scroll h2,
+.phone-scroll h3,
+.phone-scroll p,
+.phone-scroll span:not(.proto-field) {
+  caret-color: transparent !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  cursor: inherit;
+}
+
 .proto-field,
 input.proto-field,
 textarea.proto-field,
 select.proto-field {
   cursor: text !important;
-  caret-color: #1d4ed8;
+  caret-color: #b83d2c !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
   appearance: none;
   -webkit-appearance: none;
 }
 
+/* Checkboxes / radios: no heredar appearance:none de .proto-field */
+.phone-frame input[type='checkbox'],
+.phone-frame input[type='radio'],
+.phone-scroll input[type='checkbox'],
+.phone-scroll input[type='radio'],
+input[type='checkbox'],
+input[type='radio'] {
+  appearance: auto !important;
+  -webkit-appearance: auto !important;
+  cursor: pointer !important;
+  caret-color: transparent !important;
+  width: 1.15em;
+  height: 1.15em;
+  accent-color: #b83d2c;
+  flex-shrink: 0;
+}
+
+.phone-frame .proto-field::placeholder,
+.phone-scroll .proto-field::placeholder,
+.proto-field::placeholder,
+input.proto-field::placeholder,
+textarea.proto-field::placeholder {
+  color: #635a52 !important;
+  opacity: 1 !important;
+}
+
+/*
+ * Nunca dibujar outline/ring en el <input> interno del mockup: suele ser
+ * más chico que la caja visible (shell). El anillo va en el shell.
+ */
+.phone-frame .proto-field:focus,
+.phone-frame .proto-field:focus-visible,
+.phone-scroll .proto-field:focus,
+.phone-scroll .proto-field:focus-visible,
+.phone-frame input.proto-field:focus,
+.phone-frame input.proto-field:focus-visible,
+.phone-scroll input.proto-field:focus,
+.phone-scroll input.proto-field:focus-visible,
+.phone-frame textarea.proto-field:focus,
+.phone-frame textarea.proto-field:focus-visible,
+.phone-scroll textarea.proto-field:focus,
+.phone-scroll textarea.proto-field:focus-visible,
+.phone-frame select.proto-field:focus,
+.phone-scroll select.proto-field:focus,
 .proto-field:focus,
-.proto-field:focus-visible,
-input.proto-field:focus,
-input.proto-field:focus-visible,
-textarea.proto-field:focus,
-textarea.proto-field:focus-visible,
-select.proto-field:focus,
-select.proto-field:focus-visible {
-  outline: 2px solid #2563eb !important;
-  outline-offset: 2px;
-  border-radius: 6px;
-  background: rgba(37, 99, 235, 0.07) !important;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+.proto-field:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+}
+
+[data-proto-field-shell]:focus-within {
+  outline: 2px solid #b83d2c !important;
+  outline-offset: 1px !important;
+}
+
+/* Campo sin caja envolvente: el propio control es el shell */
+.proto-field[data-proto-field-shell]:focus,
+.proto-field[data-proto-field-shell]:focus-visible {
+  outline: 2px solid #b83d2c !important;
+  outline-offset: 1px !important;
+}
+
+/* Admin móvil: mismo portal auth, acentos azul del panel */
+.app-shell--admin .proto-field,
+.app-shell--admin .phone-frame input,
+.app-shell--admin .phone-scroll input,
+.app-shell--admin .phone-frame textarea,
+.app-shell--admin .phone-scroll textarea {
+  caret-color: #2457c5 !important;
+}
+
+.app-shell--admin [data-proto-field-shell]:focus-within,
+.app-shell--admin .proto-field[data-proto-field-shell]:focus,
+.app-shell--admin .proto-field[data-proto-field-shell]:focus-visible {
+  outline-color: #2457c5 !important;
+}
+
+.app-shell--admin input[type='checkbox'],
+.app-shell--admin input[type='radio'] {
+  accent-color: #2457c5;
+}
+
+/* Hito 2 — solo cuerpo operativo que Figma dejó en 16px (piso ≥10).
+   No tocar títulos / marca / display (18+): deben conservar jerarquía. */
+.phone-frame [style*='font-size: 16px'],
+.phone-scroll [style*='font-size: 16px'],
+.app-main [style*='font-size: 16px'] {
+  font-size: 14px !important;
 }
 
 /* Status bar del mockup (hora / señal / batería): oculta en todas las UIs */
@@ -267,6 +457,17 @@ select.proto-field:focus-visible {
   padding: 0 !important;
 }
 
+/* Home indicator Figma: no debe sumar hueco bajo tabs / sheets */
+[data-proto-home-indicator] {
+  display: none !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+}
+
 /* Controles decorativos no interactivos */
 [data-proto-dead] {
   cursor: default !important;
@@ -280,7 +481,41 @@ select.proto-field:focus-visible {
   cursor: pointer !important;
 }
 
-/* Stepper − 1 + del footer: anclado a la derecha, no tapa ni se sale */
+/* Steppers ficha viva: mismo tamaño que QtyStepper (hit 44×44, RNF-03) */
+[data-proto-live-ui] [data-live-stepper],
+[data-proto-product-ficha] [data-live-stepper] {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  left: auto !important;
+  transform: none !important;
+  flex: 0 0 132px !important;
+  width: 132px !important;
+  min-width: 132px !important;
+  max-width: 132px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  z-index: 1 !important;
+}
+
+[data-proto-live-ui] [data-live-stepper-btn],
+[data-proto-product-ficha] [data-live-stepper-btn] {
+  position: relative !important;
+  transform: none !important;
+  pointer-events: auto !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  flex: 0 0 44px !important;
+  box-sizing: border-box !important;
+}
+
+/* Stepper − 1 + del footer Figma: anclado a la derecha, no tapa ni se sale */
 [data-proto-qty-row] {
   position: relative !important;
   display: block !important;
@@ -289,14 +524,16 @@ select.proto-field:focus-visible {
   min-width: 0 !important;
   box-sizing: border-box !important;
   overflow: hidden !important;
-  min-height: 38px !important;
+  min-height: 52px !important;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
 }
 
 [data-proto-qty-row] > [data-proto-qty-label] {
   display: flex !important;
   flex-direction: column !important;
   width: auto !important;
-  max-width: calc(100% - 108px) !important;
+  max-width: calc(100% - 140px) !important;
   min-width: 0 !important;
   overflow: hidden !important;
   padding-right: 8px !important;
@@ -309,35 +546,74 @@ select.proto-field:focus-visible {
   top: 50% !important;
   transform: translateY(-50%) !important;
   flex: none !important;
-  width: 96px !important;
-  min-width: 96px !important;
-  max-width: 96px !important;
-  height: 36px !important;
+  width: 132px !important;
+  min-width: 132px !important;
+  max-width: 132px !important;
+  height: 44px !important;
+  min-height: 44px !important;
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
   justify-content: space-between !important;
+  column-gap: 0 !important;
   box-sizing: border-box !important;
   overflow: hidden !important;
-  padding: 0 10px !important;
-  gap: 0 !important;
+  padding: 0 !important;
   z-index: 2 !important;
 }
 
 [data-proto-qty] > * {
-  flex: 0 0 auto !important;
-  max-width: 28px !important;
+  flex: none !important;
+  max-width: none !important;
+}
+
+/* Casilla central del número: ancho fijo (1–3 dígitos) */
+[data-proto-qty] > :not([data-proto-qty-btn]):nth-child(2),
+[data-proto-qty] > span:nth-child(2) {
+  width: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px !important;
+  text-align: center !important;
+  font-size: 14px !important;
+  font-variant-numeric: tabular-nums !important;
+  font-feature-settings: 'tnum' !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
 }
 
 [data-proto-qty-btn] {
   cursor: pointer !important;
   user-select: none !important;
   -webkit-user-select: none !important;
-  min-width: 24px !important;
-  min-height: 24px !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px !important;
+  min-height: 44px !important;
+  height: 44px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 999px !important;
+  position: relative !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  z-index: 1 !important;
+}
+
+/* Knob visual 30px dentro del hit 44×44 (RNF-03) */
+[data-proto-qty-btn]::before {
+  content: '' !important;
+  position: absolute !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 1px rgba(41, 36, 31, 0.08) !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
 }
 
 [data-proto-qty-btn]:active {
@@ -394,6 +670,25 @@ select.proto-field:focus-visible {
   text-align: center !important;
 }
 
+/* Modalidad de pedido (local / llevar / domicilio): crece con el subtítulo */
+[data-proto-fulfillment] {
+  height: auto !important;
+  min-height: 120px !important;
+  overflow: visible !important;
+  align-self: stretch !important;
+  box-sizing: border-box !important;
+  padding-bottom: 18px !important;
+}
+
+/* Tarjetas Figma con altura fija que aplastan texto multilínea */
+.phone-frame [data-proto-fit-card='1'] {
+  height: auto !important;
+  min-height: 120px !important;
+  overflow: visible !important;
+  padding-bottom: 18px !important;
+  box-sizing: border-box !important;
+}
+
 /* Header con flecha atrás: por encima del contenido (evita clic absorbido) */
 [data-proto-top-chrome] {
   z-index: 45 !important;
@@ -439,25 +734,41 @@ select.proto-field:focus-visible {
   height: 0 !important;
 }
 
-/* Tab bar clonada: anclada al phone-frame, fuera del scroll */
+/* Tab bar clonada: anclada al phone-frame, fuera del scroll.
+   height fija: evita que top/bottom la estiren y tapen Mi cuenta u otras pantallas. */
 .phone-frame > [data-proto-tabbar-clone] {
   position: absolute !important;
   left: 0 !important;
   right: 0 !important;
   bottom: 0 !important;
+  top: auto !important;
   width: 100% !important;
   max-width: 100% !important;
+  height: 56px !important;
+  max-height: 56px !important;
   z-index: 60 !important;
   margin: 0 !important;
-  top: auto !important;
   visibility: visible !important;
   pointer-events: auto !important;
+  overflow: hidden !important;
+  background: #ffffff !important;
 }
 
-/* Original dentro del scroll: invisible (React la sigue controlando) */
+/* Original dentro del scroll: colapsado (evita hueco / espacio muerto bajo el contenido) */
 .phone-scroll [data-proto-tabbar-source] {
   visibility: hidden !important;
   pointer-events: none !important;
+  position: absolute !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
 }
 
 /* ========== Responsive shell (scale-to-fit, sin estirar Figma) ========== */
@@ -471,7 +782,8 @@ select.proto-field:focus-visible {
   overflow: hidden;
 }
 
-.app-shell--mobile {
+.app-shell--mobile,
+.app-shell--fill {
   background: #fffcf8;
 }
 
@@ -505,16 +817,48 @@ select.proto-field:focus-visible {
   justify-content: center;
 }
 
-.app-shell--mobile .app-shell__stage {
+.app-shell--mobile .app-shell__stage,
+.app-shell--fill .app-shell__stage {
   padding: 0;
   align-items: stretch;
-  justify-content: stretch;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  overflow: hidden;
 }
 
 .app-shell__scaler {
-  position: relative;
   flex-shrink: 0;
-  overflow: hidden;
+}
+
+.app-shell--fill .app-shell__scaler {
+  /* El overflow lo hace el stage; el scaler debe pintar completo a 402px */
+  overflow: visible;
+}
+
+/* Contenido Figma: no desbordar el marco 402 */
+.phone-frame,
+.phone-scroll {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.phone-scroll > * {
+  max-width: 100%;
+  box-sizing: border-box;
+  min-width: 0 !important;
+}
+
+@media (max-width: 1023px) {
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
 }
 
 .app-sidebar {
@@ -546,7 +890,7 @@ select.proto-field:focus-visible {
   font-family: 'Manrope', system-ui, sans-serif;
   font-weight: 800;
   font-size: 22px;
-  color: #ed6047;
+  color: #b83d2c;
   letter-spacing: -0.02em;
 }
 
@@ -557,7 +901,7 @@ select.proto-field:focus-visible {
 .app-sidebar__tag {
   font-family: 'Manrope', system-ui, sans-serif;
   font-size: 12px;
-  color: #82776e;
+  color: #635a52;
 }
 
 .app-sidebar__nav {
@@ -577,7 +921,7 @@ select.proto-field:focus-visible {
   border-radius: 12px;
   background: transparent;
   font-family: 'Manrope', system-ui, sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   text-align: left;
@@ -609,7 +953,7 @@ select.proto-field:focus-visible {
 .app-sidebar__foot {
   padding: 12px 10px 4px;
   font-family: 'Manrope', system-ui, sans-serif;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 /* Desktop: sidebar reemplaza tab bar inferior */

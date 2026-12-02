@@ -78,7 +78,7 @@ const layout1: React.CSSProperties = {
   overflow: "hidden"
 };
 const surface2: React.CSSProperties = {
-  background: "#ed6047",
+  background: "#b83d2c",
   borderRadius: 12,
   filter: "drop-shadow(0px 6px 16px rgba(237, 96, 71, 0.35))"
 };
@@ -109,7 +109,7 @@ const font_Inter_14: React.CSSProperties = {
   color: "#29241f",
   whiteSpace: "pre",
   fontFamily: "'Inter', system-ui, sans-serif",
-  fontSize: 14,
+  fontSize: 16,
   fontWeight: 600,
   fontVariationSettings: "\"wght\" 600",
   lineHeight: "17px"
@@ -123,7 +123,7 @@ const font_Manrope_16: React.CSSProperties = {
 const font_Manrope_13: React.CSSProperties = {
   ...font_Manrope,
   color: "rgba(0, 0, 0, 0.5)",
-  fontSize: 13,
+  fontSize: 16,
   fontWeight: 400,
   fontVariationSettings: "\"wght\" 400",
   lineHeight: "18px"
@@ -144,160 +144,28 @@ export function RegistroDeCuenta() {
         <path id="figma-vector-453" d="M1.333 12.083L9.333 12.083C10.069 12.083 10.667 11.486 10.667 10.75L10.667 6.75C10.667 6.014 10.069 5.417 9.333 5.417L1.333 5.417C0.597 5.417 0 6.014 0 6.75L0 10.75C0 11.486 0.597 12.083 1.333 12.083ZM5.167 0C3.695 0 2.5 1.195 2.5 2.667C2.5 3.708 2.5 4.292 2.5 5.333M5.167 0C6.983 0 8.109 1.195 8.109 2.667L8.109 5.333" fillRule="nonzero" />
       </defs>
     </svg>
-  <div data-figma-id="342:1808" style={rootLayer(402, 862, {
-      background: "linear-gradient(#e5e7eb, #e5e7eb)",
-      backgroundColor: "#ffffff"
-    })}>
-    <div data-figma-id="342:1809" style={absoluteLayer("calc(50% + -201px)", "calc(50% + -431px)", 402, 862, {
-        ...surface1,
-        overflow: "hidden",
+  <div data-figma-id="342:1808" style={{
+      ...rootLayer(402, "auto"),
+      background: "#fffcf8",
+      minHeight: "100%",
+      height: "auto",
+    }}>
+    {/* Capa Figma duplicada / incompleta: se usa solo 342:1828 */}
+    <div data-figma-id="342:1809" aria-hidden="true" style={{ display: "none" }} />
+    <div data-figma-id="342:1828" style={{
+        position: "relative",
+        width: 402,
+        minHeight: "100%",
+        height: "auto",
+        margin: "0 auto",
+        background: "#fffcf8",
+        overflow: "visible",
         display: "flex",
-        flexDirection: "column"
-      })}>
-      <div data-figma-id="342:1810" style={{
-          ...row2,
-          position: "relative",
-          height: 44,
-          flexShrink: 0,
-          alignSelf: "stretch"
-        }}>
-        <div data-figma-id="342:1811" style={fixedLayer("max-content", 17, col2)}>
-          <span data-figma-id="342:1812" style={{
-              ...font_Inter_14,
-              ...row1,
-              position: "relative",
-              flexShrink: 0
-            }}>
-            {"9:41"}
-          </span>
-        </div>
-        <div data-figma-id="342:1813" style={fixedLayer(68, "max-content", {
-            ...row1,
-            gap: 6
-          })}>
-          <div data-figma-id="342:1814" style={fixedLayer(17, 11, {
-              overflow: "hidden"
-            })}>
-            <svg data-figma-id="342:1815" viewBox="0 0 14 8" preserveAspectRatio="none" style={absoluteLayer("5.882%", "13.636%", "82.353%", "72.727%")}>
-              <use href="#figma-vector-172" fill="#29241f" />
-            </svg>
-          </div>
-          <div data-figma-id="342:1816" style={fixedLayer(15, 11, {
-              overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
-            })}>
-            <svg viewBox="0 0 19 12" width="100%" height="100%" fill="none" aria-hidden><rect x="0" y="8" width="3" height="4" rx="0.5" fill="#29241f"/><rect x="5" y="5.5" width="3" height="6.5" rx="0.5" fill="#29241f"/><rect x="10" y="3" width="3" height="9" rx="0.5" fill="#29241f"/><rect x="15" y="0.5" width="3" height="11.5" rx="0.5" fill="#29241f"/></svg>
-          </div>
-          <div data-figma-id="342:1818" style={fixedLayer(24, 11, {
-              overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
-            })}>
-            <svg viewBox="0 0 27 13" width="100%" height="100%" fill="none" aria-hidden><rect x="0.7" y="1.2" width="22.5" height="10.6" rx="2.2" stroke="#29241f" strokeWidth="1.3"/><rect x="2.4" y="2.9" width="17" height="7.2" rx="1.2" fill="#29241f"/><path d="M24.2 4.2h1.6a1.2 1.2 0 0 1 1.2 1.2v2.2a1.2 1.2 0 0 1-1.2 1.2h-1.6" stroke="#29241f" strokeWidth="1.3" strokeLinecap="round"/></svg>
-          </div>
-        </div>
-      </div>
-      <div data-figma-id="342:1822" style={{
-          boxShadow: "inset 0 -1px 0 0 rgba(0, 0, 0, 0)",
-          ...row1,
-          minWidth: 0,
-          padding: "0 20px 1px",
-          boxSizing: "border-box",
-          gap: 12,
-          position: "relative",
-          height: 56,
-          flexShrink: 0,
-          alignSelf: "stretch"
-        }}>
-        <div data-figma-id="342:1823" style={fixedLayer(261, 27, col2)}>
-          <span data-figma-id="342:1824" style={{
-              ...font_Manrope,
-              color: "#29241f",
-              fontSize: 20,
-              fontWeight: 800,
-              fontVariationSettings: "\"wght\" 800",
-              lineHeight: "27.32px",
-              letterSpacing: "-0.4px",
-              ...row1,
-              minWidth: 0,
-              position: "relative",
-              flexShrink: 0,
-              alignSelf: "stretch"
-            }}>
-            {"Registro de cuenta"}
-          </span>
-        </div>
-      </div>
-      <div data-figma-id="342:1825" style={absoluteLayer(29, 521, 342, 48, {
-          ...surface2,
-          ...row1,
-          justifyContent: "center",
-          gap: 8
-        })}>
-        <div data-figma-id="342:1826" style={fixedLayer("max-content", 21, {
-            ...row1,
-            flexDirection: "column"
-          })}>
-          <span data-figma-id="342:1827" style={{
-              ...font_Manrope,
-              ...text1,
-              color: "#ffffff",
-              fontSize: 14,
-              lineHeight: "21px",
-              textAlign: "center",
-              ...row1,
-              justifyContent: "center",
-              position: "relative",
-              flexShrink: 0
-            }}>
-            {"Registrar cuenta"}
-          </span>
-        </div>
-      </div>
-    </div>
-    <div data-figma-id="342:1828" style={absoluteLayer("calc(50% + -201px)", "calc(50% + -431px)", 402, 862, {
-        ...surface1,
-        overflow: "hidden",
-        display: "flex",
-        flexDirection: "column"
-      })}>
-      <div data-figma-id="342:1829" style={{
-          ...row2,
-          position: "relative",
-          height: 44,
-          flexShrink: 0,
-          alignSelf: "stretch"
-        }}>
-        <div data-figma-id="342:1830" style={fixedLayer("max-content", 17, col2)}>
-          <span data-figma-id="342:1831" style={{
-              ...font_Inter_14,
-              ...row1,
-              position: "relative",
-              flexShrink: 0
-            }}>
-            {"9:41"}
-          </span>
-        </div>
-        <div data-figma-id="342:1832" style={fixedLayer(68, "max-content", {
-            ...row1,
-            gap: 6
-          })}>
-          <div data-figma-id="342:1833" style={fixedLayer(17, 11, {
-              overflow: "hidden"
-            })}>
-            <svg data-figma-id="342:1834" viewBox="0 0 14 8" preserveAspectRatio="none" style={absoluteLayer("5.882%", "13.636%", "82.353%", "72.727%")}>
-              <use href="#figma-vector-172" fill="#29241f" />
-            </svg>
-          </div>
-          <div data-figma-id="342:1835" style={fixedLayer(15, 11, {
-              overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
-            })}>
-            <svg viewBox="0 0 19 12" width="100%" height="100%" fill="none" aria-hidden><rect x="0" y="8" width="3" height="4" rx="0.5" fill="#29241f"/><rect x="5" y="5.5" width="3" height="6.5" rx="0.5" fill="#29241f"/><rect x="10" y="3" width="3" height="9" rx="0.5" fill="#29241f"/><rect x="15" y="0.5" width="3" height="11.5" rx="0.5" fill="#29241f"/></svg>
-          </div>
-          <div data-figma-id="342:1837" style={fixedLayer(24, 11, {
-              overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
-            })}>
-            <svg viewBox="0 0 27 13" width="100%" height="100%" fill="none" aria-hidden><rect x="0.7" y="1.2" width="22.5" height="10.6" rx="2.2" stroke="#29241f" strokeWidth="1.3"/><rect x="2.4" y="2.9" width="17" height="7.2" rx="1.2" fill="#29241f"/><path d="M24.2 4.2h1.6a1.2 1.2 0 0 1 1.2 1.2v2.2a1.2 1.2 0 0 1-1.2 1.2h-1.6" stroke="#29241f" strokeWidth="1.3" strokeLinecap="round"/></svg>
-          </div>
-        </div>
-      </div>
+        flexDirection: "column",
+        paddingBottom: 24,
+        boxSizing: "border-box",
+      }}>
+      {/* Status bar Figma (9:41 / batería) retirada */}
       <div data-figma-id="342:1841" style={fixedLayer(402, 52, {
           ...row1,
           minWidth: 0,
@@ -311,8 +179,8 @@ export function RegistroDeCuenta() {
               position: "absolute",
               left: 0,
               top: 0,
-              width: 40,
-              height: 40,
+              width: 44,
+              height: 44,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -338,45 +206,26 @@ export function RegistroDeCuenta() {
           </span>
         </div>
       </div>
-      <div data-figma-id="342:1846" style={absoluteLayer(29, 521, 342, 48, {
-          ...surface2,
-          ...row1,
-          justifyContent: "center",
-          gap: 8
-        })}>
-        <div data-figma-id="342:1847" style={fixedLayer("max-content", 21, {
-            ...row1,
-            flexDirection: "column"
-          })}>
-          <span data-figma-id="342:1848" style={{
-              ...font_Manrope,
-              ...text1,
-              ...text2,
-              color: "#ffffff",
-              textAlign: "center",
-              ...row1,
-              justifyContent: "center",
-              position: "relative",
-              flexShrink: 0
-            }}>
-            {"Registrar cuenta"}
-          </span>
-        </div>
-      </div>
-    </div>
-    <div data-figma-id="342:1849" style={absoluteLayer(30, 84, 342, 456, {
+      <div data-figma-id="342:1849" style={{
+        position: "relative",
+        width: 342,
+        margin: "12px auto 0",
+        height: "auto",
         display: "flex",
         flexDirection: "column",
-        gap: 12
-      })}>
+        gap: 12,
+        flexShrink: 0,
+        boxSizing: "border-box",
+      }}>
       <div data-figma-id="342:1850" style={{
           minWidth: 0,
           display: "flex",
           flexDirection: "column",
           position: "relative",
-          height: 330,
+          height: "auto",
           flexShrink: 0,
-          alignSelf: "stretch"
+          alignSelf: "stretch",
+          gap: 4,
         }}>
         <div data-figma-id="342:1851" style={fixedLayer(342, 82, col1)}>
           <div data-figma-id="342:1852" style={fixedLayer(340, 18, col2)}>
@@ -437,7 +286,7 @@ export function RegistroDeCuenta() {
                   transformOrigin: "center",
                   transform: "matrix(1, 0.004, -0.004, 1, 0, 0)"
                 })}>
-                <use href="#figma-vector-432" fill="#ed6047" />
+                <use href="#figma-vector-432" fill="#b83d2c" />
               </svg>
               <div data-figma-id="342:1860" style={fixedLayer("max-content", 13.333, col2)} />
               <div data-figma-id="342:1861" style={fixedLayer(16, 16, {
@@ -498,7 +347,7 @@ export function RegistroDeCuenta() {
                 bottom: 0
               }}>
               <svg data-figma-id="342:1870" viewBox="0 0 16.667 13.333" preserveAspectRatio="none" style={fixedLayer(16.667, 13.333)}>
-                <use href="#figma-vector-441" fill="#ed6047" />
+                <use href="#figma-vector-441" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -573,7 +422,7 @@ export function RegistroDeCuenta() {
                   justifyContent: 'center',
                 }}
               >
-                <ClientPhoneCallIcon size={16.5} color="#ed6047" />
+                <ClientPhoneCallIcon size={16.5} color="#b83d2c" />
               </div>
             </div>
           </div>
@@ -639,7 +488,7 @@ export function RegistroDeCuenta() {
                   alignItems: "center",
                   justifyContent: "center"
                 }}>
-                <ClientEyeIcon size={18} color="#82776e" />
+                <ClientEyeIcon size={18} color="#635a52" />
               </div>
             </div>
             <div data-figma-id="342:1893" style={{
@@ -654,7 +503,7 @@ export function RegistroDeCuenta() {
                   left: -0.6,
                   top: -0.6
                 })}>
-                <path d="M1.333 12.083L9.333 12.083C10.069 12.083 10.667 11.486 10.667 10.75L10.667 6.75C10.667 6.014 10.069 5.417 9.333 5.417L1.333 5.417C0.597 5.417 0 6.014 0 6.75L0 10.75C0 11.486 0.597 12.083 1.333 12.083ZM5.167 0C3.695 0 2.5 1.195 2.5 2.667C2.5 3.708 2.5 4.292 2.5 5.333M5.167 0C6.983 0 8.109 1.195 8.109 2.667L8.109 5.333" fill="transparent" fillRule="nonzero" stroke="#ed6047" strokeWidth={1.2} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M1.333 12.083L9.333 12.083C10.069 12.083 10.667 11.486 10.667 10.75L10.667 6.75C10.667 6.014 10.069 5.417 9.333 5.417L1.333 5.417C0.597 5.417 0 6.014 0 6.75L0 10.75C0 11.486 0.597 12.083 1.333 12.083ZM5.167 0C3.695 0 2.5 1.195 2.5 2.667C2.5 3.708 2.5 4.292 2.5 5.333M5.167 0C6.983 0 8.109 1.195 8.109 2.667L8.109 5.333" fill="transparent" fillRule="nonzero" stroke="#b83d2c" strokeWidth={1.2} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
           </div>
@@ -663,6 +512,39 @@ export function RegistroDeCuenta() {
       <div data-figma-id="342:1895" style={fixedLayer(5, 3, {
           overflow: "hidden"
         })} />
+      </div>
+      <div data-figma-id="342:1846" style={{
+          ...surface2,
+          ...row1,
+          position: "relative",
+          width: 342,
+          height: 48,
+          margin: "16px auto 8px",
+          flexShrink: 0,
+          justifyContent: "center",
+          gap: 8,
+          boxSizing: "border-box",
+          cursor: "pointer",
+        }}>
+        <div data-figma-id="342:1847" style={fixedLayer("max-content", 21, {
+            ...row1,
+            flexDirection: "column"
+          })}>
+          <span data-figma-id="342:1848" style={{
+              ...font_Manrope,
+              ...text1,
+              ...text2,
+              color: "#ffffff",
+              textAlign: "center",
+              ...row1,
+              justifyContent: "center",
+              position: "relative",
+              flexShrink: 0
+            }}>
+            {"Registrar cuenta"}
+          </span>
+        </div>
+      </div>
     </div>
   </div>
   </>;

@@ -263,7 +263,7 @@ export function Frame10ConfirmarCambiosPED1048() {
             flexShrink: 0,
             alignSelf: "stretch"
           }}>
-          {"2 menús del día · Mesa 04"}
+          {"2 menús del día - Mesa 04"}
         </span>
         <Part data-figma-id="404:878" text="Total original" text2="$ 44.000" />
         <Part data-figma-id="404:881" text="Mesa" text2="04" />
@@ -289,7 +289,7 @@ export function Frame10ConfirmarCambiosPED1048() {
             gap: 12
           })}>
           <div data-figma-id="404:3427" style={fixedLayer(64, 64, {
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/b9d4d501-effa-4f5a-a88f-dcc27a7e7dd4.jpg\")",
+              background: "url(\"/figma-assets/b9d4d501-effa-4f5a-a88f-dcc27a7e7dd4.jpg\")",
               backgroundSize: "cover",
               backgroundPosition: "center",
               backgroundRepeat: "no-repeat",
@@ -314,7 +314,7 @@ export function Frame10ConfirmarCambiosPED1048() {
                 width: 254,
                 flexShrink: 0
               }}>
-              {"Sencilla · $ 10.400 c/u"}
+              {"Sencilla - $ 10.400 c/u"}
             </span>
           </div>
         </div>
@@ -402,7 +402,7 @@ export function Frame10ConfirmarCambiosPED1048() {
             gap: 12
           })}>
           <div data-figma-id="404:3440" style={fixedLayer(64, 64, {
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/79f605f7-7ee6-4843-aebc-2d94c9fc0873.jpg\")",
+              background: "url(\"/figma-assets/79f605f7-7ee6-4843-aebc-2d94c9fc0873.jpg\")",
               backgroundSize: "cover",
               backgroundPosition: "center",
               backgroundRepeat: "no-repeat",
@@ -427,7 +427,7 @@ export function Frame10ConfirmarCambiosPED1048() {
                 width: 254,
                 flexShrink: 0
               }}>
-              {"Sencilla · $ 26.100 c/u"}
+              {"Sencilla - $ 26.100 c/u"}
             </span>
           </div>
         </div>
@@ -532,7 +532,7 @@ export function Frame10ConfirmarCambiosPED1048() {
             width: 330,
             flexShrink: 0
           }}>
-          {"3 productos · Total actualizado"}
+          {"3 productos - Total actualizado"}
         </span>
         <span data-figma-id="404:3454" style={{
             ...font_Manrope,
@@ -667,7 +667,7 @@ export function Frame10ConfirmarCambiosPED1048() {
                 width: 175,
                 flexShrink: 0
               }}>
-              {"06 nov 2026 · 09:41"}
+              {"06 nov 2026 - 09:41"}
             </span>
           </div>
         </div>
@@ -731,8 +731,9 @@ export function Frame10ConfirmarCambiosPED1048() {
         justifyContent: "flex-end",
         gap: 20,
         position: "absolute",
-        left: "calc(50% + -201px)",
-        width: 402,
+        left: 0,
+        right: 0,
+        width: "100%",
         height: 580,
         bottom: 0
       }}>

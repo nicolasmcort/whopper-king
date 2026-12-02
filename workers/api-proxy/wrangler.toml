@@ -1,0 +1,7 @@
+name = "whopper-king-api"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+workers_dev = true
+
+[vars]
+ORIGIN = "http://3.145.177.172:8000"

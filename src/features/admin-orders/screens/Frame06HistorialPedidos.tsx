@@ -62,7 +62,7 @@ const surface2: React.CSSProperties = {
 const font_PlusJakartaS_11: React.CSSProperties = {
   whiteSpace: "pre",
   fontFamily: "'Manrope', system-ui, sans-serif",
-  fontSize: 11,
+  fontSize: 16,
   lineHeight: "14px",
   letterSpacing: "0.44px"
 };
@@ -116,11 +116,11 @@ export function Frame06HistorialPedidos() {
         <path id="figma-derived-339" d="M12 16L12 9L16 9L16 16L12 16L12 16M6 16L6 0L10 0L10 16L6 16L6 16M0 16L0 5L4 5L4 16L0 16L0 16" fillRule="nonzero" />
       </defs>
     </svg>
-  <div data-figma-id="713:2080" style={rootLayer("100%", 1000, {
+  <div data-figma-id="713:2080" style={rootLayer("100%", "auto", {
       background: "#f7f9fb",
       ...row1,
       minWidth: 0,
-      minHeight: 1000,
+      minHeight: 0,
       overflow: "hidden",
       flexDirection: "column",
       gap: 30
@@ -161,12 +161,16 @@ export function Frame06HistorialPedidos() {
             <use href="#figma-derived-stroke-302" fill="#eff1f5" />
           </svg>
         </div>
-        <div data-figma-id="404:2119" style={fixedLayer("max-content", 28, {
+        <div data-figma-id="404:2119" style={{
             ...row1,
-            maxWidth: 200,
+            flex: 1,
+            minWidth: 0,
+            height: 28,
             overflow: "hidden",
-            flexDirection: "column"
-          })}>
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+          }}>
           <span data-figma-id="404:2120" style={{
               ...font_Manrope,
               color: "#000000",
@@ -197,7 +201,7 @@ export function Frame06HistorialPedidos() {
             <span data-figma-id="404:785" style={{
                 ...font_Manrope,
                 color: "#000000",
-                fontSize: 10,
+                fontSize: 16,
                 fontWeight: 800,
                 lineHeight: "15px",
                 position: "relative",
@@ -281,7 +285,7 @@ export function Frame06HistorialPedidos() {
           <span data-figma-id="713:2088" style={{
               ...font_Manrope,
               color: "#29241f",
-              fontSize: 14,
+              fontSize: 16,
               fontWeight: 500,
               lineHeight: "20px",
               minWidth: 0,
@@ -502,15 +506,29 @@ export function Frame06HistorialPedidos() {
               boxShadow: "inset 0 0 0 1px #e22c2c",
               borderRadius: 26,
               ...row1,
+              minWidth: 0,
+              minHeight: 52,
               overflow: "hidden",
-              padding: 7,
+              padding: "12px 14px",
               boxSizing: "border-box",
-              gap: 4
+              justifyContent: "center",
+              alignItems: "center",
+              gap: 5
             })}>
-            <div data-figma-id="795:2975" style={fixedLayer(44, 44)}>
-              <div data-figma-id="795:2976" style={absoluteLayer(14, 14, 16, 16, {
-                  overflow: "hidden"
-                })}>
+            <div data-figma-id="795:2975" style={fixedLayer(20, 20, {
+              position: "relative",
+              overflow: "hidden",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            })}>
+              <div data-figma-id="795:2976" style={{
+                  position: "relative",
+                  width: 16,
+                  height: 16,
+                  overflow: "hidden",
+                  flexShrink: 0,
+                }}>
                 <svg data-figma-id="795:2977" viewBox="-0.667 -0.667 13.333 1.333" preserveAspectRatio="none" style={absoluteLayer("calc(12.5% - 0.667px)", "calc(25% - 0.667px)", "calc(75% + 1.333px)", "calc(0% + 1.333px)")}>
                   <path d="M0 0L1.333 0L12 0" fill="none" stroke="#e22c2c" strokeWidth={1.333} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="miter" />
                 </svg>
@@ -524,9 +542,8 @@ export function Frame06HistorialPedidos() {
                 color: "#a50d0d",
                 fontSize: 16,
                 fontWeight: 800,
-                lineHeight: "24px",
+                lineHeight: "22px",
                 position: "relative",
-                width: 99,
                 flexShrink: 0
               }}>
               {"Eliminar"}
@@ -572,8 +589,9 @@ export function Frame06HistorialPedidos() {
         flexDirection: "column",
         justifyContent: "flex-end",
         position: "absolute",
-        left: "calc(50% + -201px)",
-        width: 402,
+        left: 0,
+        right: 0,
+        width: "100%",
         height: 64,
         bottom: 0
       }}>

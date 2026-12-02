@@ -1,4 +1,5 @@
 import React from 'react';
+import { isAdminApp } from '@/config/appRole';
 import {
   ClientBackIcon,
   ClientGoogleIcon,
@@ -70,67 +71,26 @@ export function IniciarSesionNueva() {
         <path id="figma-vector-452" d="M0 4.667C0.849 1.962 3.377 0 6.361 0C9.347 0 11.873 1.962 12.723 4.667C11.873 7.371 9.347 9.333 6.361 9.333C3.377 9.333 0.849 7.371 0 4.667Z" fillRule="nonzero" />
       </defs>
     </svg>
-  <div data-figma-id="585:2318" style={rootLayer(402, 862, {
-      background: "linear-gradient(#e5e7eb, #e5e7eb)",
-      backgroundColor: "#ffffff"
-    })}>
-    <div data-figma-id="585:2319" style={absoluteLayer("calc(50% + -201px)", "calc(50% + -431px)", 402, 862, {
+  <div data-figma-id="585:2318" style={{
+      ...rootLayer(402, "auto"),
+      background: "#fffcf8",
+      minHeight: "100%",
+      height: "auto",
+    }}>
+    <div data-figma-id="585:2319" style={{
+        position: "relative",
+        width: 402,
+        minHeight: "100%",
+        height: "auto",
+        margin: "0 auto",
         background: "#fffcf8",
-        boxShadow: "0px 25px 50px -12px rgba(0, 0, 0, 0.25)",
         ...row1,
-        overflow: "hidden",
-        flexDirection: "column"
-      })}>
-      <div data-figma-id="585:2320" style={{
-          ...row1,
-          minWidth: 0,
-          padding: "12px 24px 0",
-          boxSizing: "border-box",
-          justifyContent: "space-between",
-          position: "relative",
-          height: 44,
-          flexShrink: 0,
-          alignSelf: "stretch"
-        }}>
-        <div data-figma-id="585:2321" style={fixedLayer("max-content", 17, col1)}>
-          <span data-figma-id="585:2322" style={{
-              color: "#29241f",
-              whiteSpace: "pre",
-              fontFamily: "'Inter', system-ui, sans-serif",
-              fontSize: 14,
-              fontWeight: 600,
-              fontVariationSettings: "\"wght\" 600",
-              lineHeight: "17px",
-              ...row1,
-              position: "relative",
-              flexShrink: 0
-            }}>
-            {"9:41"}
-          </span>
-        </div>
-        <div data-figma-id="585:2323" style={fixedLayer(68, "max-content", {
-            ...row1,
-            gap: 6
-          })}>
-          <div data-figma-id="585:2324" style={fixedLayer(17, 11, {
-              overflow: "hidden"
-            })}>
-            <svg data-figma-id="585:2325" viewBox="0 0 14 8" preserveAspectRatio="none" style={absoluteLayer("5.882%", "13.636%", "82.353%", "72.727%")}>
-              <use href="#figma-vector-172" fill="#29241f" />
-            </svg>
-          </div>
-          <div data-figma-id="585:2326" style={fixedLayer(15, 11, {
-              overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
-            })}>
-            <svg viewBox="0 0 19 12" width="100%" height="100%" fill="none" aria-hidden><rect x="0" y="8" width="3" height="4" rx="0.5" fill="#29241f"/><rect x="5" y="5.5" width="3" height="6.5" rx="0.5" fill="#29241f"/><rect x="10" y="3" width="3" height="9" rx="0.5" fill="#29241f"/><rect x="15" y="0.5" width="3" height="11.5" rx="0.5" fill="#29241f"/></svg>
-          </div>
-          <div data-figma-id="585:2328" style={fixedLayer(24, 11, {
-              overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
-            })}>
-            <svg viewBox="0 0 27 13" width="100%" height="100%" fill="none" aria-hidden><rect x="0.7" y="1.2" width="22.5" height="10.6" rx="2.2" stroke="#29241f" strokeWidth="1.3"/><rect x="2.4" y="2.9" width="17" height="7.2" rx="1.2" fill="#29241f"/><path d="M24.2 4.2h1.6a1.2 1.2 0 0 1 1.2 1.2v2.2a1.2 1.2 0 0 1-1.2 1.2h-1.6" stroke="#29241f" strokeWidth="1.3" strokeLinecap="round"/></svg>
-          </div>
-        </div>
-      </div>
+        overflow: "visible",
+        flexDirection: "column",
+        paddingBottom: 32,
+        boxSizing: "border-box",
+      }}>
+      {/* Status bar Figma (9:41 / batería) retirada */}
       <div data-figma-id="585:2332" style={fixedLayer(402, 52, {
           ...row1,
           minWidth: 0,
@@ -144,8 +104,8 @@ export function IniciarSesionNueva() {
               position: "absolute",
               left: 0,
               top: 0,
-              width: 40,
-              height: 40,
+              width: 44,
+              height: 44,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -158,7 +118,7 @@ export function IniciarSesionNueva() {
           <span data-figma-id="585:2336" style={{
               ...font_Manrope,
               color: "#29241f",
-              fontSize: 22,
+              fontSize: 16,
               fontWeight: 800,
               fontVariationSettings: "\"wght\" 800",
               lineHeight: "30.052px",
@@ -174,19 +134,19 @@ export function IniciarSesionNueva() {
       <div data-figma-id="585:2337" style={{
           minWidth: 0,
           position: "relative",
-          height: 223,
+          height: 120,
           flexShrink: 0,
           alignSelf: "stretch",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          paddingTop: 8,
+          paddingTop: 0,
           boxSizing: "border-box"
         }}>
-        <div data-figma-id="585:2338" style={fixedLayer(234, 203)}>
+        <div data-figma-id="585:2338" style={fixedLayer(150, 112)}>
           <div data-figma-id="585:2339" style={{
-              width: 234,
-              height: 203,
+              width: 150,
+              height: 112,
               background: `url("${LOGIN_BURGER_IMG}")`,
               backgroundSize: "contain",
               backgroundPosition: "center",
@@ -194,7 +154,11 @@ export function IniciarSesionNueva() {
             }} />
         </div>
       </div>
-      <div data-figma-id="585:2340" style={fixedLayer(342, 44, {
+      <div aria-hidden style={{ height: 4, flexShrink: 0, alignSelf: "stretch" }} />
+      <div data-figma-id="585:2340" style={{
+          ...fixedLayer(342, 44),
+          alignSelf: "center",
+          flexShrink: 0,
           background: "#ffffff",
           boxShadow: "inset 0 0 0 1px #2e72fa",
           borderRadius: 12,
@@ -204,36 +168,35 @@ export function IniciarSesionNueva() {
           boxSizing: "border-box",
           justifyContent: "center",
           gap: 12
-        })}>
+        }}>
         <div data-figma-id="585:2341" style={fixedLayer(16, 16, {
             overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
           })}>
           <ClientGoogleIcon size={16} />
           </div>
-        <div data-figma-id="585:2346" style={fixedLayer(135.42, 19.5)}>
-          <span data-figma-id="585:2347" style={{
-              ...font_Manrope,
-              color: "#222222",
-              fontSize: 13,
-              fontWeight: 600,
-              fontVariationSettings: "\"wght\" 600",
-              lineHeight: "19.5px",
-              textAlign: "center",
-              ...row1,
-              justifyContent: "center",
-              position: "absolute",
-              left: "calc(50% + -68.71px)",
-              top: -1
-            }}>
-            {"Continuar con Google"}
-          </span>
-        </div>
+        <span data-figma-id="585:2347" style={{
+            ...font_Manrope,
+            color: "#222222",
+            fontSize: 16,
+            fontWeight: 600,
+            fontVariationSettings: "\"wght\" 600",
+            lineHeight: "19.5px",
+            textAlign: "center",
+            position: "relative",
+            flexShrink: 1,
+            minWidth: 0,
+          }}>
+          {"Continuar con Google"}
+        </span>
       </div>
-      <div data-figma-id="585:2348" style={fixedLayer(342, 378, {
+      <div data-figma-id="585:2348" style={{
+          ...fixedLayer(342, "max-content"),
           display: "flex",
           flexDirection: "column",
-          gap: 11
-        })}>
+          gap: 11,
+          alignSelf: "center",
+          flexShrink: 0,
+        }}>
         <div data-figma-id="585:2349" style={{
             minWidth: 0,
             display: "flex",
@@ -262,13 +225,13 @@ export function IniciarSesionNueva() {
                 height: 1,
                 right: 0
               }} />
-            <div data-figma-id="585:2352" style={fixedLayer(170.13, 16.5, {
+            <div data-figma-id="585:2352" style={fixedLayer(140, 16.5, {
                 background: "#fffcf8"
               })}>
               <span data-figma-id="585:2353" style={{
                   ...font_Manrope,
                   color: "#78746e",
-                  fontSize: 11,
+                  fontSize: 16,
                   fontWeight: 500,
                   fontVariationSettings: "\"wght\" 500",
                   lineHeight: "16.5px",
@@ -278,7 +241,7 @@ export function IniciarSesionNueva() {
                   left: 13.065,
                   top: -0.75
                 }}>
-                {"o con tu número telefónico"}
+                {"o con tu correo"}
               </span>
             </div>
           </div>
@@ -286,20 +249,22 @@ export function IniciarSesionNueva() {
         <div data-figma-id="585:2354" style={{
             minWidth: 0,
             position: "relative",
-            height: 244.5,
+            height: "auto",
+            display: "flex",
+            flexDirection: "column",
+            gap: 12,
             flexShrink: 0,
             alignSelf: "stretch"
           }}>
           <div data-figma-id="585:2355" style={{
               display: "flex",
               flexDirection: "column",
-              alignItems: "flex-end",
+              alignItems: "stretch",
               gap: 6,
-              position: "absolute",
-              left: 0,
-              top: 0,
-              height: 68,
-              right: 0
+              position: "relative",
+              height: "auto",
+              width: "100%",
+              flexShrink: 0
             }}>
             <div data-figma-id="585:2356" style={fixedLayer(340, 18, col1)}>
               <span data-figma-id="585:2357" style={{
@@ -312,7 +277,7 @@ export function IniciarSesionNueva() {
                   position: "relative",
                   flexShrink: 0
                 }}>
-                {"Número telefónico"}
+                {"Correo"}
               </span>
             </div>
             <div data-figma-id="585:2358" style={{
@@ -339,7 +304,7 @@ export function IniciarSesionNueva() {
                       ...font_Manrope,
                       ...text2,
                       color: "rgba(0, 0, 0, 0.5)",
-                      fontSize: 13,
+                      fontSize: 16,
                       lineHeight: "18px",
                       ...row1,
                       position: "absolute",
@@ -361,13 +326,19 @@ export function IniciarSesionNueva() {
                     bottom: 0.5
                   }}>
                   <svg data-figma-id="585:2363" viewBox="0 0 16.667 13.333" preserveAspectRatio="none" style={fixedLayer(16.667, 13.333)}>
-                    <use href="#figma-vector-441" fill="#ed6047" />
+                    <use href="#figma-vector-441" fill="#b83d2c" />
                   </svg>
                 </div>
               </div>
             </div>
           </div>
-          <div data-figma-id="585:2364" style={absoluteLayer(-1, 200.5, 342, 44, surface1)}>
+          <div data-figma-id="585:2364" style={{
+              ...absoluteLayer(-1, 0, 342, 0, surface1),
+              display: "none",
+              visibility: "hidden",
+              pointerEvents: "none",
+              overflow: "hidden",
+            }} aria-hidden>
             <div data-figma-id="585:2091" style={absoluteLayer(15, 4.6, 226.91, 34.8)}>
               <div data-figma-id="585:2092" style={absoluteLayer(0, "calc(50% + -11px)", 22, 22, {
                   overflow: "hidden"
@@ -388,10 +359,10 @@ export function IniciarSesionNueva() {
                   }}>
                   <span data-figma-id="585:2098" style={{
                       ...text2,
-                      color: "#82776e",
+                      color: "#635a52",
                       whiteSpace: "pre",
                       fontFamily: "'Inter', system-ui, sans-serif",
-                      fontSize: 12,
+                      fontSize: 16,
                       lineHeight: "15px",
                       ...row1,
                       position: "relative",
@@ -410,16 +381,15 @@ export function IniciarSesionNueva() {
           </div>
           <div data-figma-id="585:2365" style={{
               display: "flex",
-              padding: "0 0 8px",
+              padding: "0 0 4px",
               boxSizing: "border-box",
               flexDirection: "column",
-              alignItems: "flex-end",
+              alignItems: "stretch",
               gap: 6,
-              position: "absolute",
-              left: 0,
-              top: 80,
-              height: 76,
-              right: 0
+              position: "relative",
+              height: "auto",
+              width: "100%",
+              flexShrink: 0
             }}>
             <div data-figma-id="585:2366" style={fixedLayer(340, "max-content", {
                 ...row1,
@@ -444,7 +414,7 @@ export function IniciarSesionNueva() {
                 ...row1,
                 minWidth: 0,
                 position: "relative",
-                height: "max-content",
+                height: 44,
                 flexShrink: 0,
                 alignSelf: "stretch"
               }}>
@@ -457,25 +427,27 @@ export function IniciarSesionNueva() {
                   height: 44,
                   flexShrink: 1,
                   flexGrow: 1,
-                  flexBasis: 0
+                  flexBasis: 0,
+                  display: "flex",
+                  alignItems: "center",
+                  paddingLeft: 40,
+                  paddingRight: 44,
+                  boxSizing: "border-box"
                 }}>
                 <div data-figma-id="585:2371" style={{
                     overflow: "hidden",
                     display: "flex",
                     flexDirection: "column",
-                    position: "absolute",
-                    left: 394,
-                    top: "calc(50% + -9.25px)",
+                    position: "relative",
                     height: 18,
-                    transformOrigin: "top left",
-                    transform: "matrix(-1, 0, 0, 1, 0, 0)",
-                    right: -487
+                    minWidth: 0,
+                    flex: "1 1 auto"
                   }}>
                   <span data-figma-id="585:2372" style={{
                       ...font_Manrope,
                       ...text2,
                       color: "rgba(31, 27, 22, 0.5)",
-                      fontSize: 13,
+                      fontSize: 16,
                       lineHeight: "18px",
                       letterSpacing: "1.3px",
                       ...row1,
@@ -502,7 +474,7 @@ export function IniciarSesionNueva() {
                     overflow: "hidden"
                   })}>
                   <svg data-figma-id="585:2375" viewBox="-0.6 -0.6 11.867 13.283" preserveAspectRatio="none" style={absoluteLayer("calc(16.667% - 0.6px)", "calc(11.979% - 0.6px)", "calc(66.667% + 1.2px)", "calc(75.52% + 1.2px)")}>
-                    <use href="#figma-vector-453" fill="transparent" stroke="#ed6047" strokeWidth={1.2} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
+                    <use href="#figma-vector-453" fill="transparent" stroke="#b83d2c" strokeWidth={1.2} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </div>
               </div>
@@ -516,19 +488,20 @@ export function IniciarSesionNueva() {
                   alignItems: "center",
                   justifyContent: "center"
                 }}>
-                <ClientEyeIcon size={18} color="#82776e" />
+                <ClientEyeIcon size={18} color="#635a52" />
               </div>
             </div>
             <span data-figma-id="585:2381" style={{
                 ...font_Manrope,
                 ...text1,
-                color: "#ed6047",
-                fontSize: 13,
+                color: "#b83d2c",
+                fontSize: 16,
                 lineHeight: "17.758px",
                 ...row1,
-                position: "absolute",
-                left: 0,
-                top: 73
+                position: "relative",
+                alignSelf: "flex-start",
+                marginTop: 4,
+                flexShrink: 0
               }}>
               {"¿Olvidaste tu contraseña?"}
             </span>
@@ -536,38 +509,29 @@ export function IniciarSesionNueva() {
         </div>
         <div data-figma-id="585:2382" style={{
             minWidth: 0,
-            overflow: "hidden",
+            overflow: "visible",
             position: "relative",
-            height: 87,
+            height: "auto",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "stretch",
+            gap: 14,
+            paddingTop: 4,
             flexShrink: 0,
             alignSelf: "stretch"
           }}>
-          <span data-figma-id="585:2383" style={{
-              ...font_Manrope,
-              ...text1,
-              color: "#ed6047",
-              fontSize: 13,
-              lineHeight: "17.758px",
-              ...row1,
-              position: "absolute",
-              left: -2,
-              bottom: 6
-            }}>
-            <span data-figma-text-run="5" style={{
-                color: "rgba(32, 29, 29, 0.6)",
-                fontSize: 13
-              }}>{"¿No tiene cuenta? - "}</span><span data-figma-text-run="4" style={{
-                fontSize: 13
-              }}>{"Registra tu cuenta aquí"}</span>
-          </span>
-          <div data-figma-id="585:2384" style={absoluteLayer("calc(50% + -170.5px)", 3, 342, 48, {
-              background: "#ed6047",
+          <div data-figma-id="585:2384" style={{
+              background: "#b83d2c",
               borderRadius: 12,
               filter: "drop-shadow(0px 6px 16px rgba(237, 96, 71, 0.35))",
               ...row1,
               justifyContent: "center",
-              gap: 8
-            })}>
+              gap: 8,
+              width: "100%",
+              height: 48,
+              flexShrink: 0,
+              boxSizing: "border-box",
+            }}>
             <div data-figma-id="585:2385" style={fixedLayer("max-content", 21, {
                 ...row1,
                 flexDirection: "column"
@@ -588,6 +552,30 @@ export function IniciarSesionNueva() {
               </span>
             </div>
           </div>
+          {!isAdminApp ? (
+          <span data-figma-id="585:2383" style={{
+              ...font_Manrope,
+              ...text1,
+              color: "#b83d2c",
+              fontSize: 16,
+              lineHeight: "17.758px",
+              ...row1,
+              position: "relative",
+              justifyContent: "center",
+              textAlign: "center",
+              width: "100%",
+              flexShrink: 0,
+              paddingBottom: 8,
+              boxSizing: "border-box",
+            }}>
+            <span data-figma-text-run="5" style={{
+                color: "rgba(32, 29, 29, 0.6)",
+                fontSize: 16
+              }}>{"¿No tiene cuenta? - "}</span><span data-figma-text-run="4" style={{
+                fontSize: 16
+              }}>{"Registra tu cuenta aquí"}</span>
+          </span>
+          ) : null}
         </div>
       </div>
     </div>

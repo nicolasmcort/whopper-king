@@ -5,6 +5,7 @@ import {
   ClientInstagramIcon,
   ClientWhatsAppIcon,
 } from '@/shared/components/ui/ClientUiIcons';
+import { VENUE } from '@/shared/venue';
 type LayerValue = string | number;
 const absoluteLayer = (left: LayerValue, top: LayerValue, width: LayerValue, height: LayerValue, style: React.CSSProperties = {}): React.CSSProperties => ({
   position: "absolute",
@@ -84,7 +85,7 @@ const surface2: React.CSSProperties = {
   borderRadius: 9999
 };
 const text2: React.CSSProperties = {
-  fontSize: 12,
+  fontSize: 16,
   fontWeight: 400,
   fontVariationSettings: "\"wght\" 400"
 };
@@ -138,7 +139,7 @@ const font_Inter_14b: React.CSSProperties = {
   ...font_Inter,
   color: "#797674",
   whiteSpace: "normal",
-  fontSize: 14,
+  fontSize: 16,
   fontWeight: 400,
   lineHeight: "22.75px"
 };
@@ -146,22 +147,33 @@ const font_Inter_12: React.CSSProperties = {
   ...font_Inter,
   ...text4,
   color: "#797674",
-  fontSize: 12,
+  fontSize: 16,
   fontWeight: 400
 };
 const font_Inter_12b: React.CSSProperties = {
   ...font_Inter,
   color: "#797674",
   whiteSpace: "pre",
-  fontSize: 12,
+  fontSize: 16,
   fontWeight: 400,
   lineHeight: "16px"
+};
+/** Subtítulo uniforme (mismo tamaño visual que Instagram). */
+const channelSubtitle: React.CSSProperties = {
+  fontFamily: "'Inter', system-ui, sans-serif",
+  color: '#797674',
+  fontSize: 13,
+  fontWeight: 400,
+  lineHeight: '18px',
+  letterSpacing: '0',
+  whiteSpace: 'normal',
+  overflowWrap: 'anywhere',
 };
 const font_Inter_14: React.CSSProperties = {
   ...font_Inter,
   ...text3,
   color: "#29241f",
-  fontSize: 14,
+  fontSize: 16,
   fontWeight: 600,
   lineHeight: "17px"
 };
@@ -195,7 +207,7 @@ function Container(p: {
     })}>
         <div data-figma-id="585:2428" style={fixedLayer("max-content", p.height, col1)}>
           <svg data-figma-id="464:1758" viewBox={p.viewBox} preserveAspectRatio="none" style={fixedLayer(p.width, p.height2)}>
-            <use href={p.href} fill="#ed6047" />
+            <use href={p.href} fill="#b83d2c" />
           </svg>
         </div>
       </div>
@@ -248,9 +260,92 @@ function Container2(p: {
 }) {
   return <div data-figma-id={p["data-figma-id"]} style={fixedLayer("max-content", 12.667, col1)}>
       <svg data-figma-id="464:1802" viewBox="0 0 13.333 12.667" preserveAspectRatio="none" style={fixedLayer(13.333, 12.667)}>
-        <use href="#figma-vector-568" fill="#ed6047" />
+        <use href="#figma-vector-568" fill="#b83d2c" />
       </svg>
     </div>;
+}
+
+/** Opiniones públicas del local (Google / agregadores; Restaurant Guru estuvo caído al cargar). */
+const PUBLIC_REVIEWS: { author: string; text: string; stars?: number }[] = [
+  {
+    author: 'Jenny Estrada Sanchez',
+    text: 'Excelente lugar, sabor y tradición de toda la vida.',
+  },
+  {
+    author: 'Mahe Torres',
+    text: 'La comida es muy variada y tienen una sazón exquisita.',
+  },
+  {
+    author: 'George Lopez',
+    text: 'Fue genial. Precios buenos, la comida está muy rica y el personal es muy amable.',
+  },
+  {
+    author: 'Visitante',
+    text: 'Buena atención al cliente; la entrega de la comida es súper rápida y rica. Me gusta este lugar.',
+  },
+  {
+    author: 'Visitante',
+    text: 'Restaurante tradicional en Pasto, con menú amplio y precios accesibles. La hamburguesa con su salsa inconfundible.',
+  },
+  {
+    author: 'Fredy A. Romero',
+    text: 'Clásico en Pasto: hamburguesas particulares, aros de cebolla, salsa especial y precios competitivos. Muy rico.',
+  },
+];
+
+function ReviewStars() {
+  return (
+    <div style={{ ...row7, height: 'max-content', flexShrink: 0 }}>
+      {Array.from({ length: 5 }, (_, i) => (
+        <Container2 key={i} data-figma-id={`review-star-${i}`} />
+      ))}
+    </div>
+  );
+}
+
+function ReviewCard(p: { author: string; text: string }) {
+  return (
+    <article
+      style={{
+        ...surface3,
+        ...col3,
+        flex: '0 0 288px',
+        width: 288,
+        minHeight: 118,
+        boxSizing: 'border-box',
+        gap: 10,
+      }}
+    >
+      <ReviewStars />
+      <p
+        style={{
+          ...font_Inter,
+          margin: 0,
+          color: '#2d2d2d',
+          fontSize: 16,
+          fontWeight: 400,
+          lineHeight: '19.5px',
+          display: '-webkit-box',
+          WebkitLineClamp: 3,
+          WebkitBoxOrient: 'vertical',
+          overflow: 'hidden',
+        }}
+      >
+        “{p.text}”
+      </p>
+      <span
+        style={{
+          ...font_Inter,
+          fontSize: 16,
+          fontWeight: 600,
+          color: '#797674',
+          lineHeight: '14px',
+        }}
+      >
+        — {p.author}
+      </span>
+    </article>
+  );
 }
 function SeparatorMargin(p: {
   "data-figma-id": string;
@@ -302,7 +397,7 @@ export function SobreNosotros() {
     <div data-figma-id="464:1734" style={{
         background: "#fffcf8",
         ...col1,
-        padding: "0 16px 48px",
+        padding: "0 16px 16px",
         boxSizing: "border-box",
         width: "100%",
         position: "relative",
@@ -554,18 +649,19 @@ export function SobreNosotros() {
             </div>
           </div>
           <SeparatorMargin data-figma-id="464:1785" padding="7px 0 0" height={13} />
-          <div data-figma-id="464:1787" style={fixedLayer(358, 230, {
+          <div data-figma-id="464:1787" style={{
+              ...fixedLayer(358, "max-content"),
               background: "#fffcf8",
               ...col1,
               padding: "10px 0 0",
               boxSizing: "border-box"
-            })}>
+            }}>
             <div data-figma-id="464:1788" style={{
                 ...col1,
                 minWidth: 0,
-                gap: 16,
+                gap: 12,
                 position: "relative",
-                height: 210.5,
+                height: "max-content",
                 flexShrink: 0,
                 alignSelf: "stretch"
               }}>
@@ -599,264 +695,54 @@ export function SobreNosotros() {
                   </span>
                 </div>
               </div>
-              <div data-figma-id="464:1797" style={{
-                  ...layout3,
-                  position: "relative",
-                  height: 130.5,
-                  flexShrink: 0,
-                  alignSelf: "stretch"
-                }}>
-                <div data-figma-id="464:1798" style={{
-                    ...surface3,
-                    ...col3,
-                    position: "absolute",
-                    left: 0,
-                    top: 4,
-                    width: 288,
-                    bottom: 8
-                  }}>
-                  <div data-figma-id="464:1799" style={{
-                      ...col1,
-                      minWidth: 0,
-                      gap: 10,
-                      position: "relative",
-                      height: 81.667,
-                      flexShrink: 0,
-                      alignSelf: "stretch"
-                    }}>
-                    <div data-figma-id="464:1800" style={{
-                        ...row7,
-                        position: "relative",
-                        height: "max-content",
-                        flexShrink: 0,
-                        alignSelf: "stretch"
-                      }}>
-                      <Container2 data-figma-id="464:1801" />
-                      <Container2 data-figma-id="464:1803" />
-                      <Container2 data-figma-id="464:1805" />
-                      <Container2 data-figma-id="464:1807" />
-                      <Container2 data-figma-id="464:1809" />
-                    </div>
-                    <div data-figma-id="464:1811" style={{
-                        ...col2,
-                        position: "relative",
-                        height: 59,
-                        flexShrink: 0,
-                        alignSelf: "stretch"
-                      }}>
-                      <span data-figma-id="464:1812" style={{
-                          ...font_Inter,
-                          ...text4,
-                          color: "#2d2d2d",
-                          fontSize: 12,
-                          fontWeight: 400,
-                          minWidth: 0,
-                          position: "relative",
-                          height: 59,
-                          flexShrink: 0,
-                          alignSelf: "stretch"
-                        }}>
-                        <span style={{
-                            position: "absolute",
-                            top: 0,
-                            whiteSpace: "pre",
-                            lineHeight: "19.5px",
-                            left: 0,
-                            textAlign: "left"
-                          }}>{"“Las mejores hamburguesas de Pasto sin\ndiscusión. El pan brioche es otro nivel y la\ncarne súper jugosa.”"}</span>
-                      </span>
-                    </div>
+              <p
+                style={{
+                  ...font_Inter,
+                  margin: 0,
+                  fontSize: 16,
+                  fontWeight: 400,
+                  color: '#797674',
+                  lineHeight: '16px',
+                }}
+              >
+                Opiniones públicas de clientes (Google y agregadores).
+              </p>
+              <div
+                data-figma-id="464:1797"
+                data-proto-live-ui="reviews-carousel"
+                className="wk-reviews-scroll"
+                style={{
+                  display: 'flex',
+                  flexDirection: 'row',
+                  flexWrap: 'nowrap',
+                  gap: 12,
+                  overflowX: 'auto',
+                  overflowY: 'hidden',
+                  WebkitOverflowScrolling: 'touch',
+                  scrollSnapType: 'x mandatory',
+                  paddingBottom: 6,
+                  paddingLeft: 4,
+                  paddingRight: 4,
+                  width: '100%',
+                  maxWidth: '100%',
+                  boxSizing: 'border-box',
+                  scrollbarWidth: 'none',
+                  msOverflowStyle: 'none',
+                }}
+              >
+                {PUBLIC_REVIEWS.map((r) => (
+                  <div key={`${r.author}-${r.text.slice(0, 24)}`} style={{ scrollSnapAlign: 'start' }}>
+                    <ReviewCard author={r.author} text={r.text} />
                   </div>
-                </div>
-                <div data-figma-id="464:1813" style={{
-                    ...surface3,
-                    ...col3,
-                    position: "absolute",
-                    left: 300,
-                    top: 4,
-                    width: 288,
-                    bottom: 8
-                  }}>
-                  <div data-figma-id="464:1814" style={{
-                      ...col1,
-                      minWidth: 0,
-                      gap: 10,
-                      position: "relative",
-                      height: 81.667,
-                      flexShrink: 0,
-                      alignSelf: "stretch"
-                    }}>
-                    <div data-figma-id="464:1815" style={{
-                        ...row7,
-                        position: "relative",
-                        height: "max-content",
-                        flexShrink: 0,
-                        alignSelf: "stretch"
-                      }}>
-                      <Container2 data-figma-id="464:1816" />
-                      <Container2 data-figma-id="464:1818" />
-                      <Container2 data-figma-id="464:1820" />
-                      <Container2 data-figma-id="464:1822" />
-                      <Container2 data-figma-id="464:1824" />
-                    </div>
-                    <div data-figma-id="464:1826" style={{
-                        ...col2,
-                        position: "relative",
-                        height: 59,
-                        flexShrink: 0,
-                        alignSelf: "stretch"
-                      }}>
-                      <span data-figma-id="464:1827" style={{
-                          ...font_Inter,
-                          ...text4,
-                          color: "#2d2d2d",
-                          fontSize: 12,
-                          fontWeight: 400,
-                          minWidth: 0,
-                          position: "relative",
-                          height: 59,
-                          flexShrink: 0,
-                          alignSelf: "stretch"
-                        }}>
-                        <span style={{
-                            position: "absolute",
-                            top: 0,
-                            whiteSpace: "pre",
-                            lineHeight: "19.5px",
-                            left: 0,
-                            textAlign: "left"
-                          }}>{"“El tamaño colosal es real, nada de engaños.\nLas salsas artesanales tienen un toque\nahumado increíble.”"}</span>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div data-figma-id="464:1828" style={{
-                    ...surface3,
-                    ...col3,
-                    position: "absolute",
-                    left: 600,
-                    top: 4,
-                    width: 288,
-                    bottom: 8
-                  }}>
-                  <div data-figma-id="464:1829" style={{
-                      ...col1,
-                      minWidth: 0,
-                      gap: 10,
-                      position: "relative",
-                      height: 81.667,
-                      flexShrink: 0,
-                      alignSelf: "stretch"
-                    }}>
-                    <div data-figma-id="464:1830" style={{
-                        ...row7,
-                        position: "relative",
-                        height: "max-content",
-                        flexShrink: 0,
-                        alignSelf: "stretch"
-                      }}>
-                      <Container2 data-figma-id="464:1831" />
-                      <Container2 data-figma-id="464:1833" />
-                      <Container2 data-figma-id="464:1835" />
-                      <Container2 data-figma-id="464:1837" />
-                      <Container2 data-figma-id="464:1839" />
-                    </div>
-                    <div data-figma-id="464:1841" style={{
-                        ...col2,
-                        position: "relative",
-                        height: 59,
-                        flexShrink: 0,
-                        alignSelf: "stretch"
-                      }}>
-                      <span data-figma-id="464:1842" style={{
-                          ...text2,
-                          ...font_PlusJakartaS,
-                          ...text4,
-                          color: "#2d2d2d",
-                          minWidth: 0,
-                          position: "relative",
-                          height: 59,
-                          flexShrink: 0,
-                          alignSelf: "stretch"
-                        }}>
-                        <span style={{
-                            position: "absolute",
-                            top: 0,
-                            whiteSpace: "pre",
-                            lineHeight: "19.5px",
-                            left: 0,
-                            textAlign: "left"
-                          }}>{"“Excelente atención en la sede de Las\nCuadras. Calidad premium desde la primera\nmordida.”"}</span>
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div data-figma-id="464:1843" style={{
-                    ...surface3,
-                    ...col3,
-                    position: "absolute",
-                    left: 900,
-                    top: 4,
-                    width: 288,
-                    bottom: 8
-                  }}>
-                  <div data-figma-id="464:1844" style={{
-                      ...col1,
-                      minWidth: 0,
-                      gap: 10,
-                      position: "relative",
-                      height: 61.667,
-                      flexShrink: 0,
-                      alignSelf: "stretch"
-                    }}>
-                    <div data-figma-id="464:1845" style={{
-                        ...row7,
-                        position: "relative",
-                        height: "max-content",
-                        flexShrink: 0,
-                        alignSelf: "stretch"
-                      }}>
-                      <Container2 data-figma-id="464:1846" />
-                      <Container2 data-figma-id="464:1848" />
-                      <Container2 data-figma-id="464:1850" />
-                      <Container2 data-figma-id="464:1852" />
-                      <Container2 data-figma-id="464:1854" />
-                    </div>
-                    <div data-figma-id="464:1856" style={{
-                        ...col2,
-                        position: "relative",
-                        height: 39,
-                        flexShrink: 0,
-                        alignSelf: "stretch"
-                      }}>
-                      <span data-figma-id="464:1857" style={{
-                          ...text2,
-                          ...font_PlusJakartaS,
-                          ...text4,
-                          color: "#2d2d2d",
-                          minWidth: 0,
-                          position: "relative",
-                          height: 39,
-                          flexShrink: 0,
-                          alignSelf: "stretch"
-                        }}>
-                        <span style={{
-                            position: "absolute",
-                            top: 0,
-                            whiteSpace: "pre",
-                            lineHeight: "19.5px",
-                            left: 0,
-                            textAlign: "left"
-                          }}>{"“Se nota la dedicación y los ingredientes\nreales. Muy recomendadas.”"}</span>
-                      </span>
-                    </div>
-                  </div>
-                </div>
+                ))}
               </div>
+              <style>{`
+                .wk-reviews-scroll::-webkit-scrollbar { display: none; }
+              `}</style>
             </div>
           </div>
           <SeparatorMargin data-figma-id="464:1858" padding="17px 0 0" height={1} />
-          <div data-figma-id="464:1868" style={fixedLayer(358, 492, {
+          <div data-figma-id="464:1868" style={fixedLayer(358, 508, {
               ...col1,
               padding: "20px 0",
               boxSizing: "border-box"
@@ -864,7 +750,7 @@ export function SobreNosotros() {
             <div data-figma-id="464:1869" style={{
                 ...col2,
                 position: "relative",
-                height: 452,
+                height: 468,
                 flexShrink: 0,
                 alignSelf: "stretch"
               }}>
@@ -908,158 +794,75 @@ export function SobreNosotros() {
                     }} />
                 </div>
               </div>
-              <div data-figma-id="464:1875" style={{
+              <a
+                data-figma-id="464:1875"
+                data-proto-live-map="1"
+                data-proto-href={VENUE.mapsPlace}
+                href={VENUE.mapsPlace}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Ver ${VENUE.name} en Google Maps`}
+                style={{
                   ...surface1,
-                  background: "linear-gradient(154.368deg, #f3efea -14.1%, #eae4da 114.1%)",
+                  background: "#eae4da",
                   boxShadow: "inset 0 0 0 1px #e8e2d8",
                   borderRadius: 16,
                   minWidth: 0,
                   overflow: "hidden",
-                  display: "flex",
-                  padding: 1,
-                  boxSizing: "border-box",
-                  alignItems: "center",
-                  justifyContent: "center",
                   position: "relative",
                   height: 191,
                   flexShrink: 0,
                   alignSelf: "stretch",
-                  cursor: "default",
-                  pointerEvents: "none"
-                }}>
-                <div data-figma-id="464:1876" style={{
-                    opacity: 0.4,
-                    overflow: "hidden",
+                  pointerEvents: "auto",
+                  cursor: "pointer",
+                  display: "block",
+                  textDecoration: "none",
+                }}
+              >
+                <iframe
+                  title={`Mapa - ${VENUE.name}`}
+                  src={VENUE.mapsEmbed}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  tabIndex={-1}
+                  style={{
+                    border: 0,
+                    width: "100%",
+                    height: "100%",
+                    display: "block",
+                    pointerEvents: "none",
+                  }}
+                />
+                <div
+                  style={{
                     position: "absolute",
-                    left: 1,
-                    top: 1,
-                    right: 1,
-                    bottom: 1
-                  }}>
-                  <div data-figma-id="464:1877" style={absoluteLayer("-2.525%", "43.86%", "93.434%", "22.055%")} />
-                  <div data-figma-id="464:1878" style={absoluteLayer("35.354%", "-10.526%", "0%", "126.316%")} />
-                  <div data-figma-id="464:1879" style={absoluteLayer("55.556%", "-5.263%", "5.051%", "115.789%")} />
-                  <div data-figma-id="464:1880" style={absoluteLayer("-5.051%", "76.316%", "90.909%", "7.714%")} />
+                    right: 10,
+                    bottom: 10,
+                    background: "rgba(255,255,255,0.92)",
+                    borderRadius: 6,
+                    padding: "2px 10px",
+                    fontFamily: "'Inter', system-ui, sans-serif",
+                    fontSize: 16,
+                    fontWeight: 600,
+                    color: "#78716c",
+                    letterSpacing: "0.25px",
+                    pointerEvents: "none",
+                    boxShadow: "0 1px 3px rgba(0,0,0,0.08)",
+                  }}
+                >
+                  Pasto, Nariño
                 </div>
-                <div data-figma-id="464:1881" style={fixedLayer("max-content", 72, {
-                    ...col1,
-                    alignItems: "center"
-                  })}>
-                  <div data-figma-id="464:1882" style={fixedLayer("max-content", 34, {
-                      ...col1,
-                      padding: "0 0 4px",
-                      boxSizing: "border-box"
-                    })}>
-                    <div data-figma-id="464:1883" style={fixedLayer(208.414, "max-content", {
-                        background: "#1e1e1e",
-                        borderRadius: 9999,
-                        display: "flex",
-                        padding: "6px 12px",
-                        boxSizing: "border-box",
-                        alignItems: "center",
-                        gap: 5.99
-                      })}>
-                      <div data-figma-id="464:1884" style={{
-                          background: "rgba(255, 255, 255, 0.002)",
-                          borderRadius: 9999,
-                          boxShadow: "0px 2px 4px -2px rgba(0, 0, 0, 0.1), 0px 4px 6px -1px rgba(0, 0, 0, 0.1)",
-                          position: "absolute",
-                          left: 0,
-                          top: 0,
-                          right: 0.074,
-                          bottom: 0
-                        }} />
-                      <div data-figma-id="464:1885" style={fixedLayer("max-content", 18, col1)}>
-                        <div data-figma-id="464:1886" style={fixedLayer(20.094, 18)} />
-                      </div>
-                      <div data-figma-id="464:1887" style={fixedLayer("max-content", 16, col1)}>
-                        <span data-figma-id="464:1888" style={{
-                            ...font_Inter,
-                            ...text3,
-                            color: "#ffffff",
-                            fontSize: 12,
-                            fontWeight: 700,
-                            lineHeight: "16px",
-                            ...row4,
-                            position: "relative",
-                            flexShrink: 0
-                          }}>
-                          {"Whopper King Las Cuadras"}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                  <div data-figma-id="464:1889" style={fixedLayer(32, 32, {
-                      background: "#e14e36",
-                      borderRadius: 9999,
-                      ...row5
-                    })}>
-                    <div data-figma-id="464:1890" style={absoluteLayer("calc(50% + -16px)", 0, 32, 32, {
-                        background: "rgba(255, 255, 255, 0.002)",
-                        borderRadius: 9999,
-                        boxShadow: "0px 4px 6px -4px rgba(0, 0, 0, 0.1), 0px 10px 15px -3px rgba(0, 0, 0, 0.1), 0px 0px 0px 4px rgba(225, 78, 54, 0.2)"
-                      })} />
-                    <div data-figma-id="464:1891" style={fixedLayer("max-content", 20, col1)}>
-                      <div data-figma-id="464:1892" style={fixedLayer(16, 20)} />
-                    </div>
-                  </div>
-                  <div data-figma-id="464:1893" style={fixedLayer(10, 6, {
-                      ...col1,
-                      ...layout1
-                    })}>
-                    <div data-figma-id="464:1894" style={fixedLayer(10, 4, {
-                        background: "rgba(0, 0, 0, 0.25)",
-                        borderRadius: 9999,
-                        filter: "blur(2px)"
-                      })} />
-                  </div>
-                </div>
-                <div data-figma-id="464:1895" style={{
-                    ...col1,
-                    padding: "1px 0 0",
-                    boxSizing: "border-box",
-                    position: "absolute",
-                    width: "max-content",
-                    height: 21,
-                    right: 11,
-                    bottom: 11
-                  }}>
-                  <div data-figma-id="464:1896" style={fixedLayer(88.08, "max-content", {
-                      ...surface1,
-                      background: "rgba(255, 255, 255, 0.8)",
-                      borderRadius: 6,
-                      backdropFilter: "blur(8px)",
-                      display: "flex",
-                      padding: "0 10px",
-                      boxSizing: "border-box"
-                    })}>
-                    <span data-figma-id="464:1897" style={{
-                        ...font_Inter,
-                        ...text3,
-                        color: "#78716c",
-                        fontSize: 10,
-                        fontWeight: 600,
-                        lineHeight: "20px",
-                        letterSpacing: "0.25px",
-                        ...row4,
-                        position: "relative",
-                        flexShrink: 0
-                      }}>
-                      {"Pasto, Nariño"}
-                    </span>
-                  </div>
-                </div>
-              </div>
+              </a>
               <div data-figma-id="464:1898" style={{
                   ...col1,
-                  padding: "4px 0 0",
+                  padding: "16px 0 0",
                   boxSizing: "border-box",
                   alignItems: "center",
                   justifyContent: "center",
                   gap: 12,
                   position: "absolute",
                   left: 0,
-                  top: 233,
+                  top: 248,
                   height: 192,
                   right: 0
                 }}>
@@ -1080,7 +883,7 @@ export function SobreNosotros() {
                       })}>
                       <div data-figma-id="464:1901" style={fixedLayer("max-content", 20, col1)}>
                         <svg data-figma-id="464:1902" viewBox="0 0 14 20" preserveAspectRatio="none" style={fixedLayer(14, 20)}>
-                          <use href="#figma-vector-613" fill="#ed6047" />
+                          <use href="#figma-vector-613" fill="#b83d2c" />
                         </svg>
                       </div>
                     </div>
@@ -1126,18 +929,15 @@ export function SobreNosotros() {
                           flexShrink: 0,
                           alignSelf: "stretch"
                         }}>
-                        <span data-figma-id="464:1908" style={{
-                            ...font_Inter,
-                            ...text2,
+                        <span data-figma-id="464:1908" data-proto-inert="1" style={{
+                            ...channelSubtitle,
                             color: "#686561",
-                            whiteSpace: "pre",
-                            lineHeight: "16px",
                             ...row8,
                             position: "relative",
                             flexShrink: 0,
                             alignSelf: "stretch"
                           }}>
-                          {"Sector gastronómico Las Cuadras · Pasto"}
+                          {"Sector gastronómico Las Cuadras - Pasto"}
                         </span>
                       </div>
                     </div>
@@ -1160,7 +960,7 @@ export function SobreNosotros() {
                       })}>
                       <div data-figma-id="464:1911" style={fixedLayer("max-content", 20, col1)}>
                         <svg data-figma-id="464:1912" viewBox="0 0 20 20" preserveAspectRatio="none" style={fixedLayer(20, 20)}>
-                          <use href="#figma-vector-619" fill="#ed6047" />
+                          <use href="#figma-vector-619" fill="#b83d2c" />
                         </svg>
                       </div>
                     </div>
@@ -1206,12 +1006,9 @@ export function SobreNosotros() {
                           flexShrink: 0,
                           alignSelf: "stretch"
                         }}>
-                        <span data-figma-id="464:1918" style={{
-                            ...font_Inter,
-                            ...text2,
+                        <span data-figma-id="464:1918" data-proto-inert="1" style={{
+                            ...channelSubtitle,
                             color: "#686561",
-                            whiteSpace: "pre",
-                            lineHeight: "16px",
                             ...row8,
                             position: "relative",
                             flexShrink: 0,
@@ -1223,8 +1020,15 @@ export function SobreNosotros() {
                     </div>
                   </div>
                 </div>
-                <div data-figma-id="464:1919" style={{
-                    background: "#ed6047",
+                <a
+                  data-figma-id="464:1919"
+                  href={VENUE.mapsPlace}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-proto-href={VENUE.mapsPlace}
+                  aria-label="Ver en Google Maps"
+                  style={{
+                    background: "#b83d2c",
                     borderRadius: 12,
                     filter: "drop-shadow(0px 6px 16px rgba(237, 96, 71, 0.35))",
                     minWidth: 0,
@@ -1236,40 +1040,45 @@ export function SobreNosotros() {
                     height: 48,
                     flexShrink: 0,
                     alignSelf: "stretch",
-                    cursor: "default"
-                  }}>
-                  <div data-figma-id="464:1920" style={fixedLayer("max-content", 21, {
-                      ...col1,
-                      alignItems: "center"
-                    })}>
-                    <span data-figma-id="464:1921" style={{
-                        ...font_Manrope,
-                        ...text1,
-                        ...text5,
-                        color: "#ffffff",
-                        lineHeight: "21.856px",
-                        textAlign: "center",
-                        ...row5,
-                        position: "relative",
-                        flexShrink: 0
-                      }}>
-                      {"Como llegar con Google Maps"}
-                    </span>
-                  </div>
-                </div>
+                    cursor: "pointer",
+                    textDecoration: "none",
+                    pointerEvents: "auto",
+                  }}
+                >
+                  <span
+                    data-figma-id="464:1921"
+                    style={{
+                      ...font_Manrope,
+                      ...text1,
+                      ...text5,
+                      color: "#ffffff",
+                      lineHeight: "21.856px",
+                      textAlign: "center",
+                      ...row5,
+                      position: "relative",
+                      flexShrink: 0,
+                    }}
+                  >
+                    Ver en Google Maps
+                  </span>
+                </a>
               </div>
             </div>
           </div>
-          <div data-figma-id="464:1924" style={fixedLayer(359, 337, {
+          <div data-figma-id="464:1924" style={{
               ...col1,
-              alignItems: "center"
-            })}>
+              alignItems: "center",
+              position: "relative",
+              width: "100%",
+              height: "auto",
+              flexShrink: 0,
+            }}>
             <div data-figma-id="464:1925" style={{
                 ...col1,
                 minWidth: 0,
                 gap: 16,
                 position: "relative",
-                height: 337,
+                height: "auto",
                 flexShrink: 0,
                 alignSelf: "stretch"
               }}>
@@ -1350,28 +1159,28 @@ export function SobreNosotros() {
                           ...layout1,
                           minWidth: 80.88,
                           position: "relative",
-                          height: 18,
+                          height: "auto",
                           flexShrink: 0,
                           alignSelf: "stretch"
                         }}>
                         <div data-figma-id="464:1939" style={{
                             ...col2,
                             position: "relative",
-                            height: 16,
+                            height: "auto",
                             flexShrink: 0,
                             alignSelf: "stretch"
                           }}>
-                          <span data-figma-id="464:1940" style={{
-                              ...text2,
-                              ...font_PlusJakartaS,
-                              color: "#797674",
-                              whiteSpace: "pre",
-                              lineHeight: "16px",
-                              ...row4,
+                          <span
+                            data-figma-id="464:1940"
+                            data-proto-inert="1"
+                            style={{
+                              ...channelSubtitle,
                               position: "relative",
-                              width: 229,
-                              flexShrink: 0
-                            }}>
+                              width: "100%",
+                              maxWidth: 260,
+                              display: "block"
+                            }}
+                          >
                             {"+57 323 5073227"}
                           </span>
                         </div>
@@ -1408,7 +1217,7 @@ export function SobreNosotros() {
                           alignItems: "center",
                           justifyContent: "center"
                         })}>
-                        <ClientInstagramIcon size={20} color="#ed6047" />
+                        <ClientInstagramIcon size={20} color="#b83d2c" />
                       </div>
                     </div>
                     <div data-figma-id="464:1950" style={fixedLayer("max-content", 40, col1)}>
@@ -1429,25 +1238,30 @@ export function SobreNosotros() {
                           {"Instagram"}
                         </span>
                       </div>
-                      <div data-figma-id="464:1953" style={fixedLayer(230, 18, {
+                      <div data-figma-id="464:1953" style={{
+                          ...fixedLayer(230, "auto"),
                           ...col1,
                           ...layout1
-                        })}>
+                        }}>
                         <div data-figma-id="464:1954" style={{
                             ...col2,
                             position: "relative",
-                            height: 16,
+                            height: "auto",
                             flexShrink: 0,
                             alignSelf: "stretch"
                           }}>
-                          <span data-figma-id="464:1955" style={{
-                              ...font_Inter_12b,
+                          <span
+                            data-figma-id="464:1955"
+                            data-proto-inert="1"
+                            style={{
+                              ...channelSubtitle,
                               ...row8,
                               position: "relative",
                               flexShrink: 0,
                               alignSelf: "stretch"
-                            }}>
-                            {"@whopperking · Fotos y Novedades"}
+                            }}
+                          >
+                            {`${VENUE.instagramHandle} - Fotos y Novedades`}
                           </span>
                         </div>
                       </div>
@@ -1457,7 +1271,14 @@ export function SobreNosotros() {
                     <div data-figma-id="464:1957" style={fixedLayer(6.167, 10)} />
                   </div>
                 </div>
-                <div data-figma-id="464:1958" style={{
+                <a
+                  data-figma-id="464:1958"
+                  href={VENUE.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-proto-href={VENUE.facebook}
+                  aria-label="Facebook Whopper King Pasto"
+                  style={{
                     boxShadow: "inset 0 1px 0 0 #eae7e7",
                     ...row1,
                     padding: "15px 0 14px",
@@ -1465,8 +1286,12 @@ export function SobreNosotros() {
                     position: "relative",
                     height: "max-content",
                     flexShrink: 0,
-                    alignSelf: "stretch"
-                  }}>
+                    alignSelf: "stretch",
+                    textDecoration: "none",
+                    color: "inherit",
+                    cursor: "pointer",
+                  }}
+                >
                   <div data-figma-id="464:1959" style={fixedLayer(280, "max-content", {
                       ...row2,
                       alignItems: "center"
@@ -1504,25 +1329,30 @@ export function SobreNosotros() {
                           {"Facebook"}
                         </span>
                       </div>
-                      <div data-figma-id="464:1967" style={fixedLayer(222, 18, {
+                      <div data-figma-id="464:1967" style={{
+                          ...fixedLayer(222, "auto"),
                           ...col1,
                           ...layout1
-                        })}>
+                        }}>
                         <div data-figma-id="464:1968" style={{
                             ...col2,
                             position: "relative",
-                            height: 16,
+                            height: "auto",
                             flexShrink: 0,
                             alignSelf: "stretch"
                           }}>
-                          <span data-figma-id="464:1969" style={{
-                              ...font_Inter_12b,
+                          <span
+                            data-figma-id="464:1969"
+                            data-proto-inert="1"
+                            style={{
+                              ...channelSubtitle,
                               ...row8,
                               position: "relative",
                               flexShrink: 0,
                               alignSelf: "stretch"
-                            }}>
-                            {"Whopper King Pasto"}
+                            }}
+                          >
+                            {VENUE.facebookLabel}
                           </span>
                         </div>
                       </div>
@@ -1531,22 +1361,22 @@ export function SobreNosotros() {
                   <div data-figma-id="464:1970" style={fixedLayer("max-content", 10, col1)}>
                     <div data-figma-id="464:1971" style={fixedLayer(6.167, 10)} />
                   </div>
-                </div>
+                </a>
               </div>
               <div data-figma-id="464:1972" style={{
                   ...row3,
                   minWidth: 0,
-                  padding: "23.5px 0 31.5px",
+                  padding: "16px 0 4px",
                   boxSizing: "border-box",
                   justifyContent: "center",
                   position: "relative",
-                  height: 55,
+                  height: "auto",
                   flexShrink: 0,
                   alignSelf: "stretch"
                 }}>
                 <div data-figma-id="464:1973" style={fixedLayer("max-content", 13.762, col1)}>
                   <svg data-figma-id="464:1974" viewBox="0 0 15 13.762" preserveAspectRatio="none" style={fixedLayer(15, 13.762)}>
-                    <use href="#figma-vector-644" fill="#ed6047" />
+                    <use href="#figma-vector-644" fill="#b83d2c" />
                   </svg>
                 </div>
                 <div data-figma-id="464:1975" style={fixedLayer("max-content", 16, col1)}>
@@ -1554,7 +1384,7 @@ export function SobreNosotros() {
                       ...font_Inter,
                       color: "#797674",
                       whiteSpace: "pre",
-                      fontSize: 14,
+                      fontSize: 16,
                       fontWeight: 400,
                       lineHeight: "16.943px",
                       ...row4,

@@ -49,7 +49,7 @@ const row1: React.CSSProperties = {
   display: "flex"
 };
 const text3: React.CSSProperties = {
-  fontSize: 20,
+  fontSize: 16,
   fontWeight: 800,
   lineHeight: "28px"
 };
@@ -473,7 +473,7 @@ export function Frame08ConfirmarCorrecciNMOV184() {
                 width: 175,
                 flexShrink: 0
               }}>
-              {"06 nov 2026 · 09:41"}
+              {"06 nov 2026 - 09:41"}
             </span>
           </div>
         </div>
@@ -544,8 +544,9 @@ export function Frame08ConfirmarCorrecciNMOV184() {
         ...layout3,
         padding: 20,
         position: "absolute",
-        left: "calc(50% + -201px)",
-        width: 402,
+        left: 0,
+        right: 0,
+        width: "100%",
         height: 560,
         bottom: 0
       }}>

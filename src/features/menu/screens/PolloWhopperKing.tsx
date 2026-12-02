@@ -1,4 +1,5 @@
 import React from 'react';
+import { ClientBackIcon } from '@/shared/components/ui/ClientUiIcons';
 type LayerValue = string | number;
 const absoluteLayer = (left: LayerValue, top: LayerValue, width: LayerValue, height: LayerValue, style: React.CSSProperties = {}): React.CSSProperties => ({
   position: "absolute",
@@ -29,7 +30,7 @@ const font_Manrope: React.CSSProperties = {
   fontFamily: "'Manrope', system-ui, sans-serif"
 };
 const text1: React.CSSProperties = {
-  fontSize: 13,
+  fontSize: 16,
   lineHeight: "16px"
 };
 const surface1: React.CSSProperties = {
@@ -76,8 +77,8 @@ const row4: React.CSSProperties = {
   alignItems: "center"
 };
 const text2: React.CSSProperties = {
-  color: "#82776e",
-  fontSize: 10,
+  color: "#635a52",
+  fontSize: 16,
   fontWeight: 400,
   lineHeight: "15px"
 };
@@ -107,7 +108,7 @@ const col3: React.CSSProperties = {
 const font_Manrope_14: React.CSSProperties = {
   ...font_Manrope,
   whiteSpace: "pre-wrap",
-  fontSize: 14,
+  fontSize: 16,
   fontWeight: 600,
   lineHeight: "19.124px"
 };
@@ -115,7 +116,7 @@ const font_Inter_16: React.CSSProperties = {
   ...font_Inter,
   color: "#29241f",
   whiteSpace: "pre",
-  fontSize: 16,
+  fontSize: 20,
   fontWeight: 600,
   lineHeight: "19.364px"
 };
@@ -175,62 +176,11 @@ export function PolloWhopperKing() {
       background: "#fffcf8",
       ...col1,
       minWidth: 0,
-      minHeight: 940,
+      minHeight: 0,
       overflow: "hidden"
     })}>
-    <div data-figma-id="425:2911" style={{
-        ...row1,
-        minWidth: 0,
-        overflow: "hidden",
-        padding: "0 26px",
-        boxSizing: "border-box",
-        alignItems: "center",
-        position: "relative",
-        height: 48,
-        flexShrink: 0,
-        alignSelf: "stretch"
-      }}>
-      <span data-figma-id="425:2912" style={{
-          ...font_Inter,
-          color: "#29241f",
-          whiteSpace: "pre",
-          fontSize: 14,
-          fontWeight: 600,
-          lineHeight: "17px",
-          position: "relative",
-          flexShrink: 0
-        }}>
-        {"9:41"}
-      </span>
-      <div data-figma-id="425:2913" style={fixedLayer(71, "max-content", {
-          overflow: "hidden",
-          display: "flex",
-          alignItems: "center",
-          gap: 5
-        })}>
-        <div data-figma-id="425:2914" style={fixedLayer(18, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="425:2915" viewBox="0 0 19.2 12.226" preserveAspectRatio="none" style={absoluteLayer("0%", "21.93%", "96%", "61.14%")}>
-            <use href="#figma-vector-4-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-        <div data-figma-id="425:2916" style={fixedLayer(18, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="425:2917" viewBox="0 0 17.142 12.328" preserveAspectRatio="none" style={absoluteLayer("5%", "16.68%", "85.709%", "61.641%")}>
-            <use href="#figma-vector-5-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-        <div data-figma-id="425:2918" style={fixedLayer(25, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="425:2919" viewBox="0 0 27.328 13" preserveAspectRatio="none" style={absoluteLayer("0%", "20%", "97.6%", "65%")}>
-            <use href="#figma-vector-6-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-      </div>
-    </div>
+    <div data-figma-id="425:2911" data-proto-status-bar="1" aria-hidden="true" style={{ display: "none" }} />
+
     <div data-figma-id="711:1553" style={fixedLayer(402, "max-content", {
         display: "flex",
         padding: "10px 15px",
@@ -263,13 +213,7 @@ export function PolloWhopperKing() {
             padding: "0 10px",
             boxSizing: "border-box"
           }}>
-          <div data-figma-id="711:1142" style={fixedLayer(20, 20, {
-              overflow: "hidden"
-            })}>
-            <svg data-figma-id="711:1143" viewBox="-1.273 -0.988 15.003 14.806" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 1.273px)", "calc(20.83% - 0.988px)", "calc(64.15% + 2.173px)", "calc(64.15% + 1.976px)")}>
-              <use href="#figma-derived-880" fill="#29241f" />
-            </svg>
-          </div>
+          <ClientBackIcon size={20} color="#29241f" />
         </div>
       </div>
     </div>
@@ -282,9 +226,9 @@ export function PolloWhopperKing() {
         alignItems: "center",
         gap: 20
       })}>
-      <Part data-figma-id="711:1498" boxShadow="inset 0 -3px 0 0 #ed6047" color="#bd412d" text="Pollo" />
-      <Part data-figma-id="711:1508" boxShadow="inset 0 -3px 0 0 #ffffff" color="#82776e" text="Carne" />
-      <Part data-figma-id="711:1512" boxShadow="inset 0 -3px 0 0 #ffffff" color="#82776e" text="Pescado" />
+      <Part data-figma-id="711:1498" boxShadow="inset 0 -3px 0 0 #b83d2c" color="#bd412d" text="Pollo" />
+      <Part data-figma-id="711:1508" boxShadow="inset 0 -3px 0 0 #ffffff" color="#635a52" text="Carne" />
+      <Part data-figma-id="711:1512" boxShadow="inset 0 -3px 0 0 #ffffff" color="#635a52" text="Pescado" />
       <div data-figma-id="711:1504" style={absoluteLayer(20, 0, "max-content", 39, {
           borderBottom: "3px solid #ffffff",
           ...col2
@@ -324,7 +268,7 @@ export function PolloWhopperKing() {
             overflow: "hidden"
           })}>
           <div data-figma-id="707:1856" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/80082932-621a-4649-80a5-1e9c95b93d1b.png\")",
+              background: "url(\"/figma-assets/80082932-621a-4649-80a5-1e9c95b93d1b.png\")",
               backgroundSize: "cover",
               backgroundPosition: "center",
               backgroundRepeat: "no-repeat",
@@ -344,7 +288,7 @@ export function PolloWhopperKing() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -401,7 +345,7 @@ export function PolloWhopperKing() {
                 top: 0,
                 width: 163
               }}>
-              {"Pollo Familiar · Papas Fritas"}
+              {"Pollo Familiar - Papas Fritas"}
             </span>
           </div>
         </div>
@@ -415,7 +359,7 @@ export function PolloWhopperKing() {
             overflow: "hidden"
           })}>
           <div data-figma-id="707:1856~2" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/5645e025-9a45-4a10-ab41-4929edd53dd7.png\")",
+              background: "url(\"/figma-assets/5645e025-9a45-4a10-ab41-4929edd53dd7.png\")",
               backgroundSize: "118.845% 119.183%",
               backgroundPosition: "41.973% -4.258%",
               backgroundRepeat: "no-repeat",
@@ -435,7 +379,7 @@ export function PolloWhopperKing() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~2" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -499,7 +443,7 @@ export function PolloWhopperKing() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Pollo Grillet o Chuleta · Papas \nFritas · Arroz · Ensalada"}</span>
+                }}>{"Pollo Grillet o Chuleta - Papas \nFritas - Arroz - Ensalada"}</span>
             </span>
           </div>
         </div>
@@ -515,7 +459,7 @@ export function PolloWhopperKing() {
             overflow: "hidden"
           })}>
           <div data-figma-id="707:1856~3" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/25d0d48d-b673-4b9d-8761-d817e8d6258f.png\")",
+              background: "url(\"/figma-assets/25d0d48d-b673-4b9d-8761-d817e8d6258f.png\")",
               backgroundSize: "129% 128.073%",
               backgroundPosition: "71.654% 48.233%",
               backgroundRepeat: "no-repeat",
@@ -535,7 +479,7 @@ export function PolloWhopperKing() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~3" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -609,7 +553,7 @@ export function PolloWhopperKing() {
             overflow: "hidden"
           })}>
           <div data-figma-id="707:1856~4" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/584a31d4-ea01-4005-b4b9-b0665921a4dc.png\")",
+              background: "url(\"/figma-assets/584a31d4-ea01-4005-b4b9-b0665921a4dc.png\")",
               backgroundSize: "126.346% 135%",
               backgroundPosition: "37.315% 30.734%",
               backgroundRepeat: "no-repeat",
@@ -629,7 +573,7 @@ export function PolloWhopperKing() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~4" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -693,7 +637,7 @@ export function PolloWhopperKing() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Arroz con pollo· Papas Fritas · \nArroz · Rodajas de Tomate"}</span>
+                }}>{"Arroz con pollo- Papas Fritas - \nArroz - Rodajas de Tomate"}</span>
             </span>
           </div>
         </div>
@@ -716,7 +660,7 @@ export function PolloWhopperKing() {
         alignSelf: "stretch"
       }}>
       <div data-figma-id="425:3034" style={{
-          background: "#ed6047",
+          background: "#b83d2c",
           borderRadius: 14,
           ...row1,
           minWidth: 0,
@@ -747,7 +691,7 @@ export function PolloWhopperKing() {
         <span data-figma-id="425:3037" style={{
             ...font_Inter,
             ...text4,
-            fontSize: 15,
+            fontSize: 16,
             lineHeight: "18.153px",
             position: "relative",
             flexShrink: 0
@@ -757,7 +701,7 @@ export function PolloWhopperKing() {
         <span data-figma-id="425:3038" style={{
             ...font_Inter,
             ...text4,
-            fontSize: 15,
+            fontSize: 20,
             lineHeight: "18.153px",
             position: "relative",
             flexShrink: 0

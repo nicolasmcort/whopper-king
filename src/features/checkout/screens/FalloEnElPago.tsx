@@ -76,25 +76,24 @@ export function FalloEnElPago() {
       maxWidth: 402,
       overflow: "hidden",
       position: "absolute",
-      left: "calc(50% + -195px)",
+      left: "50%",
+      transform: "translateX(-50%)",
       top: 0,
-      width: 402,
+      width: "100%",
       bottom: 0
     }}>
       <div data-figma-id="369:1885" style={{
-        background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/17127201-e8e6-48be-b8b7-2bb40b64708e.png\")",
-        backgroundSize: "100% 136.159%",
-        backgroundPosition: "0% 0%",
+        background: "url(\"/figma-assets/17127201-e8e6-48be-b8b7-2bb40b64708e.png\")",
+        backgroundSize: "cover",
+        backgroundPosition: "center top",
         backgroundRepeat: "no-repeat",
         filter: "blur(1px)",
         overflow: "hidden",
         position: "absolute",
-        left: "calc(50% + -203.01px)",
-        top: -4.42,
-        width: 402,
-        transformOrigin: "top left",
-        transform: "matrix(1.01, 0, 0, 1.01, 0, 0)",
-        bottom: 4.42
+        left: 0,
+        top: 0,
+        width: "100%",
+        height: "100%",
       }} />
     </div>
     <div data-figma-id="369:1886" style={{
@@ -158,7 +157,7 @@ export function FalloEnElPago() {
           <div data-figma-id="369:1894" style={fixedLayer(32, 32, {
             overflow: "hidden"
           })}>
-            <ClientAlertIcon size={28} color="#ed6047" />
+            <ClientAlertIcon size={28} color="#b83d2c" />
           </div>
         </div>
       </div>
@@ -207,10 +206,10 @@ export function FalloEnElPago() {
             alignSelf: "flex-start"
           })}>
             <span data-figma-id="369:1903" style={fixedLayer(287, 46, {
-              color: "#82776e",
+              color: "#635a52",
               whiteSpace: "normal",
               fontFamily: "'Inter', system-ui, sans-serif",
-              fontSize: 14,
+              fontSize: 16,
               fontWeight: 400,
               fontVariationSettings: "\"wght\" 400",
               lineHeight: "22.75px",
@@ -240,7 +239,7 @@ export function FalloEnElPago() {
         alignSelf: "stretch"
       }}>
         <div data-figma-id="369:1905" style={{
-          background: "#ed6047",
+          background: "#b83d2c",
           borderRadius: 16,
           filter: "drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.05))",
           ...row1,

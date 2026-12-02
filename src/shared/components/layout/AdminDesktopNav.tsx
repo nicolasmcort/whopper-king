@@ -55,7 +55,7 @@ export function AdminDesktopNav({ active = 'inventario' }: Props) {
     <aside className="app-sidebar app-sidebar--admin" aria-label="Navegación admin">
       <div className="app-sidebar__brand">
         <span className="app-sidebar__logo app-sidebar__logo--admin">Whopper King</span>
-        <span className="app-sidebar__tag">Panel · Admin</span>
+        <span className="app-sidebar__tag">Panel - Admin</span>
       </div>
       <nav className="app-sidebar__nav">
         {items.map((item) => {

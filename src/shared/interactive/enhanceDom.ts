@@ -2,21 +2,45 @@ import {
   addProductFromScreen,
   commitOrder,
   getCart,
+  cartLimitMessage,
   payScreenForCart,
   PRODUCT_BY_SCREEN,
+  setFulfillment,
   subscribeCart,
 } from '@/features/cart/state/store';
+import { showAuthToast } from '@/shared/auth/uiToast';
+import { MSG } from '@/shared/ui/userMessages';
 import {
   mountLiveCart,
   syncHeaderCartBadge,
   syncMenuCartBars,
 } from '@/shared/components/ui/ClientLiveCart';
+import { mountLazyFigmaBackgrounds } from '@/shared/media/lazyFigmaBackgrounds';
 import { mountOrderSummary } from '@/shared/components/ui/ClientOrderSummary';
 import { mountPaymentHeader } from '@/shared/components/ui/ClientPaymentHeader';
 import { mountTableSelect } from '@/shared/components/ui/ClientTableSelect';
+import { mountAuthForms } from '@/shared/auth/mountAuth';
+import { mountPrivacyRights } from '@/shared/auth/mountPrivacyRights';
+import {
+  performDeleteAccount,
+  performLogout,
+} from '@/shared/auth/accountLifecycle';
+import {
+  mapPagoScreenToMetodo,
+  submitCartOrder,
+} from '@/shared/api/submitOrder';
+import { hasValidDeliveryDraft } from '@/shared/checkout/deliveryDraft';
+import {
+  isAdminApp,
+  isClientApp,
+  POST_AUTH_SCREEN,
+} from '@/config/appRole';
+import { resolveProduct, storeProductId } from '@/desktop/catalog';
+import { VENUE, whatsappMenuShareUrl } from '@/shared/venue';
 import {
   isButtonish,
   isEditableLabel,
+  isNativeInputScreen,
   normalizeLabel,
   resolveFigmaNav,
   resolveNav,
@@ -68,20 +92,35 @@ function resolveFromClick(
   screenId: string,
 ): NavTarget | null {
   // Zona muerta / inerte / status: no navegar (sí pueden recibir foco)
-  if (target.closest('[data-proto-dead], [data-proto-inert], [data-proto-status-bar]')) {
+  if (target.closest('[data-proto-dead], [data-proto-status-bar]')) {
+    return null;
+  }
+  // Enlaces externos (WhatsApp, etc.): no navegan por navMap
+  if (target.closest('[data-proto-href]')) {
+    return null;
+  }
+  if (
+    target.closest('[data-proto-inert]') &&
+    !target.closest('[data-proto-href]')
+  ) {
     return null;
   }
 
   let el: Element | null = target;
   while (el && el !== root) {
     if (el.getAttribute('data-proto-dead') === '1') return null;
-    if (el.getAttribute('data-proto-inert') === '1') return null;
+    if (el.getAttribute('data-proto-inert') === '1' && !el.getAttribute('data-proto-href')) {
+      return null;
+    }
     const action = el.getAttribute('data-proto-action');
     // Flecha atrás: destino del navMap si existe (p. ej. login→inicio, registro→login);
     // si no, historial.
     if (action === 'volver' || action === 'atras') {
       const mapped = resolveNav(screenId, action);
       return mapped || '__back__';
+    }
+    if (action === 'open-product') {
+      return 'producto-ficha';
     }
     if (action) {
       const byAction = resolveNav(screenId, action);
@@ -140,7 +179,26 @@ function makeEditable(el: HTMLElement, opts?: { password?: boolean; multiline?: 
   if (el.getAttribute(MARK) === 'input' || el.getAttribute(MARK) === 'field') return;
   if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') return;
   if (el.closest('[data-proto-status-bar], [data-proto-qty]')) return;
+  // Bloquear solo UIs React que ya traen inputs propios (no login-extras / wrappers)
+  const liveHost = el.closest('[data-proto-live-ui]') as HTMLElement | null;
+  if (liveHost) {
+    const kind = liveHost.getAttribute('data-proto-live-ui') || '';
+    if (
+      kind === 'product' ||
+      kind === 'buscar' ||
+      kind === 'mis-datos' ||
+      kind === 'mis-datos-form' ||
+      kind === 'mi-cuenta' ||
+      kind === 'cart' ||
+      kind === '1'
+    ) {
+      return;
+    }
+  }
+  // Asterisco de obligatorio / nodos aria-hidden: nunca input
+  if (el.getAttribute('aria-hidden') === 'true' || el.getAttribute('aria-hidden') === '') return;
   const rawText = (el.textContent || '').trim();
+  if (rawText === '*' || rawText === '∗') return;
   // Nunca convertir el stepper − / 1 / + en campos de texto
   if (isQtyStepperToken(rawText)) return;
 
@@ -151,10 +209,15 @@ function makeEditable(el: HTMLElement, opts?: { password?: boolean; multiline?: 
   if (!asMultiline) {
     (input as HTMLInputElement).type = asPassword ? 'password' : 'text';
   }
-  input.value = asPassword ? '' : text.replace(/\n/g, ' ');
+  // El texto Figma es solo guía (placeholder); el valor empieza vacío
+  const guide = text.replace(/\n/g, ' ').trim();
+  input.value = '';
   input.className = 'proto-field';
   input.setAttribute(MARK, 'input');
-  input.setAttribute('placeholder', asPassword ? '••••••••' : text.replace(/\n/g, ' '));
+  input.setAttribute(
+    'placeholder',
+    asPassword ? '--------' : guide || 'Escribe aquí',
+  );
   if (asMultiline) {
     (input as HTMLTextAreaElement).rows = 3;
   }
@@ -167,6 +230,7 @@ function makeEditable(el: HTMLElement, opts?: { password?: boolean; multiline?: 
     asMultiline ? 'min-height:3.5em' : 'min-height:1.25em',
     'border:none',
     'outline:none',
+    'box-shadow:none',
     'background:transparent',
     'font:inherit',
     'font-size:inherit',
@@ -193,6 +257,21 @@ function makeEditable(el: HTMLElement, opts?: { password?: boolean; multiline?: 
   el.style.cursor = 'text';
   el.setAttribute(MARK, 'field');
   el.addEventListener('click', (e) => e.stopPropagation());
+
+  // Anillo de foco en la caja visible (inset/radius), no en el input interno
+  let shell: HTMLElement | null = el;
+  for (let i = 0; i < 5 && shell; i++) {
+    const box = shell.style.boxShadow || '';
+    const radius = shell.style.borderRadius || '';
+    if (box.includes('inset') || Number.parseFloat(radius) >= 10) {
+      shell.setAttribute('data-proto-field-shell', '1');
+      break;
+    }
+    shell = shell.parentElement;
+  }
+  if (!el.closest('[data-proto-field-shell]')) {
+    el.setAttribute('data-proto-field-shell', '1');
+  }
 }
 
 const ACTION_ARIA: Record<string, string> = {
@@ -219,8 +298,8 @@ const FIGMA_ARIA: Record<string, string> = {
   '679:1643': 'Carrito',
   '818:3495': 'Carrito',
   '818:3496': 'Carrito',
-  '342:1130': 'Notificaciones',
-  '342:1131': 'Notificaciones',
+  '342:1130': 'Guía',
+  '342:1131': 'Guía',
 };
 
 function readableAction(action: string): string {
@@ -299,9 +378,39 @@ function flattenNestedPressables(root: HTMLElement) {
   });
 }
 
+function isShellChrome(el: HTMLElement): boolean {
+  return (
+    el.hasAttribute('data-proto-scroll') ||
+    el.classList.contains('phone-frame') ||
+    el.classList.contains('phone-scroll') ||
+    el.classList.contains('app-main') ||
+    el.classList.contains('app-shell') ||
+    el.classList.contains('app-shell__stage') ||
+    el.classList.contains('app-shell__scaler') ||
+    el.tagName === 'MAIN' ||
+    el.tagName === 'BODY' ||
+    el.tagName === 'HTML'
+  );
+}
+
+function clearPressable(el: HTMLElement) {
+  el.classList.remove('proto-pressable');
+  el.removeAttribute(MARK);
+  el.removeAttribute('role');
+  el.removeAttribute('tabindex');
+  el.removeAttribute('aria-label');
+  el.style.cursor = '';
+}
+
 function markPressable(el: HTMLElement) {
   if (el.getAttribute(MARK) === 'input' || el.getAttribute(MARK) === 'field') return;
   if (el.closest('[data-proto-status-bar]')) return;
+  // Solo el chrome en sí (no descendientes dentro de .phone-frame / scaler)
+  if (isShellChrome(el)) return;
+  const h = el.offsetHeight || Number.parseFloat(el.style.height) || 0;
+  const w = el.offsetWidth || Number.parseFloat(el.style.width) || 0;
+  // Evitar “botones” del tamaño del artboard (tapan toda la UI)
+  if (h > 360 || (h > 280 && w > 300)) return;
   el.classList.add('proto-pressable');
   el.style.cursor = 'pointer';
   el.setAttribute(MARK, 'btn');
@@ -382,6 +491,10 @@ function findQtyParts(box: HTMLElement): {
 
 function lockQtySteppers(root: HTMLElement) {
   root.querySelectorAll<HTMLElement>('[data-proto-qty]').forEach((box) => {
+    // Ficha viva React: no tocar (usa data-live-stepper)
+    if (box.closest('[data-proto-live-ui], [data-proto-product-ficha], [data-live-stepper]')) {
+      return;
+    }
     if (box.getAttribute('data-proto-qty-ready') === '1') return;
 
     box.querySelectorAll('input, textarea').forEach((node) => {
@@ -403,18 +516,19 @@ function lockQtySteppers(root: HTMLElement) {
     });
 
     box.style.cssText += [
-      ';flex:0 0 96px',
-      ';width:96px',
-      ';min-width:96px',
-      ';max-width:96px',
-      ';height:36px',
+      ';flex:0 0 132px',
+      ';width:132px',
+      ';min-width:132px',
+      ';max-width:132px',
+      ';height:44px',
+      ';min-height:44px',
       ';display:flex',
       ';flex-direction:row',
       ';align-items:center',
       ';justify-content:space-between',
       ';box-sizing:border-box',
       ';overflow:hidden',
-      ';padding:0 10px',
+      ';padding:0',
       ';gap:0',
       ';position:absolute',
       ';right:0',
@@ -423,12 +537,23 @@ function lockQtySteppers(root: HTMLElement) {
       ';z-index:2',
     ].join('');
 
-    Array.from(box.children).forEach((child) => {
+    Array.from(box.children).forEach((child, idx) => {
       if (!(child instanceof HTMLElement)) return;
-      child.style.flex = '0 0 auto';
-      child.style.width = 'auto';
-      child.style.minWidth = '0';
-      child.style.maxWidth = '28px';
+      if (idx === 1) {
+        child.style.flex = '0 0 44px';
+        child.style.width = '44px';
+        child.style.minWidth = '44px';
+        child.style.maxWidth = '44px';
+        child.style.textAlign = 'center';
+        child.style.fontVariantNumeric = 'tabular-nums';
+        return;
+      }
+      child.style.flex = '0 0 44px';
+      child.style.width = '44px';
+      child.style.minWidth = '44px';
+      child.style.maxWidth = '44px';
+      child.style.height = '44px';
+      child.style.minHeight = '44px';
     });
 
     const row = box.parentElement;
@@ -445,7 +570,7 @@ function lockQtySteppers(root: HTMLElement) {
         child.setAttribute('data-proto-qty-label', '1');
         child.style.flex = '1 1 auto';
         child.style.minWidth = '0';
-        child.style.maxWidth = 'calc(100% - 108px)';
+        child.style.maxWidth = 'calc(100% - 140px)';
         child.style.overflow = 'hidden';
         child.style.paddingRight = '8px';
       });
@@ -635,8 +760,61 @@ function mountStatsMetricTabs(root: HTMLElement) {
   applySelected(shells[0]);
 }
 
+/** Asegura que inputs convertidos reciban toques (ancestros con pe:none por padding). */
+function unlockFormFieldHits(root: HTMLElement) {
+  // Inputs fantasma (0×0) bloquean re-conversión del shell de contraseña
+  root.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input.proto-field, textarea.proto-field').forEach((input) => {
+    const r = input.getBoundingClientRect();
+    if (r.width >= 24 && r.height >= 12) return;
+    const field =
+      (input.closest(`[${MARK}="field"]`) as HTMLElement | null) ||
+      (input.parentElement as HTMLElement | null);
+    const shell =
+      (input.closest('[data-proto-field-shell]') as HTMLElement | null) ||
+      (field?.closest('div') as HTMLElement | null);
+    const isPass = input instanceof HTMLInputElement && input.type === 'password';
+    input.remove();
+    if (field) {
+      field.removeAttribute(MARK);
+      field.textContent = isPass ? '--------' : input.placeholder || 'Escribe aquí';
+    } else if (shell && !(shell.textContent || '').trim()) {
+      const span = document.createElement('span');
+      span.textContent = isPass ? '--------' : 'Escribe aquí';
+      shell.appendChild(span);
+    }
+    if (shell && (shell.style.boxShadow || '').includes('inset')) {
+      shell.style.height = '44px';
+      shell.style.minHeight = '44px';
+      shell.style.overflow = 'visible';
+      shell.style.setProperty('pointer-events', 'auto', 'important');
+    }
+  });
+
+  root.querySelectorAll<HTMLElement>(`[${MARK}="field"], [${MARK}="input"], input.proto-field, textarea.proto-field`).forEach((el) => {
+    el.style.setProperty('pointer-events', 'auto', 'important');
+    let p: HTMLElement | null = el.parentElement;
+    for (let i = 0; i < 5 && p; i++) {
+      if (p.hasAttribute('data-proto-scroll') || p.classList.contains('phone-frame')) break;
+      if (getComputedStyle(p).pointerEvents === 'none') {
+        p.style.setProperty('pointer-events', 'auto', 'important');
+      }
+      // Shells de login colapsados (h=0) tras conversiones previas
+      const h = p.offsetHeight || Number.parseFloat(p.style.height) || 0;
+      if (h === 0 && (p.style.boxShadow || '').includes('inset')) {
+        p.style.height = '44px';
+        p.style.minHeight = '44px';
+        p.style.overflow = 'visible';
+      }
+      p = p.parentElement;
+    }
+  });
+}
+
 /** Convierte placeholders dentro de shells de input en <input> reales. */
 function enhanceFormFields(root: HTMLElement, screenId: string) {
+  // Pantallas con <input> React: no convertir spans (evita caret en labels / *)
+  if (isNativeInputScreen(screenId)) return;
+
   root.querySelectorAll<HTMLElement>('div').forEach((shell) => {
     if (!looksLikeInputShell(shell)) return;
     if (shell.closest('[data-proto-status-bar], [data-proto-qty]')) return;
@@ -660,19 +838,23 @@ function enhanceFormFields(root: HTMLElement, screenId: string) {
       const t = (span.textContent || '').trim();
       // Nunca convertir el stepper − / 1 / + en inputs
       if (isQtyStepperToken(t)) continue;
+      if (t === '*' || t === '∗') continue;
       if (isButtonish(t)) continue;
       if (resolveNav(screenId, t)) continue;
       // Chips de métrica en Estadísticas: tabs, no inputs
       if (STATS_METRIC_LABELS.has(normalizeLabel(t))) continue;
       if (shell.getAttribute('data-proto-metric-tab') === '1') continue;
       if (looksLikeMetricChipShell(shell)) continue;
-      // Dentro de un shell de input, el valor/placeholder es editable
+      // Solo placeholders / campos de formulario reales
+      if (!isEditableLabel(t, screenId)) continue;
       makeEditable(span, {
-        password: /^\*+$/.test(t),
+        password: /^\*{3,}$/.test(t) || /^-+$/.test(t),
         multiline: t.length > 55 || /ind[ií]canos|detalle/i.test(t),
       });
     }
   });
+
+  unlockFormFieldHits(root);
 
   // OTP / cajas «X» sueltas
   root.querySelectorAll('span').forEach((el) => {
@@ -693,18 +875,21 @@ function enhanceFormFields(root: HTMLElement, screenId: string) {
 
 /** Encuentra la barra Inicio / Buscar / Carrito / Mi cuenta. */
 function findClientTabBar(root: HTMLElement): HTMLElement | null {
+  // Incluye barras fijas fuera de [data-proto-scroll] (p. ej. Mi cuenta Figma)
   const byId = root.querySelector<HTMLElement>(
-    '[data-proto-scroll] [data-figma-id="505:1853"], [data-proto-scroll] [data-figma-id="342:2208"], [data-proto-scroll] [data-figma-id="823:3706"], [data-proto-scroll] [data-figma-id="822:3630"], [data-proto-scroll] [data-proto-fixed-tabbar]:not([data-proto-tabbar-clone])',
+    '[data-figma-id="505:1853"], [data-figma-id="342:2208"], [data-figma-id="823:3706"], [data-figma-id="822:3630"], [data-proto-fixed-tabbar]:not([data-proto-tabbar-clone]):not([data-proto-injected-tabbar])',
   );
   if (byId) return byId;
 
+  const scope =
+    root.querySelector<HTMLElement>('[data-proto-scroll]') || root;
   const candidates = Array.from(
-    root.querySelectorAll<HTMLElement>('[data-proto-scroll] div'),
+    scope.querySelectorAll<HTMLElement>('div'),
   ).filter((el) => {
     if (el.closest('[data-proto-tabbar-clone]')) return false;
     const raw = (el.textContent || '').replace(/\s+/g, ' ').trim();
     if (!/\bInicio\b/.test(raw) || !/Mi cuenta/i.test(raw)) return false;
-    if (!/\b(Buscar|Carrito)\b/i.test(raw)) return false;
+    if (!/\bCarrito\b/i.test(raw) && !/\bBuscar\b/i.test(raw)) return false;
     if (raw.length > 80) return false;
     const h = el.offsetHeight || Number.parseFloat(el.style.height) || 0;
     const w = el.offsetWidth || Number.parseFloat(el.style.width) || 0;
@@ -757,11 +942,11 @@ function findCategoryCartBar(root: HTMLElement): HTMLElement | null {
       if (node.hasAttribute('data-proto-cart-clone')) break;
       const h = node.offsetHeight || Number.parseFloat(node.style.height) || 0;
       const hasCoral = !!node.querySelector(
-        '[style*="ed6047"], [style*="#ed6047"], [style*="237, 96, 71"]',
+        '[style*="ed6047"], [style*="#b83d2c"], [style*="237, 96, 71"]',
       );
       const bg = (node.style.background || '').toLowerCase();
       const isCoralSelf =
-        bg.includes('#ed6047') ||
+        bg.includes('#b83d2c') ||
         bg.includes('237, 96, 71') ||
         bg.includes('ed6047');
       // Wrapper blanco (~98px) o el botón coral (~54px)
@@ -774,7 +959,7 @@ function findCategoryCartBar(root: HTMLElement): HTMLElement | null {
           parent !== scroll &&
           (parent.offsetHeight || Number.parseFloat(parent.style.height) || 0) >= 70 &&
           (parent.offsetHeight || 0) <= 140 &&
-          parent.querySelector('[style*="ed6047"], [style*="#ed6047"]')
+          parent.querySelector('[style*="ed6047"], [style*="#b83d2c"]')
         ) {
           return parent;
         }
@@ -802,9 +987,14 @@ function phoneHost(root: HTMLElement): HTMLElement {
  */
 function pinCategoryCartBar(root: HTMLElement) {
   const bar = findCategoryCartBar(root);
-  if (!bar || bar.hasAttribute('data-proto-cart-clone')) return;
-
   const host = phoneHost(root);
+  if (!bar || bar.hasAttribute('data-proto-cart-clone')) {
+    // Pantallas sin barra de carrito: no dejar un clon blanco tapando contenido
+    // (p. ej. Mi cuenta tras venir del menú).
+    host.querySelectorAll(':scope > [data-proto-cart-clone]').forEach((el) => el.remove());
+    return;
+  }
+
   const scroll = root.querySelector<HTMLElement>('[data-proto-scroll]');
   const barH = Math.max(
     bar.offsetHeight || Number.parseFloat(bar.style.height) || 0,
@@ -841,7 +1031,7 @@ function pinCategoryCartBar(root: HTMLElement) {
   markPressable(clone);
   const coralBtn = Array.from(clone.querySelectorAll<HTMLElement>('div')).find((d) => {
     const bg = (d.style.background || '').toLowerCase();
-    return bg.includes('#ed6047') || bg.includes('237, 96, 71');
+    return bg.includes('#b83d2c') || bg.includes('237, 96, 71');
   });
   if (coralBtn) {
     coralBtn.setAttribute('data-proto-action', 'carrito');
@@ -886,7 +1076,6 @@ function pinClientTabBar(root: HTMLElement, screenId?: string) {
     return;
   }
 
-  const barH = tab.offsetHeight || Number.parseFloat(tab.style.height) || 79;
   const scroll = root.querySelector<HTMLElement>('[data-proto-scroll]');
 
   // Ocultar original (sigue en el árbol de React)
@@ -911,6 +1100,21 @@ function pinClientTabBar(root: HTMLElement, screenId?: string) {
     clone.innerHTML = tab.innerHTML;
   }
 
+  // Quitar home-indicator / espacio muerto bajo los tabs del clone
+  clone.querySelectorAll<HTMLElement>('[data-proto-home-indicator]').forEach((el) => {
+    el.style.setProperty('display', 'none', 'important');
+  });
+  Array.from(clone.children).forEach((child, idx) => {
+    if (idx === 0) return;
+    const el = child as HTMLElement;
+    const h = el.offsetHeight || Number.parseFloat(el.style.height) || 0;
+    if (h > 0 && h <= 28) {
+      el.style.setProperty('display', 'none', 'important');
+    }
+  });
+  clone.removeAttribute('data-proto-action');
+  clone.classList.remove('proto-pressable');
+
   clone.style.setProperty('visibility', 'visible', 'important');
   clone.style.setProperty('pointer-events', 'auto', 'important');
   clone.style.setProperty('position', 'absolute', 'important');
@@ -921,13 +1125,134 @@ function pinClientTabBar(root: HTMLElement, screenId?: string) {
   clone.style.setProperty('max-width', '100%', 'important');
   clone.style.setProperty('top', 'auto', 'important');
   clone.style.setProperty('z-index', '60', 'important');
-  clone.style.setProperty('height', `${barH}px`, 'important');
   clone.style.setProperty('overflow', 'visible', 'important');
 
+  restyleClientTabBarWithoutSearch(clone);
+
+  // Altura fija sin home-indicator (espacio muerto)
+  const barH = 56;
+  clone.style.setProperty('height', `${barH}px`, 'important');
+
   if (scroll) {
-    // Padding para que el último contenido (p. ej. «Comida…») quede sobre la tab, no tapado
+    // Solo la altura de la tab: menos padding = menos “espacio muerto” bajo el pie
     scroll.style.paddingBottom = `${barH}px`;
   }
+}
+
+/** Quita «Buscar» de barras Figma y centra Inicio · Carrito · Mi cuenta. */
+function restyleClientTabBarWithoutSearch(bar: HTMLElement) {
+  const nodes = Array.from(bar.querySelectorAll<HTMLElement>('div, span, button, a'));
+  for (const el of nodes) {
+    const t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!/^Buscar$/i.test(t) && !/^Buscar\s*$/i.test(t)) continue;
+    // Subir al hit del tab (icono + label)
+    let hit: HTMLElement | null = el;
+    for (let i = 0; i < 5 && hit; i++) {
+      const parent = hit.parentElement;
+      if (!parent || parent === bar) break;
+      const kids = parent.children.length;
+      const pt = (parent.textContent || '').replace(/\s+/g, ' ').trim();
+      if (kids <= 3 && /^Buscar$/i.test(pt)) {
+        hit = parent;
+        continue;
+      }
+      break;
+    }
+    if (!hit) continue;
+    hit.style.setProperty('display', 'none', 'important');
+    hit.setAttribute('data-proto-dead', '1');
+  }
+
+  // Quitar FAB coral si quedó de una sesión anterior
+  bar.querySelectorAll<HTMLElement>('[data-proto-cart-fab="1"]').forEach((fab) => {
+    const parent = fab.parentElement;
+    while (fab.firstChild) parent?.insertBefore(fab.firstChild, fab);
+    fab.remove();
+  });
+
+  bar.style.setProperty('overflow', 'hidden', 'important');
+  bar.style.setProperty('height', '56px', 'important');
+
+  // Ocultar fila home-indicator (segunda fila del export Figma)
+  Array.from(bar.children).forEach((child, idx) => {
+    if (idx === 0) return;
+    const el = child as HTMLElement;
+    el.setAttribute('data-proto-home-indicator', '1');
+    el.style.setProperty('display', 'none', 'important');
+  });
+
+  // Redistribuir tabs visibles (3 ítems: Inicio · Carrito · Mi cuenta)
+  const row =
+    (bar.firstElementChild as HTMLElement | null) ||
+    bar.querySelector<HTMLElement>(':scope > div');
+  if (row) {
+    row.style.setProperty('display', 'flex', 'important');
+    row.style.setProperty('justify-content', 'space-around', 'important');
+    row.style.setProperty('align-items', 'center', 'important');
+    row.style.setProperty('padding', '6px 16px', 'important');
+    row.style.setProperty('height', '56px', 'important');
+    Array.from(row.children).forEach((child) => {
+      const el = child as HTMLElement;
+      if (el.getAttribute('data-proto-dead') === '1' || el.style.display === 'none') return;
+      el.style.setProperty('flex', '1 1 0', 'important');
+      el.style.setProperty('min-width', '0', 'important');
+      el.style.setProperty('display', 'flex', 'important');
+      el.style.setProperty('flex-direction', 'column', 'important');
+      el.style.setProperty('align-items', 'center', 'important');
+      el.style.setProperty('justify-content', 'center', 'important');
+      el.style.setProperty('transform', 'none', 'important');
+      el.style.setProperty('top', '0', 'important');
+      el.querySelectorAll('span').forEach((span) => {
+        const txt = (span.textContent || '').replace(/\s+/g, ' ').trim();
+        if (!/^(Inicio|Carrito|Mi cuenta)$/i.test(txt)) return;
+        span.style.setProperty('font-size', '10px', 'important');
+        span.style.setProperty('line-height', '12px', 'important');
+        span.style.setProperty('top', '0', 'important');
+      });
+    });
+  }
+}
+
+/**
+ * Quita minHeight de artboard Figma y el home-indicator de mockup
+ * (espacio muerto bajo el último contenido real).
+ */
+function tightenArtboardBottom(root: HTMLElement) {
+  root.querySelectorAll<HTMLElement>('div').forEach((el) => {
+    if (el.closest('[data-proto-live-ui], [data-proto-cart-clone], [data-proto-tabbar-clone]')) {
+      return;
+    }
+    const mh = Number.parseFloat(el.style.minHeight || '');
+    if (!Number.isNaN(mh) && mh >= 780) {
+      el.style.minHeight = '0';
+    }
+  });
+
+  // Píldora negra centrada (home indicator iOS del export)
+  root.querySelectorAll<HTMLElement>('div').forEach((el) => {
+    if (el.getAttribute('data-proto-home-indicator') === '1') {
+      el.style.setProperty('display', 'none', 'important');
+      return;
+    }
+    const kids = el.children;
+    if (kids.length !== 1) return;
+    const pill = kids[0] as HTMLElement;
+    const w = pill.offsetWidth || Number.parseFloat(pill.style.width) || 0;
+    const h = pill.offsetHeight || Number.parseFloat(pill.style.height) || 0;
+    const bg = (pill.style.background || '').toLowerCase();
+    const radius = pill.style.borderRadius || '';
+    if (
+      w >= 100 &&
+      w <= 180 &&
+      h >= 3 &&
+      h <= 8 &&
+      (bg.includes('#1a1a1a') || bg.includes('#000') || bg === 'black') &&
+      /9999|999px|full/i.test(radius)
+    ) {
+      el.setAttribute('data-proto-home-indicator', '1');
+      el.style.setProperty('display', 'none', 'important');
+    }
+  });
 }
 
 /** Oculta la barra de estado del mockup (hora 9:41 + iconos de señal/batería). */
@@ -935,8 +1260,36 @@ function hideStatusBars(root: HTMLElement) {
   const scope =
     root.querySelector<HTMLElement>('[data-proto-scroll]') || root;
 
+  // Reparar falsos positivos (campo contraseña marcado como status bar)
+  scope.querySelectorAll<HTMLElement>('[data-proto-status-bar="1"]').forEach((el) => {
+    const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    const looksForm =
+      /^\*{3,}$/.test(text) ||
+      (el.style.boxShadow || '').includes('inset') ||
+      !!el.querySelector('input, textarea, [data-proto="field"]') ||
+      /contrase|password|correo@/i.test(text);
+    if (!looksForm) return;
+    el.removeAttribute('data-proto-status-bar');
+    el.removeAttribute('aria-hidden');
+    el.style.removeProperty('display');
+    el.style.removeProperty('height');
+    el.style.removeProperty('max-height');
+    el.style.removeProperty('overflow');
+    el.style.removeProperty('pointer-events');
+    el.style.removeProperty('visibility');
+  });
+
   const hideBar = (node: HTMLElement) => {
     if (node.getAttribute('data-proto-status-bar') === '1') return;
+    // Nunca ocultar campos de formulario (p. ej. contraseña con candado + ojo)
+    if (
+      node.closest('[data-proto-field-shell], [data-proto="field"], [data-proto-live-ui="login-extras"]') ||
+      node.querySelector('input, textarea, [data-proto="field"], [data-proto="input"]') ||
+      /^\*{3,}$/.test((node.textContent || '').replace(/\s+/g, ' ').trim()) ||
+      (node.style.boxShadow || '').includes('inset')
+    ) {
+      return;
+    }
     // No ocultar el header de navegación real (título + flecha circular grande)
     if (node.querySelector('[data-proto-top-chrome], [data-proto-action="volver"]')) {
       const realBack = Array.from(
@@ -950,6 +1303,7 @@ function hideStatusBars(root: HTMLElement) {
     }
 
     node.setAttribute('data-proto-status-bar', '1');
+    node.setAttribute('aria-hidden', 'true');
     node.style.setProperty('display', 'none', 'important');
 
     const parent = node.parentElement;
@@ -963,13 +1317,88 @@ function hideStatusBars(root: HTMLElement) {
     });
   };
 
-  scope.querySelectorAll('span').forEach((el) => {
+  // IDs Figma conocidos de la fila status (login / inicio / carrito…)
+  [
+    '585:2320',
+    '342:1115',
+    '679:1726',
+    '650:2710',
+    '650:2510',
+    '650:2913',
+  ].forEach((id) => {
+    const el = root.querySelector<HTMLElement>(`[data-figma-id="${id}"]`);
+    if (el) hideBar(el);
+  });
+
+  // Filas con iconos señal/wifi/batería del mockup (relative u absolute; reloj vacío o no)
+  const isStatusIconSvg = (svg: SVGElement) => {
+    const vb = (svg.getAttribute('viewBox') || '').replace(/,/g, ' ');
+    return (
+      /^0\s+0\s+19\.2\s+12/.test(vb) ||
+      /^0\s+0\s+17\.142\s+12/.test(vb) ||
+      /^0\s+0\s+27\.328\s+13/.test(vb) ||
+      /^0\s+0\s+19\s+12$/.test(vb) ||
+      /^0\s+0\s+27\s+13$/.test(vb)
+    );
+  };
+
+  scope.querySelectorAll('svg').forEach((svg) => {
+    if (!(svg instanceof SVGElement) || !isStatusIconSvg(svg)) return;
+    let best: HTMLElement | null = null;
+    let node: HTMLElement | null = svg.parentElement;
+    for (let i = 0; i < 8 && node && node !== root && node !== scope; i++) {
+      const h =
+        node.offsetHeight || Number.parseFloat(node.style.height) || 0;
+      const iconSvgs = Array.from(node.querySelectorAll('svg')).filter((s) =>
+        isStatusIconSvg(s),
+      ).length;
+      const text = (node.textContent || '').replace(/\s+/g, ' ').trim();
+      const shortText = text.length <= 8 || /^\d{1,2}:\d{2}$/.test(text);
+      if (iconSvgs >= 2 && (h === 0 || h <= 56) && shortText) {
+        best = node;
+        if (h >= 40 || iconSvgs >= 3) break;
+      }
+      node = node.parentElement;
+    }
+    if (best) hideBar(best);
+  });
+
+  // Filas absolute/relative cortas arriba con ≥2 svg (fallback)
+  scope.querySelectorAll<HTMLElement>('div').forEach((el) => {
+    if (el.getAttribute('data-proto-status-bar') === '1') return;
+    const top = el.style.top;
+    const atTop =
+      top === '0px' ||
+      top === '0' ||
+      Number.parseFloat(top || 'NaN') <= 4;
+    const h = el.offsetHeight || Number.parseFloat(el.style.height) || 0;
+    const svgCount = el.querySelectorAll(':scope > div svg, :scope > svg').length;
+    const abs = el.style.position === 'absolute';
+    const relativeRow =
+      (el.style.position === 'relative' || !el.style.position) &&
+      h >= 40 &&
+      h <= 52 &&
+      (el.style.alignSelf === 'stretch' ||
+        (el.style.padding || '').includes('26px'));
+    if (((atTop || abs) && h > 0 && h <= 56 && svgCount >= 2) || (relativeRow && svgCount >= 2)) {
+      const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      // Contraseña «********» / campos inset: no son status bar
+      if (/^\*{3,}$/.test(text) || (el.style.boxShadow || '').includes('inset')) return;
+      if (el.querySelector('input, textarea, [data-proto="field"]')) return;
+      // No confundir con headers reales (títulos largos)
+      if (text.length > 8 && !/^\d{1,2}:\d{2}/.test(text)) return;
+      hideBar(el);
+    }
+  });
+
+  // Cualquier texto exactamente «9:41» / «09:41»: ocultar la fila completa
+  scope.querySelectorAll('span, p, div').forEach((el) => {
+    if (!(el instanceof HTMLElement)) return;
     if (el.childElementCount > 0) return;
     const t = (el.textContent || '').trim();
-    // Solo hora tipo 9:41 / 09:41 (no fechas largas de admin)
     if (!/^\d{1,2}:\d{2}$/.test(t)) return;
 
-    let best: HTMLElement | null = null;
+    let best: HTMLElement | null = el;
     let node: HTMLElement | null = el.parentElement;
     for (let i = 0; i < 8 && node && node !== root && node !== scope; i++) {
       const h =
@@ -979,23 +1408,17 @@ function hideStatusBars(root: HTMLElement) {
       const atTop =
         top === '0px' ||
         top === '0' ||
-        (node.style.position === 'absolute' &&
-          (top === '' || Number.parseFloat(top || '0') <= 4));
-      // Filas cortas: status clásico (48px) o max-content (~30–40) en detalle producto
+        node.style.position === 'absolute' ||
+        Number.parseFloat(top || 'NaN') <= 4;
       const shortEnough = h === 0 || h <= 56;
-      const hasStatusChrome = svgCount >= 1;
+      const stretchRow =
+        node.style.alignSelf === 'stretch' ||
+        (node.style.justifyContent || '').includes('space') ||
+        (node.offsetWidth || Number.parseFloat(node.style.width) || 0) >= 280;
 
-      if (shortEnough && hasStatusChrome && (atTop || svgCount >= 2 || i >= 1)) {
+      if (shortEnough && (svgCount >= 1 || stretchRow || atTop || i >= 0)) {
         best = node;
-        // Preferir el contenedor fila completo (absolute top 0 o stretch)
-        if (
-          atTop ||
-          node.style.alignSelf === 'stretch' ||
-          node.style.justifyContent.includes('space') ||
-          (node.offsetWidth || 0) >= 300
-        ) {
-          break;
-        }
+        if (stretchRow || svgCount >= 2 || (shortEnough && h >= 40)) break;
       }
       node = node.parentElement;
     }
@@ -1018,10 +1441,19 @@ function activateInertAndDeadControls(root: HTMLElement) {
     el.style.pointerEvents = 'auto';
   };
 
-  // Campana de notificaciones en Inicio → interactiva (sin función)
-  markInertPressable(root.querySelector<HTMLElement>('[data-figma-id="342:1130"]'));
-  markInertPressable(root.querySelector<HTMLElement>('[data-figma-id="342:1131"]'));
-  markInertPressable(root.querySelector<HTMLElement>('[data-figma-id="342:1132"]'));
+  // Guía (?) en Inicio → manual in-app (RNF-06 / RNF-36)
+  const guideBtn =
+    root.querySelector<HTMLElement>('[data-figma-id="342:1130"]') ||
+    root.querySelector<HTMLElement>('[data-figma-id="342:1131"]') ||
+    root.querySelector<HTMLElement>('[data-proto-action="guia"]');
+  if (guideBtn) {
+    guideBtn.removeAttribute('data-proto-inert');
+    guideBtn.removeAttribute('data-proto-dead');
+    guideBtn.setAttribute('data-proto-action', 'guia');
+    guideBtn.setAttribute('aria-label', 'Guía de la app');
+    guideBtn.setAttribute('title', 'Guía');
+    markPressable(guideBtn);
+  }
 
   // Logo de marca «Whopper King» (no es la tarjeta de producto)
   markDead(root.querySelector<HTMLElement>('[data-figma-id="342:1127"]'));
@@ -1056,24 +1488,6 @@ function activateInertAndDeadControls(root: HTMLElement) {
     }
   });
 
-  // Iconos Contáctanos (WhatsApp / llamada / Instagram / ubicación) en Inicio
-  [
-    '596:2760',
-    '596:2761',
-    '596:2762',
-    '720:2626',
-    '720:2627',
-    '720:2628',
-    '720:2630',
-    '720:2631',
-    '720:2634',
-    '720:2635',
-    '720:2636',
-    '802:4020',
-  ].forEach((id) => {
-    markInertPressable(root.querySelector<HTMLElement>(`[data-figma-id="${id}"]`));
-  });
-
   // Título de sección: no es botón
   root.querySelectorAll('span').forEach((el) => {
     if (el.childElementCount > 0) return;
@@ -1085,42 +1499,29 @@ function activateInertAndDeadControls(root: HTMLElement) {
     }
   });
 
-  // Canales en Sobre nosotros: interactivos sin navegación externa
-  ['464:1929', '464:1943', '464:1958', '464:1930', '464:1944', '464:1959'].forEach(
-    (id) => markInertPressable(root.querySelector<HTMLElement>(`[data-figma-id="${id}"]`)),
-  );
+  wireContactChannels(root);
 
-  // Mapa / pin de ubicación: no clickeable (el mapa real va por backend)
-  [
-    '464:1875',
-    '464:1876',
-    '464:1881',
-    '464:1883',
-    '464:1888',
-    '464:1919',
-  ].forEach((id) => {
-    const el = root.querySelector<HTMLElement>(`[data-figma-id="${id}"]`);
+  // Mapa + CTA: abren el punto del local (sin ruta)
+  const bindMapsPlace = (el: HTMLElement | null) => {
     if (!el) return;
-    markDead(el);
-    el.style.cursor = 'default';
-    el.querySelectorAll<HTMLElement>('.proto-pressable, [data-proto="btn"]').forEach((child) => {
-      markDead(child);
-      child.style.cursor = 'default';
-    });
-  });
-  root.querySelectorAll('span').forEach((el) => {
-    if (el.childElementCount > 0) return;
-    const t = (el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
-    if (
-      t.includes('como llegar con google maps') ||
-      t.includes('cómo llegar con google maps') ||
-      t === 'whopper king las cuadras'
-    ) {
-      markDead(el);
-      const wrap = el.closest('[data-figma-id="464:1875"], [data-figma-id="464:1919"]') as HTMLElement | null;
-      if (wrap) markDead(wrap);
+    el.style.pointerEvents = 'auto';
+    el.style.cursor = 'pointer';
+    el.setAttribute('data-proto-href', CONTACT_LINKS.maps);
+    if (el instanceof HTMLAnchorElement) {
+      el.href = CONTACT_LINKS.maps;
+      el.target = '_blank';
+      el.rel = 'noreferrer';
     }
-  });
+    el.querySelectorAll('iframe').forEach((frame) => {
+      (frame as HTMLElement).style.pointerEvents = 'none';
+    });
+  };
+  bindMapsPlace(
+    root.querySelector<HTMLElement>('[data-proto-live-map="1"], [data-figma-id="464:1875"]'),
+  );
+  bindMapsPlace(
+    root.querySelector<HTMLElement>('a[data-figma-id="464:1919"], [data-figma-id="464:1919"]'),
+  );
 
   // Ojo de contraseña (login / registro)
   markInertPressable(root.querySelector<HTMLElement>('[data-figma-id="585:2376"]'));
@@ -1224,122 +1625,452 @@ function equalizeSegmentTabs(root: HTMLElement) {
   });
 }
 
+const MENU_PRODUCT_SCREENS = new Set([
+  'whopper-inicio',
+  'menu',
+  'menu-almuerzo',
+  'menu-pollo',
+  'menu-carne',
+  'menu-pescado',
+  'menu-bebidas',
+  'menu-burgers',
+  'menu-burgers-00',
+  'menu-hamburguesas',
+]);
+
+/** Canales de contacto (mismos destinos que desktop). */
+const CONTACT_LINKS = {
+  get whatsapp() {
+    // HU-002: el chat incluye el enlace al menú de la app
+    return whatsappMenuShareUrl();
+  },
+  phone: VENUE.phoneTel,
+  instagram: VENUE.instagram,
+  facebook: VENUE.facebook,
+  maps: VENUE.mapsPlace,
+};
+
+const MENU_TAB_ONLY = new Set([
+  'pollo',
+  'carne',
+  'pescado',
+  'almuerzo',
+  'menu',
+  'menú',
+  'bebidas',
+  'hamburguesas',
+  'los favoritos',
+  'favoritos',
+  'whoppers',
+]);
+
+function cardHeight(el: HTMLElement): number {
+  return (
+    el.offsetHeight ||
+    Number.parseFloat(el.style.height) ||
+    el.getBoundingClientRect().height ||
+    0
+  );
+}
+
+/** Chrome real (header/tabs), no el scroll completo mal etiquetado. */
+function isRealPageChrome(el: HTMLElement | null): boolean {
+  if (!el) return false;
+  if (el.hasAttribute('data-proto-scroll') || el.tagName === 'MAIN') return false;
+  const h = cardHeight(el);
+  // Barras de header / tabs / carrito fijo: bajas; el scroll entero no
+  if (h <= 0 || h > 160) return false;
+  return (
+    el.hasAttribute('data-proto-seg-tabs') ||
+    el.hasAttribute('data-proto-top-chrome') ||
+    el.hasAttribute('data-proto-fixed-tabbar') ||
+    el.hasAttribute('data-proto-cart-clone')
+  );
+}
+
+function isInsideRealPageChrome(el: Element): boolean {
+  let n: HTMLElement | null = el as HTMLElement;
+  while (n) {
+    if (isRealPageChrome(n)) return true;
+    if (n.hasAttribute('data-proto-scroll') || n.tagName === 'MAIN') return false;
+    n = n.parentElement;
+  }
+  return false;
+}
+
+function findProductCardFromTitle(titleEl: HTMLElement, root: HTMLElement): HTMLElement | null {
+  if (isInsideRealPageChrome(titleEl)) return null;
+  let node: HTMLElement | null = titleEl.parentElement;
+  let best: HTMLElement | null = null;
+  while (node && node !== root) {
+    if (isRealPageChrome(node)) return null;
+    const h = cardHeight(node);
+    const radius = node.style.borderRadius || '';
+    const shadow = node.style.boxShadow || '';
+    const rounded =
+      /10px|12px|14px|16px|18px|20px|9999|1rem/.test(radius) || shadow.includes('inset');
+    const pos = node.style.position || '';
+    // Tarjetas Figma de menú (~176×241) o filas de lista
+    if (h >= 120 && h <= 340 && (rounded || pos === 'absolute')) {
+      best = node;
+      if (rounded && h >= 200) break;
+    }
+    node = node.parentElement;
+  }
+  return best;
+}
+
+function markProductCard(card: HTMLElement, productId: string) {
+  card.setAttribute('data-proto-product', productId);
+  card.setAttribute('data-proto-action', 'open-product');
+  card.removeAttribute('data-proto-inert');
+  card.removeAttribute('data-proto-dead');
+  card.style.cursor = 'pointer';
+  card.style.setProperty('pointer-events', 'auto', 'important');
+  card.style.setProperty('z-index', '6', 'important');
+  if (!card.style.position || card.style.position === 'static') {
+    card.style.position = 'relative';
+  }
+  markPressable(card);
+  const product = resolveProduct(productId);
+  const label = product?.name || productId.replace(/-/g, ' ');
+  card.setAttribute('role', 'button');
+  card.setAttribute('aria-label', label);
+  if (!card.hasAttribute('tabindex')) card.tabIndex = 0;
+}
+
 /**
- * En menús de categoría, las tarjetas de producto no deben saltar a otra categoría
- * por palabras como «Pollo» en la descripción. Quedan inertes (clicables, sin nav).
+ * Capas fantasma del export Figma (imágenes/+ sin tarjeta cableada) se pintan
+ * encima de los platos y se comen el toque. Las desactivamos y subimos las cards.
  */
-function neutralizeMenuProductCards(root: HTMLElement, screenId: string) {
-  const menuScreens = new Set([
-    'menu',
-    'menu-almuerzo',
-    'menu-pollo',
-    'menu-carne',
-    'menu-pescado',
-    'menu-bebidas',
-  ]);
-  if (!menuScreens.has(screenId)) return;
+function unlockMenuProductHits(root: HTMLElement) {
+  const cards = Array.from(
+    root.querySelectorAll<HTMLElement>('[data-proto-product][data-proto-action="open-product"]'),
+  );
+  if (!cards.length) return;
 
-  const TAB_ONLY = new Set([
-    'pollo',
-    'carne',
-    'pescado',
-    'almuerzo',
-    'menu',
-    'menú',
-    'bebidas',
-  ]);
+  const cardSet = new Set(cards);
+  const overlaps = (a: DOMRect, b: DOMRect) =>
+    !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom);
 
-  root.querySelectorAll<HTMLElement>('div').forEach((card) => {
-    const h = card.offsetHeight || 0;
-    const radius = card.style.borderRadius || '';
-    const shadow = card.style.boxShadow || '';
-    if (h < 160 || h > 280) return;
-    if (!/10px|12px|14px|16px/.test(radius) && !shadow.includes('inset')) return;
-    // Evitar tabs / chrome
-    if (card.closest('[data-proto-seg-tabs], [data-proto-top-chrome]')) return;
+  cards.forEach((card) => {
+    card.style.setProperty('z-index', '6', 'important');
+    card.style.setProperty('pointer-events', 'auto', 'important');
+    card.querySelectorAll<HTMLElement>('*').forEach((child) => {
+      if (child.style.pointerEvents === 'none') {
+        child.style.pointerEvents = 'auto';
+      }
+    });
+  });
 
-    const title = Array.from(card.querySelectorAll('span')).find((s) => {
-      if (!(s instanceof HTMLElement) || s.childElementCount > 0) return false;
-      const t = (s.textContent || '').replace(/\s+/g, ' ').trim();
-      return t.length >= 3 && t.length <= 40 && !/^\$/.test(t);
-    }) as HTMLElement | undefined;
-    if (!title) return;
-    const norm = normalizeLabel(title.textContent || '');
-    if (TAB_ONLY.has(norm)) return;
+  const cardRects = cards.map((c) => ({ el: c, r: c.getBoundingClientRect() }));
 
-    // Si ya tiene destino de producto explícito (texana, whopper…), no tocar
-    const action = card.getAttribute('data-proto-action') || '';
-    if (action && resolveNav(screenId, action) && !TAB_ONLY.has(normalizeLabel(action))) {
+  root.querySelectorAll<HTMLElement>('[data-figma-id]').forEach((el) => {
+    if (cardSet.has(el) || el.closest('[data-proto-product]')) return;
+    if (isInsideRealPageChrome(el)) return;
+    if (el.hasAttribute('data-proto-seg-tabs') || el.hasAttribute('data-proto-seg-tab')) return;
+    if (el.hasAttribute('data-proto-end-cart') || el.hasAttribute('data-proto-cart-clone')) return;
+    if (el.hasAttribute('data-proto-action') && el.getAttribute('data-proto-action') !== 'open-product') {
       return;
     }
 
-    // Quitar navegación accidental hacia categorías
-    card.removeAttribute('data-proto-action');
-    card.querySelectorAll<HTMLElement>('[data-proto-action]').forEach((el) => {
-      const a = normalizeLabel(el.getAttribute('data-proto-action') || '');
-      if (TAB_ONLY.has(a) || a.includes('pollo') || a.includes('carne') || a.includes('pescado')) {
-        el.removeAttribute('data-proto-action');
-      }
-    });
-    markInertPressable(card);
+    const r = el.getBoundingClientRect();
+    if (r.width < 24 || r.height < 24 || r.width > 380) return;
+    // Solo capas del tamaño de foto/tarjeta de plato
+    if (r.height < 80 || r.height > 280) return;
+
+    const coversCard = cardRects.some(({ r: cr }) => overlaps(r, cr));
+    if (!coversCard) return;
+
+    el.style.setProperty('pointer-events', 'none', 'important');
+    el.setAttribute('data-proto-hit-bypass', '1');
   });
 }
 
 /**
- * Login: la fila de hamburguesa azul solo selecciona modo admin;
- * «Iniciar Sesión» navega a inventario si está marcada, si no a mi-cuenta.
+ * WhatsApp / teléfono / Instagram / maps — mismos destinos que desktop.
+ */
+function wireContactChannels(root: HTMLElement) {
+  const bind = (el: HTMLElement | null, href: string, label: string) => {
+    if (!el) return;
+    let hit: HTMLElement = el;
+    // Preferir el círculo 40×40 contenedor
+    let p: HTMLElement | null = el;
+    for (let i = 0; i < 4 && p; i++) {
+      const w = p.offsetWidth || Number.parseFloat(p.style.width) || 0;
+      const h = p.offsetHeight || Number.parseFloat(p.style.height) || 0;
+      if (w >= 36 && w <= 56 && h >= 36 && h <= 56) {
+        hit = p;
+        break;
+      }
+      p = p.parentElement;
+    }
+    hit.removeAttribute('data-proto-inert');
+    hit.removeAttribute('data-proto-dead');
+    hit.setAttribute('data-proto-href', href);
+    hit.setAttribute('aria-label', label);
+    hit.style.cursor = 'pointer';
+    hit.style.pointerEvents = 'auto';
+    markPressable(hit);
+  };
+
+  // Inicio - Contáctanos por acá (solo círculos 40×40; no el row 596:2760)
+  const contactRow = root.querySelector<HTMLElement>('[data-figma-id="596:2760"]');
+  if (contactRow) {
+    contactRow.removeAttribute('data-proto-href');
+    contactRow.removeAttribute('aria-label');
+  }
+  bind(root.querySelector('[data-figma-id="596:2761"]'), CONTACT_LINKS.whatsapp, 'WhatsApp');
+  bind(root.querySelector('[data-figma-id="720:2626"]'), CONTACT_LINKS.phone, 'Llamar');
+  bind(root.querySelector('[data-figma-id="720:2630"]'), CONTACT_LINKS.instagram, 'Instagram');
+  bind(root.querySelector('[data-figma-id="720:2634"]'), CONTACT_LINKS.maps, 'Ubicación');
+
+  // Sobre nosotros - canales (WhatsApp → IG → Facebook)
+  bind(root.querySelector('[data-figma-id="464:1929"]'), CONTACT_LINKS.whatsapp, 'WhatsApp');
+  bind(root.querySelector('[data-figma-id="464:1930"]'), CONTACT_LINKS.whatsapp, 'WhatsApp');
+  bind(root.querySelector('[data-figma-id="464:1943"]'), CONTACT_LINKS.instagram, 'Instagram');
+  bind(root.querySelector('[data-figma-id="464:1944"]'), CONTACT_LINKS.instagram, 'Instagram');
+  bind(root.querySelector('[data-figma-id="464:1945"]'), CONTACT_LINKS.instagram, 'Instagram');
+  bind(root.querySelector('[data-figma-id="464:1958"]'), CONTACT_LINKS.facebook, 'Facebook');
+  bind(root.querySelector('[data-figma-id="464:1959"]'), CONTACT_LINKS.facebook, 'Facebook');
+  bind(root.querySelector('[data-figma-id="464:1960"]'), CONTACT_LINKS.facebook, 'Facebook');
+
+  // Contactos - filas WhatsApp / llamadas
+  bind(root.querySelector('[data-figma-id="585:2504"]'), CONTACT_LINKS.whatsapp, 'WhatsApp');
+  bind(root.querySelector('[data-figma-id="342:2013"]'), CONTACT_LINKS.whatsapp, 'WhatsApp');
+  bind(root.querySelector('[data-figma-id="342:2028"]'), CONTACT_LINKS.phone, 'Llamar al restaurante');
+  bind(root.querySelector('[data-figma-id="342:2042"]'), CONTACT_LINKS.phone, 'Llamar al celular');
+
+  // Sustituir placeholders de teléfono por el número real del local
+  root.querySelectorAll('span').forEach((el) => {
+    const t = (el.textContent || '').trim();
+    if (/000\s*0000|602\)\s*000/.test(t) || t === '+57 300 000 0000') {
+      el.textContent = VENUE.phoneDisplay;
+    }
+  });
+}
+
+/**
+ * Tarjetas de plato en menús → ficha viva del producto correcto.
+ * Toda la caja (imagen, +, texto) debe abrir el plato.
+ */
+function wireMenuProductCards(root: HTMLElement, screenId: string) {
+  if (!MENU_PRODUCT_SCREENS.has(screenId)) return;
+
+  // Corregir scroll/main mal marcados como chrome (bloqueaba todos los platos)
+  root.querySelectorAll<HTMLElement>('[data-proto-top-chrome]').forEach((el) => {
+    if (el.hasAttribute('data-proto-scroll') || el.tagName === 'MAIN' || cardHeight(el) > 160) {
+      el.removeAttribute('data-proto-top-chrome');
+    }
+  });
+
+  // Favorito del inicio: tarjeta grande «Whopper King»
+  if (screenId === 'whopper-inicio') {
+    const featured = root.querySelector<HTMLElement>('[data-figma-id="342:1172"]');
+    if (featured) {
+      markProductCard(featured, 'whopper-king');
+      featured.querySelectorAll<HTMLElement>('[data-proto-action]').forEach((el) => {
+        if (el !== featured) el.removeAttribute('data-proto-action');
+      });
+    }
+  }
+
+  const wired = new Set<HTMLElement>();
+
+  root.querySelectorAll<HTMLElement>('span').forEach((span) => {
+    if (span.childElementCount > 0) return;
+    if (isInsideRealPageChrome(span)) return;
+    const titleText = (span.textContent || '').replace(/\s+/g, ' ').trim();
+    if (titleText.length < 3 || titleText.length > 56 || /^\$/.test(titleText)) return;
+    const norm = normalizeLabel(titleText);
+    if (MENU_TAB_ONLY.has(norm)) return;
+
+    const product = resolveProduct(titleText);
+    if (!product) return;
+
+    const card = findProductCardFromTitle(span, root);
+    if (!card || wired.has(card)) return;
+    // Logo «Whopper King» del header: no es tarjeta de producto
+    if (norm === 'whopper king' && cardHeight(card) < 180) return;
+    // En inicio, la tarjeta favorita ya quedó cableada arriba
+    if (screenId === 'whopper-inicio' && card.getAttribute('data-figma-id') === '342:1172') {
+      wired.add(card);
+      return;
+    }
+    wired.add(card);
+
+    markProductCard(card, product.id);
+
+    // Limpiar acciones hijas que mandaban a categorías / Whopper
+    // (sin forzar pointer-events en todos los descendientes: eso rompe el stacking)
+    card.querySelectorAll<HTMLElement>('[data-proto-action], [data-proto-inert], [data-proto-dead]').forEach((el) => {
+      if (el === card) return;
+      el.removeAttribute('data-proto-inert');
+      el.removeAttribute('data-proto-dead');
+      const a = normalizeLabel(el.getAttribute('data-proto-action') || '');
+      if (
+        a &&
+        (MENU_TAB_ONLY.has(a) ||
+          a.includes('pollo') ||
+          a.includes('carne') ||
+          a.includes('pescado') ||
+          a.includes('almuerzo') ||
+          a === 'whopper' ||
+          a === 'open-product' ||
+          resolveNav(screenId, a) === 'producto-ficha' ||
+          !!resolveProduct(a))
+      ) {
+        el.removeAttribute('data-proto-action');
+      }
+    });
+  });
+
+  unlockMenuProductHits(root);
+}
+
+function rememberProductFromTarget(target: HTMLElement, hint?: string) {
+  const fromAttr = target.closest('[data-proto-product]') as HTMLElement | null;
+  const attrId = fromAttr?.getAttribute('data-proto-product');
+  if (attrId) {
+    storeProductId(attrId);
+    window.dispatchEvent(new Event('wk-product-change'));
+    return;
+  }
+  const labels = [
+    hint,
+    ...ownShortLabels(target.closest(`[${MARK}="btn"], .proto-pressable`) || target),
+    leafText(target),
+  ].filter(Boolean) as string[];
+  for (const label of labels) {
+    const hit = resolveProduct(label);
+    if (hit) {
+      storeProductId(hit.id);
+      window.dispatchEvent(new Event('wk-product-change'));
+      return;
+    }
+  }
+}
+
+/** Naranja cliente → azul panel (`#2457c5`) en app admin (mismo portal Figma). */
+const ADMIN_BRAND = '#2457c5';
+
+function swapClientBrandToAdmin(css: string): string {
+  return css
+    .replace(/#b83d2c|#f06449|#b83d2c/gi, ADMIN_BRAND)
+    .replace(/rgb\(\s*237\s*,\s*96\s*,\s*71\s*\)/gi, 'rgb(36, 87, 197)')
+    .replace(/rgba\(\s*237\s*,\s*96\s*,\s*71/gi, 'rgba(36, 87, 197')
+    .replace(/rgb\(\s*231\s*,\s*83\s*,\s*56\s*\)/gi, 'rgb(36, 87, 197)')
+    .replace(/rgba\(\s*231\s*,\s*83\s*,\s*56/gi, 'rgba(36, 87, 197')
+    // Borde suave de inputs Figma (melocotón → azul claro)
+    .replace(/#e0bfb9/gi, '#c5d4f0')
+    .replace(/rgb\(\s*224\s*,\s*191\s*,\s*185\s*\)/gi, 'rgb(197, 212, 240)');
+}
+
+function tintAdminClientBrand(root: HTMLElement) {
+  if (!isAdminApp) return;
+  root.querySelectorAll<HTMLElement>('*').forEach((el) => {
+    if (el.style?.length) {
+      const next = swapClientBrandToAdmin(el.style.cssText);
+      if (next !== el.style.cssText) el.style.cssText = next;
+    }
+    for (const attr of ['fill', 'stroke', 'color'] as const) {
+      const v = el.getAttribute(attr);
+      if (!v) continue;
+      const next = swapClientBrandToAdmin(v);
+      if (next !== v) el.setAttribute(attr, next);
+    }
+  });
+}
+
+/**
+ * Login: en app cliente se oculta el toggle admin (hay URL aparte).
+ * En app admin la fila se quita; el login va al home admin.
  */
 function mountLoginAdminToggle(root: HTMLElement): () => void {
   const row = root.querySelector<HTMLElement>('[data-figma-id="585:2364"]');
-  const radio = root.querySelector<HTMLElement>('[data-figma-id="585:2099"]');
   if (!row) return () => {};
 
-  row.setAttribute('data-proto-action', 'toggle-admin');
+  // Apps separadas: no hay modo admin dentro del cliente
+  row.style.display = 'none';
   row.setAttribute('data-proto-admin-selected', '0');
-  markPressable(row);
-  // Evitar que el texto interno se marque como navegación a inventario
-  row.querySelectorAll<HTMLElement>('[data-figma-id]').forEach((el) => {
-    el.setAttribute('data-proto-dead', '0');
-    el.style.pointerEvents = 'none';
-  });
-  row.style.pointerEvents = 'auto';
-  row.style.cursor = 'pointer';
+  // Liberar el hueco absoluto del toggle (rompe el formulario si queda en flujo)
+  row.style.position = 'absolute';
+  row.style.visibility = 'hidden';
+  row.style.pointerEvents = 'none';
+  row.style.height = '0';
+  row.style.overflow = 'hidden';
 
-  const apply = (selected: boolean) => {
-    row.setAttribute('data-proto-admin-selected', selected ? '1' : '0');
-    if (selected) {
-      row.style.background = '#fdeae6';
-      row.style.boxShadow = 'inset 0 0 0 1.5px #ed6047';
-      if (radio) {
-        // Radio clásico: anillo fino + punto centrado (no disco sólido)
-        radio.style.boxSizing = 'border-box';
-        radio.style.background =
-          'radial-gradient(circle, #ed6047 0 3.25px, #ffffff 3.5px 100%)';
-        radio.style.border = '2px solid #ed6047';
-        radio.style.boxShadow = 'none';
-      }
-    } else {
-      row.style.background = '#ffffff';
-      row.style.boxShadow = 'inset 0 0 0 1px #e0bfb9';
-      if (radio) {
-        radio.style.boxSizing = 'border-box';
-        radio.style.background = '#ffffff';
-        radio.style.border = '1.5px solid #d5ccc2';
-        radio.style.boxShadow = 'none';
+  if (!isClientApp) return () => {};
+
+  const formBlock =
+    root.querySelector<HTMLElement>('[data-figma-id="585:2354"]') ||
+    row.parentElement;
+  const host = formBlock?.parentElement;
+  if (!host || !formBlock) return () => {};
+
+  const wrap = document.createElement('div');
+  wrap.setAttribute('data-proto-live-ui', 'login-extras');
+  wrap.style.cssText =
+    'display:flex;flex-direction:column;gap:8px;margin:6px 0 0;padding:0 4px;align-self:stretch;flex-shrink:0';
+
+  const guestBtn = document.createElement('button');
+  guestBtn.type = 'button';
+  guestBtn.setAttribute('data-proto-action', 'continuar sin cuenta');
+  guestBtn.textContent = 'Continuar sin cuenta';
+  guestBtn.style.cssText =
+    'border:0;background:transparent;color:#b83d2c;font:700 13px/1.3 Manrope,system-ui,sans-serif;cursor:pointer;padding:6px 0';
+
+  wrap.appendChild(guestBtn);
+
+  host.insertBefore(wrap, formBlock.nextSibling);
+  return () => wrap.remove();
+}
+
+/**
+ * Tarjetas Figma con altura fija (p. ej. modalidad de pedido, opciones de pago):
+ * dejan respirar el subtítulo en vez de pegarlo al borde inferior.
+ */
+function relaxFixedOptionCards(root: HTMLElement) {
+  root.querySelectorAll<HTMLElement>('div, button, label').forEach((el) => {
+    if (el.closest('[data-proto-status-bar], [data-proto-dead], [data-proto-live-ui]')) return;
+    if (el.getAttribute('data-proto-fit-card') === '1') return;
+    if (el.hasAttribute('data-proto-fulfillment')) return;
+
+    const h = Number.parseFloat(el.style.height || '');
+    if (Number.isNaN(h) || h < 88 || h > 140) return;
+
+    const radius = (el.style.borderRadius || '').trim();
+    if (!/^(12|14|16)px$/.test(radius)) return;
+
+    const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (text.length < 8 || text.length > 180) return;
+    // Solo mosaicos de opción (2+ líneas cortas), no paneles grandes
+    const spans = el.querySelectorAll('span');
+    if (spans.length < 2) return;
+
+    el.setAttribute('data-proto-fit-card', '1');
+    el.style.height = 'auto';
+    el.style.minHeight = `${Math.max(h, 112)}px`;
+    el.style.overflow = 'visible';
+    if (!el.style.paddingBottom || Number.parseFloat(el.style.paddingBottom) < 12) {
+      const pt = el.style.paddingTop || el.style.padding || '';
+      if (!/\d/.test(pt)) {
+        el.style.padding = '12px 12px 14px';
+      } else {
+        el.style.paddingBottom = '14px';
       }
     }
-  };
-  apply(false);
 
-  const onToggle = (e: MouseEvent) => {
-    const t = e.target as HTMLElement | null;
-    if (!t || !t.closest('[data-figma-id="585:2364"]')) return;
-    e.preventDefault();
-    e.stopPropagation();
-    apply(row.getAttribute('data-proto-admin-selected') !== '1');
-  };
-  root.addEventListener('click', onToggle, true);
-  return () => root.removeEventListener('click', onToggle, true);
+    // Hijos con altura fija de una línea: liberar para wrap
+    el.querySelectorAll<HTMLElement>('div, span').forEach((child) => {
+      const ch = Number.parseFloat(child.style.height || '');
+      if (!Number.isNaN(ch) && ch > 0 && ch <= 40) {
+        child.style.height = 'auto';
+        child.style.minHeight = '0';
+        child.style.overflow = 'visible';
+      }
+    });
+  });
 }
 
 /**
@@ -1348,6 +2079,10 @@ function mountLoginAdminToggle(root: HTMLElement): () => void {
  */
 function pinBackButtons(root: HTMLElement) {
   const markBack = (hit: HTMLElement) => {
+    // UI React viva ya trae su propio botón; no duplicar «Volver» en a11y
+    if (hit.closest('[data-proto-live-ui]')) {
+      if (hit.tagName === 'BUTTON' || hit.getAttribute('aria-label') === 'Volver') return;
+    }
     hit.setAttribute('data-proto-action', 'volver');
     hit.style.setProperty('z-index', '50', 'important');
     hit.style.setProperty('pointer-events', 'auto', 'important');
@@ -1356,11 +2091,18 @@ function pinBackButtons(root: HTMLElement) {
     }
     markPressable(hit);
 
-    // Subir el header absolute completo para que quede sobre el contenido
+    // Subir el header absolute completo para que quede sobre el contenido.
+    // Nunca etiquetar el scroll/main (position:absolute; inset:0) — eso bloqueaba los platos.
     let header: HTMLElement | null = hit.parentElement;
     for (let i = 0; i < 4 && header && header !== root; i++) {
+      if (header.hasAttribute('data-proto-scroll') || header.tagName === 'MAIN') break;
       const pos = header.style.position;
       const top = header.style.top;
+      const h = cardHeight(header);
+      if (h > 140) {
+        header = header.parentElement;
+        continue;
+      }
       if (
         (pos === 'absolute' || pos === 'fixed') &&
         (top === '0px' ||
@@ -1418,8 +2160,99 @@ function pinBackButtons(root: HTMLElement) {
   });
 }
 
+/**
+ * Pantallas «Elige cómo pagar»: cablea cada tarjeta de método con data-proto-action
+ * explícito (Nequi / Bre-B / Tarjeta / Efectivo) para que el clic cambie de pantalla.
+ */
+function wirePaymentMethodCards(root: HTMLElement) {
+  const methodByTitle: Record<string, string> = {
+    nequi: 'nequi',
+    'bre-b': 'bre-b',
+    breb: 'bre-b',
+    tarjeta: 'tarjeta',
+    efectivo: 'efectivo',
+  };
+
+  const markCard = (card: HTMLElement, method: string) => {
+    card.setAttribute('data-proto-action', method);
+    card.setAttribute('data-proto-pay-method', method);
+    if (method === 'nequi') {
+      card.setAttribute('data-guide', 'client-pay-example');
+    }
+    card.style.cursor = 'pointer';
+    card.style.pointerEvents = 'auto';
+    card.removeAttribute('data-proto-inert');
+    card.removeAttribute('data-proto-dead');
+    // Limpiar inert en hijos (radios / íconos) que absorbían el clic
+    card.querySelectorAll<HTMLElement>('[data-proto-inert], [data-proto-dead]').forEach((el) => {
+      el.removeAttribute('data-proto-inert');
+      el.removeAttribute('data-proto-dead');
+      el.style.pointerEvents = 'auto';
+    });
+    markPressable(card);
+  };
+
+  // Por título del método → tarjeta redondeada ~76px
+  root.querySelectorAll('span').forEach((span) => {
+    if (span.childElementCount > 0) return;
+    const title = normalizeLabel((span.textContent || '').trim());
+    const method = methodByTitle[title];
+    if (!method) return;
+    let node: HTMLElement | null = span.parentElement;
+    let card: HTMLElement | null = null;
+    while (node && node !== root) {
+      const h =
+        node.offsetHeight ||
+        Number.parseFloat(node.style.height || '') ||
+        0;
+      const radius = node.style.borderRadius || '';
+      const looksCard =
+        (/16px|14px|12px|1rem/.test(radius) ||
+          (node.style.boxShadow || '').includes('inset')) &&
+        h >= 56 &&
+        h <= 120;
+      if (looksCard) {
+        card = node;
+        break;
+      }
+      if (h > 200) break;
+      node = node.parentElement;
+    }
+    if (!card) {
+      // Fallback: contenedor de fila ~88px que envuelve la tarjeta
+      let wrap: HTMLElement | null = span.parentElement;
+      for (let i = 0; i < 6 && wrap && wrap !== root; i++) {
+        const h =
+          wrap.offsetHeight || Number.parseFloat(wrap.style.height || '') || 0;
+        if (h >= 70 && h <= 100) {
+          const inner = Array.from(wrap.children).find((c) => {
+            const ch = c as HTMLElement;
+            const chH =
+              ch.offsetHeight || Number.parseFloat(ch.style.height || '') || 0;
+            return chH >= 56 && chH <= 90;
+          }) as HTMLElement | undefined;
+          card = inner || wrap;
+          break;
+        }
+        wrap = wrap.parentElement;
+      }
+    }
+    if (!card) card = span.parentElement as HTMLElement | null;
+    if (!card) return;
+    markCard(card, method);
+  });
+}
+
 /** Expande el hit area a la tarjeta/opción contenedora (pago, combo, producto). */
 function expandOptionHitArea(el: HTMLElement, actionLabel: string, root: HTMLElement) {
+  // Nunca fusionar tabs de la barra inferior en un solo botón
+  if (
+    el.closest(
+      '[data-proto-fixed-tabbar], [data-proto-injected-tabbar], [data-proto-tabbar-clone]',
+    )
+  ) {
+    return;
+  }
   // No expandir − / + / cantidad del footer de personalizar (rompe el layout)
   const label = normalizeLabel(actionLabel);
   if (
@@ -1434,6 +2267,7 @@ function expandOptionHitArea(el: HTMLElement, actionLabel: string, root: HTMLEle
   let node: HTMLElement | null = el.parentElement;
   let card: HTMLElement | null = null;
   while (node && node !== root) {
+    if (isShellChrome(node)) return;
     if (node.getAttribute('data-proto-qty') === '1') return;
     const h = node.offsetHeight;
     const style = node.style;
@@ -1442,11 +2276,13 @@ function expandOptionHitArea(el: HTMLElement, actionLabel: string, root: HTMLEle
     // Incluye 10px (tarjetas de menú) además de 12/14/16
     const looksRounded =
       /10px|14px|16px|12px|9999|1rem/.test(radius) || shadow.includes('inset');
-    // Opciones cortas (pago/combo) o tarjetas de producto del menú (~245px)
+    // Opciones cortas (pago/combo) o tarjetas de producto del menú (~245px).
+    // Tope 300px: evita expandir a filas/pantallas enteras.
     if (looksRounded && h >= 48 && h <= 300) {
       card = node;
       break;
     }
+    if (h > 360) break;
     // Contenedor de opción un poco más alto (wrapper 88px con card 76px)
     if (h >= 70 && h <= 100 && node.querySelectorAll('span').length >= 1) {
       const inner = Array.from(node.children).find((c) => {
@@ -1477,24 +2313,44 @@ export function enhanceFrame(
   // Tab bar Inicio / Buscar / Carrito / Mi cuenta → fija al scrollear
   pinClientTabBar(root, screenId);
 
-  // Overlays de frame (Buscar / confirmar eliminación): tab bar detrás del scrim
-  if (screenId === 'no-disponible' || screenId === 'elim-cuenta') {
+  // Overlays de frame: tab bar detrás del scrim
+  if (
+    screenId === 'no-disponible' ||
+    screenId === 'elim-cuenta' ||
+    screenId === 'contactos' ||
+    screenId === 'confirmar-elim-direccion' ||
+    screenId === 'quitar-producto-cliente' ||
+    screenId === 'sms-telefono' ||
+    screenId === 'correo-cambiar' ||
+    screenId === 'recuperar-contrasena'
+  ) {
     root.querySelectorAll<HTMLElement>('[data-proto-fixed-tabbar], [data-proto-tabbar-clone]').forEach((el) => {
       el.style.setProperty('pointer-events', 'none', 'important');
     });
   }
-
-  // Barra «Tu carrito…» de menús de categoría → anclada al borde inferior
-  pinCategoryCartBar(root);
-
-  // Tabs Almuerzo/Menú y Favoritos/Hamburguesas: indicadores del mismo ancho
-  equalizeSegmentTabs(root);
 
   // Flechas atrás primero (para no confundir iconos chicos del status con la flecha real)
   pinBackButtons(root);
 
   // Quitar status bar (hora / señal / batería) de todas las pantallas
   hideStatusBars(root);
+
+  // Sin minHeight de artboard ni home-indicator (hueco inferior)
+  tightenArtboardBottom(root);
+
+  // Mediciones de layout (offsetWidth) fuera del primer paint → menos reflow forzado
+  const layoutWork = () => {
+    pinCategoryCartBar(root);
+    equalizeSegmentTabs(root);
+    relaxFixedOptionCards(root);
+  };
+  let layoutRaf = 0;
+  let layoutIdle = 0;
+  if (typeof window.requestIdleCallback === 'function') {
+    layoutIdle = window.requestIdleCallback(layoutWork, { timeout: 200 });
+  } else {
+    layoutRaf = window.requestAnimationFrame(layoutWork);
+  }
 
   // Contenido con padding-top bajo header absolute: el padding capturaba el clic de la flecha
   root.querySelectorAll<HTMLElement>('[data-proto-scroll] div').forEach((el) => {
@@ -1510,6 +2366,21 @@ export function enhanceFrame(
   // data-proto-action: marcar hit area (flechas atrás y opciones de combo)
   root.querySelectorAll<HTMLElement>('[data-proto-action]').forEach((el) => {
     if (el.closest('[data-proto-status-bar], [data-proto-dead]')) return;
+    // El contenedor de la tab bar no es un botón; solo lo son Inicio/Carrito/Mi cuenta
+    if (
+      el.hasAttribute('data-proto-injected-tabbar') ||
+      el.hasAttribute('data-proto-tabbar-clone') ||
+      (el.hasAttribute('data-proto-fixed-tabbar') &&
+        el.querySelector('[data-proto-action="Inicio"], [data-proto-action="Carrito"]'))
+    ) {
+      el.removeAttribute('data-proto-action');
+      el.removeAttribute('role');
+      el.removeAttribute('tabindex');
+      el.removeAttribute('aria-label');
+      el.classList.remove('proto-pressable');
+      el.removeAttribute('data-proto');
+      return;
+    }
     const action = el.getAttribute('data-proto-action');
     if (action === 'volver' || action === 'atras') {
       const hit =
@@ -1525,110 +2396,250 @@ export function enhanceFrame(
     markPressable(el);
   });
 
-  candidates.forEach((el) => {
-    if (el.closest('[data-proto-dead], [data-proto-status-bar]')) return;
-    const figmaId = el.getAttribute('data-figma-id');
-    if (figmaId && resolveFigmaNav(screenId, figmaId)) {
-      markPressable(el);
-      // Tarjeta de producto: el contenedor completo es el hit area
-      if (figmaId === '342:1172') {
-        el.setAttribute('data-proto-action', 'whopper');
+  const isLiveProductUi =
+    screenId === 'producto-ficha' ||
+    screenId === 'buscar' ||
+    screenId === 'mis-datos' ||
+    screenId === 'mi-cuenta' ||
+    !!root.querySelector('[data-proto-live-ui="product"]') ||
+    !!root.querySelector('[data-proto-live-ui="buscar"]') ||
+    !!root.querySelector('[data-proto-live-ui="mis-datos"]') ||
+    !!root.querySelector('[data-proto-live-ui="mi-cuenta"]');
+
+  // Ficha viva React: no marcar +/− como inertes ni reescribir botones
+  if (!isLiveProductUi) {
+    candidates.forEach((el) => {
+      if (el.closest('[data-proto-dead], [data-proto-status-bar], [data-proto-live-ui]')) {
+        return;
       }
-      return;
-    }
-
-    // only relatively leaf-ish nodes
-    const childElements = el.querySelectorAll('div, span, p, button');
-    const text = leafText(el);
-    if (!text) return;
-
-    // Skip huge containers
-    if (text.length > 70) return;
-    if (childElements.length > 6) return;
-
-    const norm = normalizeLabel(text);
-    if (norm === 'agregar al pedido' || norm === 'agregar') {
-      el.setAttribute('data-proto-action', 'agregar');
-      markPressable(el);
-      expandOptionHitArea(el, 'agregar', root);
-      return;
-    }
-
-    // Chips de métrica / etiquetas iguales en tarjetas: nunca input
-    if (STATS_METRIC_LABELS.has(norm)) {
-      return;
-    }
-
-    // − / + / cantidad: hit local (lockQtySteppers cablea −/+)
-    if (norm === '+' || norm === '-' || norm === '−' || /^\d+$/.test(norm)) {
-      if (el.closest('[data-proto-qty]')) return;
-      markInertPressable(el);
-      return;
-    }
-
-    // Navegación gana sobre inputs: filas de inventario deben ir a detalle
-    if (resolveNav(screenId, text) || isButtonish(text)) {
-      markPressable(el);
-      // No expandir «Whopper King» del logo de marca a todo el layout
-      if (
-        resolveNav(screenId, text) &&
-        text.length <= 40 &&
-        norm !== 'whopper king' &&
-        !el.closest('[data-proto-qty]')
-      ) {
-        expandOptionHitArea(el, text, root);
-      }
-      // En inicio, la tarjeta favorita se marca por figma-id (342:1172)
-      if (screenId === 'whopper-inicio' && (norm === 'whopper' || norm === 'whopper king')) {
-        const card = el.closest(
-          '[data-figma-id="342:1172"]',
-        ) as HTMLElement | null;
-        if (card) {
-          card.setAttribute('data-proto-action', 'whopper');
-          markPressable(card);
-        } else {
-          // Logo u otro «Whopper King» suelto: no navegable
-          el.setAttribute('data-proto-dead', '1');
-          el.classList.remove('proto-pressable');
-          el.removeAttribute('tabindex');
-          el.removeAttribute('role');
-          el.style.cursor = 'default';
+      const figmaId = el.getAttribute('data-figma-id');
+      if (figmaId && resolveFigmaNav(screenId, figmaId)) {
+        markPressable(el);
+        // Tarjeta favorita del inicio
+        if (figmaId === '342:1172') {
+          el.setAttribute('data-proto-action', 'whopper');
         }
         return;
       }
-      return;
+
+      const childElements = el.querySelectorAll('div, span, p, button');
+      const text = leafText(el);
+      if (!text) return;
+      if (text.length > 70) return;
+      if (childElements.length > 6) return;
+
+      const norm = normalizeLabel(text);
+      if (norm === 'agregar al pedido' || norm === 'agregar') {
+        el.setAttribute('data-proto-action', 'agregar');
+        markPressable(el);
+        expandOptionHitArea(el, 'agregar', root);
+        return;
+      }
+
+      if (STATS_METRIC_LABELS.has(norm)) {
+        return;
+      }
+
+      // − / + / cantidad: hit local (lockQtySteppers cablea −/+)
+      if (norm === '+' || norm === '-' || norm === '−' || /^\d+$/.test(norm)) {
+        if (el.closest('[data-proto-qty]')) return;
+        markInertPressable(el);
+        return;
+      }
+
+      // Títulos de plato en menú: no expandir a nav de categoría (rompe el clic)
+      if (MENU_PRODUCT_SCREENS.has(screenId) && resolveProduct(text)) {
+        return;
+      }
+
+      const navDest = resolveNav(screenId, text);
+      if (navDest || isButtonish(text)) {
+        // Contenedor login que mezcla CTA + registro: no marcar como un botón
+        if (
+          (screenId === 'login' || screenId === 'registro') &&
+          /iniciar/.test(norm) &&
+          /registra/.test(norm)
+        ) {
+          return;
+        }
+        markPressable(el);
+        // Login/registro: no fusionar «Iniciar sesión» con «Registra tu cuenta»
+        // (expandOptionHitArea subía al contenedor y envenenaba el CTA de Cognito).
+        const skipExpand =
+          screenId === 'login' ||
+          screenId === 'registro' ||
+          screenId === 'recuperar-contrasena';
+        // No expandir si el destino es la misma pantalla (p. ej. «Almuerzo…» → menu-almuerzo)
+        if (
+          !skipExpand &&
+          navDest &&
+          navDest !== screenId &&
+          text.length <= 40 &&
+          norm !== 'whopper king' &&
+          !el.closest('[data-proto-qty]')
+        ) {
+          expandOptionHitArea(el, text, root);
+        }
+        if (screenId === 'whopper-inicio' && (norm === 'whopper' || norm === 'whopper king')) {
+          const card = el.closest(
+            '[data-figma-id="342:1172"]',
+          ) as HTMLElement | null;
+          if (card) {
+            markProductCard(card, 'whopper-king');
+          } else if (norm === 'whopper king' && cardHeight(el) < 80) {
+            // Logo del header, no navegar
+            el.setAttribute('data-proto-dead', '1');
+            el.classList.remove('proto-pressable');
+            el.removeAttribute('tabindex');
+            el.removeAttribute('role');
+            el.style.cursor = 'default';
+          }
+          return;
+        }
+        return;
+      }
+
+      if (isEditableLabel(text, screenId) && childElements.length <= 1) {
+        makeEditable(el, { password: /^\*{3,}$/.test(text.trim()) });
+      }
+    });
+  } else {
+    // Solo flecha atrás / chrome en ficha viva (sin remarcado que duplique a11y)
+    root.querySelectorAll<HTMLElement>('[data-proto-action="volver"], [data-proto-action="atras"]').forEach((el) => {
+      if (el.tagName === 'BUTTON' && el.getAttribute('aria-label')) return;
+      markPressable(el);
+    });
+  }
+
+  /** Atajos de inicio: «Ver todos» y chips de categoría (por si el pase temprano no los marcó). */
+  const wireInicioShortcuts = () => {
+    if (screenId !== 'whopper-inicio') return;
+    root.querySelectorAll<HTMLElement>('span').forEach((span) => {
+      if (span.childElementCount > 0) return;
+      const t = normalizeLabel(span.textContent || '');
+      if (t !== 'ver todos' && t !== 'whoppers' && t !== 'bebidas' && !t.includes('almuerzo') && !t.includes('pollo')) {
+        return;
+      }
+      if (span.closest('[data-proto-dead], [data-proto-status-bar]')) return;
+      let hit: HTMLElement = span;
+      let p: HTMLElement | null = span.parentElement;
+      for (let i = 0; i < 4 && p; i++) {
+        const h = p.offsetHeight || Number.parseFloat(p.style.height) || 0;
+        if (h >= 36 && h <= 120) {
+          hit = p;
+          break;
+        }
+        p = p.parentElement;
+      }
+      if (!hit.getAttribute('data-proto-action')) {
+        hit.setAttribute('data-proto-action', (span.textContent || '').trim());
+      }
+      markPressable(hit);
+    });
+  };
+  wireInicioShortcuts();
+
+  // Platos del menú → ficha del producto (después de candidates, pisa acciones erróneas)
+  wireMenuProductCards(root, screenId);
+  // Suspense/lazy: el grid Figma llega tarde; reintentos + observer
+  const wireMenuNow = () => {
+    wireMenuProductCards(root, screenId);
+    wireInicioShortcuts();
+  };
+  const wireMenuRetries = MENU_PRODUCT_SCREENS.has(screenId)
+    ? [0, 50, 150, 400, 900, 1800].map((ms) => window.setTimeout(wireMenuNow, ms))
+    : [
+        window.setTimeout(wireMenuNow, 50),
+        window.setTimeout(wireMenuNow, 250),
+      ];
+  let wireMenuMo: MutationObserver | null = null;
+  let wireMenuTimer = 0;
+  if (MENU_PRODUCT_SCREENS.has(screenId)) {
+    const scrollEl =
+      root.querySelector<HTMLElement>('[data-proto-scroll]') || root;
+    wireMenuMo = new MutationObserver(() => {
+      if (wireMenuTimer) window.clearTimeout(wireMenuTimer);
+      wireMenuTimer = window.setTimeout(wireMenuNow, 0);
+    });
+    wireMenuMo.observe(scrollEl, { childList: true, subtree: true });
+  }
+
+  if (
+    screenId === 'producto-ficha' ||
+    screenId.startsWith('personaliza-') ||
+    screenId === 'desc-texana'
+  ) {
+    const stored = resolveProduct(
+      typeof sessionStorage !== 'undefined'
+        ? sessionStorage.getItem('wk-product-id')
+        : null,
+    );
+    if (!stored) {
+      if (screenId.includes('texana')) storeProductId('texana');
+      else storeProductId('whopper');
+      window.dispatchEvent(new Event('wk-product-change'));
     }
+  }
 
-    if (isEditableLabel(text, screenId) && childElements.length <= 1) {
-      makeEditable(el, { password: /^\*+$/.test(text.trim()) });
+  if (!isLiveProductUi) {
+    enhanceFormFields(root, screenId);
+    mountStatsMetricTabs(root);
+    lockQtySteppers(root);
+    activateInertAndDeadControls(root);
+    flattenNestedPressables(root);
+  }
+
+  // Inputs nativos: marcar la caja visible como shell (foco = outline del shell)
+  // No tocar checkbox/radio/file/button: appearance:none de .proto-field los deja invisibles.
+  const NATIVE_FIELD_SEL =
+    'input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]), textarea, select';
+  const markFieldShell = (el: HTMLElement) => {
+    if (el instanceof HTMLInputElement) {
+      const t = (el.type || 'text').toLowerCase();
+      if (['checkbox', 'radio', 'file', 'button', 'submit', 'reset', 'image', 'hidden'].includes(t)) {
+        return;
+      }
     }
-  });
-
-  // Platos del menú: no navegar a categorías por texto en la descripción
-  neutralizeMenuProductCards(root, screenId);
-
-  // Campos de formulario (placeholders → <input>) aunque no matcheen la lista corta
-  enhanceFormFields(root, screenId);
-
-  // Estadísticas: chips de métrica → pestañas (no editables)
-  mountStatsMetricTabs(root);
-
-  // Stepper − 1 +: deshacer inputs accidentales y fijar layout
-  lockQtySteppers(root);
-
-  // Campana / redes / ojo: tabbables sin navegación; logo/copyright siguen muertos
-  activateInertAndDeadControls(root);
-
-  // Accesibilidad: sin botones anidados + aria-label en iconos
-  flattenNestedPressables(root);
-
-  // Inputs nativos (Agregar dirección, etc.): asegurar foco visible
-  root.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
-    'input:not([type="hidden"]), textarea, select',
-  ).forEach((el) => {
     el.classList.add('proto-field');
-    if (!el.hasAttribute('tabindex')) el.tabIndex = 0;
+    if (!el.hasAttribute('tabindex') && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT')) {
+      el.tabIndex = 0;
+    }
+    if (el.closest('[data-proto-field-shell]')) return;
+    let node: HTMLElement | null = el.parentElement;
+    for (let i = 0; i < 5 && node; i++) {
+      const box = node.style.boxShadow || '';
+      const radius = node.style.borderRadius || '';
+      if (box.includes('inset') || Number.parseFloat(radius) >= 10) {
+        node.setAttribute('data-proto-field-shell', '1');
+        return;
+      }
+      node = node.parentElement;
+    }
+    // Sin caja envolvente: el propio control es el shell
+    el.setAttribute('data-proto-field-shell', '1');
+  };
+
+  root.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
+    NATIVE_FIELD_SEL,
+  ).forEach((el) => markFieldShell(el));
+
+  // Inputs montados después (p. ej. panel de mesa): observar y marcar
+  const fieldObserver = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      m.addedNodes.forEach((node) => {
+        if (!(node instanceof HTMLElement)) return;
+        if (
+          node.matches(NATIVE_FIELD_SEL)
+        ) {
+          markFieldShell(node);
+        }
+        node
+          .querySelectorAll?.(NATIVE_FIELD_SEL)
+          .forEach((child) => markFieldShell(child as HTMLElement));
+      });
+    }
   });
+  fieldObserver.observe(root, { childList: true, subtree: true });
 
   const goWithCart = (target: HTMLElement, dest: NavTarget) => {
     const addHit = target.closest('[data-proto-action="agregar"]');
@@ -1638,10 +2649,21 @@ export function enhanceFrame(
       dest.startsWith('tu-carrito') &&
       (PRODUCT_BY_SCREEN[screenId] || screenId.startsWith('personaliza-') || screenId.startsWith('desc-'))
     ) {
-      addProductFromScreen(screenId);
+      const limit = addProductFromScreen(screenId);
+      if (limit !== 'ok') showAuthToast(cartLimitMessage(limit));
     }
 
     let next: NavTarget = dest;
+
+    if (
+      typeof next === 'string' &&
+      (next === 'producto-ficha' ||
+        next.startsWith('personaliza-') ||
+        next === 'desc-texana')
+    ) {
+      rememberProductFromTarget(target);
+      next = 'producto-ficha';
+    }
 
     // Desde carrito: local → QR/mesa; domicilio → pago directo
     if (
@@ -1652,20 +2674,49 @@ export function enhanceFrame(
         screenId === 'carrito-local' ||
         screenId === 'carrito-domicilio')
     ) {
+      if (getCart().items.length === 0) {
+        showAuthToast(MSG.anadePlato);
+        return;
+      }
       if (getCart().fulfillment === 'domicilio') {
-        next = payScreenForCart('nequi');
+        // Siempre pedir datos de esta entrega (cuenta o manual); no localStorage
+        next = hasValidDeliveryDraft()
+          ? payScreenForCart('nequi')
+          : 'entrega-domicilio';
       } else {
         next = 'escaneo-qr';
       }
     } else if (typeof next === 'string' && /^pago-(local|dom)-/.test(next)) {
+      // Ya en pantalla de pago: permitir cambiar método aunque el carrito
+      // llegue vacío (el CTA «Pagar con…» sigue validando ítems).
+      const switchingMethod = screenId.startsWith('pago-');
+      if (!switchingMethod && getCart().items.length === 0) {
+        showAuthToast(MSG.anadePlato);
+        return;
+      }
       const method = next.replace(/^pago-(local|dom)-/, '') || 'nequi';
-      next = payScreenForCart(method);
+      next = payScreenForCart(method); // normaliza bre-b → breb y respeta fulfillment
     }
 
     // Al confirmar pedido, congelar el carrito para el resumen
     if (typeof next === 'string' && next.startsWith('pedido-')) {
+      if (getCart().items.length === 0) {
+        showAuthToast(MSG.anadePlato);
+        return;
+      }
       commitOrder();
     }
+
+    // No abrir la UI Figma de «carrito domicilio»; mismo carrito vivo + modo
+    if (typeof next === 'string' && (next === 'tu-carrito-domicilio' || next === 'carrito-domicilio')) {
+      setFulfillment('domicilio');
+      next = 'tu-carrito-local';
+    }
+    if (typeof next === 'string' && next === 'tu-carrito-para-llevar') {
+      setFulfillment('para_llevar');
+      next = 'tu-carrito-local';
+    }
+
     navigate(next);
   };
 
@@ -1676,19 +2727,18 @@ export function enhanceFrame(
       return;
     }
 
-    // Controles sin función / inertes (campana, redes…): absorben clic, no navegan.
-    // Excepción: − / + del stepper (data-proto-qty-btn) manejan su propio click.
-    if (target.closest('[data-proto-dead], [data-proto-inert]')) {
-      if (target.closest('[data-proto-qty-btn]')) {
-        return;
-      }
+    // Guía (?) → manual in-app
+    const guideHit = target.closest(
+      '[data-proto-action="guia"], [data-figma-id="342:1130"]',
+    ) as HTMLElement | null;
+    if (guideHit && !guideHit.closest('[data-proto-status-bar]')) {
       e.preventDefault();
       e.stopPropagation();
+      void import('@/shared/guide/guideContent').then((m) => m.openAppGuide('client'));
       return;
     }
 
-    // Flecha atrás gana siempre (aunque haya overlays / mismo screenId)
-    // Ignorar el chevron chico que a veces viene dentro del status bar
+    // Flecha atrás gana siempre
     const backHit = target.closest(
       '[data-proto-action="volver"], [data-proto-action="atras"]',
     ) as HTMLElement | null;
@@ -1700,13 +2750,107 @@ export function enhanceFrame(
       return;
     }
 
-    // Controles vivos del carrito / mesa manejan su propio click
+    // Canales de contacto → URL externa (WhatsApp / tel / IG / maps)
+    const ext = target.closest('[data-proto-href]') as HTMLElement | null;
+    if (ext) {
+      const href = ext.getAttribute('data-proto-href');
+      if (href) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.open(href, href.startsWith('tel:') ? '_self' : '_blank', 'noopener,noreferrer');
+        return;
+      }
+    }
+
+    // Plato del menú / favorito del inicio: imagen / + / cualquier parte de la caja
+    let productCard = target.closest(
+      '[data-proto-action="open-product"], [data-proto-product]',
+    ) as HTMLElement | null;
+    // Fallback: capas fantasma Figma + CSS zoom a veces no reportan el card en el target
+    if (!productCard && MENU_PRODUCT_SCREENS.has(screenId) && !target.closest('[data-proto-seg-tabs], [data-proto-end-cart], [data-proto-cart-clone], [data-proto-fixed-tabbar], [data-proto-action="volver"]')) {
+      const cards = Array.from(
+        root.querySelectorAll<HTMLElement>('[data-proto-product][data-proto-action="open-product"]'),
+      );
+      if (cards.length) {
+        const x = e.clientX;
+        const y = e.clientY;
+        let best: HTMLElement | null = null;
+        let bestDist = Infinity;
+        for (const card of cards) {
+          const r = card.getBoundingClientRect();
+          if (r.width < 8 || r.height < 8) continue;
+          const inside = x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+          if (inside) {
+            best = card;
+            bestDist = 0;
+            break;
+          }
+          const cx = (r.left + r.right) / 2;
+          const cy = (r.top + r.bottom) / 2;
+          const dist = (x - cx) ** 2 + (y - cy) ** 2;
+          // Solo si el toque está cerca del centro de una tarjeta visible
+          if (dist < bestDist && dist < 120 * 120 && y >= r.top - 12 && y <= r.bottom + 12) {
+            best = card;
+            bestDist = dist;
+          }
+        }
+        productCard = best;
+      }
+    }
+    if (productCard && MENU_PRODUCT_SCREENS.has(screenId)) {
+      e.preventDefault();
+      e.stopPropagation();
+      rememberProductFromTarget(productCard);
+      navigate('producto-ficha');
+      return;
+    }
+
+    // «Continuar sin cuenta» vive en login-extras (live-ui) pero debe navegar
+    const guestHit = target.closest(
+      '[data-proto-action="continuar sin cuenta"], [data-proto-action="pedido rapido"], [data-proto-action="pedido rápido"]',
+    ) as HTMLElement | null;
+    if (guestHit) {
+      e.preventDefault();
+      e.stopPropagation();
+      navigate(resolveNav(screenId, 'continuar sin cuenta') || 'whopper-inicio');
+      return;
+    }
+
+    // UI React viva (ficha producto / carrito / mesa): no interceptar
+    // login-extras solo aporta el botón guest (ya manejado arriba)
+    const liveUi = target.closest('[data-proto-live-ui]') as HTMLElement | null;
+    const liveKind = liveUi?.getAttribute('data-proto-live-ui') || '';
     if (
+      (liveUi && liveKind !== 'login-extras') ||
+      target.closest('[data-proto-live-cta]') ||
+      target.closest('[data-proto-qty-btn]') ||
+      target.closest('[data-live-stepper]') ||
+      target.closest('[data-live-stepper-btn]') ||
       target.closest('[data-proto-live-cart="host"]') ||
       target.closest('[data-proto-fulfillment]') ||
       target.closest('[data-proto-table-select]') ||
       target.closest('select')
     ) {
+      return;
+    }
+
+    // Método de pago: priorizar sobre inert/dead de radios e íconos
+    const payMethodHit = target.closest(
+      '[data-proto-pay-method]',
+    ) as HTMLElement | null;
+    if (payMethodHit && screenId.startsWith('pago-')) {
+      const method =
+        payMethodHit.getAttribute('data-proto-pay-method') || 'nequi';
+      e.preventDefault();
+      e.stopPropagation();
+      goWithCart(payMethodHit, payScreenForCart(method));
+      return;
+    }
+
+    // Controles inertes / muertos: absorben clic (después de platos / atrás)
+    if (target.closest('[data-proto-dead], [data-proto-inert]')) {
+      e.preventDefault();
+      e.stopPropagation();
       return;
     }
 
@@ -1727,35 +2871,73 @@ export function enhanceFrame(
       return;
     }
 
+    // Google: no navegar (p. ej. «continuar» → sms). OAuth lo hace mountAuthForms.
+    if (
+      (screenId === 'login' || screenId === 'registro') &&
+      (target.closest('[data-figma-id="585:2340"]') ||
+        normalizeLabel(target.textContent || '').includes('continuar con google'))
+    ) {
+      return;
+    }
+
     let dest = resolveFromClick(target, root, screenId);
     if (!dest) {
       return;
     }
-    // Login: con admin seleccionado, Iniciar Sesión → inventario
+    const actionNorm = normalizeLabel(
+      (target.closest('[data-proto-action]') as HTMLElement | null)?.getAttribute(
+        'data-proto-action',
+      ) ||
+        target.textContent ||
+        '',
+    );
+
+    // Login/registro: no navegar a panel/cuenta por el solo clic del CTA de auth.
+    // Cognito lo resuelve mountAuthForms / Google Hosted UI.
+    // Sí permitir «Continuar sin cuenta» / pedido rápido.
     if (
-      screenId === 'login' &&
-      dest === 'mi-cuenta' &&
-      root.querySelector('[data-proto-admin-selected="1"]')
+      (screenId === 'login' || screenId === 'registro') &&
+      (dest === 'mi-cuenta' ||
+        dest === 'inventario' ||
+        dest === 'whopper-inicio' ||
+        dest === POST_AUTH_SCREEN) &&
+      !actionNorm.includes('continuar sin cuenta') &&
+      !actionNorm.includes('pedido rapido') &&
+      !actionNorm.includes('pedido rápido')
     ) {
-      const label = normalizeLabel(
-        (target.closest('[data-proto-action]') as HTMLElement | null)?.getAttribute(
-          'data-proto-action',
-        ) ||
-          target.textContent ||
-          '',
-      );
-      const figmaId =
-        (target.closest('[data-figma-id]') as HTMLElement | null)?.getAttribute(
-          'data-figma-id',
-        ) || '';
-      const isLoginBtn =
-        label.includes('iniciar') ||
-        figmaId === '585:2384' ||
-        figmaId === '585:2385' ||
-        figmaId === '585:2386' ||
-        !!target.closest('[data-figma-id="585:2384"], [data-figma-id="585:2385"], [data-figma-id="585:2386"]');
-      if (isLoginBtn) dest = 'inventario';
+      return;
     }
+
+    // Cerrar sesión: Cognito + limpiar perfil local
+    if (
+      isClientApp &&
+      (actionNorm.includes('cerrar sesion') ||
+        (screenId === 'mi-cuenta' && dest === 'login' && actionNorm.includes('cerrar')))
+    ) {
+      e.preventDefault();
+      e.stopPropagation();
+      performLogout();
+      navigate('whopper-inicio');
+      return;
+    }
+
+    // Eliminar cuenta: BD + Cognito
+    if (
+      isClientApp &&
+      screenId === 'elim-cuenta' &&
+      (actionNorm.includes('si, eliminar') ||
+        actionNorm === 'eliminar' ||
+        actionNorm === 'confirmar' ||
+        dest === 'login')
+    ) {
+      e.preventDefault();
+      e.stopPropagation();
+      void performDeleteAccount().then((ok) => {
+        if (ok) navigate('whopper-inicio');
+      });
+      return;
+    }
+
     // Destino = misma pantalla: no es navegación útil (p. ej. título «Tu carrito»)
     if (dest === screenId) return;
     e.preventDefault();
@@ -1767,7 +2949,14 @@ export function enhanceFrame(
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const target = e.target as HTMLElement | null;
     if (!target || target.getAttribute(MARK) !== 'btn') return;
-    if (target.closest('[data-proto-live-cart="host"]')) return;
+    if (
+      target.closest('[data-proto-live-cart="host"]') ||
+      target.closest('[data-proto-live-ui]') ||
+      target.closest('[data-proto-qty-btn]') ||
+      target.closest('[data-live-stepper-btn]')
+    ) {
+      return;
+    }
     const dest = resolveFromClick(target, root, screenId);
     if (!dest) return;
     e.preventDefault();
@@ -1779,25 +2968,275 @@ export function enhanceFrame(
 
   const cleanups: Array<() => void> = [
     () => {
+      wireMenuRetries.forEach((id) => window.clearTimeout(id));
+      if (wireMenuTimer) window.clearTimeout(wireMenuTimer);
+      wireMenuMo?.disconnect();
+      if (layoutRaf) window.cancelAnimationFrame(layoutRaf);
+      if (layoutIdle && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(layoutIdle);
+      }
+      fieldObserver.disconnect();
       root.removeEventListener('click', onClick, true);
       root.removeEventListener('keydown', onKey, true);
     },
   ];
 
-  if (screenId === 'login') {
-    cleanups.push(mountLoginAdminToggle(root));
+  // Backgrounds Figma: solo viewport + caché en memoria al reentrar
+  cleanups.push(mountLazyFigmaBackgrounds(root));
+
+  /**
+   * Suspense/lazy: el DOM Figma llega tarde. Reaplicar status bar / home-indicator
+   * / tab bar y (en carrito) montar lista viva cuando ya exista «Platos seleccionados».
+   */
+  {
+    let chromeTimer = 0;
+    const syncLateChrome = () => {
+      hideStatusBars(root);
+      tightenArtboardBottom(root);
+      pinClientTabBar(root, screenId);
+      // Campos login/registro llegan tarde por Suspense
+      if (!isLiveProductUi) {
+        enhanceFormFields(root, screenId);
+      }
+      syncHeaderCartBadge(root);
+      syncMenuCartBars(root);
+      wireInicioShortcuts();
+      // Por si un enhance previo marcó el scaler/phone como botón gigante
+      root
+        .querySelectorAll<HTMLElement>(
+          '.app-shell__scaler, .app-shell__stage, .phone-frame, .phone-scroll, .app-main',
+        )
+        .forEach((el) => {
+          if (el.classList.contains('proto-pressable') || el.getAttribute(MARK) === 'btn') {
+            clearPressable(el);
+          }
+        });
+    };
+    const scheduleChrome = () => {
+      if (chromeTimer) window.clearTimeout(chromeTimer);
+      chromeTimer = window.setTimeout(syncLateChrome, 0);
+    };
+    const scrollEl =
+      root.querySelector<HTMLElement>('[data-proto-scroll]') || root;
+    const chromeMo = new MutationObserver(scheduleChrome);
+    chromeMo.observe(scrollEl, { childList: true, subtree: true });
+    const chromeRetries = [0, 50, 150, 400, 900].map((ms) =>
+      window.setTimeout(syncLateChrome, ms),
+    );
+    cleanups.push(() => {
+      chromeMo.disconnect();
+      if (chromeTimer) window.clearTimeout(chromeTimer);
+      chromeRetries.forEach((id) => window.clearTimeout(id));
+    });
+  }
+
+  if (isClientApp && screenId === 'privacidad') {
+    cleanups.push(mountPrivacyRights(root));
+  }
+
+  if (isClientApp && (screenId === 'pqrs-radicacion' || screenId === 'pqrs-confirmacion')) {
+    try {
+      const raw = sessionStorage.getItem('wk_last_pqrs_radicado');
+      if (raw) {
+        const parsed = JSON.parse(raw) as {
+          num_radicado?: string;
+          fecha_limite?: string;
+        };
+        if (parsed.num_radicado) {
+          root.querySelectorAll('span, p, strong').forEach((el) => {
+            const t = (el.textContent || '').trim();
+            if (t.includes('PQRS-2024') || t === '#PQRS-2024-8492') {
+              el.textContent = parsed.num_radicado!;
+            }
+          });
+          if (parsed.fecha_limite && !root.querySelector('[data-wk-pqrs-sla]')) {
+            const note = document.createElement('p');
+            note.setAttribute('data-wk-pqrs-sla', '1');
+            note.style.cssText =
+              'margin:12px 20px;font:600 13px/1.4 system-ui,sans-serif;color:#635a52;';
+            note.textContent = `Plazo de respuesta: 15 días hábiles (límite ${new Date(
+              parsed.fecha_limite,
+            ).toLocaleDateString('es-CO')}).`;
+            const scroll =
+              root.querySelector<HTMLElement>('[data-proto-scroll]') || root;
+            scroll.appendChild(note);
+            cleanups.push(() => note.remove());
+          }
+        }
+      }
+    } catch {
+      /* ignore */
+    }
+  }
+
+  if (screenId === 'login' || screenId === 'registro') {
+    // Contenedor que envuelve CTA + «¿No tiene cuenta?» no es un solo botón
+    root.querySelectorAll<HTMLElement>('[data-figma-id="585:2382"]').forEach((el) => {
+      clearPressable(el);
+      el.removeAttribute('data-proto-action');
+    });
+    // CTA azul: sin data-proto-action de navegación (Cognito en mountAuthForms)
+    root
+      .querySelectorAll<HTMLElement>(
+        '[data-figma-id="585:2384"], [data-figma-id="585:2385"], [data-figma-id="585:2386"]',
+      )
+      .forEach((el) => {
+        el.removeAttribute('data-proto-action');
+        markPressable(el);
+      });
+    // Enlace «Registra tu cuenta aquí» → registro (solo esa fila)
+    root.querySelectorAll<HTMLElement>('[data-figma-id="585:2383"]').forEach((el) => {
+      el.setAttribute('data-proto-action', 'registra tu cuenta');
+      markPressable(el);
+    });
+
+    let unmountLoginExtras = screenId === 'login' ? mountLoginAdminToggle(root) : () => {};
+    cleanups.push(mountAuthForms(root, screenId, navigate));
+    // Reintentos: Suspense + mountLoginAdminToggle pueden llegar después del primer wire
+    const wireAuthFields = () => {
+      unlockFormFieldHits(root);
+      enhanceFormFields(root, screenId);
+      root.querySelectorAll<HTMLElement>('[data-figma-id="585:2382"]').forEach((el) => {
+        clearPressable(el);
+        el.removeAttribute('data-proto-action');
+      });
+      root
+        .querySelectorAll<HTMLElement>(
+          '[data-figma-id="585:2384"], [data-figma-id="585:2385"], [data-figma-id="585:2386"]',
+        )
+        .forEach((el) => el.removeAttribute('data-proto-action'));
+      if (screenId === 'login' && !root.querySelector('[data-proto-live-ui="login-extras"]')) {
+        unmountLoginExtras();
+        unmountLoginExtras = mountLoginAdminToggle(root);
+      }
+    };
+    wireAuthFields();
+    const authRetries = [0, 80, 200, 500, 1200, 2000].map((ms) =>
+      window.setTimeout(wireAuthFields, ms),
+    );
+    const authMo = new MutationObserver(() => wireAuthFields());
+    const scrollEl =
+      root.querySelector<HTMLElement>('[data-proto-scroll]') || root;
+    authMo.observe(scrollEl, { childList: true, subtree: true });
+    cleanups.push(() => {
+      authMo.disconnect();
+      authRetries.forEach((id) => window.clearTimeout(id));
+      unmountLoginExtras();
+    });
+  }
+
+  // App admin móvil: mismo login/registro Figma, paleta azul del panel
+  if (
+    isAdminApp &&
+    (screenId === 'login' ||
+      screenId === 'registro' ||
+      screenId === 'recuperar-contrasena' ||
+      screenId === 'sms-telefono' ||
+      screenId === 'correo-cambiar')
+  ) {
+    const paintAdmin = () => tintAdminClientBrand(root);
+    paintAdmin();
+    const raf = window.requestAnimationFrame(paintAdmin);
+    const t1 = window.setTimeout(paintAdmin, 50);
+    const t2 = window.setTimeout(paintAdmin, 200);
+    cleanups.push(() => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    });
   }
 
   if (screenId === 'tu-carrito-local' || screenId === 'tu-carrito-domicilio') {
-    cleanups.push(
-      mountLiveCart(root, (id) => {
+    let unmountLive = mountLiveCart(root, (id) => {
+      navigate(id);
+    });
+    let cartTimer = 0;
+    const tryMountLive = () => {
+      if (root.querySelector('[data-proto-live-cart="host"]')) return;
+      unmountLive();
+      unmountLive = mountLiveCart(root, (id) => {
         navigate(id);
-      }),
+      });
+    };
+    const scheduleMount = () => {
+      if (cartTimer) window.clearTimeout(cartTimer);
+      cartTimer = window.setTimeout(tryMountLive, 0);
+    };
+    const scrollEl =
+      root.querySelector<HTMLElement>('[data-proto-scroll]') || root;
+    const cartMo = new MutationObserver(scheduleMount);
+    cartMo.observe(scrollEl, { childList: true, subtree: true });
+    const cartRetries = [0, 50, 150, 400, 900].map((ms) =>
+      window.setTimeout(tryMountLive, ms),
     );
+    cleanups.push(() => {
+      cartMo.disconnect();
+      if (cartTimer) window.clearTimeout(cartTimer);
+      cartRetries.forEach((id) => window.clearTimeout(id));
+      unmountLive();
+    });
   } else if (screenId === 'escaneo-qr') {
-    cleanups.push(mountTableSelect(root, (id) => navigate(id)));
+    // Lazy: el sheet Figma puede llegar después del primer enhance
+    let unmountTable = () => {};
+    const tryMountTable = () => {
+      if (root.querySelector('[data-proto-table-select-mounted="1"]')) return;
+      if (!root.querySelector('[data-figma-id="646:2378"]')) return;
+      unmountTable();
+      unmountTable = mountTableSelect(root, (id) => navigate(id));
+    };
+    tryMountTable();
+    let tableTimer = 0;
+    const scheduleTable = () => {
+      if (tableTimer) window.clearTimeout(tableTimer);
+      tableTimer = window.setTimeout(tryMountTable, 0);
+    };
+    const tableMo = new MutationObserver(scheduleTable);
+    tableMo.observe(root, { childList: true, subtree: true });
+    const tableRetries = [0, 50, 150, 400, 900, 2000].map((ms) =>
+      window.setTimeout(tryMountTable, ms),
+    );
+    cleanups.push(() => {
+      tableMo.disconnect();
+      if (tableTimer) window.clearTimeout(tableTimer);
+      tableRetries.forEach((id) => window.clearTimeout(id));
+      unmountTable();
+    });
   } else if (screenId.startsWith('pago-')) {
-    cleanups.push(mountPaymentHeader(root));
+    let unmountPayHeader: (() => void) | null = null;
+    const tryMountPay = () => {
+      wirePaymentMethodCards(root);
+      if (unmountPayHeader) return;
+      // Lazy: esperar a que existan textos del resumen / métodos
+      if (!root.querySelector('span')) return;
+      unmountPayHeader = mountPaymentHeader(root);
+    };
+    tryMountPay();
+    // Re-cablear tras layout (íconos / radios del export) + lazy paint
+    const payTimers = [0, 80, 250, 600, 1200].map((ms) =>
+      window.setTimeout(() => {
+        wirePaymentMethodCards(root);
+        tryMountPay();
+      }, ms),
+    );
+    cleanups.push(() => {
+      payTimers.forEach((id) => window.clearTimeout(id));
+      unmountPayHeader?.();
+    });
+    // Capture: clics en tarjetas de método no se pierden por capas Figma
+    const onPayMethodCapture = (e: MouseEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (!t) return;
+      const hit = t.closest('[data-proto-pay-method]') as HTMLElement | null;
+      if (!hit) return;
+      const method = hit.getAttribute('data-proto-pay-method') || 'nequi';
+      e.preventDefault();
+      e.stopPropagation();
+      goWithCart(hit, payScreenForCart(method));
+    };
+    root.addEventListener('click', onPayMethodCapture, true);
+    cleanups.push(() =>
+      root.removeEventListener('click', onPayMethodCapture, true),
+    );
   } else if (
     screenId === 'pedido-exitoso-local' ||
     screenId === 'pedido-enviado-local' ||
@@ -1805,6 +3244,15 @@ export function enhanceFrame(
   ) {
     // Si llegan directo (hash), usa carrito vivo; si vinieron de pagar, ya hay snapshot
     cleanups.push(mountOrderSummary(root));
+    // La guía (tour) solo muestra la UI: no debe enviar pedidos sola.
+    const guideTour =
+      typeof document !== 'undefined' &&
+      document.documentElement.hasAttribute('data-wk-guide-tour');
+    if (!guideTour) {
+      void submitCartOrder({
+        metodoPago: mapPagoScreenToMetodo(screenId),
+      });
+    }
   } else {
     const syncChrome = () => {
       syncMenuCartBars(root);

@@ -40,10 +40,10 @@ const CLIENT_GLOBAL = normMap({
   bebidas: 'menu-bebidas',
   carrito: 'tu-carrito-local',
   'mi carrito': 'tu-carrito-local',
-  'a domicilio': 'tu-carrito-domicilio',
+  'a domicilio': 'tu-carrito-local',
   'en el local': 'tu-carrito-local',
   'escanear qr': 'escaneo-qr',
-  // Prototipo: Mi cuenta abre la pantalla de cuenta (login queda desde Iniciar sesión)
+  // Mi cuenta: si no hay sesión, MiCuenta redirige al login (hamburguesa)
   'mi cuenta': 'mi-cuenta',
   cuenta: 'mi-cuenta',
   at: 'mi-cuenta',
@@ -62,13 +62,9 @@ const CLIENT_GLOBAL = normMap({
   registrarse: 'registro',
   'crear cuenta': 'registro',
   'registra tu cuenta': 'registro',
-  nequi: 'pago-dom-nequi',
-  'bre-b': 'pago-dom-breb',
-  breb: 'pago-dom-breb',
-  efectivo: 'pago-dom-efectivo',
-  tarjeta: 'pago-dom-tarjeta',
-  texana: 'desc-texana',
-  whopper: 'personaliza-whopper',
+  // Métodos de pago: solo en BY_SCREEN de pago-* (nunca globales a domicilio)
+  texana: 'producto-ficha',
+  whopper: 'producto-ficha',
 });
 
 const GLOBAL = normMap({
@@ -89,21 +85,21 @@ const STATS_TABS: Record<string, NavTarget> = {
   platos: 'platos-insumos',
 };
 
-/** Detalle provisional compartido para cualquier hamburguesa del menú. */
-const BURGER_DETAIL = 'personaliza-whopper';
+/** Ficha viva de producto (presentaciones + qty por opción). */
+const PRODUCT_DETAIL = 'producto-ficha';
 const BURGER_DETAIL_NAV: Record<string, NavTarget> = {
-  whopper: BURGER_DETAIL,
-  'whopper king': BURGER_DETAIL,
-  'whopper bbq': BURGER_DETAIL,
-  'whopper hawaiana': BURGER_DETAIL,
-  'whopper pollo milanesa': BURGER_DETAIL,
-  'whopper criolla': BURGER_DETAIL,
-  'chesse whopper': BURGER_DETAIL,
-  'cheese whopper': BURGER_DETAIL,
-  'cow boy': BURGER_DETAIL,
-  'big boy': BURGER_DETAIL,
-  'todo terreno especial': BURGER_DETAIL,
-  'todo terreno': BURGER_DETAIL,
+  whopper: PRODUCT_DETAIL,
+  'whopper king': PRODUCT_DETAIL,
+  'whopper bbq': PRODUCT_DETAIL,
+  'whopper hawaiana': PRODUCT_DETAIL,
+  'whopper pollo milanesa': PRODUCT_DETAIL,
+  'whopper criolla': PRODUCT_DETAIL,
+  'chesse whopper': PRODUCT_DETAIL,
+  'cheese whopper': PRODUCT_DETAIL,
+  'cow boy': PRODUCT_DETAIL,
+  'big boy': PRODUCT_DETAIL,
+  'todo terreno especial': PRODUCT_DETAIL,
+  'todo terreno': PRODUCT_DETAIL,
 };
 
 /** Por pantalla: etiqueta → destino */
@@ -325,11 +321,11 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     registrarse: 'registro',
     'crear cuenta': 'registro',
     'registra tu cuenta': 'registro',
-    'continuar con google': 'mi-cuenta',
-    // Iniciar sesión → cuenta; admin solo si la fila está seleccionada (enhanceDom)
-    'iniciar sesion': 'mi-cuenta',
-    'iniciar sesión': 'mi-cuenta',
-    continuar: 'sms-telefono',
+    'continuar sin cuenta': 'whopper-inicio',
+    'pedido rapido': 'whopper-inicio',
+    'pedido rápido': 'whopper-inicio',
+    // Google / Iniciar sesión: NO navegan por navMap (Cognito en mountAuthForms)
+    // No mapear «continuar»: matcheaba «Continuar con Google» → sms-telefono
     'olvidaste tu contrasena': 'recuperar-contrasena',
     'olvidaste tu contraseña': 'recuperar-contrasena',
     olvidaste: 'recuperar-contrasena',
@@ -426,7 +422,7 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     buscar: 'no-disponible',
     carrito: 'tu-carrito-local',
     'tu carrito esta vacio': 'tu-carrito-local',
-    texana: 'desc-texana',
+    texana: PRODUCT_DETAIL,
     inicio: 'whopper-inicio',
     'mi cuenta': 'mi-cuenta',
     volver: 'whopper-inicio',
@@ -481,6 +477,13 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     volver: 'whopper-inicio',
     atras: 'whopper-inicio',
   },
+  'producto-ficha': {
+    carrito: 'tu-carrito-local',
+    agregar: 'tu-carrito-local',
+    'mi cuenta': 'mi-cuenta',
+    volver: '__back__',
+    atras: '__back__',
+  },
   'menu-hamburguesas': {
     hamburguesas: 'menu-burgers-00',
     'los favoritos': 'menu-burgers',
@@ -496,18 +499,13 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     atras: 'whopper-inicio',
   },
   'personaliza-whopper': {
-    'mini combo': 'personaliza-whopper-mini',
-    'maxi combo': 'personaliza-whopper-maxi',
     carrito: 'tu-carrito-local',
     agregar: 'tu-carrito-local',
     'mi cuenta': 'mi-cuenta',
-    // Historial: desde inicio → inicio; desde menú hamburguesas → menú
     volver: '__back__',
     atras: '__back__',
   },
   'personaliza-whopper-mini': {
-    sencilla: 'personaliza-whopper',
-    'maxi combo': 'personaliza-whopper-maxi',
     carrito: 'tu-carrito-local',
     agregar: 'tu-carrito-local',
     'mi cuenta': 'mi-cuenta',
@@ -515,8 +513,6 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     atras: '__back__',
   },
   'personaliza-whopper-maxi': {
-    sencilla: 'personaliza-whopper',
-    'mini combo': 'personaliza-whopper-mini',
     carrito: 'tu-carrito-local',
     agregar: 'tu-carrito-local',
     'mi cuenta': 'mi-cuenta',
@@ -524,27 +520,21 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     atras: '__back__',
   },
   'desc-texana': {
-    'mini combo': 'personaliza-texana-mini',
-    'maxi combo': 'personaliza-texana-maxi',
     agregar: 'tu-carrito-local',
-    volver: 'menu-almuerzo',
-    atras: 'menu-almuerzo',
+    volver: '__back__',
+    atras: '__back__',
   },
   'personaliza-texana-mini': {
-    sencilla: 'desc-texana',
-    'maxi combo': 'personaliza-texana-maxi',
     agregar: 'tu-carrito-local',
     carrito: 'tu-carrito-local',
-    volver: 'menu-almuerzo',
-    atras: 'menu-almuerzo',
+    volver: '__back__',
+    atras: '__back__',
   },
   'personaliza-texana-maxi': {
-    sencilla: 'desc-texana',
-    'mini combo': 'personaliza-texana-mini',
     agregar: 'tu-carrito-local',
     carrito: 'tu-carrito-local',
-    volver: 'menu-almuerzo',
-    atras: 'menu-almuerzo',
+    volver: '__back__',
+    atras: '__back__',
   },
   'tu-carrito-local': {
     // Local → primero mesa/QR; domicilio se resuelve en enhanceDom vía fulfillment
@@ -574,31 +564,32 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     atras: 'whopper-inicio',
   },
   'tu-carrito-domicilio': {
-    pagar: 'pago-dom-nequi',
-    'elegir pago': 'pago-dom-nequi',
-    'continuar al pago': 'pago-dom-nequi',
-    'continuar a pago': 'pago-dom-nequi',
-    comprar: 'pago-dom-nequi',
-    local: 'tu-carrito-domicilio',
-    'en el local': 'tu-carrito-domicilio',
-    'a domicilio': 'tu-carrito-domicilio',
+    // Alias: se reescribe a tu-carrito-local en App/enhanceDom
+    pagar: 'escaneo-qr',
+    'elegir pago': 'escaneo-qr',
+    'continuar al pago': 'escaneo-qr',
+    'continuar a pago': 'escaneo-qr',
+    comprar: 'escaneo-qr',
+    local: 'tu-carrito-local',
+    'en el local': 'tu-carrito-local',
+    'a domicilio': 'tu-carrito-local',
     'añadir algo mas': 'whopper-inicio',
     'añadir algo más': 'whopper-inicio',
-    texana: 'tu-carrito-domicilio',
-    'texana especial': 'tu-carrito-domicilio',
-    whopper: 'tu-carrito-domicilio',
+    texana: 'tu-carrito-local',
+    'texana especial': 'tu-carrito-local',
+    whopper: 'tu-carrito-local',
     menu: 'whopper-inicio',
     inicio: 'whopper-inicio',
     'mi cuenta': 'mi-cuenta',
-    carrito: 'tu-carrito-domicilio',
+    carrito: 'tu-carrito-local',
     volver: 'whopper-inicio',
     atras: 'whopper-inicio',
   },
   'carrito-local': {
-    pagar: 'pago-local-nequi',
-    comprar: 'pago-local-nequi',
-    'a domicilio': 'carrito-domicilio',
-    'en el local': 'carrito-local',
+    pagar: 'escaneo-qr',
+    comprar: 'escaneo-qr',
+    'a domicilio': 'tu-carrito-local',
+    'en el local': 'tu-carrito-local',
     menu: 'whopper-inicio',
     'añadir algo mas': 'whopper-inicio',
     'añadir algo más': 'whopper-inicio',
@@ -608,15 +599,15 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     atras: 'whopper-inicio',
   },
   'carrito-domicilio': {
-    pagar: 'pago-dom-nequi',
-    comprar: 'pago-dom-nequi',
-    'a domicilio': 'carrito-domicilio',
-    'en el local': 'carrito-local',
+    pagar: 'escaneo-qr',
+    comprar: 'escaneo-qr',
+    'a domicilio': 'tu-carrito-local',
+    'en el local': 'tu-carrito-local',
     menu: 'whopper-inicio',
     'añadir algo mas': 'whopper-inicio',
     'añadir algo más': 'whopper-inicio',
     'mi cuenta': 'mi-cuenta',
-    carrito: 'tu-carrito-domicilio',
+    carrito: 'tu-carrito-local',
     volver: 'whopper-inicio',
     atras: 'whopper-inicio',
   },
@@ -722,7 +713,7 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     'mesa 7': 'pedido-enviado-local',
     'pedido en el local': 'pedido-enviado-local',
     'en el local': 'pedido-enviado-local',
-    'mesa 7 · pedido en el local': 'pedido-enviado-local',
+    'mesa 7 - pedido en el local': 'pedido-enviado-local',
     volver: 'whopper-inicio',
     atras: 'whopper-inicio',
   },
@@ -749,7 +740,7 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     'mesa 7': 'pedido-exitoso-local',
     'pedido en el local': 'pedido-exitoso-local',
     'en el local': 'pedido-exitoso-local',
-    'mesa 7 · pedido en el local': 'pedido-exitoso-local',
+    'mesa 7 - pedido en el local': 'pedido-exitoso-local',
     volver: 'whopper-inicio',
     atras: 'whopper-inicio',
   },
@@ -778,8 +769,12 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     'tienes una pqrs': 'pqrs',
     cambiar: 'mis-direcciones',
     'eliminar cuenta': 'elim-cuenta',
-    'cerrar sesion': 'login',
-    'cerrar sesión': 'login',
+    'cerrar sesion': 'whopper-inicio',
+    'cerrar sesión': 'whopper-inicio',
+    'iniciar sesion': 'login',
+    'iniciar sesión': 'login',
+    'completar datos': 'datos-cliente',
+    'datos de contacto': 'datos-cliente',
     // Ya dentro de la cuenta: no rebotar a login
     'mi cuenta': 'mi-cuenta',
     inicio: 'whopper-inicio',
@@ -790,7 +785,7 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     atras: 'whopper-inicio',
   },
   'mis-datos': {
-    guardar: 'mi-cuenta',
+    // Guardar lo maneja el formulario React (no navegar)
     volver: 'mi-cuenta',
     atras: 'mi-cuenta',
     'mi cuenta': 'mi-cuenta',
@@ -805,21 +800,38 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     modificar: 'agregar-direccion',
     editar: 'agregar-direccion',
     eliminar: 'confirmar-elim-direccion',
-    volver: '__back__',
-    atras: '__back__',
+    // No __back__: tras eliminar, el historial puede tener confirmar-elim
+    volver: 'mi-cuenta',
+    atras: 'mi-cuenta',
     'mi cuenta': 'mi-cuenta',
   },
   'agregar-direccion': {
     guardar: 'mis-direcciones',
     cancelar: 'mis-direcciones',
-    volver: '__back__',
-    atras: '__back__',
+    volver: 'mis-direcciones',
+    atras: 'mis-direcciones',
   },
-  'confirmar-elim-direccion': { confirmar: 'mis-direcciones', cancelar: 'mis-direcciones', eliminar: 'mis-direcciones' },
+  'confirmar-elim-direccion': {
+    confirmar: 'mis-direcciones',
+    cancelar: 'mis-direcciones',
+    eliminar: 'mis-direcciones',
+    volver: 'mis-direcciones',
+    atras: 'mis-direcciones',
+  },
   'no-disponible': {
     cerrar: '__back__',
     volver: '__back__',
     atras: '__back__',
+  },
+  buscar: {
+    // Pantalla retirada: cualquier entrada vuelve atrás / inicio
+    volver: 'whopper-inicio',
+    atras: 'whopper-inicio',
+    inicio: 'whopper-inicio',
+    carrito: 'tu-carrito-local',
+    'mi cuenta': 'mi-cuenta',
+    buscar: 'no-disponible',
+    cerrar: 'whopper-inicio',
   },
   privacidad: {
     volver: 'mi-cuenta',
@@ -845,6 +857,15 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     cancelar: '__back__',
     volver: '__back__',
     atras: '__back__',
+  },
+  'datos-cliente': {
+    continuar: 'whopper-inicio',
+    guardar: 'whopper-inicio',
+    volver: 'whopper-inicio',
+    atras: 'whopper-inicio',
+    inicio: 'whopper-inicio',
+    'crear cuenta': 'registro',
+    registrarse: 'registro',
   },
   pqrs: {
     enviar: 'pqrs-confirmacion',
@@ -966,6 +987,7 @@ const ADMIN_SCREENS = new Set([
   'numeros-negocio',
   'ventas-canal',
   'platos-insumos',
+  'fichas-tecnicas',
   'no-implementada',
   'ajuste-mov-184',
   'ajuste-ped-1048',
@@ -1084,6 +1106,7 @@ const FIGMA_ID_ACTIONS: Record<string, string> = {
   '342:1149': 'pollo',
   '342:1153': 'bebidas',
   '342:1154': 'bebidas',
+  '342:1171': 'ver todos',
   // Tabs Whoppers: Favoritos ↔ Hamburguesas
   '748:1852': 'hamburguesas',
   '748:1853': 'hamburguesas',
@@ -1189,7 +1212,7 @@ const FIGMA_ID_ACTIONS: Record<string, string> = {
   '595:2644': 'conocernos',
   '595:2645': 'conocernos',
   // Tarjeta favorita #1 en Inicio → detalle Whopper
-  '342:1172': 'whopper',
+  '342:1172': 'open-product', // favorito inicio → Whopper King (id en enhanceDom)
   '342:1173': 'whopper',
   '342:1174': 'whopper',
   '342:1175': 'whopper',
@@ -1311,7 +1334,8 @@ export function resolveFigmaNav(screenId: string, figmaId: string): NavTarget | 
   if (action === 'cliente') return 'whopper-inicio';
   if (action === 'carrito') return 'tu-carrito-local';
   if (action === 'mi cuenta' || action === 'cuenta' || action === 'at') return 'mi-cuenta';
-  if (action === 'iniciar sesion') return 'mi-cuenta';
+  // «Iniciar sesión» del Figma no navega solo: Cognito en mountAuthForms
+  if (action === 'iniciar sesion') return null;
   if (action === 'inicio') return 'whopper-inicio';
   if (action === 'buscar') return 'no-disponible';
   return null;
@@ -1348,13 +1372,56 @@ export function isButtonish(rawLabel: string) {
   );
 }
 
+/** Pantallas con formularios React nativos: no convertir spans en inputs. */
+const NATIVE_INPUT_SCREENS = new Set([
+  'agregar-direccion',
+  'pqrs',
+  'escaneo-qr',
+  'mis-direcciones',
+  'confirmar-elim-direccion',
+  'mis-datos',
+  'mi-cuenta',
+  'datos-cliente',
+  'entrega-domicilio',
+  'buscar',
+  'producto-ficha',
+]);
+
+/** Pantallas donde un teléfono es solo lectura (contacto / cuenta). */
+const PHONE_READONLY_SCREENS = new Set([
+  'contactos',
+  'mi-cuenta',
+  'sobre-nosotros',
+  'whopper-inicio',
+  'privacidad',
+]);
+
+export function isNativeInputScreen(screenId?: string) {
+  return !!screenId && NATIVE_INPUT_SCREENS.has(screenId);
+}
+
 export function isEditableLabel(rawLabel: string, screenId?: string) {
   const key = n(rawLabel);
+  const trimmed = rawLabel.trim();
+
+  // Formularios React: no tocar ningún texto estático
+  if (isNativeInputScreen(screenId)) return false;
+
   // Resumen Registra / Fecha y hora: siempre texto fijo
   if (READONLY_FORM_VALUES.has(key)) return false;
   // Chips de métrica en Estadísticas: tabs, nunca input
   if (STATS_METRIC_LABELS.has(key)) return false;
-  if (/^\d{1,2}\s+(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\b/i.test(rawLabel.trim())) {
+  if (/^\d{1,2}\s+(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\b/i.test(trimmed)) {
+    return false;
+  }
+  // Asterisco de campo obligatorio (*): NUNCA input (solo ---- de password = 3+)
+  if (trimmed === '*' || trimmed === '∗') return false;
+  // Etiquetas de formulario: no editables (exactas; no «correo@gmail.com»)
+  if (
+    /^(nombre|direcci[oó]n|barrio|tel[eé]fono|correo|email|descripci[oó]n|apartamento|indicaciones)\s*:?$/i.test(
+      trimmed,
+    )
+  ) {
     return false;
   }
   // Si la etiqueta navega en esta pantalla, no convertirla en input
@@ -1362,24 +1429,38 @@ export function isEditableLabel(rawLabel: string, screenId?: string) {
 
   if (EDITABLE.has(key)) return true;
   // Solo placeholders / valores de formulario explícitos (no celdas de tabla)
-  if (/^buscar /i.test(rawLabel.trim())) return true;
-  if (/^seleccionar /i.test(rawLabel.trim())) return true;
-  if (/^porque s[ií]\.?$/i.test(rawLabel.trim())) return true;
-  if (/^aaaaaaaa/i.test(rawLabel.trim())) return true;
-  if (/^ej:\s*/i.test(rawLabel.trim())) return true;
-  if (/@/.test(rawLabel) && rawLabel.length <= 60) return true;
-  if (/^\*+$/.test(rawLabel.trim())) return true;
-  if (/^\+?\d[\d\s-]{5,}$/.test(rawLabel.trim())) return true;
-  if (/^x$/i.test(rawLabel.trim())) return true;
-  if (/m[ií]nimo\s+\d+/i.test(rawLabel.trim())) return true;
-  if (/ind[ií]canos|detalle relevante/i.test(rawLabel.trim())) return true;
+  if (/^buscar /i.test(trimmed)) return true;
+  if (/^seleccionar /i.test(trimmed)) return true;
+  if (/^porque s[ií]\.?$/i.test(trimmed)) return true;
+  if (/^aaaaaaaa/i.test(trimmed)) return true;
+  if (/^ej[:.]\s*/i.test(trimmed)) return true;
+  // Solo placeholders Figma de correo — nunca el email real del perfil/cuenta
+  if (/@/.test(rawLabel) && rawLabel.length <= 60) {
+    if (screenId && PHONE_READONLY_SCREENS.has(screenId)) return false;
+    if (/^(correo|tu[-.]?correo|email|usuario|user)@/i.test(trimmed)) return true;
+    if (/@(ejemplo|example|email)\./i.test(trimmed)) return true;
+    return false;
+  }
+  // Password placeholder (---- / ****): al menos 3 caracteres
+  if (/^\*{3,}$/.test(trimmed) || /^-{3,}$/.test(trimmed)) return true;
+  // Teléfonos: solo placeholders en formularios; nunca en pantallas de contacto
+  if (/^\+?\d[\d\s-]{5,}$/.test(trimmed)) {
+    if (screenId && PHONE_READONLY_SCREENS.has(screenId)) return false;
+    // Placeholder típico (ceros / 123 4567), no el número real del local
+    if (/000|123\s*4567|ejemplo/i.test(trimmed)) return true;
+    if (screenId && FORM_SCREENS.has(screenId)) return true;
+    return false;
+  }
+  if (/^x$/i.test(trimmed)) return true;
+  if (/m[ií]nimo\s+\d+/i.test(trimmed)) return true;
+  if (/ind[ií]canos|detalle relevante/i.test(trimmed)) return true;
 
   if (screenId && FORM_SCREENS.has(screenId)) {
     // Solo lista blanca de valores de campo (sin catch-all que convierta el resumen)
     if (FORM_FIELD_VALUES.has(key)) return true;
     if (/^\d+([.,]\d+)?$/.test(key)) return true;
     if (/^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(key)) return true;
-    if (/^kilogramos|^gramos|^litros|^unidades/i.test(rawLabel.trim())) return true;
+    if (/^kilogramos|^gramos|^litros|^unidades/i.test(trimmed)) return true;
   }
   return false;
 }
@@ -1434,5 +1515,8 @@ export function shouldReplaceHistory(fromId: string, toId: string): boolean {
   ) {
     return true;
   }
+  // Confirmar eliminación no debe quedar en el historial al volver a la lista
+  if (fromId === 'confirmar-elim-direccion' && toId === 'mis-direcciones') return true;
+  if (fromId === 'agregar-direccion' && toId === 'mis-direcciones') return true;
   return REPLACE_VARIANT_SCREENS.has(fromId) && REPLACE_VARIANT_SCREENS.has(toId);
 }

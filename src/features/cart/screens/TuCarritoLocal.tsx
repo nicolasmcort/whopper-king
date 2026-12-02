@@ -63,14 +63,14 @@ const text2: React.CSSProperties = {
   fontVariationSettings: "\"wght\" 800"
 };
 const text4: React.CSSProperties = {
-  color: "#ed6047",
+  color: "#b83d2c",
   lineHeight: "28px",
   textAlign: "center"
 };
 const text5: React.CSSProperties = {
   color: "#29241f",
   whiteSpace: "pre",
-  fontSize: 15
+  fontSize: 16
 };
 const layout1: React.CSSProperties = {
   minWidth: 44,
@@ -137,7 +137,7 @@ const font_Inter_14: React.CSSProperties = {
   ...font_Inter,
   ...text1,
   color: "#bd412d",
-  fontSize: 14,
+  fontSize: 16,
   lineHeight: "21px",
   textAlign: "center"
 };
@@ -159,19 +159,18 @@ export function TuCarritoLocal() {
       </defs>
     </svg>
   <div data-figma-id="650:2712" style={rootLayer("100%", "max-content", {
-      background: "linear-gradient(#e5e5e5, #e5e5e5)",
-      backgroundColor: "#ffffff",
+      background: "#fffcf8",
+      backgroundColor: "#fffcf8",
       minWidth: 0,
       display: "flex",
-      padding: "0 0 10px",
+      padding: "0",
       boxSizing: "border-box",
       justifyContent: "center"
     })}>
     <div data-figma-id="650:2713" style={fixedLayer(402, "auto", {
         background: "#fffcf8",
-        filter: "drop-shadow(0px 10px 25px rgba(0, 0, 0, 0.08))",
         minWidth: 0,
-        minHeight: 874,
+        minHeight: 0,
         overflow: "visible",
         height: "auto"
       })}>
@@ -182,7 +181,7 @@ export function TuCarritoLocal() {
           justifyContent: "space-between",
           position: "absolute",
           left: 0,
-          top: 34.5,
+          top: 8,
           height: "max-content",
           right: 0
         }}>
@@ -220,7 +219,7 @@ export function TuCarritoLocal() {
       <div data-figma-id="650:2725" style={{
           overflow: "visible",
           display: "flex",
-          padding: "98.5px 20px 16px",
+          padding: "72px 20px 16px",
           boxSizing: "border-box",
           flexDirection: "column",
           position: "relative",
@@ -266,10 +265,10 @@ export function TuCarritoLocal() {
                   boxSizing: "border-box",
                   flexDirection: "column"
                 })}>
-                <div data-figma-id="650:2730" style={fixedLayer(20, 20, {
-                    overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
+                <div data-figma-id="650:2730" style={fixedLayer(24, 24, {
+                    overflow: "visible", display: "flex", alignItems: "center", justifyContent: "center"
                   })}>
-                  <ClientUtensilsIcon size={20} color="#ed6047" />
+                  <ClientUtensilsIcon size={22} color="#b83d2c" />
           </div>
               </div>
               <div data-figma-id="650:2732" style={{
@@ -306,7 +305,7 @@ export function TuCarritoLocal() {
                         ...text1,
                         color: "#1e1b18",
                         whiteSpace: "pre",
-                        fontSize: 14,
+                        fontSize: 16,
                         lineHeight: "19.25px",
                         ...row1,
                         minWidth: 0,
@@ -329,7 +328,7 @@ export function TuCarritoLocal() {
                         ...text3,
                         color: "#7d756f",
                         whiteSpace: "normal",
-                        fontSize: 12,
+                        fontSize: 16,
                         lineHeight: "16.392px",
                         minWidth: 0,
                         position: "relative",
@@ -370,7 +369,7 @@ export function TuCarritoLocal() {
                     ...font_Manrope,
                     color: "#2d8659",
                     whiteSpace: "pre",
-                    fontSize: 12,
+                    fontSize: 16,
                     fontWeight: 600,
                     fontVariationSettings: "\"wght\" 600",
                     lineHeight: "18px",
@@ -379,7 +378,7 @@ export function TuCarritoLocal() {
                     position: "relative",
                     flexShrink: 0
                   }}>
-                  {"Te lo llevamos a la mesa · 15–25 min"}
+                  {"Te lo llevamos a la mesa - 15–25 min"}
                 </span>
               </div>
             </div>
@@ -421,8 +420,8 @@ export function TuCarritoLocal() {
               <div data-figma-id="653:4332" style={fixedLayer(74.8, 19.5)}>
                 <span data-figma-id="653:4333" style={{
                     ...font_Inter,
-                    color: "#82776e",
-                    fontSize: 13,
+                    color: "#635a52",
+                    fontSize: 16,
                     fontWeight: 500,
                     fontVariationSettings: "\"wght\" 500",
                     lineHeight: "19.5px",
@@ -452,7 +451,7 @@ export function TuCarritoLocal() {
                     flexDirection: "column"
                   })}>
                   <div data-figma-id="653:4337" style={{
-                      background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/961948be-e1a8-485b-bc9d-b272387ae3a6.jpg\")",
+                      background: "url(\"/figma-assets/961948be-e1a8-485b-bc9d-b272387ae3a6.jpg\")",
                       backgroundSize: "cover",
                       backgroundPosition: "center",
                       backgroundRepeat: "no-repeat",
@@ -495,14 +494,14 @@ export function TuCarritoLocal() {
                     <span data-figma-id="653:4342" style={{
                         ...font_Inter,
                         ...text3,
-                        color: "#82776e",
-                        fontSize: 12.5,
+                        color: "#635a52",
+                        fontSize: 16,
                         lineHeight: "18.75px",
                         ...row1,
                         position: "relative",
                         flexShrink: 0
                       }}>
-                      {"Sencilla · $ 10.400 c/u"}
+                      {"Sencilla - $ 10.400 c/u"}
                     </span>
                   </div>
                   <div data-figma-id="653:4343" style={{
@@ -524,7 +523,7 @@ export function TuCarritoLocal() {
                           ...font_Manrope,
                           ...text2,
                           color: "#29241f",
-                          fontSize: 16,
+                          fontSize: 20,
                           lineHeight: "24px",
                           ...row1,
                           minWidth: 0,
@@ -552,10 +551,10 @@ export function TuCarritoLocal() {
                       overflow: "hidden"
                     })}>
                     <svg data-figma-id="653:4349" viewBox="-0.667 -666.667 13.833 1334.333" preserveAspectRatio="none" style={absoluteLayer("calc(15.625% - 0.667px)", "calc(25% - 0.667px)", "calc(78.125% + 1.333px)", 1)}>
-                      <path d="M0 0L0.833 0L12.5 0" fill="transparent" fillRule="nonzero" stroke="#ed6047" strokeWidth={1.333} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="miter" />
+                      <path d="M0 0L0.833 0L12.5 0" fill="transparent" fillRule="nonzero" stroke="#b83d2c" strokeWidth={1.333} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="miter" />
                     </svg>
                     <svg data-figma-id="653:4350" viewBox="-0.667 -0.667 9.333 14.667" preserveAspectRatio="none" style={absoluteLayer("calc(29.167% - 0.667px)", "calc(6.251% - 0.667px)", "calc(50.001% + 1.333px)", "calc(83.333% + 1.333px)")}>
-                      <use href="#figma-vector-611" fill="transparent" stroke="#ed6047" strokeWidth={1.333} vectorEffect="non-scaling-stroke" strokeLinejoin="miter" />
+                      <use href="#figma-vector-611" fill="transparent" stroke="#b83d2c" strokeWidth={1.333} vectorEffect="non-scaling-stroke" strokeLinejoin="miter" />
                     </svg>
                   </div>
                 </div>
@@ -606,7 +605,7 @@ export function TuCarritoLocal() {
                     flexDirection: "column"
                   })}>
                   <div data-figma-id="653:4358" style={{
-                      background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/787e0899-fa0d-4dd6-9659-85d325bcf7a8.jpg\")",
+                      background: "url(\"/figma-assets/787e0899-fa0d-4dd6-9659-85d325bcf7a8.jpg\")",
                       backgroundSize: "117.949% 126.027%",
                       backgroundPosition: "48.895% 46.514%",
                       backgroundRepeat: "no-repeat",
@@ -629,7 +628,7 @@ export function TuCarritoLocal() {
                         overflow: "hidden"
                       })}>
                       <svg data-figma-id="653:4361" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                        <use href="#figma-vector-401-corners-2-0" fill="transparent" stroke="#ed6047" strokeWidth={1.8} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="miter" />
+                        <use href="#figma-vector-401-corners-2-0" fill="transparent" stroke="#b83d2c" strokeWidth={1.8} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="miter" />
                       </svg>
                     </div>
                   </div>
@@ -665,14 +664,14 @@ export function TuCarritoLocal() {
                     <span data-figma-id="653:4366" style={{
                         ...font_Inter,
                         ...text3,
-                        color: "#82776e",
-                        fontSize: 12.5,
+                        color: "#635a52",
+                        fontSize: 16,
                         lineHeight: "18.75px",
                         ...row1,
                         position: "relative",
                         flexShrink: 0
                       }}>
-                      {"Sencilla · $ 23.500 c/u"}
+                      {"Sencilla - $ 23.500 c/u"}
                     </span>
                   </div>
                   <div data-figma-id="653:4367" style={{
@@ -694,7 +693,7 @@ export function TuCarritoLocal() {
                           ...font_Manrope,
                           ...text2,
                           color: "#29241f",
-                          fontSize: 16,
+                          fontSize: 20,
                           lineHeight: "24px",
                           ...row1,
                           minWidth: 0,
@@ -818,13 +817,13 @@ export function TuCarritoLocal() {
               background: "#fffcf8",
               boxShadow: "inset 0 1px 0 0 rgba(235, 228, 220, 0.4)",
               ...col2,
-              padding: "13px 20px 8px",
+              padding: "13px 20px 6px",
               position: "relative",
               height: "auto",
               flexShrink: 0,
               alignSelf: "stretch",
               overflow: "visible",
-              gap: 12
+              gap: 10
             }}>
             <div data-figma-id="650:2882" style={{
                 ...col2,
@@ -849,8 +848,8 @@ export function TuCarritoLocal() {
                   <span data-figma-id="650:2885" style={{
                       ...font_Inter,
                       ...text3,
-                      color: "#82776e",
-                      fontSize: 14,
+                      color: "#635a52",
+                      fontSize: 16,
                       lineHeight: "21px",
                       ...row1,
                       position: "relative",
@@ -863,7 +862,7 @@ export function TuCarritoLocal() {
                   <span data-figma-id="650:2887" style={{
                       ...font_Inter,
                       color: "#29241f",
-                      fontSize: 14,
+                      fontSize: 20,
                       fontWeight: 500,
                       fontVariationSettings: "\"wght\" 500",
                       lineHeight: "21px",
@@ -920,7 +919,7 @@ export function TuCarritoLocal() {
               </div>
             </div>
             <div data-figma-id="650:2898" style={{
-                background: "#ed6047",
+                background: "#b83d2c",
                 borderRadius: 16,
                 ...row1,
                 minWidth: 0,
@@ -991,93 +990,30 @@ export function TuCarritoLocal() {
               <div data-figma-id="650:2905" style={fixedLayer(14, 14, {
                   overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
                 })}>
-                <ClientLockIcon size={14} color="#82776e" />
+                <ClientLockIcon size={14} color="#635a52" />
           </div>
               <div data-figma-id="650:2908" style={fixedLayer("max-content", 18, col5)}>
                 <span data-figma-id="650:2909" style={{
                     ...font_Inter,
                     ...text3,
-                    color: "#82776e",
-                    fontSize: 12,
+                    color: "#635a52",
+                    fontSize: 16,
                     lineHeight: "18px",
                     ...row1,
                     position: "relative",
                     flexShrink: 0
                   }}>
-                  {"Pago seguro · Precios con impuestos incluidos"}
+                  {"Pago seguro - Precios con impuestos incluidos"}
                 </span>
               </div>
             </div>
-            <div data-figma-id="650:2910" style={{
-                minWidth: 0,
-                display: "flex",
-                padding: "2px 0 4px",
-                boxSizing: "border-box",
-                justifyContent: "center",
-                position: "relative",
-                height: "max-content",
-                flexShrink: 0,
-                alignSelf: "stretch"
-              }}>
-              <div data-figma-id="650:2911" style={fixedLayer(144, 4, {
-                  background: "#1a1a1a",
-                  borderRadius: 9999
-                })} />
-            </div>
+            <div data-figma-id="650:2910" data-proto-home-indicator="1" style={{
+                display: "none"
+              }} />
           </div>
         </div>
       </div>
-      <div data-figma-id="679:1726" style={{
-          ...row1,
-          overflow: "hidden",
-          padding: "0 26px",
-          boxSizing: "border-box",
-          justifyContent: "space-between",
-          position: "absolute",
-          left: 0,
-          top: 0,
-          height: 48,
-          right: 0
-        }}>
-        <span data-figma-id="679:1727" style={{
-            ...font_Inter,
-            color: "#29241f",
-            fontSize: 14,
-            fontWeight: 600,
-            lineHeight: "17px",
-            position: "relative",
-            flexShrink: 0
-          }}>
-          {"9:41"}
-        </span>
-        <div data-figma-id="679:1728" style={fixedLayer(71, "max-content", {
-            ...row1,
-            overflow: "hidden",
-            gap: 5
-          })}>
-          <div data-figma-id="679:1729" style={fixedLayer(18, 18, {
-              overflow: "hidden"
-            })}>
-            <svg data-figma-id="679:1730" viewBox="0 0 19.2 12.226" preserveAspectRatio="none" style={absoluteLayer("0%", "21.93%", "96%", "61.14%")}>
-              <use href="#figma-vector-115-corners-3-0" fill="#29241f" />
-            </svg>
-          </div>
-          <div data-figma-id="679:1731" style={fixedLayer(18, 18, {
-              overflow: "hidden"
-            })}>
-            <svg data-figma-id="679:1732" viewBox="0 0 17.142 12.328" preserveAspectRatio="none" style={absoluteLayer("5%", "16.68%", "85.709%", "61.641%")}>
-              <use href="#figma-vector-116-corners-3-0" fill="#29241f" />
-            </svg>
-          </div>
-          <div data-figma-id="679:1733" style={fixedLayer(25, 18, {
-              overflow: "hidden"
-            })}>
-            <svg data-figma-id="679:1734" viewBox="0 0 27.328 13" preserveAspectRatio="none" style={absoluteLayer("0%", "20%", "97.6%", "65%")}>
-              <use href="#figma-vector-117-corners-3-0" fill="#29241f" />
-            </svg>
-          </div>
-        </div>
-      </div>
+      {/* Status bar Figma (9:41 / batería) retirada */}
     </div>
   </div>
   </>;

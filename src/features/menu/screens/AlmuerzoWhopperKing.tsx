@@ -1,4 +1,5 @@
 import React from 'react';
+import { ClientBackIcon } from '@/shared/components/ui/ClientUiIcons';
 type LayerValue = string | number;
 const absoluteLayer = (left: LayerValue, top: LayerValue, width: LayerValue, height: LayerValue, style: React.CSSProperties = {}): React.CSSProperties => ({
   position: "absolute",
@@ -29,7 +30,7 @@ const font_Manrope: React.CSSProperties = {
   fontFamily: "'Manrope', system-ui, sans-serif"
 };
 const text1: React.CSSProperties = {
-  fontSize: 13,
+  fontSize: 16,
   lineHeight: "16px"
 };
 const surface1: React.CSSProperties = {
@@ -61,7 +62,7 @@ const layout3: React.CSSProperties = {
   aspectRatio: "179 / 19"
 };
 const text2: React.CSSProperties = {
-  fontSize: 14,
+  fontSize: 16,
   fontWeight: 600,
   lineHeight: "19.124px"
 };
@@ -119,13 +120,14 @@ const font_Inter_13: React.CSSProperties = {
   ...text1,
   color: "#29241f",
   whiteSpace: "pre",
-  fontWeight: 600
+  fontWeight: 600,
+  fontSize: 20,
 };
 const font_Inter_10: React.CSSProperties = {
   ...font_Inter,
-  color: "#82776e",
+  color: "#635a52",
   whiteSpace: "normal",
-  fontSize: 10,
+  fontSize: 12,
   fontWeight: 400,
   lineHeight: "15px"
 };
@@ -166,59 +168,8 @@ export function AlmuerzoWhopperKing() {
       minHeight: 0,
       overflow: "visible"
     })}>
-    <div data-figma-id="425:2650" style={{
-        ...row1,
-        minWidth: 0,
-        overflow: "hidden",
-        padding: "0 26px",
-        boxSizing: "border-box",
-        alignItems: "center",
-        position: "relative",
-        height: 48,
-        flexShrink: 0,
-        alignSelf: "stretch"
-      }}>
-      <span data-figma-id="425:2651" style={{
-          ...font_Inter,
-          color: "#29241f",
-          whiteSpace: "pre",
-          fontSize: 14,
-          fontWeight: 600,
-          lineHeight: "17px",
-          position: "relative",
-          flexShrink: 0
-        }}>
-        {"9:41"}
-      </span>
-      <div data-figma-id="425:2652" style={fixedLayer(71, "max-content", {
-          overflow: "hidden",
-          display: "flex",
-          alignItems: "center",
-          gap: 5
-        })}>
-        <div data-figma-id="425:2653" style={fixedLayer(18, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="425:2654" viewBox="0 0 19.2 12.226" preserveAspectRatio="none" style={absoluteLayer("0%", "21.93%", "96%", "61.14%")}>
-            <use href="#figma-vector-4-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-        <div data-figma-id="425:2655" style={fixedLayer(18, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="425:2656" viewBox="0 0 17.142 12.328" preserveAspectRatio="none" style={absoluteLayer("5%", "16.68%", "85.709%", "61.641%")}>
-            <use href="#figma-vector-5-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-        <div data-figma-id="425:2657" style={fixedLayer(25, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="425:2658" viewBox="0 0 27.328 13" preserveAspectRatio="none" style={absoluteLayer("0%", "20%", "97.6%", "65%")}>
-            <use href="#figma-vector-6-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-      </div>
-    </div>
+    <div data-figma-id="425:2650" data-proto-status-bar="1" aria-hidden="true" style={{ display: "none" }} />
+
     <div data-figma-id="711:2360" style={fixedLayer(402, "max-content", {
         display: "flex",
         padding: "10px 15px",
@@ -251,13 +202,7 @@ export function AlmuerzoWhopperKing() {
             padding: "0 10px",
             boxSizing: "border-box"
           }}>
-          <div data-figma-id="711:1142" style={fixedLayer(20, 20, {
-              overflow: "hidden"
-            })}>
-            <svg data-figma-id="711:1143" viewBox="-1.273 -0.988 15.003 14.806" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 1.273px)", "calc(20.83% - 0.988px)", "calc(64.15% + 2.173px)", "calc(64.15% + 1.976px)")}>
-              <use href="#figma-derived-880" fill="#29241f" />
-            </svg>
-          </div>
+          <ClientBackIcon size={20} color="#29241f" />
         </div>
       </div>
     </div>
@@ -271,7 +216,7 @@ export function AlmuerzoWhopperKing() {
         gap: 20
       })}>
       <div data-figma-id="711:1991" style={fixedLayer(80, 45, {
-          boxShadow: "inset 0 -3px 0 0 #ed6047",
+          boxShadow: "inset 0 -3px 0 0 #b83d2c",
           ...col2
         })}>
         <span data-figma-id="711:1992" style={absoluteLayer(0, 0, 80, 44, {
@@ -294,7 +239,7 @@ export function AlmuerzoWhopperKing() {
         <span data-figma-id="711:1998" style={absoluteLayer(0, 0, 80, 44, {
             ...font_Inter,
             ...text1,
-            color: "#82776e",
+            color: "#635a52",
             whiteSpace: "pre-wrap",
             fontWeight: 700,
             textAlign: "center",
@@ -336,7 +281,7 @@ export function AlmuerzoWhopperKing() {
         })}>
         <div data-figma-id="707:1855" style={fixedLayer(179, 165, col4)}>
           <div data-figma-id="707:1856" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/d29a1361-2b1f-4d00-9fb3-31ed6e4741e0.png\")",
+              background: "url(\"/figma-assets/d29a1361-2b1f-4d00-9fb3-31ed6e4741e0.png\")",
               backgroundSize: "108.929% 135%",
               backgroundPosition: "73.451% 40.107%",
               backgroundRepeat: "no-repeat",
@@ -355,7 +300,7 @@ export function AlmuerzoWhopperKing() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -371,7 +316,8 @@ export function AlmuerzoWhopperKing() {
           <div data-figma-id="885:3676" style={{
               ...col6,
               position: "relative",
-              height: 34.991,
+              height: "auto",
+              minHeight: 52,
               flexShrink: 0,
               alignSelf: "stretch"
             }}>
@@ -409,7 +355,7 @@ export function AlmuerzoWhopperKing() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Arroz Blanco · Papa del día · \nBebida · Carne Sudada · Ensalada \ndel día ·  Principio · Sopa"}</span>
+                }}>{"Arroz Blanco - Papa del día - \nBebida - Carne Sudada - Ensalada \ndel día -  Principio - Sopa"}</span>
             </span>
           </div>
         </div>
@@ -420,7 +366,7 @@ export function AlmuerzoWhopperKing() {
         })}>
         <div data-figma-id="707:1855~2" style={fixedLayer(179, 165, col4)}>
           <div data-figma-id="707:1856~2" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/b127b9f2-8aff-47dc-aee2-579d8e1bedc0.png\")",
+              background: "url(\"/figma-assets/b127b9f2-8aff-47dc-aee2-579d8e1bedc0.png\")",
               backgroundSize: "117.949% 126.027%",
               backgroundPosition: "48.895% 46.514%",
               backgroundRepeat: "no-repeat",
@@ -439,7 +385,7 @@ export function AlmuerzoWhopperKing() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~2" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -493,7 +439,7 @@ export function AlmuerzoWhopperKing() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Arroz Blanco · Papa del día ·  \nBebida ·  Carne Asada · Ensalada \ndel día ·  Principio · Sopa"}</span>
+                }}>{"Arroz Blanco - Papa del día -  \nBebida -  Carne Asada - Ensalada \ndel día -  Principio - Sopa"}</span>
             </span>
           </div>
         </div>
@@ -506,7 +452,7 @@ export function AlmuerzoWhopperKing() {
         })}>
         <div data-figma-id="707:1855~3" style={fixedLayer(179, 165, col4)}>
           <div data-figma-id="707:1856~3" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/9de96bf8-ad68-4ac9-933d-0bc581f58198.png\")",
+              background: "url(\"/figma-assets/9de96bf8-ad68-4ac9-933d-0bc581f58198.png\")",
               backgroundSize: "120.717% 127%",
               backgroundPosition: "68.193% 37.175%",
               backgroundRepeat: "no-repeat",
@@ -525,7 +471,7 @@ export function AlmuerzoWhopperKing() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~3" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -541,7 +487,8 @@ export function AlmuerzoWhopperKing() {
           <div data-figma-id="885:3676~3" style={{
               ...col6,
               position: "relative",
-              height: 34.991,
+              height: "auto",
+              minHeight: 52,
               flexShrink: 0,
               alignSelf: "stretch"
             }}>
@@ -552,7 +499,7 @@ export function AlmuerzoWhopperKing() {
                 flexShrink: 0,
                 alignSelf: "stretch"
               }}>
-              {"Almuerzo Higado Asado"}
+              {"Almuerzo Hígado Asado"}
             </span>
             <span data-figma-id="707:1861~3" style={{
                 ...font_Inter_13,
@@ -579,7 +526,7 @@ export function AlmuerzoWhopperKing() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Arroz Blanco · Papa del día ·  \nBebida · Higado Asada · Ensalada \ndel día ·  Principio · Sopa"}</span>
+                }}>{"Arroz Blanco - Papa del día -  \nBebida - Hígado Asado - Ensalada \ndel día -  Principio - Sopa"}</span>
             </span>
           </div>
         </div>
@@ -590,7 +537,7 @@ export function AlmuerzoWhopperKing() {
         })}>
         <div data-figma-id="707:1855~4" style={fixedLayer(179, 165, col4)}>
           <div data-figma-id="707:1856~4" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/fca6296a-9355-43b6-9f37-24e1f12fab99.png\")",
+              background: "url(\"/figma-assets/fca6296a-9355-43b6-9f37-24e1f12fab99.png\")",
               backgroundSize: "122.287% 135%",
               backgroundPosition: "63.153% 33.04%",
               backgroundRepeat: "no-repeat",
@@ -609,7 +556,7 @@ export function AlmuerzoWhopperKing() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~4" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -640,7 +587,7 @@ export function AlmuerzoWhopperKing() {
                 flexShrink: 0,
                 alignSelf: "stretch"
               }}>
-              {"Almuerzo Higado Sudado"}
+              {"Almuerzo Hígado Sudado"}
             </span>
             <span data-figma-id="707:1861~4" style={{
                 ...font_Inter_13,
@@ -667,7 +614,7 @@ export function AlmuerzoWhopperKing() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Arroz Blanco · Papa del día ·  \nBebida · Higado Sudado · \nEnsalada del día ·  Principio · Sopa"}</span>
+                }}>{"Arroz Blanco - Papa del día -  \nBebida - Hígado Sudado - \nEnsalada del día -  Principio - Sopa"}</span>
             </span>
           </div>
         </div>
@@ -680,7 +627,7 @@ export function AlmuerzoWhopperKing() {
         })}>
         <div data-figma-id="707:1855~5" style={fixedLayer(179, 165, col4)}>
           <div data-figma-id="707:1856~5" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/323ef4ca-31aa-4e44-8119-53f81f8b491d.png\")",
+              background: "url(\"/figma-assets/323ef4ca-31aa-4e44-8119-53f81f8b491d.png\")",
               backgroundSize: "128.793% 130%",
               backgroundPosition: "84.905% 28.565%",
               backgroundRepeat: "no-repeat",
@@ -699,7 +646,7 @@ export function AlmuerzoWhopperKing() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~5" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -715,7 +662,8 @@ export function AlmuerzoWhopperKing() {
           <div data-figma-id="885:3676~5" style={{
               ...col6,
               position: "relative",
-              height: 34.991,
+              height: "auto",
+              minHeight: 52,
               flexShrink: 0,
               alignSelf: "stretch"
             }}>
@@ -753,7 +701,7 @@ export function AlmuerzoWhopperKing() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Arroz Blanco · Papa del día ·  \nBebida · Chuleta de cerdo \napanada · Ensalada del día ·  \nPrincipio · Sopa"}</span>
+                }}>{"Arroz Blanco - Papa del día -  \nBebida - Chuleta de cerdo \napanada - Ensalada del día -  \nPrincipio - Sopa"}</span>
             </span>
           </div>
         </div>
@@ -764,7 +712,7 @@ export function AlmuerzoWhopperKing() {
         })}>
         <div data-figma-id="707:1855~6" style={fixedLayer(179, 165, col4)}>
           <div data-figma-id="707:1856~6" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/84c96fe1-9435-4deb-9423-8532bb338594.png\")",
+              background: "url(\"/figma-assets/84c96fe1-9435-4deb-9423-8532bb338594.png\")",
               backgroundSize: "cover",
               backgroundPosition: "center",
               backgroundRepeat: "no-repeat",
@@ -783,7 +731,7 @@ export function AlmuerzoWhopperKing() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~6" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -837,7 +785,7 @@ export function AlmuerzoWhopperKing() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Arroz Blanco · Papa del día ·  \nBebida · Pescado de basa \napanado · Ensalada del día ·. \nPrincipio · Sopa"}</span>
+                }}>{"Arroz Blanco - Papa del día -  \nBebida - Pescado de basa \napanado - Ensalada del día -. \nPrincipio - Sopa"}</span>
             </span>
           </div>
         </div>
@@ -850,7 +798,7 @@ export function AlmuerzoWhopperKing() {
         })}>
         <div data-figma-id="707:1855~7" style={fixedLayer(179, 165, col4)}>
           <div data-figma-id="707:1856~7" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/4a838ed4-08b8-4e42-a2e8-53c8c10a9549.png\")",
+              background: "url(\"/figma-assets/4a838ed4-08b8-4e42-a2e8-53c8c10a9549.png\")",
               backgroundSize: "127.106% 139%",
               backgroundPosition: "71.629% 34.78%",
               backgroundRepeat: "no-repeat",
@@ -869,7 +817,7 @@ export function AlmuerzoWhopperKing() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~7" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -885,7 +833,8 @@ export function AlmuerzoWhopperKing() {
           <div data-figma-id="885:3676~7" style={{
               ...col6,
               position: "relative",
-              height: 34.991,
+              height: "auto",
+              minHeight: 52,
               flexShrink: 0,
               alignSelf: "stretch"
             }}>
@@ -923,7 +872,7 @@ export function AlmuerzoWhopperKing() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Arroz Blanco · Papa del día ·  \nBebida · Chuleta de pollo apanada \n· Ensalada del día ·  Principio · \nSopa"}</span>
+                }}>{"Arroz Blanco - Papa del día -  \nBebida - Chuleta de pollo apanada \n- Ensalada del día -  Principio - \nSopa"}</span>
             </span>
           </div>
         </div>
@@ -934,7 +883,7 @@ export function AlmuerzoWhopperKing() {
         })}>
         <div data-figma-id="707:1855~8" style={fixedLayer(179, 165, col4)}>
           <div data-figma-id="707:1856~8" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/b3cfbe26-08e4-445c-b306-d40a926de9b5.png\")",
+              background: "url(\"/figma-assets/b3cfbe26-08e4-445c-b306-d40a926de9b5.png\")",
               backgroundSize: "118.697% 122%",
               backgroundPosition: "73.764% 20.529%",
               backgroundRepeat: "no-repeat",
@@ -953,7 +902,7 @@ export function AlmuerzoWhopperKing() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~8" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -1007,7 +956,7 @@ export function AlmuerzoWhopperKing() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Arroz Blanco · Papa del día ·  \nBebida · Pollo Broster · Ensalada \ndel día ·  Principio · Sopa"}</span>
+                }}>{"Arroz Blanco - Papa del día -  \nBebida - Pollo Broster - Ensalada \ndel día -  Principio - Sopa"}</span>
             </span>
           </div>
         </div>
@@ -1021,7 +970,7 @@ export function AlmuerzoWhopperKing() {
         })}>
         <div data-figma-id="707:1855~9" style={fixedLayer(179, 165, col4)}>
           <div data-figma-id="707:1856~9" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/67a56330-3016-45c2-b88a-7a514441d377.png\")",
+              background: "url(\"/figma-assets/67a56330-3016-45c2-b88a-7a514441d377.png\")",
               backgroundSize: "121.832% 130%",
               backgroundPosition: "50% 50%",
               backgroundRepeat: "no-repeat",
@@ -1040,7 +989,7 @@ export function AlmuerzoWhopperKing() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~9" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -1056,7 +1005,8 @@ export function AlmuerzoWhopperKing() {
           <div data-figma-id="885:3676~9" style={{
               ...col6,
               position: "relative",
-              height: 34.991,
+              height: "auto",
+              minHeight: 52,
               flexShrink: 0,
               alignSelf: "stretch"
             }}>
@@ -1094,7 +1044,7 @@ export function AlmuerzoWhopperKing() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Arroz Blanco · Papa del día ·  \nBebida · Cordon Bleu · Ensalada \ndel día ·  Principio · Sopa"}</span>
+                }}>{"Arroz Blanco - Papa del día -  \nBebida - Cordon Bleu - Ensalada \ndel día -  Principio - Sopa"}</span>
             </span>
           </div>
         </div>
@@ -1105,7 +1055,7 @@ export function AlmuerzoWhopperKing() {
         })}>
         <div data-figma-id="707:1855~10" style={fixedLayer(179, 165, col4)}>
           <div data-figma-id="707:1856~10" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/6ea21415-1721-4f04-9674-676f723031dd.png\")",
+              background: "url(\"/figma-assets/6ea21415-1721-4f04-9674-676f723031dd.png\")",
               backgroundSize: "124.474% 133%",
               backgroundPosition: "61.747% 42.879%",
               backgroundRepeat: "no-repeat",
@@ -1124,7 +1074,7 @@ export function AlmuerzoWhopperKing() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~10" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -1178,7 +1128,7 @@ export function AlmuerzoWhopperKing() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Arroz Blanco · Papa del día ·  \nBebida · Trucha frita · Ensalada \ndel día ·  Principio · Sopa"}</span>
+                }}>{"Arroz Blanco - Papa del día -  \nBebida - Trucha frita - Ensalada \ndel día -  Principio - Sopa"}</span>
             </span>
           </div>
         </div>
@@ -1202,7 +1152,7 @@ export function AlmuerzoWhopperKing() {
         marginTop: 8
       }}>
       <div data-figma-id="425:2829" style={{
-          background: "#ed6047",
+          background: "#b83d2c",
           borderRadius: 14,
           ...row1,
           minWidth: 0,
@@ -1233,7 +1183,7 @@ export function AlmuerzoWhopperKing() {
         <span data-figma-id="425:2832" style={{
             ...font_Inter,
             ...text3,
-            fontSize: 15,
+            fontSize: 16,
             lineHeight: "18.153px",
             position: "relative",
             flexShrink: 0
@@ -1243,7 +1193,7 @@ export function AlmuerzoWhopperKing() {
         <span data-figma-id="425:2833" style={{
             ...font_Inter,
             ...text3,
-            fontSize: 15,
+            fontSize: 20,
             lineHeight: "18.153px",
             position: "relative",
             flexShrink: 0

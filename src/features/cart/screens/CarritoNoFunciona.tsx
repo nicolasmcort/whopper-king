@@ -28,7 +28,7 @@ const font_Manrope: React.CSSProperties = {
   fontFamily: "'Manrope', system-ui, sans-serif"
 };
 const text1: React.CSSProperties = {
-  fontSize: 11,
+  fontSize: 16,
   lineHeight: "13.313px"
 };
 const row1: React.CSSProperties = {
@@ -45,7 +45,7 @@ const surface1: React.CSSProperties = {
 };
 const text2: React.CSSProperties = {
   whiteSpace: "pre",
-  fontSize: 10,
+  fontSize: 16,
   lineHeight: "12.102px"
 };
 const layout2: React.CSSProperties = {
@@ -150,56 +150,8 @@ export function CarritoNoFunciona() {
       display: "flex",
       flexDirection: "column"
     })}>
-    <div data-figma-id="654:4551" style={{
-        ...row1,
-        ...layout2,
-        padding: "0 26px",
-        boxSizing: "border-box",
-        position: "relative",
-        height: 48,
-        flexShrink: 0,
-        alignSelf: "stretch"
-      }}>
-      <span data-figma-id="654:4552" style={{
-          ...font_Inter,
-          color: "#29241f",
-          whiteSpace: "pre",
-          fontSize: 14,
-          fontWeight: 600,
-          lineHeight: "17px",
-          position: "relative",
-          flexShrink: 0
-        }}>
-        {"9:41"}
-      </span>
-      <div data-figma-id="654:4553" style={fixedLayer(71, "max-content", {
-          ...row1,
-          overflow: "hidden",
-          gap: 5
-        })}>
-        <div data-figma-id="654:4554" style={fixedLayer(18, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="654:4555" viewBox="0 0 19.2 12.226" preserveAspectRatio="none" style={absoluteLayer("0%", "21.93%", "96%", "61.14%")}>
-            <use href="#figma-vector-115-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-        <div data-figma-id="654:4556" style={fixedLayer(18, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="654:4557" viewBox="0 0 17.142 12.328" preserveAspectRatio="none" style={absoluteLayer("5%", "16.68%", "85.709%", "61.641%")}>
-            <use href="#figma-vector-116-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-        <div data-figma-id="654:4558" style={fixedLayer(25, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="654:4559" viewBox="0 0 27.328 13" preserveAspectRatio="none" style={absoluteLayer("0%", "20%", "97.6%", "65%")}>
-            <use href="#figma-vector-117-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-      </div>
-    </div>
+    <div data-figma-id="654:4551" data-proto-status-bar="1" aria-hidden="true" style={{ display: "none" }} />
+
     <div data-figma-id="654:4560" style={{
         minWidth: 0,
         position: "relative",
@@ -227,7 +179,7 @@ export function CarritoNoFunciona() {
           }}>
           <span data-figma-id="654:4563" style={fixedLayer(178, 83, {
               ...font_Inter,
-              color: "#ed6047",
+              color: "#b83d2c",
               whiteSpace: "normal",
               fontSize: 31,
               lineHeight: "38px",
@@ -259,7 +211,7 @@ export function CarritoNoFunciona() {
                 ...font_Manrope,
                 color: "#e32929",
                 whiteSpace: "pre",
-                fontSize: 14,
+                fontSize: 16,
                 fontWeight: 700,
                 lineHeight: "19.124px",
                 letterSpacing: "1px",
@@ -302,7 +254,7 @@ export function CarritoNoFunciona() {
           {"Quítate las ganas..."}
         </span>
         <div data-figma-id="654:4570" style={{
-            background: "#f94144",
+            background: "#b83d2c",
             boxShadow: "inset 0 0 0 1px #ebe4dc",
             borderRadius: 14,
             ...row1,
@@ -482,7 +434,7 @@ export function CarritoNoFunciona() {
                 ...font_Inter,
                 color: "#e32929",
                 whiteSpace: "pre",
-                fontSize: 9,
+                fontSize: 16,
                 fontWeight: 800,
                 lineHeight: "11px",
                 letterSpacing: "1px",
@@ -543,7 +495,7 @@ export function CarritoNoFunciona() {
               overflow: "hidden"
             })}>
             <div data-figma-id="654:4604" style={absoluteLayer(-19, 0, 214, 136, {
-                background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/5c073004-3896-4c78-b39c-3b268e9f4093.png\")",
+                background: "url(\"/figma-assets/5c073004-3896-4c78-b39c-3b268e9f4093.png\")",
                 backgroundSize: "112.481% 100.139%",
                 backgroundPosition: "37.931% 50.005%",
                 backgroundRepeat: "no-repeat",
@@ -570,13 +522,13 @@ export function CarritoNoFunciona() {
               position: "relative",
               flexShrink: 0
             }}>
-            {"Enamorate de nuestra #1"}
+            {"Enamórate de nuestra #1"}
           </span>
           <span data-figma-id="654:4607" style={{
               ...font_Inter,
               color: "#bd412d",
               whiteSpace: "pre",
-              fontSize: 12,
+              fontSize: 16,
               fontWeight: 700,
               lineHeight: "15px",
               position: "relative",
@@ -606,7 +558,7 @@ export function CarritoNoFunciona() {
                 overflow: "hidden"
               })}>
               <div data-figma-id="654:4611" style={absoluteLayer(0, -32, 371, 209, {
-                  background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/d88c6783-106c-4ab9-908d-50cf086b5348.png\")",
+                  background: "url(\"/figma-assets/d88c6783-106c-4ab9-908d-50cf086b5348.png\")",
                   backgroundSize: "cover",
                   backgroundPosition: "center",
                   backgroundRepeat: "no-repeat",
@@ -625,7 +577,7 @@ export function CarritoNoFunciona() {
                     overflow: "hidden"
                   })}>
                   <svg data-figma-id="654:4614" viewBox="-1.8 -1.8 17.6 22.6" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(12.5% - 0.9px)", "calc(58.34% + 1.8px)", "calc(79.17% + 1.8px)")}>
-                    <path d="M7 0C7.667 2.667 9 4.833 11 6.5C13 8.167 14 10 14 12C14 13.857 13.263 15.637 11.95 16.95C10.637 18.263 8.857 19 7 19C5.143 19 3.363 18.263 2.05 16.95C0.737 15.637 0 13.857 0 12C0 10.918 0.351 9.865 1 9C1 9.663 1.263 10.299 1.732 10.768C2.201 11.237 2.837 11.5 3.5 11.5C4.163 11.5 4.799 11.237 5.268 10.768C5.737 10.299 6 9.663 6 9C6 7 4.5 6 4.5 4C4.5 2.667 5.333 1.333 7 0Z" fill="transparent" fillRule="nonzero" stroke="#ed6047" strokeWidth={1.8} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="miter" />
+                    <path d="M7 0C7.667 2.667 9 4.833 11 6.5C13 8.167 14 10 14 12C14 13.857 13.263 15.637 11.95 16.95C10.637 18.263 8.857 19 7 19C5.143 19 3.363 18.263 2.05 16.95C0.737 15.637 0 13.857 0 12C0 10.918 0.351 9.865 1 9C1 9.663 1.263 10.299 1.732 10.768C2.201 11.237 2.837 11.5 3.5 11.5C4.163 11.5 4.799 11.237 5.268 10.768C5.737 10.299 6 9.663 6 9C6 7 4.5 6 4.5 4C4.5 2.667 5.333 1.333 7 0Z" fill="transparent" fillRule="nonzero" stroke="#b83d2c" strokeWidth={1.8} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="miter" />
                   </svg>
                 </div>
                 <span data-figma-id="654:4615" style={{
@@ -704,14 +656,14 @@ export function CarritoNoFunciona() {
                     overflow: "hidden"
                   })}>
                   <svg data-figma-id="654:4625" viewBox="-1.662 -1.662 23.325 22.395" preserveAspectRatio="none" style={absoluteLayer("calc(8.33% - 0.9px)", "calc(8.33% - 0.9px)", "calc(83.341% + 1.8px)", "calc(79.467% + 1.8px)")}>
-                    <path d="M9.527 0.295C9.571 0.206 9.638 0.132 9.722 0.08C9.806 0.028 9.903 0 10.002 0C10.101 0 10.197 0.028 10.281 0.08C10.365 0.132 10.433 0.206 10.477 0.295L12.787 4.974C12.939 5.282 13.164 5.548 13.441 5.75C13.719 5.952 14.042 6.084 14.382 6.134L19.548 6.89C19.646 6.904 19.738 6.945 19.813 7.009C19.889 7.073 19.945 7.156 19.976 7.251C20.006 7.345 20.01 7.445 19.986 7.541C19.963 7.637 19.913 7.725 19.842 7.794L16.106 11.432C15.859 11.672 15.675 11.968 15.569 12.296C15.462 12.623 15.437 12.971 15.495 13.31L16.377 18.45C16.394 18.548 16.384 18.648 16.346 18.741C16.309 18.833 16.247 18.913 16.166 18.971C16.086 19.029 15.991 19.064 15.892 19.071C15.793 19.078 15.693 19.057 15.606 19.01L10.988 16.582C10.684 16.422 10.345 16.339 10.001 16.339C9.658 16.339 9.319 16.422 9.015 16.582L4.398 19.01C4.31 19.056 4.211 19.077 4.112 19.07C4.013 19.063 3.918 19.028 3.838 18.97C3.758 18.912 3.696 18.832 3.658 18.74C3.621 18.648 3.611 18.548 3.628 18.45L4.509 13.311C4.567 12.972 4.542 12.623 4.435 12.296C4.329 11.969 4.144 11.672 3.898 11.432L0.162 7.795C0.09 7.726 0.04 7.638 0.016 7.542C-0.008 7.446 -0.005 7.345 0.026 7.25C0.057 7.156 0.113 7.072 0.189 7.008C0.265 6.944 0.358 6.903 0.456 6.889L5.621 6.134C5.961 6.084 6.284 5.953 6.562 5.751C6.841 5.549 7.066 5.282 7.218 4.974L9.527 0.295Z" fill="transparent" fillRule="nonzero" stroke="#ed6047" strokeWidth={1.8} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="miter" />
+                    <path d="M9.527 0.295C9.571 0.206 9.638 0.132 9.722 0.08C9.806 0.028 9.903 0 10.002 0C10.101 0 10.197 0.028 10.281 0.08C10.365 0.132 10.433 0.206 10.477 0.295L12.787 4.974C12.939 5.282 13.164 5.548 13.441 5.75C13.719 5.952 14.042 6.084 14.382 6.134L19.548 6.89C19.646 6.904 19.738 6.945 19.813 7.009C19.889 7.073 19.945 7.156 19.976 7.251C20.006 7.345 20.01 7.445 19.986 7.541C19.963 7.637 19.913 7.725 19.842 7.794L16.106 11.432C15.859 11.672 15.675 11.968 15.569 12.296C15.462 12.623 15.437 12.971 15.495 13.31L16.377 18.45C16.394 18.548 16.384 18.648 16.346 18.741C16.309 18.833 16.247 18.913 16.166 18.971C16.086 19.029 15.991 19.064 15.892 19.071C15.793 19.078 15.693 19.057 15.606 19.01L10.988 16.582C10.684 16.422 10.345 16.339 10.001 16.339C9.658 16.339 9.319 16.422 9.015 16.582L4.398 19.01C4.31 19.056 4.211 19.077 4.112 19.07C4.013 19.063 3.918 19.028 3.838 18.97C3.758 18.912 3.696 18.832 3.658 18.74C3.621 18.648 3.611 18.548 3.628 18.45L4.509 13.311C4.567 12.972 4.542 12.623 4.435 12.296C4.329 11.969 4.144 11.672 3.898 11.432L0.162 7.795C0.09 7.726 0.04 7.638 0.016 7.542C-0.008 7.446 -0.005 7.345 0.026 7.25C0.057 7.156 0.113 7.072 0.189 7.008C0.265 6.944 0.358 6.903 0.456 6.889L5.621 6.134C5.961 6.084 6.284 5.953 6.562 5.751C6.841 5.549 7.066 5.282 7.218 4.974L9.527 0.295Z" fill="transparent" fillRule="nonzero" stroke="#b83d2c" strokeWidth={1.8} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="miter" />
                   </svg>
                 </div>
                 <span data-figma-id="654:4626" style={{
                     ...font_Inter,
                     color: "#29241f",
                     whiteSpace: "pre",
-                    fontSize: 12,
+                    fontSize: 16,
                     fontWeight: 700,
                     lineHeight: "15px",
                     position: "relative",
@@ -722,7 +674,7 @@ export function CarritoNoFunciona() {
                 <span data-figma-id="654:4627" style={{
                     ...font_Inter,
                     ...text1,
-                    color: "#82776e",
+                    color: "#635a52",
                     whiteSpace: "pre",
                     fontWeight: 400,
                     position: "relative",
@@ -734,9 +686,9 @@ export function CarritoNoFunciona() {
             </div>
             <span data-figma-id="654:4628" style={fixedLayer(274, 45, {
                 ...font_Inter,
-                color: "#82776e",
+                color: "#635a52",
                 whiteSpace: "normal",
-                fontSize: 12,
+                fontSize: 16,
                 fontWeight: 400,
                 lineHeight: "15px"
               })}>
@@ -747,7 +699,7 @@ export function CarritoNoFunciona() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Hamburguesa gigante · Jamón · Queso \n· Tocineta · Ensalada verduras · Salsa Artesanal ·\n Salsa Piña"}</span>
+                }}>{"Hamburguesa gigante - Jamón - Queso \n- Tocineta - Ensalada verduras - Salsa Artesanal -\n Salsa Piña"}</span>
             </span>
           </div>
         </div>
@@ -765,13 +717,13 @@ export function CarritoNoFunciona() {
               overflow: "hidden"
             })}>
             <svg data-figma-id="654:4631" viewBox="-1.543 -1.543 23.085 20.086" preserveAspectRatio="none" style={absoluteLayer("calc(8.33% - 0.9px)", "calc(16.67% - 0.9px)", "calc(83.34% + 1.8px)", "calc(70.83% + 1.8px)")}>
-              <path d="M17.414 10.414C19 8.828 20 7.5 20 5.5C20 4.387 19.662 3.3 19.032 2.384C18.401 1.467 17.507 0.763 16.468 0.364C15.429 -0.034 14.294 -0.108 13.212 0.153C12.13 0.414 11.153 0.996 10.409 1.824C10.298 1.928 10.152 1.985 10 1.985C9.848 1.986 9.702 1.928 9.591 1.825C8.847 0.997 7.87 0.415 6.788 0.154C5.706 -0.107 4.571 -0.033 3.532 0.365C2.493 0.763 1.599 1.467 0.969 2.384C0.338 3.301 0 4.387 0 5.5C0 7.8 1.5 9.5 3 11L8.535 16.362C8.718 16.559 8.939 16.717 9.184 16.826C9.43 16.936 9.695 16.995 9.963 17C10.232 17.004 10.499 16.955 10.748 16.854C10.998 16.754 11.224 16.604 11.414 16.414C11.611 16.217 11.767 15.983 11.873 15.725C11.98 15.468 12.034 15.192 12.034 14.913C12.033 14.634 11.978 14.359 11.871 14.101C11.764 13.844 11.607 13.611 11.41 13.414C11.603 13.627 11.838 13.8 12.099 13.92C12.361 14.04 12.644 14.105 12.932 14.113C13.22 14.12 13.506 14.069 13.774 13.962C14.041 13.855 14.284 13.695 14.487 13.491C14.691 13.288 14.851 13.045 14.958 12.777C15.065 12.51 15.116 12.224 15.109 11.936C15.102 11.648 15.036 11.365 14.916 11.103C14.796 10.842 14.624 10.607 14.41 10.414C14.607 10.611 14.841 10.768 15.099 10.874C15.357 10.981 15.633 11.036 15.912 11.036C16.191 11.036 16.467 10.981 16.725 10.874C16.983 10.768 17.217 10.611 17.414 10.414C17.789 10.039 18 9.53 18 9C18 8.47 17.789 7.961 17.414 7.586L15.533 5.704C15.309 5.48 15.043 5.302 14.751 5.181C14.459 5.06 14.145 4.998 13.828 4.998C13.512 4.998 13.198 5.06 12.906 5.181C12.614 5.302 12.348 5.48 12.124 5.704L10.414 7.414C10.039 7.789 9.53 7.999 9 7.999C8.47 7.999 7.961 7.789 7.586 7.414C7.211 7.039 7 6.53 7 6C7 5.47 7.211 4.961 7.586 4.586L10.409 1.824" fill="transparent" fillRule="nonzero" stroke="#ed6047" strokeWidth={1.8} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="miter" />
+              <path d="M17.414 10.414C19 8.828 20 7.5 20 5.5C20 4.387 19.662 3.3 19.032 2.384C18.401 1.467 17.507 0.763 16.468 0.364C15.429 -0.034 14.294 -0.108 13.212 0.153C12.13 0.414 11.153 0.996 10.409 1.824C10.298 1.928 10.152 1.985 10 1.985C9.848 1.986 9.702 1.928 9.591 1.825C8.847 0.997 7.87 0.415 6.788 0.154C5.706 -0.107 4.571 -0.033 3.532 0.365C2.493 0.763 1.599 1.467 0.969 2.384C0.338 3.301 0 4.387 0 5.5C0 7.8 1.5 9.5 3 11L8.535 16.362C8.718 16.559 8.939 16.717 9.184 16.826C9.43 16.936 9.695 16.995 9.963 17C10.232 17.004 10.499 16.955 10.748 16.854C10.998 16.754 11.224 16.604 11.414 16.414C11.611 16.217 11.767 15.983 11.873 15.725C11.98 15.468 12.034 15.192 12.034 14.913C12.033 14.634 11.978 14.359 11.871 14.101C11.764 13.844 11.607 13.611 11.41 13.414C11.603 13.627 11.838 13.8 12.099 13.92C12.361 14.04 12.644 14.105 12.932 14.113C13.22 14.12 13.506 14.069 13.774 13.962C14.041 13.855 14.284 13.695 14.487 13.491C14.691 13.288 14.851 13.045 14.958 12.777C15.065 12.51 15.116 12.224 15.109 11.936C15.102 11.648 15.036 11.365 14.916 11.103C14.796 10.842 14.624 10.607 14.41 10.414C14.607 10.611 14.841 10.768 15.099 10.874C15.357 10.981 15.633 11.036 15.912 11.036C16.191 11.036 16.467 10.981 16.725 10.874C16.983 10.768 17.217 10.611 17.414 10.414C17.789 10.039 18 9.53 18 9C18 8.47 17.789 7.961 17.414 7.586L15.533 5.704C15.309 5.48 15.043 5.302 14.751 5.181C14.459 5.06 14.145 4.998 13.828 4.998C13.512 4.998 13.198 5.06 12.906 5.181C12.614 5.302 12.348 5.48 12.124 5.704L10.414 7.414C10.039 7.789 9.53 7.999 9 7.999C8.47 7.999 7.961 7.789 7.586 7.414C7.211 7.039 7 6.53 7 6C7 5.47 7.211 4.961 7.586 4.586L10.409 1.824" fill="transparent" fillRule="nonzero" stroke="#b83d2c" strokeWidth={1.8} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="miter" />
             </svg>
           </div>
           <span data-figma-id="654:4632" style={{
               ...font_Inter,
               ...text1,
-              color: "#82776e",
+              color: "#635a52",
               whiteSpace: "pre",
               fontWeight: 400,
               position: "relative",
@@ -801,10 +753,10 @@ export function CarritoNoFunciona() {
           flexShrink: 0,
           alignSelf: "stretch"
         }}>
-        <Destino data-figma-id="654:4635" viewBox="-0.982 -0.982 19.964 20.964" left="calc(12.5% - 0.9px)" top="calc(8.33% - 0.9px)" width="calc(75% + 1.8px)" height="calc(79.169% + 1.8px)" d="M12 19L12 11C12 10.735 11.895 10.48 11.707 10.293C11.52 10.105 11.265 10 11 10L7 10C6.735 10 6.48 10.105 6.293 10.293C6.105 10.48 6 10.735 6 11L6 19M0 8C0 7.71 0.063 7.422 0.186 7.158C0.308 6.894 0.487 6.66 0.709 6.472L7.709 0.472C8.07 0.167 8.527 0 9 0C9.473 0 9.93 0.167 10.291 0.472L17.291 6.472C17.513 6.66 17.692 6.894 17.814 7.158C17.937 7.422 18 7.71 18 8L18 17C18 17.531 17.789 18.04 17.414 18.415C17.039 18.79 16.53 19 16 19L2 19C1.47 19 0.961 18.79 0.586 18.415C0.211 18.04 0 17.531 0 17L0 8Z" stroke="#82776e" color="#82776e" fontWeight={700} text="Inicio" />
-        <Destino data-figma-id="654:4639" viewBox="-0.982 -0.982 19.964 19.964" left="calc(12.5% - 0.9px)" top="calc(12.5% - 0.9px)" width="calc(75.001% + 1.8px)" height="calc(75.001% + 1.8px)" d="M18 18L13.66 13.66M16 8C16 12.418 12.418 16 8 16C3.582 16 0 12.418 0 8C0 3.582 3.582 0 8 0C12.418 0 16 3.582 16 8Z" stroke="#82776e" color="#82776e" fontWeight={500} text="Buscar" />
-        <Destino data-figma-id="654:4643" viewBox="-0.982 -0.982 17.964 21.973" left="calc(25.761% - 0.9px)" top="calc(8.31% - 0.9px)" width="calc(66.66% + 1.8px)" height="calc(83.37% + 1.8px)" d="M9 14.005L4 14.005M10 6.005L4 6.005M12 10.005L4 10.005M0 1.005C0 0.739 0.105 0.485 0.293 0.297C0.48 0.11 0.735 0.005 1 0.005C1.248 0.003 1.49 0.073 1.7 0.205L2.633 0.805C2.842 0.938 3.085 1.009 3.333 1.009C3.581 1.009 3.824 0.938 4.033 0.805L4.967 0.205C5.176 0.071 5.419 0 5.667 0C5.915 0 6.158 0.071 6.367 0.205L7.3 0.805C7.509 0.938 7.752 1.009 8 1.009C8.248 1.009 8.491 0.938 8.7 0.805L9.633 0.205C9.842 0.071 10.085 0 10.333 0C10.581 0 10.824 0.071 11.033 0.205L11.967 0.805C12.176 0.938 12.419 1.009 12.667 1.009C12.915 1.009 13.158 0.938 13.367 0.805L14.3 0.205C14.51 0.073 14.752 0.003 15 0.005C15.265 0.005 15.52 0.11 15.707 0.297C15.895 0.485 16 0.739 16 1.005L16 19.005C16 19.27 15.895 19.524 15.707 19.712C15.52 19.899 15.265 20.005 15 20.005C14.752 20.006 14.51 19.937 14.3 19.805L13.367 19.205C13.158 19.071 12.915 19 12.667 19C12.419 19 12.176 19.071 11.967 19.205L11.033 19.805C10.824 19.938 10.581 20.009 10.333 20.009C10.085 20.009 9.842 19.938 9.633 19.805L8.7 19.205C8.491 19.071 8.248 19 8 19C7.752 19 7.509 19.071 7.3 19.205L6.367 19.805C6.158 19.938 5.915 20.009 5.667 20.009C5.419 20.009 5.176 19.938 4.967 19.805L4.033 19.205C3.824 19.071 3.581 19 3.333 19C3.085 19 2.842 19.071 2.633 19.205L1.7 19.805C1.49 19.937 1.248 20.006 1 20.005C0.735 20.005 0.48 19.899 0.293 19.712C0.105 19.524 0 19.27 0 19.005L0 1.005Z" stroke="#82776e" color="#82776e" fontWeight={500} text="Pedidos" />
-        <Destino data-figma-id="654:4647" viewBox="-0.982 -0.982 17.964 19.964" left="calc(16.67% - 0.9px)" top="calc(12.5% - 0.9px)" width="calc(66.66% + 1.8px)" height="calc(75% + 1.8px)" d="M8 10C10.761 10 13 7.761 13 5C13 2.239 10.761 0 8 0C5.239 0 3 2.239 3 5C3 7.761 5.239 10 8 10C10.122 10 12.157 10.843 13.657 12.343C15.157 13.843 16 15.878 16 18M8 10C5.878 10 3.843 10.843 2.343 12.343C0.843 13.843 0 15.878 0 18" stroke="#ed6047" color="#ed6047" fontWeight={500} text="Mi cuenta" />
+        <Destino data-figma-id="654:4635" viewBox="-0.982 -0.982 19.964 20.964" left="calc(12.5% - 0.9px)" top="calc(8.33% - 0.9px)" width="calc(75% + 1.8px)" height="calc(79.169% + 1.8px)" d="M12 19L12 11C12 10.735 11.895 10.48 11.707 10.293C11.52 10.105 11.265 10 11 10L7 10C6.735 10 6.48 10.105 6.293 10.293C6.105 10.48 6 10.735 6 11L6 19M0 8C0 7.71 0.063 7.422 0.186 7.158C0.308 6.894 0.487 6.66 0.709 6.472L7.709 0.472C8.07 0.167 8.527 0 9 0C9.473 0 9.93 0.167 10.291 0.472L17.291 6.472C17.513 6.66 17.692 6.894 17.814 7.158C17.937 7.422 18 7.71 18 8L18 17C18 17.531 17.789 18.04 17.414 18.415C17.039 18.79 16.53 19 16 19L2 19C1.47 19 0.961 18.79 0.586 18.415C0.211 18.04 0 17.531 0 17L0 8Z" stroke="#635a52" color="#635a52" fontWeight={700} text="Inicio" />
+        <Destino data-figma-id="654:4639" viewBox="-0.982 -0.982 19.964 19.964" left="calc(12.5% - 0.9px)" top="calc(12.5% - 0.9px)" width="calc(75.001% + 1.8px)" height="calc(75.001% + 1.8px)" d="M18 18L13.66 13.66M16 8C16 12.418 12.418 16 8 16C3.582 16 0 12.418 0 8C0 3.582 3.582 0 8 0C12.418 0 16 3.582 16 8Z" stroke="#635a52" color="#635a52" fontWeight={500} text="Buscar" />
+        <Destino data-figma-id="654:4643" viewBox="-0.982 -0.982 17.964 21.973" left="calc(25.761% - 0.9px)" top="calc(8.31% - 0.9px)" width="calc(66.66% + 1.8px)" height="calc(83.37% + 1.8px)" d="M9 14.005L4 14.005M10 6.005L4 6.005M12 10.005L4 10.005M0 1.005C0 0.739 0.105 0.485 0.293 0.297C0.48 0.11 0.735 0.005 1 0.005C1.248 0.003 1.49 0.073 1.7 0.205L2.633 0.805C2.842 0.938 3.085 1.009 3.333 1.009C3.581 1.009 3.824 0.938 4.033 0.805L4.967 0.205C5.176 0.071 5.419 0 5.667 0C5.915 0 6.158 0.071 6.367 0.205L7.3 0.805C7.509 0.938 7.752 1.009 8 1.009C8.248 1.009 8.491 0.938 8.7 0.805L9.633 0.205C9.842 0.071 10.085 0 10.333 0C10.581 0 10.824 0.071 11.033 0.205L11.967 0.805C12.176 0.938 12.419 1.009 12.667 1.009C12.915 1.009 13.158 0.938 13.367 0.805L14.3 0.205C14.51 0.073 14.752 0.003 15 0.005C15.265 0.005 15.52 0.11 15.707 0.297C15.895 0.485 16 0.739 16 1.005L16 19.005C16 19.27 15.895 19.524 15.707 19.712C15.52 19.899 15.265 20.005 15 20.005C14.752 20.006 14.51 19.937 14.3 19.805L13.367 19.205C13.158 19.071 12.915 19 12.667 19C12.419 19 12.176 19.071 11.967 19.205L11.033 19.805C10.824 19.938 10.581 20.009 10.333 20.009C10.085 20.009 9.842 19.938 9.633 19.805L8.7 19.205C8.491 19.071 8.248 19 8 19C7.752 19 7.509 19.071 7.3 19.205L6.367 19.805C6.158 19.938 5.915 20.009 5.667 20.009C5.419 20.009 5.176 19.938 4.967 19.805L4.033 19.205C3.824 19.071 3.581 19 3.333 19C3.085 19 2.842 19.071 2.633 19.205L1.7 19.805C1.49 19.937 1.248 20.006 1 20.005C0.735 20.005 0.48 19.899 0.293 19.712C0.105 19.524 0 19.27 0 19.005L0 1.005Z" stroke="#635a52" color="#635a52" fontWeight={500} text="Pedidos" />
+        <Destino data-figma-id="654:4647" viewBox="-0.982 -0.982 17.964 19.964" left="calc(16.67% - 0.9px)" top="calc(12.5% - 0.9px)" width="calc(66.66% + 1.8px)" height="calc(75% + 1.8px)" d="M8 10C10.761 10 13 7.761 13 5C13 2.239 10.761 0 8 0C5.239 0 3 2.239 3 5C3 7.761 5.239 10 8 10C10.122 10 12.157 10.843 13.657 12.343C15.157 13.843 16 15.878 16 18M8 10C5.878 10 3.843 10.843 2.343 12.343C0.843 13.843 0 15.878 0 18" stroke="#b83d2c" color="#b83d2c" fontWeight={500} text="Mi cuenta" />
       </div>
       <div data-figma-id="654:4651" style={{
           ...row1,
@@ -838,7 +790,7 @@ export function CarritoNoFunciona() {
       })}>
       <div data-figma-id="404:700" style={fixedLayer(263, 233)}>
         <div data-figma-id="404:701" style={absoluteLayer("calc(50% + -116.5px)", "calc(50% + -101.5px)", 234, 203, {
-            background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/ebd6a390-9e55-4e83-aa1c-8d556ec082e8.png\")",
+            background: "url(\"/figma-assets/ebd6a390-9e55-4e83-aa1c-8d556ec082e8.png\")",
             backgroundSize: "cover",
             backgroundPosition: "center",
             backgroundRepeat: "no-repeat",
@@ -900,8 +852,8 @@ export function CarritoNoFunciona() {
         {"Puedes continuar explorando."}
       </span>
       <div data-figma-id="404:692" style={{
-          background: "#ed6047",
-          boxShadow: "inset 0 0 0 1px #ed6047",
+          background: "#b83d2c",
+          boxShadow: "inset 0 0 0 1px #b83d2c",
           borderRadius: 90,
           ...row1,
           ...layout1,

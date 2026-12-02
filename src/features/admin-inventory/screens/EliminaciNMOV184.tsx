@@ -48,19 +48,19 @@ const row2: React.CSSProperties = {
 const font_Manrope_12: React.CSSProperties = {
   ...font_Manrope,
   ...text1,
-  fontSize: 12,
+  fontSize: 16,
   fontWeight: 500
 };
 const font_Manrope_14b: React.CSSProperties = {
   ...font_Manrope,
   ...text1,
-  fontSize: 14,
+  fontSize: 16,
   fontWeight: 800
 };
 const font_Manrope_14c: React.CSSProperties = {
   ...font_Manrope,
   ...text1,
-  fontSize: 14,
+  fontSize: 16,
   fontWeight: 500
 };
 const font_Manrope_14: React.CSSProperties = {
@@ -165,7 +165,7 @@ export function EliminaciNMOV184() {
       <span data-figma-id="713:2329" style={{
           ...font_Manrope,
           color: "#000000",
-          fontSize: 20,
+          fontSize: 16,
           fontWeight: 800,
           lineHeight: "27.32px",
           minWidth: 0,

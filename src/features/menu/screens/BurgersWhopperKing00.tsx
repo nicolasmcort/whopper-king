@@ -1,4 +1,5 @@
 import React from 'react';
+import { ClientBackIcon } from '@/shared/components/ui/ClientUiIcons';
 type LayerValue = string | number;
 const absoluteLayer = (left: LayerValue, top: LayerValue, width: LayerValue, height: LayerValue, style: React.CSSProperties = {}): React.CSSProperties => ({
   position: "absolute",
@@ -29,11 +30,11 @@ const font_Manrope: React.CSSProperties = {
   fontFamily: "'Manrope', system-ui, sans-serif"
 };
 const text1: React.CSSProperties = {
-  fontSize: 13,
+  fontSize: 16,
   lineHeight: "16px"
 };
 const text2: React.CSSProperties = {
-  fontSize: 14,
+  fontSize: 16,
   fontWeight: 600
 };
 const surface1: React.CSSProperties = {
@@ -119,13 +120,14 @@ const font_Inter_13: React.CSSProperties = {
   ...text1,
   color: "#29241f",
   whiteSpace: "pre",
-  fontWeight: 600
+  fontWeight: 600,
+  fontSize: 20,
 };
 const font_Inter_10: React.CSSProperties = {
   ...font_Inter,
-  color: "#82776e",
+  color: "#635a52",
   whiteSpace: "normal",
-  fontSize: 10,
+  fontSize: 12,
   fontWeight: 400,
   lineHeight: "15px"
 };
@@ -163,61 +165,11 @@ export function BurgersWhopperKing00() {
       background: "#fffcf8",
       ...col1,
       minWidth: 0,
-      minHeight: 940,
+      minHeight: 0,
       overflow: "hidden"
     })}>
-    <div data-figma-id="425:2026" style={{
-        ...row1,
-        minWidth: 0,
-        overflow: "hidden",
-        padding: "0 26px",
-        boxSizing: "border-box",
-        alignItems: "center",
-        position: "relative",
-        height: 48,
-        flexShrink: 0,
-        alignSelf: "stretch"
-      }}>
-      <span data-figma-id="425:2027" style={{
-          ...font_Inter,
-          ...text2,
-          color: "#29241f",
-          whiteSpace: "pre",
-          lineHeight: "17px",
-          position: "relative",
-          flexShrink: 0
-        }}>
-        {"9:41"}
-      </span>
-      <div data-figma-id="425:2028" style={fixedLayer(71, "max-content", {
-          overflow: "hidden",
-          display: "flex",
-          alignItems: "center",
-          gap: 5
-        })}>
-        <div data-figma-id="425:2029" style={fixedLayer(18, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="425:2030" viewBox="0 0 19.2 12.226" preserveAspectRatio="none" style={absoluteLayer("0%", "21.93%", "96%", "61.14%")}>
-            <use href="#figma-vector-4-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-        <div data-figma-id="425:2031" style={fixedLayer(18, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="425:2032" viewBox="0 0 17.142 12.328" preserveAspectRatio="none" style={absoluteLayer("5%", "16.68%", "85.709%", "61.641%")}>
-            <use href="#figma-vector-5-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-        <div data-figma-id="425:2033" style={fixedLayer(25, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="425:2034" viewBox="0 0 27.328 13" preserveAspectRatio="none" style={absoluteLayer("0%", "20%", "97.6%", "65%")}>
-            <use href="#figma-vector-6-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-      </div>
-    </div>
+    <div data-figma-id="425:2026" data-proto-status-bar="1" aria-hidden="true" style={{ display: "none" }} />
+
     <div data-figma-id="748:1862" style={fixedLayer(402, "max-content", {
         display: "flex",
         padding: "10px 15px",
@@ -250,13 +202,7 @@ export function BurgersWhopperKing00() {
             padding: "0 10px",
             boxSizing: "border-box"
           }}>
-          <div data-figma-id="711:1142" style={fixedLayer(20, 20, {
-              overflow: "hidden"
-            })}>
-            <svg data-figma-id="711:1143" viewBox="-1.273 -0.988 15.003 14.806" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 1.273px)", "calc(20.83% - 0.988px)", "calc(64.15% + 2.173px)", "calc(64.15% + 1.976px)")}>
-              <use href="#figma-derived-880" fill="#29241f" />
-            </svg>
-          </div>
+          <ClientBackIcon size={20} color="#29241f" />
         </div>
       </div>
     </div>
@@ -273,7 +219,7 @@ export function BurgersWhopperKing00() {
           ...col2
         })} />
       <div data-figma-id="748:1852" style={absoluteLayer(130, 0, 149, 45, {
-          boxShadow: "inset 0 -3px 0 0 #ed6047",
+          boxShadow: "inset 0 -3px 0 0 #b83d2c",
           ...col2
         })}>
         <span data-figma-id="748:1853" style={absoluteLayer(0, 0, 149, 44, {
@@ -296,7 +242,7 @@ export function BurgersWhopperKing00() {
         <span data-figma-id="748:1851" style={absoluteLayer(0, 0, 130, 44, {
             ...font_Inter,
             ...text1,
-            color: "#82776e",
+            color: "#635a52",
             whiteSpace: "pre-wrap",
             fontWeight: 700,
             textAlign: "center",
@@ -338,7 +284,7 @@ export function BurgersWhopperKing00() {
         })}>
         <div data-figma-id="707:1855" style={fixedLayer(179, 165, col4)}>
           <div data-figma-id="707:1856" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/36330105-2074-4efd-8732-5a572d03abad.png\")",
+              background: "url(\"/figma-assets/36330105-2074-4efd-8732-5a572d03abad.png\")",
               backgroundSize: "cover",
               backgroundPosition: "center",
               backgroundRepeat: "no-repeat",
@@ -357,7 +303,7 @@ export function BurgersWhopperKing00() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -411,7 +357,7 @@ export function BurgersWhopperKing00() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Hamburguesa gigante americano \n150 gr de res · Ensalada de huevo \n· Papas a la francesa · Anillos \ncebolla"}</span>
+                }}>{"Hamburguesa gigante americano \n150 gr de res - Ensalada de huevo \n- Papas a la francesa - Anillos \ncebolla"}</span>
             </span>
           </div>
         </div>
@@ -422,7 +368,7 @@ export function BurgersWhopperKing00() {
         })}>
         <div data-figma-id="707:1855~2" style={fixedLayer(179, 165, col4)}>
           <div data-figma-id="707:1856~2" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/8884a526-58b2-4917-8f19-975dad85c119.jpg\")",
+              background: "url(\"/figma-assets/8884a526-58b2-4917-8f19-975dad85c119.jpg\")",
               backgroundSize: "134.769% 144%",
               backgroundPosition: "49.43% 47.938%",
               backgroundRepeat: "no-repeat",
@@ -441,7 +387,7 @@ export function BurgersWhopperKing00() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~2" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -495,7 +441,7 @@ export function BurgersWhopperKing00() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Arroz Blanco · Papa del día ·  \nBebida · Hamburguesa gigante \namericano 150 gr de res · Lechuga \n· Tomate · Pepino "}</span>
+                }}>{"Arroz Blanco - Papa del día -  \nBebida - Hamburguesa gigante \namericano 150 gr de res - Lechuga \n- Tomate - Pepino "}</span>
             </span>
           </div>
         </div>
@@ -508,7 +454,7 @@ export function BurgersWhopperKing00() {
         })}>
         <div data-figma-id="707:1855~3" style={fixedLayer(179, 165, col4)}>
           <div data-figma-id="707:1856~3" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/f7791f79-c84a-45a0-a434-55a1edc327b5.png\")",
+              background: "url(\"/figma-assets/f7791f79-c84a-45a0-a434-55a1edc327b5.png\")",
               backgroundSize: "cover",
               backgroundPosition: "center",
               backgroundRepeat: "no-repeat",
@@ -527,7 +473,7 @@ export function BurgersWhopperKing00() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~3" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -581,7 +527,7 @@ export function BurgersWhopperKing00() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Hamburguesa gigante americano · \nTocineta · Queso doble crema ·"}</span>
+                }}>{"Hamburguesa gigante americano - \nTocineta - Queso doble crema -"}</span>
             </span>
           </div>
         </div>
@@ -592,7 +538,7 @@ export function BurgersWhopperKing00() {
         })}>
         <div data-figma-id="707:1855~4" style={fixedLayer(179, 165, col4)}>
           <div data-figma-id="707:1856~4" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/2db227dc-df21-4b1c-84ab-083318b48fa7.png\")",
+              background: "url(\"/figma-assets/2db227dc-df21-4b1c-84ab-083318b48fa7.png\")",
               backgroundSize: "117.911% 125%",
               backgroundPosition: "50% 50%",
               backgroundRepeat: "no-repeat",
@@ -611,7 +557,7 @@ export function BurgersWhopperKing00() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~4" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -665,7 +611,7 @@ export function BurgersWhopperKing00() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Hamburguesa gigante americano \n150 gr de res · Jamón · Queso · \nTocineta "}</span>
+                }}>{"Hamburguesa gigante americano \n150 gr de res - Jamón - Queso - \nTocineta "}</span>
             </span>
           </div>
         </div>
@@ -678,7 +624,7 @@ export function BurgersWhopperKing00() {
         })}>
         <div data-figma-id="707:1855~5" style={fixedLayer(179, 165, col4)}>
           <div data-figma-id="707:1856~5" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/946b68dc-15bd-4dd2-af2e-53fcd469024a.png\")",
+              background: "url(\"/figma-assets/946b68dc-15bd-4dd2-af2e-53fcd469024a.png\")",
               backgroundSize: "120% 119.138%",
               backgroundPosition: "50% 50%",
               backgroundRepeat: "no-repeat",
@@ -697,7 +643,7 @@ export function BurgersWhopperKing00() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~5" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -751,7 +697,7 @@ export function BurgersWhopperKing00() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Hamburguesa gigante americano \n150 gr de res · Cubierta con \nfrijoles\n ..."}</span>
+                }}>{"Hamburguesa gigante americano \n150 gr de res - Cubierta con \nfrijoles\n ..."}</span>
             </span>
           </div>
         </div>
@@ -762,7 +708,7 @@ export function BurgersWhopperKing00() {
         })}>
         <div data-figma-id="707:1855~6" style={fixedLayer(179, 165, col4)}>
           <div data-figma-id="707:1856~6" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/740873da-9aeb-4c01-97ea-4b4630acd700.png\")",
+              background: "url(\"/figma-assets/740873da-9aeb-4c01-97ea-4b4630acd700.png\")",
               backgroundSize: "128.325% 115.167%",
               backgroundPosition: "80.264% 45.641%",
               backgroundRepeat: "no-repeat",
@@ -781,7 +727,7 @@ export function BurgersWhopperKing00() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~6" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -835,7 +781,7 @@ export function BurgersWhopperKing00() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Hamburguesa gigante americano \nde pollo apanado · Ensalada de \nverduras ..."}</span>
+                }}>{"Hamburguesa gigante americano \nde pollo apanado - Ensalada de \nverduras ..."}</span>
             </span>
           </div>
         </div>
@@ -848,7 +794,7 @@ export function BurgersWhopperKing00() {
         })}>
         <div data-figma-id="707:1855~7" style={fixedLayer(179, 165, col4)}>
           <div data-figma-id="707:1856~7" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/b8581c1e-ce7c-46c6-80c2-10052cd15920.jpg\")",
+              background: "url(\"/figma-assets/b8581c1e-ce7c-46c6-80c2-10052cd15920.jpg\")",
               backgroundSize: "117.949% 126.027%",
               backgroundPosition: "48.895% 46.514%",
               backgroundRepeat: "no-repeat",
@@ -867,7 +813,7 @@ export function BurgersWhopperKing00() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~7" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -921,7 +867,7 @@ export function BurgersWhopperKing00() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Hamburguesa gigante americano \n150 gr de res · Queso doble crema\n ..."}</span>
+                }}>{"Hamburguesa gigante americano \n150 gr de res - Queso doble crema\n ..."}</span>
             </span>
           </div>
         </div>
@@ -932,7 +878,7 @@ export function BurgersWhopperKing00() {
         })}>
         <div data-figma-id="707:1855~8" style={fixedLayer(179, 165, col4)}>
           <div data-figma-id="707:1856~8" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/f043b93d-47c4-42b5-b1cb-9d7807232255.jpg\")",
+              background: "url(\"/figma-assets/f043b93d-47c4-42b5-b1cb-9d7807232255.jpg\")",
               backgroundSize: "117.949% 126.027%",
               backgroundPosition: "48.895% 46.514%",
               backgroundRepeat: "no-repeat",
@@ -951,7 +897,7 @@ export function BurgersWhopperKing00() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~8" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -1005,7 +951,7 @@ export function BurgersWhopperKing00() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Hamburguesa gigante americano \nde pollo apanado · Ensalada de \nverduras ..."}</span>
+                }}>{"Hamburguesa gigante americano \nde pollo apanado - Ensalada de \nverduras ..."}</span>
             </span>
           </div>
         </div>
@@ -1018,7 +964,7 @@ export function BurgersWhopperKing00() {
         })}>
         <div data-figma-id="707:1855~9" style={fixedLayer(179, 165, col4)}>
           <div data-figma-id="707:1856~9" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/3f7953b7-162b-4ecd-a9a1-9a1e9333e8f7.png\")",
+              background: "url(\"/figma-assets/3f7953b7-162b-4ecd-a9a1-9a1e9333e8f7.png\")",
               backgroundSize: "160.974% 172%",
               backgroundPosition: "49.556% 48.28%",
               backgroundRepeat: "no-repeat",
@@ -1037,7 +983,7 @@ export function BurgersWhopperKing00() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~9" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -1091,7 +1037,7 @@ export function BurgersWhopperKing00() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Hamburguesa gigante americano \n150 gr de res · Queso doble crema\n ..."}</span>
+                }}>{"Hamburguesa gigante americano \n150 gr de res - Queso doble crema\n ..."}</span>
             </span>
           </div>
         </div>
@@ -1102,7 +1048,7 @@ export function BurgersWhopperKing00() {
         })}>
         <div data-figma-id="707:1855~10" style={fixedLayer(179, 165, col4)}>
           <div data-figma-id="707:1856~10" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/f5c487c3-364c-4d75-98ee-e687654c6255.png\")",
+              background: "url(\"/figma-assets/f5c487c3-364c-4d75-98ee-e687654c6255.png\")",
               backgroundSize: "108% 107.224%",
               backgroundPosition: "55.372% -24.038%",
               backgroundRepeat: "no-repeat",
@@ -1121,7 +1067,7 @@ export function BurgersWhopperKing00() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~10" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -1175,7 +1121,7 @@ export function BurgersWhopperKing00() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Hamburguesa gigante americano \n150 gr de res · 140 gr de pollo · \nJamón · ..."}</span>
+                }}>{"Hamburguesa gigante americano \n150 gr de res - 140 gr de pollo - \nJamón - ..."}</span>
             </span>
           </div>
         </div>
@@ -1197,7 +1143,7 @@ export function BurgersWhopperKing00() {
         gap: 8
       }}>
       <div data-figma-id="425:2018" style={{
-          background: "#ed6047",
+          background: "#b83d2c",
           borderRadius: 14,
           ...row1,
           minWidth: 0,
@@ -1228,7 +1174,7 @@ export function BurgersWhopperKing00() {
         <span data-figma-id="425:2021" style={{
             ...font_Inter,
             ...text3,
-            fontSize: 15,
+            fontSize: 16,
             lineHeight: "18.153px",
             position: "relative",
             flexShrink: 0
@@ -1238,7 +1184,7 @@ export function BurgersWhopperKing00() {
         <span data-figma-id="425:2022" style={{
             ...font_Inter,
             ...text3,
-            fontSize: 15,
+            fontSize: 20,
             lineHeight: "18.153px",
             position: "relative",
             flexShrink: 0

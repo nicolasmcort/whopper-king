@@ -53,7 +53,7 @@ export function mountPaymentHeader(root: HTMLElement): () => void {
       );
       const table = getTableNumber();
       const tableLabel =
-        table >= 1 ? `Mesa ${table} · Pedido en el local` : 'Pedido en el local';
+        table >= 1 ? `Mesa ${table} - Pedido en el local` : 'Pedido en el local';
       const countLabel = count === 1 ? '1 producto' : `${count} productos`;
       const money = formatCOP(total);
       const subMoney = formatCOP(subtotal);
@@ -64,7 +64,7 @@ export function mountPaymentHeader(root: HTMLElement): () => void {
         const t = norm(el.textContent || '');
         if (!t) return;
 
-        // Mesa N · Pedido en el local (cualquier número viejo del export)
+        // Mesa N - Pedido en el local (cualquier número viejo del export)
         if (/^Mesa\s+\d+/i.test(t) && /Pedido en el local/i.test(t)) {
           setText(el, tableLabel);
           return;
@@ -130,7 +130,7 @@ export function mountPaymentHeader(root: HTMLElement): () => void {
         for (let i = 0; i < 8 && node; i++) {
           const bg = (node.style.background || '').toLowerCase();
           const looksCta =
-            bg.includes('#ed6047') ||
+            bg.includes('#b83d2c') ||
             bg.includes('237, 96, 71') ||
             node.getAttribute('data-figma-id')?.includes('650:') ||
             node.getAttribute('data-figma-id')?.includes('653:');
@@ -147,16 +147,27 @@ export function mountPaymentHeader(root: HTMLElement): () => void {
         }
       });
 
-      // Fallback por ids frecuentes (Nequi local)
-      setText(
-        root.querySelector('[data-figma-id="650:3369"]'),
-        `Mesa ${table} · Pedido en el local`,
-      );
-      setText(root.querySelector('[data-figma-id="650:3380"]'), countLabel);
-      setText(
-        root.querySelector('[data-figma-id="650:3381"]'),
-        `Total ${money}`,
-      );
+      // Fallback por ids frecuentes (Nequi local + variantes)
+      const mesaIds = [
+        '650:3369',
+        '650:3236',
+        '650:2970',
+        '650:3103',
+      ];
+      for (const id of mesaIds) {
+        const el = root.querySelector(`[data-figma-id="${id}"]`);
+        if (el) setText(el, tableLabel);
+      }
+      const countIds = ['650:3380', '650:3247', '650:2981', '650:3114'];
+      for (const id of countIds) {
+        const el = root.querySelector(`[data-figma-id="${id}"]`);
+        if (el) setText(el, countLabel);
+      }
+      const totalIds = ['650:3381', '650:3248', '650:2982', '650:3115'];
+      for (const id of totalIds) {
+        const el = root.querySelector(`[data-figma-id="${id}"]`);
+        if (el) setText(el, `Total ${money}`);
+      }
 
       // Fallback domicilio (Nequi y variantes cercanas)
       setText(

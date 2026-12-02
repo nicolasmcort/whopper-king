@@ -56,7 +56,7 @@ const row2: React.CSSProperties = {
 };
 const text1: React.CSSProperties = {
   whiteSpace: "pre-wrap",
-  fontSize: 13,
+  fontSize: 16,
   fontWeight: 700,
   lineHeight: "16px",
   textAlign: "center"
@@ -70,15 +70,15 @@ const col2: React.CSSProperties = {
 const font_Manrope_14: React.CSSProperties = {
   ...font_Manrope,
   whiteSpace: "pre-wrap",
-  fontSize: 14,
+  fontSize: 16,
   fontWeight: 600,
   lineHeight: "19.124px"
 };
 const font_Inter_10: React.CSSProperties = {
   ...font_Inter,
-  color: "#82776e",
+  color: "#635a52",
   whiteSpace: "normal",
-  fontSize: 10,
+  fontSize: 12,
   fontWeight: 400,
   lineHeight: "15px"
 };
@@ -131,62 +131,11 @@ export function PescadoWhopperKing() {
       background: "#fffcf8",
       ...col1,
       minWidth: 0,
-      minHeight: 940,
+      minHeight: 0,
       overflow: "hidden"
     })}>
-    <div data-figma-id="425:2837" style={{
-        ...row1,
-        minWidth: 0,
-        overflow: "hidden",
-        padding: "0 26px",
-        boxSizing: "border-box",
-        alignItems: "center",
-        position: "relative",
-        height: 48,
-        flexShrink: 0,
-        alignSelf: "stretch"
-      }}>
-      <span data-figma-id="425:2838" style={{
-          ...font_Inter,
-          color: "#29241f",
-          whiteSpace: "pre",
-          fontSize: 14,
-          fontWeight: 600,
-          lineHeight: "17px",
-          position: "relative",
-          flexShrink: 0
-        }}>
-        {"9:41"}
-      </span>
-      <div data-figma-id="425:2839" style={fixedLayer(71, "max-content", {
-          overflow: "hidden",
-          display: "flex",
-          alignItems: "center",
-          gap: 5
-        })}>
-        <div data-figma-id="425:2840" style={fixedLayer(18, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="425:2841" viewBox="0 0 19.2 12.226" preserveAspectRatio="none" style={absoluteLayer("0%", "21.93%", "96%", "61.14%")}>
-            <use href="#figma-vector-4-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-        <div data-figma-id="425:2842" style={fixedLayer(18, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="425:2843" viewBox="0 0 17.142 12.328" preserveAspectRatio="none" style={absoluteLayer("5%", "16.68%", "85.709%", "61.641%")}>
-            <use href="#figma-vector-5-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-        <div data-figma-id="425:2844" style={fixedLayer(25, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="425:2845" viewBox="0 0 27.328 13" preserveAspectRatio="none" style={absoluteLayer("0%", "20%", "97.6%", "65%")}>
-            <use href="#figma-vector-6-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-      </div>
-    </div>
+    <div data-figma-id="425:2837" data-proto-status-bar="1" aria-hidden="true" style={{ display: "none" }} />
+
     <div data-figma-id="711:1487" style={fixedLayer(402, "max-content", {
         display: "flex",
         padding: "10px 15px",
@@ -238,9 +187,9 @@ export function PescadoWhopperKing() {
         alignItems: "center",
         gap: 20
       })}>
-      <CategorA data-figma-id="711:1498" boxShadow="inset 0 -3px 0 0 #ffffff" color="#82776e" text="Pollo" />
-      <CategorA data-figma-id="711:1508" boxShadow="inset 0 -3px 0 0 #ffffff" color="#82776e" text="Carne" />
-      <CategorA data-figma-id="711:1512" boxShadow="inset 0 -3px 0 0 #ed6047" color="#bd412d" text="Pescado" />
+      <CategorA data-figma-id="711:1498" boxShadow="inset 0 -3px 0 0 #ffffff" color="#635a52" text="Pollo" />
+      <CategorA data-figma-id="711:1508" boxShadow="inset 0 -3px 0 0 #ffffff" color="#635a52" text="Carne" />
+      <CategorA data-figma-id="711:1512" boxShadow="inset 0 -3px 0 0 #b83d2c" color="#bd412d" text="Pescado" />
       <div data-figma-id="711:1504" style={absoluteLayer(20, 0, "max-content", 39, {
           borderBottom: "3px solid #ffffff",
           ...col2
@@ -291,7 +240,7 @@ export function PescadoWhopperKing() {
             overflow: "hidden"
           })}>
           <div data-figma-id="707:1856" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/35e4203e-69b4-4d88-b32c-21f742406f31.png\")",
+              background: "url(\"/figma-assets/35e4203e-69b4-4d88-b32c-21f742406f31.png\")",
               backgroundSize: "142% 140.98%",
               backgroundPosition: "51.734% 36.985%",
               backgroundRepeat: "no-repeat",
@@ -311,7 +260,7 @@ export function PescadoWhopperKing() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -347,7 +296,7 @@ export function PescadoWhopperKing() {
                 ...font_Inter,
                 color: "#29241f",
                 whiteSpace: "pre",
-                fontSize: 13,
+                fontSize: 20,
                 fontWeight: 600,
                 lineHeight: "16px",
                 minWidth: 0,
@@ -378,7 +327,7 @@ export function PescadoWhopperKing() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Filete de pescado de basa \napanado  · Salsa tártara · Arroz · \nPapa a la francesa · Ensalada"}</span>
+                }}>{"Filete de pescado de basa \napanado  - Salsa tártara - Arroz - \nPapa a la francesa - Ensalada"}</span>
             </span>
           </div>
         </div>
@@ -396,7 +345,7 @@ export function PescadoWhopperKing() {
             overflow: "hidden"
           })}>
           <div data-figma-id="707:1856~2" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/9197fbe9-d556-4049-bf87-85a6344b1c50.png\")",
+              background: "url(\"/figma-assets/9197fbe9-d556-4049-bf87-85a6344b1c50.png\")",
               backgroundSize: "cover",
               backgroundPosition: "center",
               backgroundRepeat: "no-repeat",
@@ -416,7 +365,7 @@ export function PescadoWhopperKing() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~2" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -452,7 +401,7 @@ export function PescadoWhopperKing() {
                 ...font_Inter,
                 color: "#29241f",
                 whiteSpace: "pre",
-                fontSize: 16,
+                fontSize: 20,
                 fontWeight: 600,
                 lineHeight: "19.364px",
                 minWidth: 0,
@@ -483,7 +432,7 @@ export function PescadoWhopperKing() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Truca Arcoiris Apanada o frita  · \nSalsa tártara · Arroz · Papa a la \nfrancesa · Ensalada"}</span>
+                }}>{"Truca Arcoiris Apanada o frita  - \nSalsa tártara - Arroz - Papa a la \nfrancesa - Ensalada"}</span>
             </span>
           </div>
         </div>
@@ -506,7 +455,7 @@ export function PescadoWhopperKing() {
         alignSelf: "stretch"
       }}>
       <div data-figma-id="425:2903" style={{
-          background: "#ed6047",
+          background: "#b83d2c",
           borderRadius: 14,
           ...row1,
           minWidth: 0,
@@ -527,7 +476,7 @@ export function PescadoWhopperKing() {
           <span data-figma-id="425:2905" style={{
               ...font_Inter,
               ...text2,
-              fontSize: 13,
+              fontSize: 16,
               lineHeight: "16px",
               position: "relative",
               flexShrink: 0
@@ -538,7 +487,7 @@ export function PescadoWhopperKing() {
         <span data-figma-id="425:2906" style={{
             ...font_Inter,
             ...text2,
-            fontSize: 15,
+            fontSize: 16,
             lineHeight: "18.153px",
             position: "relative",
             flexShrink: 0
@@ -548,7 +497,7 @@ export function PescadoWhopperKing() {
         <span data-figma-id="425:2907" style={{
             ...font_Inter,
             ...text2,
-            fontSize: 15,
+            fontSize: 20,
             lineHeight: "18.153px",
             position: "relative",
             flexShrink: 0

@@ -43,8 +43,8 @@ export function RecuperarContrasena() {
       <span
         style={{
           fontFamily: "'Inter', system-ui, sans-serif",
-          color: '#82776e',
-          fontSize: 14.5,
+          color: '#635a52',
+          fontSize: 16,
           fontWeight: 400,
           lineHeight: '22px',
           textAlign: 'center',
@@ -73,8 +73,8 @@ export function RecuperarContrasena() {
       >
         <div
           style={{
-            width: 40,
-            height: 40,
+            width: 44,
+            height: 44,
             borderRadius: 9999,
             background: '#f5efe7',
             display: 'flex',
@@ -83,14 +83,14 @@ export function RecuperarContrasena() {
             flexShrink: 0,
           }}
         >
-          <ClientPhoneCallIcon size={18} color="#ed6047" />
+          <ClientPhoneCallIcon size={18} color="#b83d2c" />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
           <span
             style={{
               fontFamily: "'Manrope', system-ui, sans-serif",
               color: '#29241f',
-              fontSize: 15,
+              fontSize: 16,
               fontWeight: 700,
               lineHeight: '20px',
             }}
@@ -100,8 +100,8 @@ export function RecuperarContrasena() {
           <span
             style={{
               fontFamily: "'Inter', system-ui, sans-serif",
-              color: '#82776e',
-              fontSize: 13,
+              color: '#635a52',
+              fontSize: 16,
               fontWeight: 400,
               lineHeight: '18px',
             }}
@@ -129,8 +129,8 @@ export function RecuperarContrasena() {
       >
         <div
           style={{
-            width: 40,
-            height: 40,
+            width: 44,
+            height: 44,
             borderRadius: 9999,
             background: '#f5efe7',
             display: 'flex',
@@ -139,14 +139,14 @@ export function RecuperarContrasena() {
             flexShrink: 0,
           }}
         >
-          <ClientMailIcon size={18} color="#ed6047" />
+          <ClientMailIcon size={18} color="#b83d2c" />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
           <span
             style={{
               fontFamily: "'Manrope', system-ui, sans-serif",
               color: '#29241f',
-              fontSize: 15,
+              fontSize: 16,
               fontWeight: 700,
               lineHeight: '20px',
             }}
@@ -156,8 +156,8 @@ export function RecuperarContrasena() {
           <span
             style={{
               fontFamily: "'Inter', system-ui, sans-serif",
-              color: '#82776e',
-              fontSize: 13,
+              color: '#635a52',
+              fontSize: 16,
               fontWeight: 400,
               lineHeight: '18px',
             }}
@@ -183,7 +183,7 @@ export function RecuperarContrasena() {
         <span
           style={{
             fontFamily: "'Inter', system-ui, sans-serif",
-            color: '#82776e',
+            color: '#635a52',
             fontSize: 16,
             fontWeight: 500,
             lineHeight: '22px',

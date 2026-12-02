@@ -95,11 +95,11 @@ const text4: React.CSSProperties = {
 };
 const text5: React.CSSProperties = {
   whiteSpace: "pre",
-  fontSize: 14,
+  fontSize: 16,
   lineHeight: "17px"
 };
 const text6: React.CSSProperties = {
-  fontSize: 14,
+  fontSize: 16,
   fontWeight: 400,
   lineHeight: "22.75px"
 };
@@ -157,13 +157,13 @@ const font_PlusJakartaS_13: React.CSSProperties = {
   ...text1,
   ...text2,
   color: "#1c1b1b",
-  fontSize: 13
+  fontSize: 16
 };
 const font_Inter_13: React.CSSProperties = {
   ...font_Inter,
   ...text1,
   color: "#1c1b1b",
-  fontSize: 13,
+  fontSize: 20,
   fontWeight: 400,
   textAlign: "center"
 };
@@ -368,7 +368,7 @@ export function PQRSConfirmacion() {
                       fontFamily: "'Manrope', system-ui, sans-serif",
                       fontWeight: 600
                     }}>{"Tipo de Solicitud "}</span><span data-figma-text-run="22" style={{
-                      color: "#e75338",
+                      color: "#b83d2c",
                       fontFamily: "'Manrope', system-ui, sans-serif",
                       fontWeight: 600
                     }}>{"*"}</span>
@@ -378,8 +378,8 @@ export function PQRSConfirmacion() {
                 <span data-figma-id="464:2250" style={{
                     ...font_Inter,
                     ...text1,
-                    color: "#e75338",
-                    fontSize: 12,
+                    color: "#b83d2c",
+                    fontSize: 16,
                     fontWeight: 400,
                     ...row3,
                     position: "relative",
@@ -406,7 +406,7 @@ export function PQRSConfirmacion() {
                 }}>
                 <div data-figma-id="464:2253" style={absoluteLayer(16, "calc(50% + -21px)", "max-content", 38, {
                     ...surface1,
-                    background: "#e75338",
+                    background: "#b83d2c",
                     boxShadow: "inset 0 0 0 1px rgba(0, 0, 0, 0)",
                     borderRadius: 9999,
                     ...col3
@@ -415,7 +415,7 @@ export function PQRSConfirmacion() {
                       ...font_Inter,
                       ...text1,
                       color: "#ffffff",
-                      fontSize: 13,
+                      fontSize: 16,
                       fontWeight: 400,
                       textAlign: "center",
                       ...row2,
@@ -438,7 +438,7 @@ export function PQRSConfirmacion() {
                       ...text1,
                       ...text3,
                       color: "#1c1b1b",
-                      fontSize: 13,
+                      fontSize: 16,
                       fontWeight: 500,
                       ...row2,
                       position: "relative",
@@ -502,7 +502,7 @@ export function PQRSConfirmacion() {
                       fontFamily: "'Manrope', system-ui, sans-serif",
                       fontWeight: 600
                     }}>{"Nombre Completo "}</span><span data-figma-text-run="22" style={{
-                      color: "#e75338",
+                      color: "#b83d2c",
                       fontFamily: "'Manrope', system-ui, sans-serif",
                       fontWeight: 600
                     }}>{"*"}</span>
@@ -571,7 +571,7 @@ export function PQRSConfirmacion() {
                         fontFamily: "'Manrope', system-ui, sans-serif",
                         fontWeight: 600
                       }}>{"Teléfono / WhatsApp "}</span><span data-figma-text-run="22" style={{
-                        color: "#e75338",
+                        color: "#b83d2c",
                         fontFamily: "'Manrope', system-ui, sans-serif",
                         fontWeight: 600
                       }}>{"*"}</span>
@@ -631,7 +631,7 @@ export function PQRSConfirmacion() {
                         fontFamily: "'Manrope', system-ui, sans-serif",
                         fontWeight: 600
                       }}>{"Correo Electrónico "}</span><span data-figma-text-run="22" style={{
-                        color: "#e75338",
+                        color: "#b83d2c",
                         fontFamily: "'Manrope', system-ui, sans-serif",
                         fontWeight: 600
                       }}>{"*"}</span>
@@ -691,7 +691,7 @@ export function PQRSConfirmacion() {
                         fontFamily: "'Manrope', system-ui, sans-serif",
                         fontWeight: 600
                       }}>{"Descripción detallada "}</span><span data-figma-text-run="22" style={{
-                        color: "#e75338",
+                        color: "#b83d2c",
                         fontFamily: "'Manrope', system-ui, sans-serif",
                         fontWeight: 600
                       }}>{"*"}</span>
@@ -702,7 +702,7 @@ export function PQRSConfirmacion() {
                       ...font_Inter,
                       ...text1,
                       color: "#5d3f3d",
-                      fontSize: 12,
+                      fontSize: 16,
                       fontWeight: 400,
                       ...row3,
                       position: "relative",
@@ -773,7 +773,7 @@ export function PQRSConfirmacion() {
                       ...text1,
                       ...font_Manrope,
                       color: "#1c1b1b",
-                      fontSize: 13,
+                      fontSize: 16,
                       fontWeight: 600,
                       ...row3,
                       position: "relative",
@@ -787,7 +787,7 @@ export function PQRSConfirmacion() {
                       ...font_Inter,
                       ...text1,
                       color: "#5d3f3d",
-                      fontSize: 12,
+                      fontSize: 16,
                       fontWeight: 600,
                       ...row3,
                       position: "relative",
@@ -846,7 +846,7 @@ export function PQRSConfirmacion() {
                         ...font_Inter,
                         ...text1,
                         color: "#5d3f3d",
-                        fontSize: 11,
+                        fontSize: 16,
                         fontWeight: 400,
                         textAlign: "center",
                         ...row2,
@@ -872,7 +872,7 @@ export function PQRSConfirmacion() {
             </div>
           </div>
           <div data-figma-id="464:2310" style={{
-              background: "#ed6047",
+              background: "#b83d2c",
               borderRadius: 12,
               filter: "drop-shadow(0px 6px 16px rgba(237, 96, 71, 0.35))",
               minWidth: 0,
@@ -937,7 +937,7 @@ export function PQRSConfirmacion() {
                     ...text2,
                     color: "#1c1b1b",
                     whiteSpace: "normal",
-                    fontSize: 12,
+                    fontSize: 16,
                     lineHeight: "15px"
                   })}>
                   <span style={{
@@ -963,66 +963,7 @@ export function PQRSConfirmacion() {
           </div>
         </div>
       </div>
-      <div data-figma-id="464:2319" style={absoluteLayer(0, 0, 390, 56, {
-          background: "rgba(252, 249, 248, 0.8)",
-          filter: "drop-shadow(0px 1px 8px rgba(0, 0, 0, 0.04))",
-          backdropFilter: "blur(48px)",
-          ...col1
-        })}>
-        <div data-figma-id="464:2320" style={{
-            minWidth: 0,
-            display: "flex",
-            padding: "0 16px",
-            boxSizing: "border-box",
-            alignItems: "center",
-            position: "relative",
-            height: 56,
-            flexShrink: 0,
-            alignSelf: "stretch"
-          }}>
-          <div data-figma-id="464:2321" style={fixedLayer(438, 44, {
-              ...row1,
-              minHeight: 44,
-              padding: "0 24px",
-              boxSizing: "border-box"
-            })}>
-            <div data-figma-id="464:2322" style={fixedLayer("max-content", 17, col1)}>
-              <span data-figma-id="464:2323" style={{
-                  ...font_Inter,
-                  ...text2,
-                  ...text5,
-                  color: "#29241f",
-                  ...row3,
-                  position: "relative",
-                  flexShrink: 0
-                }}>
-                {"9:41"}
-              </span>
-            </div>
-            <div data-figma-id="464:2324" style={fixedLayer(67, "max-content", {
-                display: "flex",
-                alignItems: "center",
-                gap: 6
-              })}>
-              <div data-figma-id="464:2325" style={fixedLayer(17, 12, {
-                  overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
-                })}>
-                <ClientBackIcon size={17} color="#29241f" />
-          </div>
-              <div data-figma-id="464:2327" style={fixedLayer(16, 12, {
-                  overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
-                })}>
-                <ClientBackIcon size={16} color="#29241f" />
-          </div>
-              <div data-figma-id="464:2329" style={fixedLayer(22, 11, {
-                  overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
-                })}>
-                <svg viewBox="0 0 27 13" width="100%" height="100%" fill="none" aria-hidden><rect x="0.7" y="1.2" width="22.5" height="10.6" rx="2.2" stroke="#29241f" strokeWidth="1.3"/><rect x="2.4" y="2.9" width="17" height="7.2" rx="1.2" fill="#29241f"/><path d="M24.2 4.2h1.6a1.2 1.2 0 0 1 1.2 1.2v2.2a1.2 1.2 0 0 1-1.2 1.2h-1.6" stroke="#29241f" strokeWidth="1.3" strokeLinecap="round"/></svg>
-          </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div data-figma-id="464:2319" data-proto-status-bar="1" aria-hidden="true" style={{ display: "none" }} />
       <div data-figma-id="464:2333" style={{
           display: "flex",
           alignItems: "flex-end",
@@ -1084,10 +1025,10 @@ export function PQRSConfirmacion() {
               <div data-figma-id="876:3002" style={fixedLayer("max-content", 30.016, col1)}>
                 <div data-figma-id="876:3003" style={fixedLayer(20, 30.016)}>
                   <svg data-figma-id="876:3004" viewBox="-6 -6.9 72 82.8" preserveAspectRatio="none" style={absoluteLayer("calc(0% - 2px)", "calc(0% - 2px)", "calc(100% + 4px)", "calc(66.632% + 4px)")}>
-                    <path d="M0 18C0 7 13 0 30 0C48 0 60 9 60 23C60 37 49 44 39 50C32 54 30 60 30 69" fill="transparent" fillRule="nonzero" stroke="#ed6047" strokeWidth={4} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M0 18C0 7 13 0 30 0C48 0 60 9 60 23C60 37 49 44 39 50C32 54 30 60 30 69" fill="transparent" fillRule="nonzero" stroke="#b83d2c" strokeWidth={4} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                   <svg data-figma-id="876:3005" viewBox="0 0 20 20" preserveAspectRatio="none" style={absoluteLayer("35%", "80.01%", "35%", "19.99%")}>
-                    <use href="#figma-vector-935" fill="#ed6047" />
+                    <use href="#figma-vector-935" fill="#b83d2c" />
                   </svg>
                 </div>
               </div>
@@ -1146,7 +1087,7 @@ export function PQRSConfirmacion() {
             }}>
             <div data-figma-id="464:2350" style={{
                 ...surface1,
-                background: "#e75338",
+                background: "#b83d2c",
                 borderRadius: 12,
                 minWidth: 0,
                 display: "flex",
@@ -1164,7 +1105,7 @@ export function PQRSConfirmacion() {
                   ...text1,
                   ...text4,
                   color: "#ffffff",
-                  fontSize: 15,
+                  fontSize: 16,
                   ...row2,
                   position: "relative",
                   flexShrink: 0
@@ -1189,7 +1130,7 @@ export function PQRSConfirmacion() {
                   ...text1,
                   ...text3,
                   color: "#5d3f3d",
-                  fontSize: 14,
+                  fontSize: 16,
                   fontWeight: 500,
                   ...row2,
                   position: "relative",

@@ -11,7 +11,7 @@ export function MenuDeHamburguesas() {
     color: "#000000",
     whiteSpace: "pre-wrap",
     fontFamily: "'Inter', system-ui, sans-serif",
-    fontSize: 13,
+    fontSize: 16,
     fontWeight: 700,
     lineHeight: "16px",
     textAlign: "center",

@@ -43,7 +43,7 @@ const col1: React.CSSProperties = {
 const font_Manrope_14: React.CSSProperties = {
   ...font_Manrope,
   ...text1,
-  fontSize: 14,
+  fontSize: 16,
   fontWeight: 500
 };
 const row2: React.CSSProperties = {
@@ -55,13 +55,13 @@ const row2: React.CSSProperties = {
 const font_Manrope_12: React.CSSProperties = {
   ...font_Manrope,
   ...text1,
-  fontSize: 12,
+  fontSize: 16,
   fontWeight: 500
 };
 const font_Manrope_14c: React.CSSProperties = {
   ...font_Manrope,
   ...text1,
-  fontSize: 14,
+  fontSize: 16,
   fontWeight: 800
 };
 const font_Manrope_14b: React.CSSProperties = {

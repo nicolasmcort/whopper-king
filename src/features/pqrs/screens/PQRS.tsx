@@ -1,5 +1,8 @@
 import React, { useRef, useState } from 'react';
+import { getAccountContact } from '@/shared/account/profile';
 import { ClientBackIcon } from '@/shared/components/ui/ClientUiIcons';
+import { getAuthState } from '@/shared/auth/session';
+import { showAuthToast } from '@/shared/auth/uiToast';
 
 type TipoSolicitud = 'Petición' | 'Queja' | 'Reclamo' | 'Sugerencia' | 'Felicitación';
 
@@ -37,7 +40,7 @@ const labelStyle: React.CSSProperties = {
 
 const inputStyle: React.CSSProperties = {
   ...fontInter,
-  fontSize: 14,
+  fontSize: 16,
   fontWeight: 400,
   color: '#1c1b1b',
   background: 'transparent',
@@ -72,7 +75,7 @@ function Field({
       <div style={{ display: 'flex', alignItems: 'center', gap: 4, minWidth: 0 }}>
         <span style={labelStyle}>{label}</span>
         {required ? (
-          <span style={{ color: '#e75338', fontSize: 14, fontWeight: 600, lineHeight: '20px' }}>*</span>
+          <span style={{ color: '#b83d2c', fontSize: 16, fontWeight: 600, lineHeight: '20px' }}>*</span>
         ) : null}
       </div>
       {children}
@@ -86,7 +89,7 @@ function AttachIcon() {
       <rect width="36" height="36" rx="18" fill="#FAF5F0" />
       <path
         d="M18 18.875V18.875M12.167 26.375C11.708 26.375 11.316 26.212 10.99 25.885C10.663 25.559 10.5 25.167 10.5 23.708V12.042C10.5 11.583 10.663 11.191 10.99 10.865C11.316 10.538 11.708 10.375 12.167 10.375H18.833C18.833 10.611 18.833 10.868 18.833 11.146C18.833 11.424 18.833 11.722 18.833 12.042H12.167V23.708H23.833V17.042C24.153 17.042 24.451 17.042 24.729 17.042C25.007 17.042 25.264 17.042 25.5 17.042V23.708C25.5 24.167 25.337 24.559 25.01 24.885C24.684 25.212 24.292 25.375 23.833 25.375H12.167V25.375M13 22.042H23L19.875 17.875L17.375 21.208L15.5 18.708L13 22.042V22.042M22.167 15.375V13.708H20.5V12.042H22.167V10.375H23.833V12.042H25.5V13.708H23.833V15.375H22.167V15.375"
-        fill="#E75338"
+        fill="#b83d2c"
       />
     </svg>
   );
@@ -97,11 +100,63 @@ export function PQRS() {
   const [nombre, setNombre] = useState('');
   const [telefono, setTelefono] = useState('');
   const [correo, setCorreo] = useState('');
+  const [usarCuenta, setUsarCuenta] = useState(false);
   const [descripcion, setDescripcion] = useState('');
   const [evidenciaNombre, setEvidenciaNombre] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const descLen = Math.min(descripcion.length, MAX_DESC);
+  const contactLocked = usarCuenta;
+  const [enviando, setEnviando] = useState(false);
+
+  const applyAccountContact = (checked: boolean) => {
+    setUsarCuenta(checked);
+    if (!checked) return;
+    const contact = getAccountContact();
+    setNombre(contact.nombre);
+    setTelefono(contact.telefono);
+    setCorreo(contact.correo);
+  };
+
+  const radicar = async () => {
+    if (!getAuthState().auth) {
+      showAuthToast('Inicia sesión para radicar una PQRS con número de radicado.');
+      window.dispatchEvent(
+        new CustomEvent('wk-navigate', { detail: { id: 'login' } }),
+      );
+      return;
+    }
+    const texto = descripcion.trim();
+    if (texto.length < 5) {
+      showAuthToast('Escribe un mensaje de al menos 5 caracteres.');
+      return;
+    }
+    setEnviando(true);
+    try {
+      const { createPqrs } = await import('@/shared/api/pqrsApi');
+      const tipoApi =
+        tipo === 'Queja'
+          ? 'queja'
+          : tipo === 'Reclamo'
+            ? 'reclamo'
+            : tipo === 'Sugerencia'
+              ? 'sugerencia'
+              : 'peticion';
+      const out = await createPqrs({
+        tipo: tipoApi,
+        descripcion: `${texto}\n\n— Contacto: ${nombre.trim()} | ${correo.trim()} | ${telefono.trim()}`,
+        evidencia: evidenciaNombre,
+      });
+      showAuthToast(`Radicado ${out.num_radicado}`, 'ok');
+      window.dispatchEvent(
+        new CustomEvent('wk-navigate', { detail: { id: 'pqrs-radicacion' } }),
+      );
+    } catch (e) {
+      showAuthToast(e instanceof Error ? e.message : 'No se pudo radicar la PQRS.');
+    } finally {
+      setEnviando(false);
+    }
+  };
 
   return (
     <div
@@ -135,8 +190,8 @@ export function PQRS() {
           role="button"
           aria-label="Volver"
           style={{
-            width: 40,
-            height: 40,
+            width: 44,
+            height: 44,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -174,7 +229,7 @@ export function PQRS() {
           overflowY: 'auto',
           overflowX: 'hidden',
           WebkitOverflowScrolling: 'touch',
-          padding: '0 20px 28px',
+          padding: '0 20px 16px',
           boxSizing: 'border-box',
         }}
       >
@@ -195,7 +250,7 @@ export function PQRS() {
           <p
             style={{
               margin: 0,
-              fontSize: 14,
+              fontSize: 16,
               fontWeight: 400,
               lineHeight: '22.75px',
               color: '#5d3f3d',
@@ -221,13 +276,13 @@ export function PQRS() {
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 4, minWidth: 0, flexShrink: 0 }}>
               <span style={{ ...labelStyle, ...fontManrope }}>Tipo de Solicitud</span>
-              <span style={{ color: '#e75338', fontSize: 14, fontWeight: 600 }}>*</span>
+              <span style={{ color: '#b83d2c', fontSize: 16, fontWeight: 600 }}>*</span>
             </div>
             <span
               style={{
-                fontSize: 12,
+                fontSize: 16,
                 fontWeight: 400,
-                color: '#e75338',
+                color: '#b83d2c',
                 textAlign: 'right',
                 minWidth: 0,
                 overflow: 'hidden',
@@ -273,10 +328,10 @@ export function PQRS() {
                     padding: '0 16px',
                     borderRadius: 9999,
                     border: selected ? '1px solid transparent' : '1px solid #e2dcd5',
-                    background: selected ? '#e75338' : '#ffffff',
+                    background: selected ? '#b83d2c' : '#ffffff',
                     color: selected ? '#ffffff' : '#1c1b1b',
                     ...fontInter,
-                    fontSize: 13,
+                    fontSize: 16,
                     fontWeight: selected ? 500 : 500,
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
@@ -293,40 +348,150 @@ export function PQRS() {
         <div style={{ height: 1, background: '#eae5df', marginBottom: 20 }} />
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20, minWidth: 0 }}>
+          <div
+            data-proto-live-ui="pqrs-autofill"
+            data-proto-inert="1"
+            onClick={(e) => e.stopPropagation()}
+            onMouseDown={(e) => e.stopPropagation()}
+            style={{ width: '100%', minWidth: 0 }}
+          >
+            <button
+              type="button"
+              id="pqrs-usar-datos"
+              role="checkbox"
+              aria-checked={usarCuenta}
+              aria-label="Usar mis datos: nombre, teléfono y correo"
+              onClick={(e) => {
+                e.stopPropagation();
+                applyAccountContact(!usarCuenta);
+              }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10,
+                width: '100%',
+                minWidth: 0,
+                margin: 0,
+                padding: 0,
+                border: 'none',
+                background: 'transparent',
+                cursor: 'pointer',
+                textAlign: 'left',
+                ...fontInter,
+              }}
+            >
+              <span
+                aria-hidden
+                style={{
+                  width: 22,
+                  height: 22,
+                  flexShrink: 0,
+                  borderRadius: 6,
+                  boxSizing: 'border-box',
+                  border: usarCuenta ? '1.5px solid #b83d2c' : '1.5px solid #c4bbb2',
+                  background: usarCuenta ? '#b83d2c' : '#ffffff',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                {usarCuenta ? (
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path
+                      d="M3 7.2L5.8 10L11 3.5"
+                      stroke="#ffffff"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                ) : null}
+              </span>
+              <span
+                style={{
+                  ...fontInter,
+                  fontSize: 16,
+                  fontWeight: 500,
+                  color: '#1c1b1b',
+                  lineHeight: '20px',
+                  minWidth: 0,
+                }}
+              >
+                Usar mis datos (nombre, teléfono y correo)
+              </span>
+            </button>
+          </div>
+
           <Field label="Nombre" required>
-            <div style={fieldShell}>
+            <div
+              style={{
+                ...fieldShell,
+                background: contactLocked ? '#faf6f0' : '#ffffff',
+              }}
+              data-proto-field-shell="1"
+            >
               <input
                 type="text"
+                className="proto-field"
                 value={nombre}
                 onChange={(e) => setNombre(e.target.value)}
                 placeholder="Ej. Camila Rendón"
-                style={inputStyle}
+                readOnly={contactLocked}
+                style={{
+                  ...inputStyle,
+                  color: contactLocked ? '#635a52' : '#1c1b1b',
+                  cursor: contactLocked ? 'default' : 'text',
+                }}
                 aria-label="Nombre"
               />
             </div>
           </Field>
 
           <Field label="Teléfono" required>
-            <div style={fieldShell}>
+            <div
+              style={{
+                ...fieldShell,
+                background: contactLocked ? '#faf6f0' : '#ffffff',
+              }}
+              data-proto-field-shell="1"
+            >
               <input
                 type="tel"
+                className="proto-field"
                 value={telefono}
                 onChange={(e) => setTelefono(e.target.value)}
                 placeholder="+57 300 000 0000"
-                style={inputStyle}
+                readOnly={contactLocked}
+                style={{
+                  ...inputStyle,
+                  color: contactLocked ? '#635a52' : '#1c1b1b',
+                  cursor: contactLocked ? 'default' : 'text',
+                }}
                 aria-label="Teléfono"
               />
             </div>
           </Field>
 
           <Field label="Correo" required>
-            <div style={fieldShell}>
+            <div
+              style={{
+                ...fieldShell,
+                background: contactLocked ? '#faf6f0' : '#ffffff',
+              }}
+              data-proto-field-shell="1"
+            >
               <input
                 type="email"
+                className="proto-field"
                 value={correo}
                 onChange={(e) => setCorreo(e.target.value)}
                 placeholder="correo@ejemplo.com"
-                style={inputStyle}
+                readOnly={contactLocked}
+                style={{
+                  ...inputStyle,
+                  color: contactLocked ? '#635a52' : '#1c1b1b',
+                  cursor: contactLocked ? 'default' : 'text',
+                }}
                 aria-label="Correo"
               />
             </div>
@@ -334,6 +499,7 @@ export function PQRS() {
 
           <Field label="Descripción detallada" required>
             <div
+              data-proto-field-shell="1"
               style={{
                 ...fieldShell,
                 minHeight: 124,
@@ -343,6 +509,7 @@ export function PQRS() {
               }}
             >
               <textarea
+                className="proto-field"
                 value={descripcion}
                 onChange={(e) => setDescripcion(e.target.value.slice(0, MAX_DESC))}
                 placeholder="Describe con detalle lo ocurrido..."
@@ -359,7 +526,7 @@ export function PQRS() {
               <div
                 style={{
                   alignSelf: 'flex-end',
-                  fontSize: 12,
+                  fontSize: 16,
                   color: '#5d3f3d',
                   marginTop: 6,
                   flexShrink: 0,
@@ -396,7 +563,7 @@ export function PQRS() {
               <div style={{ textAlign: 'center', minWidth: 0, maxWidth: '100%' }}>
                 <div
                   style={{
-                    fontSize: 14,
+                    fontSize: 16,
                     fontWeight: 600,
                     color: '#1c1b1b',
                     marginBottom: 4,
@@ -407,8 +574,8 @@ export function PQRS() {
                 >
                   {evidenciaNombre ? evidenciaNombre : 'Subir archivo'}
                 </div>
-                <div style={{ fontSize: 12, color: '#5d3f3d', lineHeight: '18px' }}>
-                  JPG, PNG o PDF · Máx. 10 MB
+                <div style={{ fontSize: 16, color: '#5d3f3d', lineHeight: '18px' }}>
+                  JPG, PNG o PDF - Máx. 10 MB
                 </div>
               </div>
             </button>
@@ -438,13 +605,13 @@ export function PQRS() {
           <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden style={{ flexShrink: 0 }}>
             <path
               d="M14 24.5C8.201 24.5 3.5 19.799 3.5 14S8.201 3.5 14 3.5 24.5 8.201 24.5 14 19.799 24.5 14 24.5ZM14 22.75C18.832 22.75 22.75 18.832 22.75 14S18.832 5.25 14 5.25 5.25 9.168 5.25 14 9.168 22.75 14 22.75ZM14.875 14V8.75H13.125V15.75H19.25V14H14.875Z"
-              fill="#E75338"
+              fill="#b83d2c"
             />
           </svg>
           <p
             style={{
               margin: 0,
-              fontSize: 13,
+              fontSize: 16,
               lineHeight: '20px',
               color: '#5d3f3d',
               minWidth: 0,
@@ -472,8 +639,18 @@ export function PQRS() {
           data-proto-action="enviar"
           role="button"
           tabIndex={0}
+          aria-disabled={enviando}
+          onClick={() => {
+            if (!enviando) void radicar();
+          }}
+          onKeyDown={(e) => {
+            if ((e.key === 'Enter' || e.key === ' ') && !enviando) {
+              e.preventDefault();
+              void radicar();
+            }
+          }}
           style={{
-            background: '#e75338',
+            background: '#b83d2c',
             borderRadius: 12,
             width: '100%',
             minHeight: 48,
@@ -481,7 +658,8 @@ export function PQRS() {
             alignItems: 'center',
             justifyContent: 'center',
             boxShadow: '0 6px 16px rgba(231, 83, 56, 0.35)',
-            cursor: 'pointer',
+            cursor: enviando ? 'wait' : 'pointer',
+            opacity: enviando ? 0.7 : 1,
           }}
         >
           <span
@@ -493,7 +671,7 @@ export function PQRS() {
               letterSpacing: '-0.2px',
             }}
           >
-            Radicar PQRS
+            {enviando ? 'Radicando…' : 'Radicar PQRS'}
           </span>
         </div>
       </div>

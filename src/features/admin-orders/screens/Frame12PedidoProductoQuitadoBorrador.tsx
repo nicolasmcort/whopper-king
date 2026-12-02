@@ -310,7 +310,7 @@ export function Frame12PedidoProductoQuitadoBorrador() {
             gap: 12
           })}>
           <div data-figma-id="404:3657" style={fixedLayer(64, 64, {
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/c19875b8-d2b4-4b19-8a01-6aab4f9c1b28.jpg\")",
+              background: "url(\"/figma-assets/c19875b8-d2b4-4b19-8a01-6aab4f9c1b28.jpg\")",
               backgroundSize: "cover",
               backgroundPosition: "center",
               backgroundRepeat: "no-repeat",

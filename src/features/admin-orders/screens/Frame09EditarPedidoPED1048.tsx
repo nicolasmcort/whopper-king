@@ -166,7 +166,7 @@ export function Frame09EditarPedidoPED1048() {
         <path id="figma-derived-54" d="M0 0L-0.636 0.636L11.364 12.636L12 12L12.636 11.364L0.636 -0.636L0 0ZM12 0L11.364 -0.636L-0.636 11.364L0 12L0.636 12.636L12.636 0.636L12 0Z" fillRule="nonzero" />
       </defs>
     </svg>
-  <div data-figma-id="404:3376" style={rootLayer("100%", 1338, {
+  <div data-figma-id="404:3376" style={rootLayer("100%", "auto", {
       background: "#f7f9fb",
       ...row1,
       minWidth: 0,
@@ -195,18 +195,16 @@ export function Frame09EditarPedidoPED1048() {
           flexShrink: 0,
           alignSelf: "stretch"
         }}>
-        <div data-figma-id="752:2303" style={fixedLayer("max-content", 28, {
+        <div aria-hidden style={{ width: 112, flex: "0 0 112px" }} />
+        <div data-figma-id="752:2303" style={{
             ...row1,
-            maxWidth: 200,
+            flex: 1,
+            minWidth: 0,
+            height: 28,
             flexDirection: "column",
-            alignItems: "center"
-          })}>
-          <div data-figma-id="752:2352" style={fixedLayer(200, 28, {
-              ...row1,
-              maxWidth: 200,
-              flexDirection: "column",
-              justifyContent: "center"
-            })}>
+            alignItems: "center",
+            justifyContent: "center",
+          }}>
             <span data-figma-id="752:2304" style={{
                 ...font_Manrope,
                 ...text3,
@@ -219,7 +217,6 @@ export function Frame09EditarPedidoPED1048() {
               }}>
               {"Editar pedido"}
             </span>
-          </div>
         </div>
         <div data-figma-id="752:2293" style={fixedLayer(112, 52, {
             ...surface3,
@@ -325,7 +322,7 @@ export function Frame09EditarPedidoPED1048() {
             gap: 12
           })}>
           <div data-figma-id="792:2895" style={fixedLayer(64, 64, {
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/c0ea5837-300a-478e-aa17-77d747eaa5ff.jpg\")",
+              background: "url(\"/figma-assets/c0ea5837-300a-478e-aa17-77d747eaa5ff.jpg\")",
               backgroundSize: "cover",
               backgroundPosition: "center",
               backgroundRepeat: "no-repeat",
@@ -437,7 +434,7 @@ export function Frame09EditarPedidoPED1048() {
             gap: 12
           })}>
           <div data-figma-id="404:3397" style={fixedLayer(64, 64, {
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/52eb8cce-89bc-43f6-a1ce-e86ae9af90de.jpg\")",
+              background: "url(\"/figma-assets/52eb8cce-89bc-43f6-a1ce-e86ae9af90de.jpg\")",
               backgroundSize: "cover",
               backgroundPosition: "center",
               backgroundRepeat: "no-repeat",

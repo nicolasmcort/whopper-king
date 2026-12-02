@@ -79,7 +79,7 @@ const font_Manrope: React.CSSProperties = {
 };
 const text2: React.CSSProperties = {
   whiteSpace: "pre",
-  fontSize: 14,
+  fontSize: 16,
   fontWeight: 500,
   fontVariationSettings: "\"wght\" 500",
   lineHeight: "20px"
@@ -88,7 +88,7 @@ const font_Inter_14: React.CSSProperties = {
   ...font_Inter,
   ...text1,
   color: "#29241f",
-  fontSize: 14,
+  fontSize: 16,
   lineHeight: "20px"
 };
 export function PedidoEnviadoLocal() {
@@ -124,57 +124,8 @@ export function PedidoEnviadoLocal() {
         flexShrink: 0,
         alignSelf: "stretch"
       }}>
-      <div data-figma-id="679:1736" style={{
-          ...row1,
-          ...layout1,
-          overflow: "hidden",
-          padding: "0 26px",
-          boxSizing: "border-box",
-          position: "relative",
-          height: 48,
-          flexShrink: 0,
-          alignSelf: "stretch"
-        }}>
-        <span data-figma-id="679:1737" style={{
-            ...font_Inter,
-            color: "#29241f",
-            whiteSpace: "pre",
-            fontSize: 14,
-            fontWeight: 600,
-            lineHeight: "17px",
-            position: "relative",
-            flexShrink: 0
-          }}>
-          {"9:41"}
-        </span>
-        <div data-figma-id="679:1738" style={fixedLayer(71, "max-content", {
-            ...row1,
-            overflow: "hidden",
-            gap: 5
-          })}>
-          <div data-figma-id="679:1739" style={fixedLayer(18, 18, {
-              overflow: "hidden"
-            })}>
-            <svg data-figma-id="679:1740" viewBox="0 0 19.2 12.226" preserveAspectRatio="none" style={absoluteLayer("0%", "21.93%", "96%", "61.14%")}>
-              <use href="#figma-vector-115-corners-3-0" fill="#29241f" />
-            </svg>
-          </div>
-          <div data-figma-id="679:1741" style={fixedLayer(18, 18, {
-              overflow: "hidden"
-            })}>
-            <svg data-figma-id="679:1742" viewBox="0 0 17.142 12.328" preserveAspectRatio="none" style={absoluteLayer("5%", "16.68%", "85.709%", "61.641%")}>
-              <use href="#figma-vector-116-corners-3-0" fill="#29241f" />
-            </svg>
-          </div>
-          <div data-figma-id="679:1743" style={fixedLayer(25, 18, {
-              overflow: "hidden"
-            })}>
-            <svg data-figma-id="679:1744" viewBox="0 0 27.328 13" preserveAspectRatio="none" style={absoluteLayer("0%", "20%", "97.6%", "65%")}>
-              <use href="#figma-vector-117-corners-3-0" fill="#29241f" />
-            </svg>
-          </div>
-        </div>
-      </div>
+      <div data-figma-id="679:1736" data-proto-status-bar="1" aria-hidden="true" style={{ display: "none" }} />
+
       <div data-figma-id="369:1716" style={{
           ...row1,
           minWidth: 0,
@@ -214,7 +165,7 @@ export function PedidoEnviadoLocal() {
             flexShrink: 0,
             alignSelf: "stretch"
           }}>
-          <div data-figma-id="369:1722" style={fixedLayer(64, "max-content", {
+          <div data-figma-id="369:1722" data-guide="client-order-status" style={fixedLayer(64, "max-content", {
               background: "#34745c",
               borderRadius: 9999,
               filter: "drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.05))",
@@ -261,9 +212,9 @@ export function PedidoEnviadoLocal() {
             })}>
             <span data-figma-id="369:1728" style={fixedLayer(274, 46, {
                 ...font_Inter,
-                color: "#82776e",
+                color: "#635a52",
                 whiteSpace: "normal",
-                fontSize: 14,
+                fontSize: 16,
                 fontVariationSettings: "\"wght\" 400",
                 lineHeight: "22.75px",
                 textAlign: "center"
@@ -341,10 +292,10 @@ export function PedidoEnviadoLocal() {
                 alignSelf: "stretch"
               }}>
               <div data-figma-id="369:1739" style={fixedLayer(24, 24, row2)}>
-                <div data-figma-id="369:1740" style={fixedLayer(20, 20, {
-                    overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
+                <div data-figma-id="369:1740" style={fixedLayer(24, 24, {
+                    overflow: "visible", display: "flex", alignItems: "center", justifyContent: "center"
                   })}>
-                  <ClientUtensilsIcon size={20} color="#ed6047" />
+                  <ClientUtensilsIcon size={22} color="#b83d2c" />
           </div>
               </div>
               <div data-figma-id="369:1742" style={fixedLayer("max-content", 20, col1)}>
@@ -354,7 +305,7 @@ export function PedidoEnviadoLocal() {
                     position: "relative",
                     flexShrink: 0
                   }}>
-                  {"Mesa 7 · Pedido en el local"}
+                  {"Mesa 7 - Pedido en el local"}
                 </span>
               </div>
             </div>
@@ -458,7 +409,7 @@ export function PedidoEnviadoLocal() {
                     position: "relative",
                     flexShrink: 0
                   }}>
-                  {"1 × Whopper · Sencilla"}
+                  {"1 × Whopper - Sencilla"}
                 </span>
               </div>
               <div data-figma-id="369:1758" style={fixedLayer("max-content", 20, col1)}>
@@ -489,7 +440,7 @@ export function PedidoEnviadoLocal() {
                     position: "relative",
                     flexShrink: 0
                   }}>
-                  {"2 × Texana Especial · Sencilla"}
+                  {"2 × Texana Especial - Sencilla"}
                 </span>
               </div>
               <div data-figma-id="369:1763" style={fixedLayer("max-content", 20, col1)}>
@@ -563,7 +514,7 @@ export function PedidoEnviadoLocal() {
         alignSelf: "stretch"
       }}>
       <div data-figma-id="369:1777" style={{
-          background: "#ed6047",
+          background: "#b83d2c",
           borderRadius: 14,
           filter: "drop-shadow(0px 4px 12px rgba(237, 96, 71, 0.25))",
           ...row1,

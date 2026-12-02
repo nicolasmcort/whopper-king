@@ -1,4 +1,5 @@
 import React from 'react';
+import { ClientBackIcon } from '@/shared/components/ui/ClientUiIcons';
 type LayerValue = string | number;
 const absoluteLayer = (left: LayerValue, top: LayerValue, width: LayerValue, height: LayerValue, style: React.CSSProperties = {}): React.CSSProperties => ({
   position: "absolute",
@@ -63,7 +64,7 @@ const col2: React.CSSProperties = {
 const font_Manrope_14: React.CSSProperties = {
   ...font_Manrope,
   whiteSpace: "pre-wrap",
-  fontSize: 14,
+  fontSize: 16,
   fontWeight: 600,
   lineHeight: "19.124px"
 };
@@ -71,15 +72,16 @@ const font_Inter_13: React.CSSProperties = {
   ...font_Inter,
   color: "#29241f",
   whiteSpace: "pre",
-  fontSize: 13,
+  
   fontWeight: 600,
-  lineHeight: "16px"
+  lineHeight: "16px",
+  fontSize: 20,
 };
 const font_Inter_10: React.CSSProperties = {
   ...font_Inter,
-  color: "#82776e",
+  color: "#635a52",
   whiteSpace: "normal",
-  fontSize: 10,
+  fontSize: 12,
   fontWeight: 400,
   lineHeight: "15px"
 };
@@ -109,22 +111,9 @@ export function BebidasWhoperKing() {
       background: "#fffcf8",
       ...col1,
       minWidth: 0,
-      minHeight: 940,
+      minHeight: 0,
       overflow: "hidden"
     })}>
-    <div data-figma-id="748:1919" style={absoluteLayer(334, 418, 34, 34, {
-        ...surface1,
-        borderRadius: 11,
-        ...row2
-      })}>
-      <div data-figma-id="748:1920" style={fixedLayer(18, 18, {
-          overflow: "hidden"
-        })}>
-        <svg data-figma-id="748:1921" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-          <use href="#figma-vector-554-corners-2-0" fill="transparent" stroke="#ed6047" strokeWidth={1.8} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="miter" />
-        </svg>
-      </div>
-    </div>
     <div data-figma-id="748:1922" style={fixedLayer(402, "max-content", {
         display: "flex",
         padding: "10px 15px",
@@ -157,13 +146,7 @@ export function BebidasWhoperKing() {
             padding: "0 10px",
             boxSizing: "border-box"
           }}>
-          <div data-figma-id="711:1142" style={fixedLayer(20, 20, {
-              overflow: "hidden"
-            })}>
-            <svg data-figma-id="711:1143" viewBox="-1.273 -0.988 15.003 14.806" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 1.273px)", "calc(20.83% - 0.988px)", "calc(64.15% + 2.173px)", "calc(64.15% + 1.976px)")}>
-              <use href="#figma-derived-880" fill="#29241f" />
-            </svg>
-          </div>
+          <ClientBackIcon size={20} color="#29241f" />
         </div>
       </div>
     </div>
@@ -176,18 +159,18 @@ export function BebidasWhoperKing() {
         gap: 23
       })}>
       <div data-figma-id="748:1849" style={fixedLayer("max-content", 39, {
-          borderBottom: "3px solid #ed6047",
+          borderBottom: "3px solid #b83d2c",
           ...col2
         })} />
       <div data-figma-id="748:1850" style={absoluteLayer(0, 0, 130, 45, {
-          boxShadow: "inset 0 -3px 0 0 #ed6047",
+          boxShadow: "inset 0 -3px 0 0 #b83d2c",
           ...col2
         })}>
         <span data-figma-id="748:1851" style={absoluteLayer(0, 0, 130, 44, {
             ...font_Inter,
             color: "#bd412d",
             whiteSpace: "pre-wrap",
-            fontSize: 13,
+            fontSize: 16,
             fontWeight: 700,
             lineHeight: "16px",
             textAlign: "center",
@@ -243,7 +226,7 @@ export function BebidasWhoperKing() {
             overflow: "hidden"
           })}>
           <div data-figma-id="707:1856" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/11a87723-5aed-41c3-b502-ce9652811db2.png\")",
+              background: "url(\"/figma-assets/11a87723-5aed-41c3-b502-ce9652811db2.png\")",
               backgroundSize: "112.593% 133%",
               backgroundPosition: "50% 50%",
               backgroundRepeat: "no-repeat",
@@ -263,7 +246,7 @@ export function BebidasWhoperKing() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -325,7 +308,7 @@ export function BebidasWhoperKing() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Jugos de Mora  · Mango  · Fresa  ·  \nMaracuya"}</span>
+                }}>{"Jugos de Mora  - Mango  - Fresa  -  \nMaracuya"}</span>
             </span>
           </div>
         </div>
@@ -343,7 +326,7 @@ export function BebidasWhoperKing() {
             overflow: "hidden"
           })}>
           <div data-figma-id="707:1856~2" style={{
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/20d9701e-f21d-4ca1-a26f-80eabafdf17f.png\")",
+              background: "url(\"/figma-assets/20d9701e-f21d-4ca1-a26f-80eabafdf17f.png\")",
               backgroundSize: "cover",
               backgroundPosition: "center",
               backgroundRepeat: "no-repeat",
@@ -363,7 +346,7 @@ export function BebidasWhoperKing() {
                 overflow: "hidden"
               })}>
               <svg data-figma-id="707:1859~2" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                <use href="#figma-derived-871" fill="#ed6047" />
+                <use href="#figma-derived-871" fill="#b83d2c" />
               </svg>
             </div>
           </div>
@@ -425,7 +408,7 @@ export function BebidasWhoperKing() {
                   lineHeight: "15px",
                   left: 0,
                   textAlign: "left"
-                }}>{"Gasesosas Postobon  · Coca cola  \n· Sprite  · Colombiana"}</span>
+                }}>{"Gasesosas Postobon  - Coca cola  \n- Sprite  - Colombiana"}</span>
             </span>
           </div>
         </div>
@@ -446,7 +429,7 @@ export function BebidasWhoperKing() {
         alignSelf: "stretch"
       }}>
       <div data-figma-id="748:1967" style={{
-          background: "#ed6047",
+          background: "#b83d2c",
           borderRadius: 14,
           ...row1,
           minWidth: 0,
@@ -467,7 +450,7 @@ export function BebidasWhoperKing() {
           <span data-figma-id="748:1969" style={{
               ...font_Inter,
               ...text1,
-              fontSize: 13,
+              fontSize: 16,
               lineHeight: "16px",
               position: "relative",
               flexShrink: 0
@@ -478,7 +461,7 @@ export function BebidasWhoperKing() {
         <span data-figma-id="748:1970" style={{
             ...font_Inter,
             ...text1,
-            fontSize: 15,
+            fontSize: 16,
             lineHeight: "18.153px",
             position: "relative",
             flexShrink: 0
@@ -488,7 +471,7 @@ export function BebidasWhoperKing() {
         <span data-figma-id="748:1971" style={{
             ...font_Inter,
             ...text1,
-            fontSize: 15,
+            fontSize: 20,
             lineHeight: "18.153px",
             position: "relative",
             flexShrink: 0

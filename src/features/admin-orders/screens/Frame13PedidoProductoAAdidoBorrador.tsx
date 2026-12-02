@@ -319,7 +319,7 @@ export function Frame13PedidoProductoAAdidoBorrador() {
             gap: 12
           })}>
           <div data-figma-id="404:3686" style={fixedLayer(64, 64, {
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/553afd81-a61c-434f-8170-07cfeab693c6.jpg\")",
+              background: "url(\"/figma-assets/553afd81-a61c-434f-8170-07cfeab693c6.jpg\")",
               backgroundSize: "cover",
               backgroundPosition: "center",
               backgroundRepeat: "no-repeat",
@@ -436,7 +436,7 @@ export function Frame13PedidoProductoAAdidoBorrador() {
             gap: 12
           })}>
           <div data-figma-id="404:3699" style={fixedLayer(64, 64, {
-              background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/ff63b96a-e11a-477c-b5de-6daa0ea5d3ac.jpg\")",
+              background: "url(\"/figma-assets/ff63b96a-e11a-477c-b5de-6daa0ea5d3ac.jpg\")",
               backgroundSize: "cover",
               backgroundPosition: "center",
               backgroundRepeat: "no-repeat",

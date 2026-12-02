@@ -67,12 +67,12 @@ const col2: React.CSSProperties = {
   flexDirection: "column"
 };
 const text3: React.CSSProperties = {
-  color: "#82776e",
+  color: "#635a52",
   fontWeight: 400,
   fontVariationSettings: "\"wght\" 400"
 };
 const text5: React.CSSProperties = {
-  color: "#ed6047",
+  color: "#b83d2c",
   lineHeight: "28px",
   textAlign: "center"
 };
@@ -138,8 +138,8 @@ const col8: React.CSSProperties = {
 };
 const font_Inter_10: React.CSSProperties = {
   ...font_Inter,
-  color: "#82776e",
-  fontSize: 10,
+  color: "#635a52",
+  fontSize: 12,
   fontWeight: 500,
   lineHeight: "12.102px"
 };
@@ -153,7 +153,7 @@ const font_Manrope_15: React.CSSProperties = {
   ...font_Manrope,
   ...text1,
   color: "#29241f",
-  fontSize: 15,
+  fontSize: 16,
   lineHeight: "22.5px",
   textAlign: "center"
 };
@@ -161,7 +161,7 @@ const font_Inter_14: React.CSSProperties = {
   ...font_Inter,
   ...text1,
   color: "#bd412d",
-  fontSize: 14,
+  fontSize: 16,
   lineHeight: "21px",
   textAlign: "center"
 };
@@ -180,7 +180,7 @@ function Part(p: {
       overflow: "hidden"
     })}>
         <svg data-figma-id="342:1201" viewBox={p.viewBox} preserveAspectRatio="none" style={absoluteLayer(p.left, p.top, p.width, p.height)}>
-          <use href={p.href} fill="#82776e" />
+          <use href={p.href} fill="#635a52" />
         </svg>
       </div>
       <span data-figma-id="342:1202" style={{
@@ -237,7 +237,10 @@ export function CarritoLocal() {
           position: "relative",
           height: 39,
           flexShrink: 0,
-          alignSelf: "stretch"
+          alignSelf: "stretch",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
         }}>
         <span data-figma-id="646:1825" style={{
             ...font_Manrope,
@@ -246,10 +249,8 @@ export function CarritoLocal() {
             fontSize: 28,
             lineHeight: "38.248px",
             letterSpacing: "-0.7px",
-            ...row1,
-            position: "absolute",
-            left: "calc(50% + -47px)",
-            top: 4
+            textAlign: "center",
+            position: "relative",
           }}>
           {"Carrito"}
         </span>
@@ -290,8 +291,8 @@ export function CarritoLocal() {
           <div data-figma-id="646:2155" style={fixedLayer(74.8, 19.5)}>
             <span data-figma-id="646:2156" style={{
                 ...font_Inter,
-                color: "#82776e",
-                fontSize: 13,
+                color: "#635a52",
+                fontSize: 16,
                 fontWeight: 500,
                 fontVariationSettings: "\"wght\" 500",
                 lineHeight: "19.5px",
@@ -317,7 +318,7 @@ export function CarritoLocal() {
             })}>
             <div data-figma-id="646:2159" style={fixedLayer(72, 79, col3)}>
               <div data-figma-id="646:2160" style={{
-                  background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/e0251dc7-89ab-416c-9e18-3e4e8f2106dd.jpg\")",
+                  background: "url(\"/figma-assets/e0251dc7-89ab-416c-9e18-3e4e8f2106dd.jpg\")",
                   backgroundSize: "cover",
                   backgroundPosition: "center",
                   backgroundRepeat: "no-repeat",
@@ -341,7 +342,7 @@ export function CarritoLocal() {
                     ...font_Manrope,
                     ...text1,
                     color: "#29241f",
-                    fontSize: 15,
+                    fontSize: 16,
                     lineHeight: "20.63px",
                     ...row1,
                     position: "relative",
@@ -360,13 +361,13 @@ export function CarritoLocal() {
                 <span data-figma-id="646:2165" style={{
                     ...font_Inter,
                     ...text3,
-                    fontSize: 12.5,
+                    fontSize: 16,
                     lineHeight: "18.75px",
                     ...row1,
                     position: "relative",
                     flexShrink: 0
                   }}>
-                  {"Sencilla · $ 10.400 c/u"}
+                  {"Sencilla - $ 10.400 c/u"}
                 </span>
               </div>
               <div data-figma-id="646:2166" style={{
@@ -388,7 +389,7 @@ export function CarritoLocal() {
                       ...font_Manrope,
                       ...text2,
                       color: "#29241f",
-                      fontSize: 16,
+                      fontSize: 20,
                       lineHeight: "24px",
                       ...row1,
                       minWidth: 0,
@@ -457,7 +458,7 @@ export function CarritoLocal() {
             })}>
             <div data-figma-id="646:2180" style={fixedLayer(72, 79, col3)}>
               <div data-figma-id="646:2181" style={{
-                  background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/9e5f8f2d-9484-4025-90af-f0f5117e1c06.jpg\")",
+                  background: "url(\"/figma-assets/9e5f8f2d-9484-4025-90af-f0f5117e1c06.jpg\")",
                   backgroundSize: "117.949% 126.027%",
                   backgroundPosition: "48.895% 46.514%",
                   backgroundRepeat: "no-repeat",
@@ -480,7 +481,7 @@ export function CarritoLocal() {
                     overflow: "hidden"
                   })}>
                   <svg data-figma-id="646:2184" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                    <use href="#figma-vector-401-corners-2-0" fill="transparent" stroke="#ed6047" strokeWidth={1.8} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="miter" />
+                    <use href="#figma-vector-401-corners-2-0" fill="transparent" stroke="#b83d2c" strokeWidth={1.8} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="miter" />
                   </svg>
                 </div>
               </div>
@@ -497,7 +498,7 @@ export function CarritoLocal() {
                     ...font_Manrope,
                     ...text1,
                     color: "#29241f",
-                    fontSize: 15,
+                    fontSize: 16,
                     lineHeight: "20.63px",
                     ...row1,
                     position: "relative",
@@ -516,13 +517,13 @@ export function CarritoLocal() {
                 <span data-figma-id="646:2189" style={{
                     ...font_Inter,
                     ...text3,
-                    fontSize: 12.5,
+                    fontSize: 16,
                     lineHeight: "18.75px",
                     ...row1,
                     position: "relative",
                     flexShrink: 0
                   }}>
-                  {"Sencilla · $ 23.500 c/u"}
+                  {"Sencilla - $ 23.500 c/u"}
                 </span>
               </div>
               <div data-figma-id="646:2190" style={{
@@ -544,7 +545,7 @@ export function CarritoLocal() {
                       ...font_Manrope,
                       ...text2,
                       color: "#29241f",
-                      fontSize: 16,
+                      fontSize: 20,
                       lineHeight: "24px",
                       ...row1,
                       minWidth: 0,
@@ -685,7 +686,7 @@ export function CarritoLocal() {
           }}>
           <div data-figma-id="646:1882" style={{
               background: "#fff1eb",
-              boxShadow: "inset 0 0 0 1px #ed6047",
+              boxShadow: "inset 0 0 0 1px #b83d2c",
               borderRadius: 16,
               filter: "drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.05))",
               ...col8,
@@ -716,7 +717,7 @@ export function CarritoLocal() {
           </div>
               </div>
               <div data-figma-id="646:1887" style={fixedLayer(20, 20, {
-                  boxShadow: "inset 0 0 0 2px #ed6047",
+                  boxShadow: "inset 0 0 0 2px #b83d2c",
                   borderRadius: 9999,
                   ...row1,
                   padding: 2,
@@ -724,7 +725,7 @@ export function CarritoLocal() {
                   justifyContent: "center"
                 })}>
                 <div data-figma-id="646:1888" style={fixedLayer(10, 10, {
-                    background: "#ed6047",
+                    background: "#b83d2c",
                     borderRadius: 9999
                   })} />
               </div>
@@ -750,7 +751,7 @@ export function CarritoLocal() {
                     ...font_Inter,
                     ...text4,
                     color: "#29241f",
-                    fontSize: 14,
+                    fontSize: 16,
                     lineHeight: "17.5px",
                     ...row1,
                     minWidth: 0,
@@ -774,7 +775,7 @@ export function CarritoLocal() {
                 <span data-figma-id="646:1893" style={{
                     ...font_Inter,
                     ...text3,
-                    fontSize: 11,
+                    fontSize: 16,
                     lineHeight: "16.5px",
                     ...row1,
                     minWidth: 0,
@@ -844,7 +845,7 @@ export function CarritoLocal() {
                     ...font_Inter,
                     ...text4,
                     color: "#29241f",
-                    fontSize: 14,
+                    fontSize: 16,
                     lineHeight: "17.5px",
                     ...row1,
                     minWidth: 0,
@@ -865,7 +866,7 @@ export function CarritoLocal() {
                 <span data-figma-id="646:1906" style={{
                     ...font_Inter,
                     ...text3,
-                    fontSize: 11,
+                    fontSize: 16,
                     lineHeight: "16.5px",
                     ...row1,
                     minWidth: 0,
@@ -895,7 +896,7 @@ export function CarritoLocal() {
         right: 0
       }}>
       <div data-figma-id="646:1908" style={fixedLayer(348, 56, {
-          background: "#ed6047",
+          background: "#b83d2c",
           borderRadius: 16,
           ...row1,
           padding: "0 20px",
@@ -946,57 +947,8 @@ export function CarritoLocal() {
         </div>
       </div>
     </div>
-    <div data-figma-id="679:1656" style={{
-        ...row1,
-        overflow: "hidden",
-        padding: "0 26px",
-        boxSizing: "border-box",
-        justifyContent: "space-between",
-        position: "absolute",
-        left: 0,
-        top: 1,
-        height: 48,
-        right: 0
-      }}>
-      <span data-figma-id="679:1657" style={{
-          ...font_Inter,
-          color: "#29241f",
-          fontSize: 14,
-          fontWeight: 600,
-          lineHeight: "17px",
-          position: "relative",
-          flexShrink: 0
-        }}>
-        {"9:41"}
-      </span>
-      <div data-figma-id="679:1658" style={fixedLayer(71, "max-content", {
-          ...row1,
-          overflow: "hidden",
-          gap: 5
-        })}>
-        <div data-figma-id="679:1659" style={fixedLayer(18, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="679:1660" viewBox="0 0 19.2 12.226" preserveAspectRatio="none" style={absoluteLayer("0%", "21.93%", "96%", "61.14%")}>
-            <use href="#figma-vector-115-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-        <div data-figma-id="679:1661" style={fixedLayer(18, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="679:1662" viewBox="0 0 17.142 12.328" preserveAspectRatio="none" style={absoluteLayer("5%", "16.68%", "85.709%", "61.641%")}>
-            <use href="#figma-vector-116-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-        <div data-figma-id="679:1663" style={fixedLayer(25, 18, {
-            overflow: "hidden"
-          })}>
-          <svg data-figma-id="679:1664" viewBox="0 0 27.328 13" preserveAspectRatio="none" style={absoluteLayer("0%", "20%", "97.6%", "65%")}>
-            <use href="#figma-vector-117-corners-3-0" fill="#29241f" />
-          </svg>
-        </div>
-      </div>
-    </div>
+    <div data-figma-id="679:1656" data-proto-status-bar="1" aria-hidden="true" style={{ display: "none" }} />
+
   </div>
     <div data-figma-id="823:3706" data-proto-fixed-tabbar="1" style={{
         background: "#ffffff",
@@ -1030,20 +982,20 @@ export function CarritoLocal() {
               overflow: "hidden"
             })}>
             <svg data-figma-id="818:3497" viewBox="-0.75 -0.75 3.167 3.167" preserveAspectRatio="none" style={absoluteLayer("calc(33.333% - 0.75px)", "calc(83.333% - 0.75px)", "calc(8.333% + 1.5px)", "calc(8.333% + 1.5px)")}>
-              <use href="#figma-derived-698" fill="#ed6047" />
+              <use href="#figma-derived-698" fill="#b83d2c" />
             </svg>
             <svg data-figma-id="818:3498" viewBox="-0.75 -0.75 3.167 3.167" preserveAspectRatio="none" style={absoluteLayer("calc(79.167% - 0.75px)", "calc(83.333% - 0.75px)", "calc(8.333% + 1.5px)", "calc(8.333% + 1.5px)")}>
-              <use href="#figma-derived-699" fill="#ed6047" />
+              <use href="#figma-derived-699" fill="#b83d2c" />
             </svg>
             <svg data-figma-id="818:3499" viewBox="-0.75 -0.75 19.862 14.022" preserveAspectRatio="none" style={absoluteLayer("calc(4.167% - 0.75px)", "calc(4.167% - 0.75px)", "calc(91.667% + 1.529px)", "calc(62.502% + 1.522px)")}>
-              <use href="#figma-derived-700" fill="#ed6047" />
+              <use href="#figma-derived-700" fill="#b83d2c" />
             </svg>
           </div>
           <div data-figma-id="818:3500" style={fixedLayer("max-content", 19, col1)}>
             <span data-figma-id="818:3501" style={{
                 ...font_Inter,
-                color: "#ed6047",
-                fontSize: 10,
+                color: "#b83d2c",
+                fontSize: 16,
                 fontWeight: 700,
                 lineHeight: "15px",
                 ...row1,

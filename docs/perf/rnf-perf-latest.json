@@ -1,0 +1,1643 @@
+{
+  "when": "2026-12-01T01:48:55.858Z",
+  "api": "https://3-145-177-172.sslip.io",
+  "front": "https://whopper-king.pages.dev",
+  "tool": "node scripts/rnf-perf.mjs (usuarios virtuales; clase k6/JMeter)",
+  "criteria": {
+    "RNF-14": "Pantallas/stock ≤ 2000 ms (ref. 25 Mbps — medición desde red del agente)",
+    "RNF-15": "Descuento inventario ≤ 5000 ms (requiere auth admin; se documenta alcance)",
+    "RNF-16": "≥15 VU; p95 ≤ 1000 ms; max ≤ 2000 ms",
+    "RNF-17": "Reporte mensual ≤ 20000 ms (endpoint stats; requiere auth)"
+  },
+  "rnf14": {
+    "menu": {
+      "label": "GET /api/v1/menu",
+      "n": 8,
+      "ok": 8,
+      "fail": 0,
+      "min_ms": 119,
+      "p50_ms": 142,
+      "p95_ms": 396,
+      "p99_ms": 396,
+      "max_ms": 396,
+      "mean_ms": 196,
+      "samples": [
+        {
+          "ms": 396,
+          "status": 200,
+          "ok": true,
+          "err": null,
+          "url": "https://3-145-177-172.sslip.io/api/v1/menu",
+          "method": "GET",
+          "json": [
+            {
+              "id_seleccionable": 4,
+              "tipo": "producto",
+              "nombre": "Papas grandes",
+              "precio": 8900,
+              "descripcion": "Porción grande de papas",
+              "categoria": "acompanamientos",
+              "subcategoria": "papas"
+            },
+            {
+              "id_seleccionable": 8,
+              "tipo": "producto",
+              "nombre": "Papas medianas",
+              "precio": 6900,
+              "descripcion": "Porción de papas",
+              "categoria": "acompanamientos",
+              "subcategoria": "papas"
+            },
+            {
+              "id_seleccionable": 1,
+              "tipo": "producto",
+              "nombre": "Gaseosa 1.5L",
+              "precio": 7900,
+              "descripcion": "Bebida familiar",
+              "categoria": "bebidas",
+              "subcategoria": "gaseosas"
+            },
+            {
+              "id_seleccionable": 3,
+              "tipo": "producto",
+              "nombre": "Gaseosa 400ml",
+              "precio": 4500,
+              "descripcion": "Bebida",
+              "categoria": "bebidas",
+              "subcategoria": "gaseosas"
+            },
+            {
+              "id_seleccionable": 12,
+              "tipo": "combo",
+              "nombre": "Maxi Combo Texana",
+              "precio": 33900,
+              "descripcion": "Texana + papas grandes + bebida",
+              "categoria": "combos",
+              "subcategoria": "maxi"
+            },
+            {
+              "id_seleccionable": 5,
+              "tipo": "combo",
+              "nombre": "Maxi Combo Whopper",
+              "precio": 29900,
+              "descripcion": "Whopper + papas grandes + bebida",
+              "categoria": "combos",
+              "subcategoria": "maxi"
+            },
+            {
+              "id_seleccionable": 13,
+              "tipo": "combo",
+              "nombre": "Mini Combo Texana",
+              "precio": 28900,
+              "descripcion": "Texana + papas + bebida",
+              "categoria": "combos",
+              "subcategoria": "mini"
+            },
+            {
+              "id_seleccionable": 6,
+              "tipo": "combo",
+              "nombre": "Mini Combo Whopper",
+              "precio": 24900,
+              "descripcion": "Whopper + papas + bebida",
+              "categoria": "combos",
+              "subcategoria": "mini"
+            },
+            {
+              "id_seleccionable": 9,
+              "tipo": "producto",
+              "nombre": "Pollo Whopper King",
+              "precio": 17900,
+              "descripcion": "Pechuga",
+              "categoria": "hamburguesas",
+              "subcategoria": "pollo"
+            },
+            {
+              "id_seleccionable": 11,
+              "tipo": "producto",
+              "nombre": "Prueba Push Admin",
+              "precio": 12300,
+              "descripcion": "Creado por sync push test",
+              "categoria": "hamburguesas",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 2,
+              "tipo": "producto",
+              "nombre": "Texana Especial",
+              "precio": 21900,
+              "descripcion": "Toque texano",
+              "categoria": "hamburguesas",
+              "subcategoria": "especiales"
+            },
+            {
+              "id_seleccionable": 10,
+              "tipo": "producto",
+              "nombre": "Whopper",
+              "precio": 18900,
+              "descripcion": "Carne a la parrilla",
+              "categoria": "hamburguesas",
+              "subcategoria": "clasicas"
+            },
+            {
+              "id_seleccionable": 7,
+              "tipo": "producto",
+              "nombre": "Whopper BBQ",
+              "precio": 19900,
+              "descripcion": "Salsa BBQ",
+              "categoria": "hamburguesas",
+              "subcategoria": "clasicas"
+            },
+            {
+              "id_seleccionable": 15,
+              "tipo": "producto",
+              "nombre": "Insumo · Carne de res (kg)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (kg)",
+              "categoria": "otros",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 16,
+              "tipo": "producto",
+              "nombre": "Insumo · Pan brioche (und)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (und)",
+              "categoria": "otros",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 14,
+              "tipo": "producto",
+              "nombre": "Insumo · Pechuga pollo (kg)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (kg)",
+              "categoria": "otros",
+              "subcategoria": null
+            }
+          ]
+        },
+        {
+          "ms": 348,
+          "status": 200,
+          "ok": true,
+          "err": null,
+          "url": "https://3-145-177-172.sslip.io/api/v1/menu",
+          "method": "GET",
+          "json": [
+            {
+              "id_seleccionable": 4,
+              "tipo": "producto",
+              "nombre": "Papas grandes",
+              "precio": 8900,
+              "descripcion": "Porción grande de papas",
+              "categoria": "acompanamientos",
+              "subcategoria": "papas"
+            },
+            {
+              "id_seleccionable": 8,
+              "tipo": "producto",
+              "nombre": "Papas medianas",
+              "precio": 6900,
+              "descripcion": "Porción de papas",
+              "categoria": "acompanamientos",
+              "subcategoria": "papas"
+            },
+            {
+              "id_seleccionable": 1,
+              "tipo": "producto",
+              "nombre": "Gaseosa 1.5L",
+              "precio": 7900,
+              "descripcion": "Bebida familiar",
+              "categoria": "bebidas",
+              "subcategoria": "gaseosas"
+            },
+            {
+              "id_seleccionable": 3,
+              "tipo": "producto",
+              "nombre": "Gaseosa 400ml",
+              "precio": 4500,
+              "descripcion": "Bebida",
+              "categoria": "bebidas",
+              "subcategoria": "gaseosas"
+            },
+            {
+              "id_seleccionable": 12,
+              "tipo": "combo",
+              "nombre": "Maxi Combo Texana",
+              "precio": 33900,
+              "descripcion": "Texana + papas grandes + bebida",
+              "categoria": "combos",
+              "subcategoria": "maxi"
+            },
+            {
+              "id_seleccionable": 5,
+              "tipo": "combo",
+              "nombre": "Maxi Combo Whopper",
+              "precio": 29900,
+              "descripcion": "Whopper + papas grandes + bebida",
+              "categoria": "combos",
+              "subcategoria": "maxi"
+            },
+            {
+              "id_seleccionable": 13,
+              "tipo": "combo",
+              "nombre": "Mini Combo Texana",
+              "precio": 28900,
+              "descripcion": "Texana + papas + bebida",
+              "categoria": "combos",
+              "subcategoria": "mini"
+            },
+            {
+              "id_seleccionable": 6,
+              "tipo": "combo",
+              "nombre": "Mini Combo Whopper",
+              "precio": 24900,
+              "descripcion": "Whopper + papas + bebida",
+              "categoria": "combos",
+              "subcategoria": "mini"
+            },
+            {
+              "id_seleccionable": 9,
+              "tipo": "producto",
+              "nombre": "Pollo Whopper King",
+              "precio": 17900,
+              "descripcion": "Pechuga",
+              "categoria": "hamburguesas",
+              "subcategoria": "pollo"
+            },
+            {
+              "id_seleccionable": 11,
+              "tipo": "producto",
+              "nombre": "Prueba Push Admin",
+              "precio": 12300,
+              "descripcion": "Creado por sync push test",
+              "categoria": "hamburguesas",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 2,
+              "tipo": "producto",
+              "nombre": "Texana Especial",
+              "precio": 21900,
+              "descripcion": "Toque texano",
+              "categoria": "hamburguesas",
+              "subcategoria": "especiales"
+            },
+            {
+              "id_seleccionable": 10,
+              "tipo": "producto",
+              "nombre": "Whopper",
+              "precio": 18900,
+              "descripcion": "Carne a la parrilla",
+              "categoria": "hamburguesas",
+              "subcategoria": "clasicas"
+            },
+            {
+              "id_seleccionable": 7,
+              "tipo": "producto",
+              "nombre": "Whopper BBQ",
+              "precio": 19900,
+              "descripcion": "Salsa BBQ",
+              "categoria": "hamburguesas",
+              "subcategoria": "clasicas"
+            },
+            {
+              "id_seleccionable": 15,
+              "tipo": "producto",
+              "nombre": "Insumo · Carne de res (kg)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (kg)",
+              "categoria": "otros",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 16,
+              "tipo": "producto",
+              "nombre": "Insumo · Pan brioche (und)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (und)",
+              "categoria": "otros",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 14,
+              "tipo": "producto",
+              "nombre": "Insumo · Pechuga pollo (kg)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (kg)",
+              "categoria": "otros",
+              "subcategoria": null
+            }
+          ]
+        },
+        {
+          "ms": 119,
+          "status": 200,
+          "ok": true,
+          "err": null,
+          "url": "https://3-145-177-172.sslip.io/api/v1/menu",
+          "method": "GET",
+          "json": [
+            {
+              "id_seleccionable": 4,
+              "tipo": "producto",
+              "nombre": "Papas grandes",
+              "precio": 8900,
+              "descripcion": "Porción grande de papas",
+              "categoria": "acompanamientos",
+              "subcategoria": "papas"
+            },
+            {
+              "id_seleccionable": 8,
+              "tipo": "producto",
+              "nombre": "Papas medianas",
+              "precio": 6900,
+              "descripcion": "Porción de papas",
+              "categoria": "acompanamientos",
+              "subcategoria": "papas"
+            },
+            {
+              "id_seleccionable": 1,
+              "tipo": "producto",
+              "nombre": "Gaseosa 1.5L",
+              "precio": 7900,
+              "descripcion": "Bebida familiar",
+              "categoria": "bebidas",
+              "subcategoria": "gaseosas"
+            },
+            {
+              "id_seleccionable": 3,
+              "tipo": "producto",
+              "nombre": "Gaseosa 400ml",
+              "precio": 4500,
+              "descripcion": "Bebida",
+              "categoria": "bebidas",
+              "subcategoria": "gaseosas"
+            },
+            {
+              "id_seleccionable": 12,
+              "tipo": "combo",
+              "nombre": "Maxi Combo Texana",
+              "precio": 33900,
+              "descripcion": "Texana + papas grandes + bebida",
+              "categoria": "combos",
+              "subcategoria": "maxi"
+            },
+            {
+              "id_seleccionable": 5,
+              "tipo": "combo",
+              "nombre": "Maxi Combo Whopper",
+              "precio": 29900,
+              "descripcion": "Whopper + papas grandes + bebida",
+              "categoria": "combos",
+              "subcategoria": "maxi"
+            },
+            {
+              "id_seleccionable": 13,
+              "tipo": "combo",
+              "nombre": "Mini Combo Texana",
+              "precio": 28900,
+              "descripcion": "Texana + papas + bebida",
+              "categoria": "combos",
+              "subcategoria": "mini"
+            },
+            {
+              "id_seleccionable": 6,
+              "tipo": "combo",
+              "nombre": "Mini Combo Whopper",
+              "precio": 24900,
+              "descripcion": "Whopper + papas + bebida",
+              "categoria": "combos",
+              "subcategoria": "mini"
+            },
+            {
+              "id_seleccionable": 9,
+              "tipo": "producto",
+              "nombre": "Pollo Whopper King",
+              "precio": 17900,
+              "descripcion": "Pechuga",
+              "categoria": "hamburguesas",
+              "subcategoria": "pollo"
+            },
+            {
+              "id_seleccionable": 11,
+              "tipo": "producto",
+              "nombre": "Prueba Push Admin",
+              "precio": 12300,
+              "descripcion": "Creado por sync push test",
+              "categoria": "hamburguesas",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 2,
+              "tipo": "producto",
+              "nombre": "Texana Especial",
+              "precio": 21900,
+              "descripcion": "Toque texano",
+              "categoria": "hamburguesas",
+              "subcategoria": "especiales"
+            },
+            {
+              "id_seleccionable": 10,
+              "tipo": "producto",
+              "nombre": "Whopper",
+              "precio": 18900,
+              "descripcion": "Carne a la parrilla",
+              "categoria": "hamburguesas",
+              "subcategoria": "clasicas"
+            },
+            {
+              "id_seleccionable": 7,
+              "tipo": "producto",
+              "nombre": "Whopper BBQ",
+              "precio": 19900,
+              "descripcion": "Salsa BBQ",
+              "categoria": "hamburguesas",
+              "subcategoria": "clasicas"
+            },
+            {
+              "id_seleccionable": 15,
+              "tipo": "producto",
+              "nombre": "Insumo · Carne de res (kg)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (kg)",
+              "categoria": "otros",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 16,
+              "tipo": "producto",
+              "nombre": "Insumo · Pan brioche (und)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (und)",
+              "categoria": "otros",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 14,
+              "tipo": "producto",
+              "nombre": "Insumo · Pechuga pollo (kg)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (kg)",
+              "categoria": "otros",
+              "subcategoria": null
+            }
+          ]
+        },
+        {
+          "ms": 160,
+          "status": 200,
+          "ok": true,
+          "err": null,
+          "url": "https://3-145-177-172.sslip.io/api/v1/menu",
+          "method": "GET",
+          "json": [
+            {
+              "id_seleccionable": 4,
+              "tipo": "producto",
+              "nombre": "Papas grandes",
+              "precio": 8900,
+              "descripcion": "Porción grande de papas",
+              "categoria": "acompanamientos",
+              "subcategoria": "papas"
+            },
+            {
+              "id_seleccionable": 8,
+              "tipo": "producto",
+              "nombre": "Papas medianas",
+              "precio": 6900,
+              "descripcion": "Porción de papas",
+              "categoria": "acompanamientos",
+              "subcategoria": "papas"
+            },
+            {
+              "id_seleccionable": 1,
+              "tipo": "producto",
+              "nombre": "Gaseosa 1.5L",
+              "precio": 7900,
+              "descripcion": "Bebida familiar",
+              "categoria": "bebidas",
+              "subcategoria": "gaseosas"
+            },
+            {
+              "id_seleccionable": 3,
+              "tipo": "producto",
+              "nombre": "Gaseosa 400ml",
+              "precio": 4500,
+              "descripcion": "Bebida",
+              "categoria": "bebidas",
+              "subcategoria": "gaseosas"
+            },
+            {
+              "id_seleccionable": 12,
+              "tipo": "combo",
+              "nombre": "Maxi Combo Texana",
+              "precio": 33900,
+              "descripcion": "Texana + papas grandes + bebida",
+              "categoria": "combos",
+              "subcategoria": "maxi"
+            },
+            {
+              "id_seleccionable": 5,
+              "tipo": "combo",
+              "nombre": "Maxi Combo Whopper",
+              "precio": 29900,
+              "descripcion": "Whopper + papas grandes + bebida",
+              "categoria": "combos",
+              "subcategoria": "maxi"
+            },
+            {
+              "id_seleccionable": 13,
+              "tipo": "combo",
+              "nombre": "Mini Combo Texana",
+              "precio": 28900,
+              "descripcion": "Texana + papas + bebida",
+              "categoria": "combos",
+              "subcategoria": "mini"
+            },
+            {
+              "id_seleccionable": 6,
+              "tipo": "combo",
+              "nombre": "Mini Combo Whopper",
+              "precio": 24900,
+              "descripcion": "Whopper + papas + bebida",
+              "categoria": "combos",
+              "subcategoria": "mini"
+            },
+            {
+              "id_seleccionable": 9,
+              "tipo": "producto",
+              "nombre": "Pollo Whopper King",
+              "precio": 17900,
+              "descripcion": "Pechuga",
+              "categoria": "hamburguesas",
+              "subcategoria": "pollo"
+            },
+            {
+              "id_seleccionable": 11,
+              "tipo": "producto",
+              "nombre": "Prueba Push Admin",
+              "precio": 12300,
+              "descripcion": "Creado por sync push test",
+              "categoria": "hamburguesas",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 2,
+              "tipo": "producto",
+              "nombre": "Texana Especial",
+              "precio": 21900,
+              "descripcion": "Toque texano",
+              "categoria": "hamburguesas",
+              "subcategoria": "especiales"
+            },
+            {
+              "id_seleccionable": 10,
+              "tipo": "producto",
+              "nombre": "Whopper",
+              "precio": 18900,
+              "descripcion": "Carne a la parrilla",
+              "categoria": "hamburguesas",
+              "subcategoria": "clasicas"
+            },
+            {
+              "id_seleccionable": 7,
+              "tipo": "producto",
+              "nombre": "Whopper BBQ",
+              "precio": 19900,
+              "descripcion": "Salsa BBQ",
+              "categoria": "hamburguesas",
+              "subcategoria": "clasicas"
+            },
+            {
+              "id_seleccionable": 15,
+              "tipo": "producto",
+              "nombre": "Insumo · Carne de res (kg)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (kg)",
+              "categoria": "otros",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 16,
+              "tipo": "producto",
+              "nombre": "Insumo · Pan brioche (und)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (und)",
+              "categoria": "otros",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 14,
+              "tipo": "producto",
+              "nombre": "Insumo · Pechuga pollo (kg)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (kg)",
+              "categoria": "otros",
+              "subcategoria": null
+            }
+          ]
+        },
+        {
+          "ms": 126,
+          "status": 200,
+          "ok": true,
+          "err": null,
+          "url": "https://3-145-177-172.sslip.io/api/v1/menu",
+          "method": "GET",
+          "json": [
+            {
+              "id_seleccionable": 4,
+              "tipo": "producto",
+              "nombre": "Papas grandes",
+              "precio": 8900,
+              "descripcion": "Porción grande de papas",
+              "categoria": "acompanamientos",
+              "subcategoria": "papas"
+            },
+            {
+              "id_seleccionable": 8,
+              "tipo": "producto",
+              "nombre": "Papas medianas",
+              "precio": 6900,
+              "descripcion": "Porción de papas",
+              "categoria": "acompanamientos",
+              "subcategoria": "papas"
+            },
+            {
+              "id_seleccionable": 1,
+              "tipo": "producto",
+              "nombre": "Gaseosa 1.5L",
+              "precio": 7900,
+              "descripcion": "Bebida familiar",
+              "categoria": "bebidas",
+              "subcategoria": "gaseosas"
+            },
+            {
+              "id_seleccionable": 3,
+              "tipo": "producto",
+              "nombre": "Gaseosa 400ml",
+              "precio": 4500,
+              "descripcion": "Bebida",
+              "categoria": "bebidas",
+              "subcategoria": "gaseosas"
+            },
+            {
+              "id_seleccionable": 12,
+              "tipo": "combo",
+              "nombre": "Maxi Combo Texana",
+              "precio": 33900,
+              "descripcion": "Texana + papas grandes + bebida",
+              "categoria": "combos",
+              "subcategoria": "maxi"
+            },
+            {
+              "id_seleccionable": 5,
+              "tipo": "combo",
+              "nombre": "Maxi Combo Whopper",
+              "precio": 29900,
+              "descripcion": "Whopper + papas grandes + bebida",
+              "categoria": "combos",
+              "subcategoria": "maxi"
+            },
+            {
+              "id_seleccionable": 13,
+              "tipo": "combo",
+              "nombre": "Mini Combo Texana",
+              "precio": 28900,
+              "descripcion": "Texana + papas + bebida",
+              "categoria": "combos",
+              "subcategoria": "mini"
+            },
+            {
+              "id_seleccionable": 6,
+              "tipo": "combo",
+              "nombre": "Mini Combo Whopper",
+              "precio": 24900,
+              "descripcion": "Whopper + papas + bebida",
+              "categoria": "combos",
+              "subcategoria": "mini"
+            },
+            {
+              "id_seleccionable": 9,
+              "tipo": "producto",
+              "nombre": "Pollo Whopper King",
+              "precio": 17900,
+              "descripcion": "Pechuga",
+              "categoria": "hamburguesas",
+              "subcategoria": "pollo"
+            },
+            {
+              "id_seleccionable": 11,
+              "tipo": "producto",
+              "nombre": "Prueba Push Admin",
+              "precio": 12300,
+              "descripcion": "Creado por sync push test",
+              "categoria": "hamburguesas",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 2,
+              "tipo": "producto",
+              "nombre": "Texana Especial",
+              "precio": 21900,
+              "descripcion": "Toque texano",
+              "categoria": "hamburguesas",
+              "subcategoria": "especiales"
+            },
+            {
+              "id_seleccionable": 10,
+              "tipo": "producto",
+              "nombre": "Whopper",
+              "precio": 18900,
+              "descripcion": "Carne a la parrilla",
+              "categoria": "hamburguesas",
+              "subcategoria": "clasicas"
+            },
+            {
+              "id_seleccionable": 7,
+              "tipo": "producto",
+              "nombre": "Whopper BBQ",
+              "precio": 19900,
+              "descripcion": "Salsa BBQ",
+              "categoria": "hamburguesas",
+              "subcategoria": "clasicas"
+            },
+            {
+              "id_seleccionable": 15,
+              "tipo": "producto",
+              "nombre": "Insumo · Carne de res (kg)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (kg)",
+              "categoria": "otros",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 16,
+              "tipo": "producto",
+              "nombre": "Insumo · Pan brioche (und)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (und)",
+              "categoria": "otros",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 14,
+              "tipo": "producto",
+              "nombre": "Insumo · Pechuga pollo (kg)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (kg)",
+              "categoria": "otros",
+              "subcategoria": null
+            }
+          ]
+        },
+        {
+          "ms": 147,
+          "status": 200,
+          "ok": true,
+          "err": null,
+          "url": "https://3-145-177-172.sslip.io/api/v1/menu",
+          "method": "GET",
+          "json": [
+            {
+              "id_seleccionable": 4,
+              "tipo": "producto",
+              "nombre": "Papas grandes",
+              "precio": 8900,
+              "descripcion": "Porción grande de papas",
+              "categoria": "acompanamientos",
+              "subcategoria": "papas"
+            },
+            {
+              "id_seleccionable": 8,
+              "tipo": "producto",
+              "nombre": "Papas medianas",
+              "precio": 6900,
+              "descripcion": "Porción de papas",
+              "categoria": "acompanamientos",
+              "subcategoria": "papas"
+            },
+            {
+              "id_seleccionable": 1,
+              "tipo": "producto",
+              "nombre": "Gaseosa 1.5L",
+              "precio": 7900,
+              "descripcion": "Bebida familiar",
+              "categoria": "bebidas",
+              "subcategoria": "gaseosas"
+            },
+            {
+              "id_seleccionable": 3,
+              "tipo": "producto",
+              "nombre": "Gaseosa 400ml",
+              "precio": 4500,
+              "descripcion": "Bebida",
+              "categoria": "bebidas",
+              "subcategoria": "gaseosas"
+            },
+            {
+              "id_seleccionable": 12,
+              "tipo": "combo",
+              "nombre": "Maxi Combo Texana",
+              "precio": 33900,
+              "descripcion": "Texana + papas grandes + bebida",
+              "categoria": "combos",
+              "subcategoria": "maxi"
+            },
+            {
+              "id_seleccionable": 5,
+              "tipo": "combo",
+              "nombre": "Maxi Combo Whopper",
+              "precio": 29900,
+              "descripcion": "Whopper + papas grandes + bebida",
+              "categoria": "combos",
+              "subcategoria": "maxi"
+            },
+            {
+              "id_seleccionable": 13,
+              "tipo": "combo",
+              "nombre": "Mini Combo Texana",
+              "precio": 28900,
+              "descripcion": "Texana + papas + bebida",
+              "categoria": "combos",
+              "subcategoria": "mini"
+            },
+            {
+              "id_seleccionable": 6,
+              "tipo": "combo",
+              "nombre": "Mini Combo Whopper",
+              "precio": 24900,
+              "descripcion": "Whopper + papas + bebida",
+              "categoria": "combos",
+              "subcategoria": "mini"
+            },
+            {
+              "id_seleccionable": 9,
+              "tipo": "producto",
+              "nombre": "Pollo Whopper King",
+              "precio": 17900,
+              "descripcion": "Pechuga",
+              "categoria": "hamburguesas",
+              "subcategoria": "pollo"
+            },
+            {
+              "id_seleccionable": 11,
+              "tipo": "producto",
+              "nombre": "Prueba Push Admin",
+              "precio": 12300,
+              "descripcion": "Creado por sync push test",
+              "categoria": "hamburguesas",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 2,
+              "tipo": "producto",
+              "nombre": "Texana Especial",
+              "precio": 21900,
+              "descripcion": "Toque texano",
+              "categoria": "hamburguesas",
+              "subcategoria": "especiales"
+            },
+            {
+              "id_seleccionable": 10,
+              "tipo": "producto",
+              "nombre": "Whopper",
+              "precio": 18900,
+              "descripcion": "Carne a la parrilla",
+              "categoria": "hamburguesas",
+              "subcategoria": "clasicas"
+            },
+            {
+              "id_seleccionable": 7,
+              "tipo": "producto",
+              "nombre": "Whopper BBQ",
+              "precio": 19900,
+              "descripcion": "Salsa BBQ",
+              "categoria": "hamburguesas",
+              "subcategoria": "clasicas"
+            },
+            {
+              "id_seleccionable": 15,
+              "tipo": "producto",
+              "nombre": "Insumo · Carne de res (kg)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (kg)",
+              "categoria": "otros",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 16,
+              "tipo": "producto",
+              "nombre": "Insumo · Pan brioche (und)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (und)",
+              "categoria": "otros",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 14,
+              "tipo": "producto",
+              "nombre": "Insumo · Pechuga pollo (kg)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (kg)",
+              "categoria": "otros",
+              "subcategoria": null
+            }
+          ]
+        },
+        {
+          "ms": 129,
+          "status": 200,
+          "ok": true,
+          "err": null,
+          "url": "https://3-145-177-172.sslip.io/api/v1/menu",
+          "method": "GET",
+          "json": [
+            {
+              "id_seleccionable": 4,
+              "tipo": "producto",
+              "nombre": "Papas grandes",
+              "precio": 8900,
+              "descripcion": "Porción grande de papas",
+              "categoria": "acompanamientos",
+              "subcategoria": "papas"
+            },
+            {
+              "id_seleccionable": 8,
+              "tipo": "producto",
+              "nombre": "Papas medianas",
+              "precio": 6900,
+              "descripcion": "Porción de papas",
+              "categoria": "acompanamientos",
+              "subcategoria": "papas"
+            },
+            {
+              "id_seleccionable": 1,
+              "tipo": "producto",
+              "nombre": "Gaseosa 1.5L",
+              "precio": 7900,
+              "descripcion": "Bebida familiar",
+              "categoria": "bebidas",
+              "subcategoria": "gaseosas"
+            },
+            {
+              "id_seleccionable": 3,
+              "tipo": "producto",
+              "nombre": "Gaseosa 400ml",
+              "precio": 4500,
+              "descripcion": "Bebida",
+              "categoria": "bebidas",
+              "subcategoria": "gaseosas"
+            },
+            {
+              "id_seleccionable": 12,
+              "tipo": "combo",
+              "nombre": "Maxi Combo Texana",
+              "precio": 33900,
+              "descripcion": "Texana + papas grandes + bebida",
+              "categoria": "combos",
+              "subcategoria": "maxi"
+            },
+            {
+              "id_seleccionable": 5,
+              "tipo": "combo",
+              "nombre": "Maxi Combo Whopper",
+              "precio": 29900,
+              "descripcion": "Whopper + papas grandes + bebida",
+              "categoria": "combos",
+              "subcategoria": "maxi"
+            },
+            {
+              "id_seleccionable": 13,
+              "tipo": "combo",
+              "nombre": "Mini Combo Texana",
+              "precio": 28900,
+              "descripcion": "Texana + papas + bebida",
+              "categoria": "combos",
+              "subcategoria": "mini"
+            },
+            {
+              "id_seleccionable": 6,
+              "tipo": "combo",
+              "nombre": "Mini Combo Whopper",
+              "precio": 24900,
+              "descripcion": "Whopper + papas + bebida",
+              "categoria": "combos",
+              "subcategoria": "mini"
+            },
+            {
+              "id_seleccionable": 9,
+              "tipo": "producto",
+              "nombre": "Pollo Whopper King",
+              "precio": 17900,
+              "descripcion": "Pechuga",
+              "categoria": "hamburguesas",
+              "subcategoria": "pollo"
+            },
+            {
+              "id_seleccionable": 11,
+              "tipo": "producto",
+              "nombre": "Prueba Push Admin",
+              "precio": 12300,
+              "descripcion": "Creado por sync push test",
+              "categoria": "hamburguesas",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 2,
+              "tipo": "producto",
+              "nombre": "Texana Especial",
+              "precio": 21900,
+              "descripcion": "Toque texano",
+              "categoria": "hamburguesas",
+              "subcategoria": "especiales"
+            },
+            {
+              "id_seleccionable": 10,
+              "tipo": "producto",
+              "nombre": "Whopper",
+              "precio": 18900,
+              "descripcion": "Carne a la parrilla",
+              "categoria": "hamburguesas",
+              "subcategoria": "clasicas"
+            },
+            {
+              "id_seleccionable": 7,
+              "tipo": "producto",
+              "nombre": "Whopper BBQ",
+              "precio": 19900,
+              "descripcion": "Salsa BBQ",
+              "categoria": "hamburguesas",
+              "subcategoria": "clasicas"
+            },
+            {
+              "id_seleccionable": 15,
+              "tipo": "producto",
+              "nombre": "Insumo · Carne de res (kg)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (kg)",
+              "categoria": "otros",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 16,
+              "tipo": "producto",
+              "nombre": "Insumo · Pan brioche (und)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (und)",
+              "categoria": "otros",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 14,
+              "tipo": "producto",
+              "nombre": "Insumo · Pechuga pollo (kg)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (kg)",
+              "categoria": "otros",
+              "subcategoria": null
+            }
+          ]
+        },
+        {
+          "ms": 142,
+          "status": 200,
+          "ok": true,
+          "err": null,
+          "url": "https://3-145-177-172.sslip.io/api/v1/menu",
+          "method": "GET",
+          "json": [
+            {
+              "id_seleccionable": 4,
+              "tipo": "producto",
+              "nombre": "Papas grandes",
+              "precio": 8900,
+              "descripcion": "Porción grande de papas",
+              "categoria": "acompanamientos",
+              "subcategoria": "papas"
+            },
+            {
+              "id_seleccionable": 8,
+              "tipo": "producto",
+              "nombre": "Papas medianas",
+              "precio": 6900,
+              "descripcion": "Porción de papas",
+              "categoria": "acompanamientos",
+              "subcategoria": "papas"
+            },
+            {
+              "id_seleccionable": 1,
+              "tipo": "producto",
+              "nombre": "Gaseosa 1.5L",
+              "precio": 7900,
+              "descripcion": "Bebida familiar",
+              "categoria": "bebidas",
+              "subcategoria": "gaseosas"
+            },
+            {
+              "id_seleccionable": 3,
+              "tipo": "producto",
+              "nombre": "Gaseosa 400ml",
+              "precio": 4500,
+              "descripcion": "Bebida",
+              "categoria": "bebidas",
+              "subcategoria": "gaseosas"
+            },
+            {
+              "id_seleccionable": 12,
+              "tipo": "combo",
+              "nombre": "Maxi Combo Texana",
+              "precio": 33900,
+              "descripcion": "Texana + papas grandes + bebida",
+              "categoria": "combos",
+              "subcategoria": "maxi"
+            },
+            {
+              "id_seleccionable": 5,
+              "tipo": "combo",
+              "nombre": "Maxi Combo Whopper",
+              "precio": 29900,
+              "descripcion": "Whopper + papas grandes + bebida",
+              "categoria": "combos",
+              "subcategoria": "maxi"
+            },
+            {
+              "id_seleccionable": 13,
+              "tipo": "combo",
+              "nombre": "Mini Combo Texana",
+              "precio": 28900,
+              "descripcion": "Texana + papas + bebida",
+              "categoria": "combos",
+              "subcategoria": "mini"
+            },
+            {
+              "id_seleccionable": 6,
+              "tipo": "combo",
+              "nombre": "Mini Combo Whopper",
+              "precio": 24900,
+              "descripcion": "Whopper + papas + bebida",
+              "categoria": "combos",
+              "subcategoria": "mini"
+            },
+            {
+              "id_seleccionable": 9,
+              "tipo": "producto",
+              "nombre": "Pollo Whopper King",
+              "precio": 17900,
+              "descripcion": "Pechuga",
+              "categoria": "hamburguesas",
+              "subcategoria": "pollo"
+            },
+            {
+              "id_seleccionable": 11,
+              "tipo": "producto",
+              "nombre": "Prueba Push Admin",
+              "precio": 12300,
+              "descripcion": "Creado por sync push test",
+              "categoria": "hamburguesas",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 2,
+              "tipo": "producto",
+              "nombre": "Texana Especial",
+              "precio": 21900,
+              "descripcion": "Toque texano",
+              "categoria": "hamburguesas",
+              "subcategoria": "especiales"
+            },
+            {
+              "id_seleccionable": 10,
+              "tipo": "producto",
+              "nombre": "Whopper",
+              "precio": 18900,
+              "descripcion": "Carne a la parrilla",
+              "categoria": "hamburguesas",
+              "subcategoria": "clasicas"
+            },
+            {
+              "id_seleccionable": 7,
+              "tipo": "producto",
+              "nombre": "Whopper BBQ",
+              "precio": 19900,
+              "descripcion": "Salsa BBQ",
+              "categoria": "hamburguesas",
+              "subcategoria": "clasicas"
+            },
+            {
+              "id_seleccionable": 15,
+              "tipo": "producto",
+              "nombre": "Insumo · Carne de res (kg)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (kg)",
+              "categoria": "otros",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 16,
+              "tipo": "producto",
+              "nombre": "Insumo · Pan brioche (und)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (und)",
+              "categoria": "otros",
+              "subcategoria": null
+            },
+            {
+              "id_seleccionable": 14,
+              "tipo": "producto",
+              "nombre": "Insumo · Pechuga pollo (kg)",
+              "precio": 0,
+              "descripcion": "Insumo Whopper King (kg)",
+              "categoria": "otros",
+              "subcategoria": null
+            }
+          ]
+        }
+      ]
+    },
+    "health": {
+      "label": "GET /health",
+      "n": 8,
+      "ok": 8,
+      "fail": 0,
+      "min_ms": 127,
+      "p50_ms": 138,
+      "p95_ms": 239,
+      "p99_ms": 239,
+      "max_ms": 239,
+      "mean_ms": 152,
+      "samples": [
+        {
+          "ms": 128,
+          "status": 200,
+          "ok": true,
+          "err": null,
+          "url": "https://3-145-177-172.sslip.io/health",
+          "method": "GET",
+          "json": {
+            "status": "ok",
+            "service": "whopper-king-api",
+            "version": "0.2.0",
+            "cognito_pool": true,
+            "database": "ok",
+            "loyverse": "configured",
+            "modules": [
+              "clientes",
+              "menu",
+              "pedidos",
+              "direcciones",
+              "pqrs",
+              "admin_menu",
+              "admin_ops",
+              "cocina",
+              "conteo",
+              "integraciones",
+              "sync"
+            ]
+          }
+        },
+        {
+          "ms": 140,
+          "status": 200,
+          "ok": true,
+          "err": null,
+          "url": "https://3-145-177-172.sslip.io/health",
+          "method": "GET",
+          "json": {
+            "status": "ok",
+            "service": "whopper-king-api",
+            "version": "0.2.0",
+            "cognito_pool": true,
+            "database": "ok",
+            "loyverse": "configured",
+            "modules": [
+              "clientes",
+              "menu",
+              "pedidos",
+              "direcciones",
+              "pqrs",
+              "admin_menu",
+              "admin_ops",
+              "cocina",
+              "conteo",
+              "integraciones",
+              "sync"
+            ]
+          }
+        },
+        {
+          "ms": 134,
+          "status": 200,
+          "ok": true,
+          "err": null,
+          "url": "https://3-145-177-172.sslip.io/health",
+          "method": "GET",
+          "json": {
+            "status": "ok",
+            "service": "whopper-king-api",
+            "version": "0.2.0",
+            "cognito_pool": true,
+            "database": "ok",
+            "loyverse": "configured",
+            "modules": [
+              "clientes",
+              "menu",
+              "pedidos",
+              "direcciones",
+              "pqrs",
+              "admin_menu",
+              "admin_ops",
+              "cocina",
+              "conteo",
+              "integraciones",
+              "sync"
+            ]
+          }
+        },
+        {
+          "ms": 138,
+          "status": 200,
+          "ok": true,
+          "err": null,
+          "url": "https://3-145-177-172.sslip.io/health",
+          "method": "GET",
+          "json": {
+            "status": "ok",
+            "service": "whopper-king-api",
+            "version": "0.2.0",
+            "cognito_pool": true,
+            "database": "ok",
+            "loyverse": "configured",
+            "modules": [
+              "clientes",
+              "menu",
+              "pedidos",
+              "direcciones",
+              "pqrs",
+              "admin_menu",
+              "admin_ops",
+              "cocina",
+              "conteo",
+              "integraciones",
+              "sync"
+            ]
+          }
+        },
+        {
+          "ms": 127,
+          "status": 200,
+          "ok": true,
+          "err": null,
+          "url": "https://3-145-177-172.sslip.io/health",
+          "method": "GET",
+          "json": {
+            "status": "ok",
+            "service": "whopper-king-api",
+            "version": "0.2.0",
+            "cognito_pool": true,
+            "database": "ok",
+            "loyverse": "configured",
+            "modules": [
+              "clientes",
+              "menu",
+              "pedidos",
+              "direcciones",
+              "pqrs",
+              "admin_menu",
+              "admin_ops",
+              "cocina",
+              "conteo",
+              "integraciones",
+              "sync"
+            ]
+          }
+        },
+        {
+          "ms": 239,
+          "status": 200,
+          "ok": true,
+          "err": null,
+          "url": "https://3-145-177-172.sslip.io/health",
+          "method": "GET",
+          "json": {
+            "status": "ok",
+            "service": "whopper-king-api",
+            "version": "0.2.0",
+            "cognito_pool": true,
+            "database": "ok",
+            "loyverse": "configured",
+            "modules": [
+              "clientes",
+              "menu",
+              "pedidos",
+              "direcciones",
+              "pqrs",
+              "admin_menu",
+              "admin_ops",
+              "cocina",
+              "conteo",
+              "integraciones",
+              "sync"
+            ]
+          }
+        },
+        {
+          "ms": 161,
+          "status": 200,
+          "ok": true,
+          "err": null,
+          "url": "https://3-145-177-172.sslip.io/health",
+          "method": "GET",
+          "json": {
+            "status": "ok",
+            "service": "whopper-king-api",
+            "version": "0.2.0",
+            "cognito_pool": true,
+            "database": "ok",
+            "loyverse": "configured",
+            "modules": [
+              "clientes",
+              "menu",
+              "pedidos",
+              "direcciones",
+              "pqrs",
+              "admin_menu",
+              "admin_ops",
+              "cocina",
+              "conteo",
+              "integraciones",
+              "sync"
+            ]
+          }
+        },
+        {
+          "ms": 148,
+          "status": 200,
+          "ok": true,
+          "err": null,
+          "url": "https://3-145-177-172.sslip.io/health",
+          "method": "GET",
+          "json": {
+            "status": "ok",
+            "service": "whopper-king-api",
+            "version": "0.2.0",
+            "cognito_pool": true,
+            "database": "ok",
+            "loyverse": "configured",
+            "modules": [
+              "clientes",
+              "menu",
+              "pedidos",
+              "direcciones",
+              "pqrs",
+              "admin_menu",
+              "admin_ops",
+              "cocina",
+              "conteo",
+              "integraciones",
+              "sync"
+            ]
+          }
+        }
+      ]
+    },
+    "front_shell": {
+      "label": "GET front",
+      "n": 5,
+      "ok": 5,
+      "fail": 0,
+      "min_ms": 76,
+      "p50_ms": 85,
+      "p95_ms": 665,
+      "p99_ms": 665,
+      "max_ms": 665,
+      "mean_ms": 199,
+      "samples": [
+        {
+          "ms": 665,
+          "status": 200,
+          "ok": true,
+          "err": null,
+          "url": "https://whopper-king.pages.dev/",
+          "method": "GET",
+          "json": null
+        },
+        {
+          "ms": 80,
+          "status": 200,
+          "ok": true,
+          "err": null,
+          "url": "https://whopper-king.pages.dev/",
+          "method": "GET",
+          "json": null
+        },
+        {
+          "ms": 85,
+          "status": 200,
+          "ok": true,
+          "err": null,
+          "url": "https://whopper-king.pages.dev/",
+          "method": "GET",
+          "json": null
+        },
+        {
+          "ms": 87,
+          "status": 200,
+          "ok": true,
+          "err": null,
+          "url": "https://whopper-king.pages.dev/",
+          "method": "GET",
+          "json": null
+        },
+        {
+          "ms": 76,
+          "status": 200,
+          "ok": true,
+          "err": null,
+          "url": "https://whopper-king.pages.dev/",
+          "method": "GET",
+          "json": null
+        }
+      ]
+    },
+    "verdict": "CUMPLE (p95 ≤ 2 s en menú y shell)"
+  },
+  "rnf15": {
+    "note": "Descuento PEPS vía POST /cocina/produccion (insumo=7, qty=0.01).",
+    "list_probe": {
+      "status": 200,
+      "ms": 175,
+      "n": 8
+    },
+    "discount_probe": {
+      "status": 200,
+      "ms": 188,
+      "ok": true,
+      "err": null,
+      "detail": "Producción registrada."
+    },
+    "verdict": "CUMPLE (descuento 188 ms ≤ 5000)"
+  },
+  "rnf16": {
+    "vus": 15,
+    "duration_ms": 20000,
+    "overall": {
+      "n": 1124,
+      "ok": 1124,
+      "fail": 0,
+      "min_ms": 69,
+      "p50_ms": 130,
+      "p95_ms": 167,
+      "p99_ms": 414,
+      "max_ms": 486,
+      "mean_ms": 123
+    },
+    "by_url": {
+      "https://3-145-177-172.sslip.io/api/v1/menu": {
+        "n": 380,
+        "ok": 380,
+        "fail": 0,
+        "min_ms": 115,
+        "p50_ms": 139,
+        "p95_ms": 190,
+        "p99_ms": 454,
+        "max_ms": 486,
+        "mean_ms": 154
+      },
+      "https://3-145-177-172.sslip.io/health": {
+        "n": 375,
+        "ok": 375,
+        "fail": 0,
+        "min_ms": 116,
+        "p50_ms": 137,
+        "p95_ms": 166,
+        "p99_ms": 183,
+        "max_ms": 349,
+        "mean_ms": 140
+      },
+      "https://whopper-king.pages.dev/": {
+        "n": 369,
+        "ok": 369,
+        "fail": 0,
+        "min_ms": 69,
+        "p50_ms": 73,
+        "p95_ms": 97,
+        "p99_ms": 118,
+        "max_ms": 124,
+        "mean_ms": 76
+      }
+    },
+    "verdict": "CUMPLE (15 VU, p95≤1s, max≤2s, 0 fallos)"
+  },
+  "rnf17": {
+    "note": "GET /estadisticas/resumen?periodo=mes con Bearer admin.",
+    "probe": {
+      "status": 200,
+      "ms": 127,
+      "ok": true,
+      "err": null
+    },
+    "verdict": "CUMPLE (127 ms ≤ 20000)"
+  }
+}

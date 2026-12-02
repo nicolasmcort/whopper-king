@@ -51,7 +51,7 @@ const text2: React.CSSProperties = {
   fontVariationSettings: "\"wght\" 800"
 };
 const text5: React.CSSProperties = {
-  fontSize: 14,
+  fontSize: 16,
   lineHeight: "21px"
 };
 const surface1: React.CSSProperties = {
@@ -100,13 +100,13 @@ const surface2: React.CSSProperties = {
   borderRadius: 14
 };
 const text4: React.CSSProperties = {
-  color: "#82776e",
+  color: "#635a52",
   whiteSpace: "pre",
   fontWeight: 400,
   fontVariationSettings: "\"wght\" 400"
 };
 const text7: React.CSSProperties = {
-  color: "#ed6047",
+  color: "#b83d2c",
   whiteSpace: "pre",
   lineHeight: "28px",
   textAlign: "center"
@@ -149,7 +149,7 @@ const font_Manrope_15: React.CSSProperties = {
   ...font_Manrope,
   ...text1,
   color: "#29241f",
-  fontSize: 15,
+  fontSize: 16,
   lineHeight: "22.5px",
   textAlign: "center"
 };
@@ -174,7 +174,7 @@ export function TuCarritoADomicilio() {
       ...layout1,
       display: "flex",
       flexDirection: "column",
-      minHeight: 884,
+      minHeight: 0,
       overflow: "visible"
     })}>
     <div data-figma-id="650:2574" style={{
@@ -198,28 +198,20 @@ export function TuCarritoADomicilio() {
         flexShrink: 0,
         alignSelf: "stretch"
       }}>
-      <div data-figma-id="650:2913" style={{
-          ...row1,
-          ...layout1,
-          overflow: "hidden",
-          padding: "0 26px",
-          boxSizing: "border-box",
-          position: "relative",
-          height: 48,
-          flexShrink: 0,
-          alignSelf: "stretch"
+      <div data-figma-id="650:2913" data-proto-status-bar="1" aria-hidden="true" style={{
+          display: "none"
         }}>
         <span data-figma-id="650:2914" style={{
             ...font_Inter,
             color: "#29241f",
             whiteSpace: "pre",
-            fontSize: 14,
+            fontSize: 16,
             fontWeight: 600,
             lineHeight: "17px",
             position: "relative",
             flexShrink: 0
           }}>
-          {"9:41"}
+          {""}
         </span>
         <div data-figma-id="650:2915" style={fixedLayer(71, "max-content", {
             ...row1,
@@ -325,7 +317,7 @@ export function TuCarritoADomicilio() {
                 <div data-figma-id="650:2609" style={fixedLayer(20, 20, {
                     overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
                   })}>
-                  <ClientPinIcon size={20} color="#ed6047" />
+                  <ClientPinIcon size={20} color="#b83d2c" />
           </div>
               </div>
               <div data-figma-id="650:2614" style={fixedLayer("max-content", 21, {
@@ -353,7 +345,7 @@ export function TuCarritoADomicilio() {
                       position: "relative",
                       flexShrink: 0
                     }}>
-                    {"A domicilio · Barrio Las Cuadras, Pasto"}
+                    {"A domicilio - Barrio Las Cuadras, Pasto"}
                   </span>
                 </div>
               </div>
@@ -367,7 +359,7 @@ export function TuCarritoADomicilio() {
                 <span data-figma-id="650:2619" style={{
                     ...font_Inter,
                     ...text8,
-                    fontSize: 13,
+                    fontSize: 16,
                     fontWeight: 600,
                     fontVariationSettings: "\"wght\" 600",
                     lineHeight: "19.5px",
@@ -398,7 +390,7 @@ export function TuCarritoADomicilio() {
                   ...font_Inter,
                   ...text3,
                   color: "#34745c",
-                  fontSize: 13,
+                  fontSize: 16,
                   lineHeight: "19.5px",
                   ...row1,
                   position: "relative",
@@ -444,8 +436,8 @@ export function TuCarritoADomicilio() {
               <span data-figma-id="653:4393" style={{
                   ...font_Inter,
                   ...text3,
-                  color: "#82776e",
-                  fontSize: 13,
+                  color: "#635a52",
+                  fontSize: 16,
                   lineHeight: "19.5px",
                   ...row1,
                   position: "absolute",
@@ -476,7 +468,7 @@ export function TuCarritoADomicilio() {
                   flexDirection: "column"
                 })}>
                 <div data-figma-id="653:4397" style={{
-                    background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/f664a49c-0b0d-4da3-a902-4e58da250c3d.jpg\")",
+                    background: "url(\"/figma-assets/f664a49c-0b0d-4da3-a902-4e58da250c3d.jpg\")",
                     backgroundSize: "cover",
                     backgroundPosition: "center",
                     backgroundRepeat: "no-repeat",
@@ -500,7 +492,7 @@ export function TuCarritoADomicilio() {
                       ...font_Manrope,
                       ...text1,
                       color: "#29241f",
-                      fontSize: 15,
+                      fontSize: 16,
                       lineHeight: "20.63px",
                       ...row1,
                       position: "relative",
@@ -520,13 +512,13 @@ export function TuCarritoADomicilio() {
                   <span data-figma-id="653:4402" style={{
                       ...font_Inter,
                       ...text4,
-                      fontSize: 12.5,
+                      fontSize: 16,
                       lineHeight: "18.75px",
                       ...row1,
                       position: "relative",
                       flexShrink: 0
                     }}>
-                    {"Sencilla · $ 10.400 c/u"}
+                    {"Sencilla - $ 10.400 c/u"}
                   </span>
                 </div>
                 <div data-figma-id="653:4403" style={{
@@ -550,7 +542,7 @@ export function TuCarritoADomicilio() {
                         ...font_Manrope,
                         ...text2,
                         color: "#29241f",
-                        fontSize: 16,
+                        fontSize: 20,
                         lineHeight: "24px",
                         ...row1,
                         minWidth: 0,
@@ -577,7 +569,7 @@ export function TuCarritoADomicilio() {
                 <div data-figma-id="653:4408" style={fixedLayer(16, 16, {
                     overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
                   })}>
-                  <ClientTrashIcon size={16} color="#ed6047" />
+                  <ClientTrashIcon size={16} color="#b83d2c" />
           </div>
               </div>
               <div data-figma-id="653:4411" style={fixedLayer(24, 22.5)}>
@@ -626,7 +618,7 @@ export function TuCarritoADomicilio() {
                   flexDirection: "column"
                 })}>
                 <div data-figma-id="653:4418" style={{
-                    background: "url(\"https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/04d283c6-5103-4b6f-8a56-2ddc820bfbb2.jpg\")",
+                    background: "url(\"/figma-assets/04d283c6-5103-4b6f-8a56-2ddc820bfbb2.jpg\")",
                     backgroundSize: "117.949% 126.027%",
                     backgroundPosition: "48.895% 46.514%",
                     backgroundRepeat: "no-repeat",
@@ -649,7 +641,7 @@ export function TuCarritoADomicilio() {
                       overflow: "hidden"
                     })}>
                     <svg data-figma-id="653:4421" viewBox="-0.9 -0.9 12.301 12.301" preserveAspectRatio="none" style={absoluteLayer("calc(20.83% - 0.9px)", "calc(20.83% - 0.9px)", "calc(58.34% + 1.8px)", "calc(58.34% + 1.8px)")}>
-                      <use href="#figma-vector-401-corners-2-0" fill="transparent" stroke="#ed6047" strokeWidth={1.8} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="miter" />
+                      <use href="#figma-vector-401-corners-2-0" fill="transparent" stroke="#b83d2c" strokeWidth={1.8} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="miter" />
                     </svg>
                   </div>
                 </div>
@@ -666,7 +658,7 @@ export function TuCarritoADomicilio() {
                       ...font_Manrope,
                       ...text1,
                       color: "#29241f",
-                      fontSize: 15,
+                      fontSize: 16,
                       lineHeight: "20.63px",
                       ...row1,
                       position: "relative",
@@ -686,13 +678,13 @@ export function TuCarritoADomicilio() {
                   <span data-figma-id="653:4426" style={{
                       ...font_Inter,
                       ...text4,
-                      fontSize: 12.5,
+                      fontSize: 16,
                       lineHeight: "18.75px",
                       ...row1,
                       position: "relative",
                       flexShrink: 0
                     }}>
-                    {"Sencilla · $ 23.500 c/u"}
+                    {"Sencilla - $ 23.500 c/u"}
                   </span>
                 </div>
                 <div data-figma-id="653:4427" style={{
@@ -716,7 +708,7 @@ export function TuCarritoADomicilio() {
                         ...font_Manrope,
                         ...text2,
                         color: "#29241f",
-                        fontSize: 16,
+                        fontSize: 20,
                         lineHeight: "24px",
                         ...row1,
                         minWidth: 0,
@@ -825,7 +817,7 @@ export function TuCarritoADomicilio() {
                   ...font_Inter,
                   ...text3,
                   ...text5,
-                  color: "#82776e",
+                  color: "#635a52",
                   textAlign: "center",
                   ...row3,
                   position: "relative",
@@ -970,7 +962,7 @@ export function TuCarritoADomicilio() {
         </div>
       </div>
       <div data-figma-id="650:2698" style={{
-          background: "#ed6047",
+          background: "#b83d2c",
           borderRadius: 16,
           ...row1,
           ...layout1,
@@ -1041,38 +1033,25 @@ export function TuCarritoADomicilio() {
         <div data-figma-id="650:2705" style={fixedLayer(14, 14, {
             overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
           })}>
-          <ClientLockIcon size={14} color="#82776e" />
+          <ClientLockIcon size={14} color="#635a52" />
           </div>
         <div data-figma-id="650:2708" style={fixedLayer("max-content", 18, col4)}>
           <span data-figma-id="650:2709" style={{
               ...font_Inter,
               ...text4,
-              fontSize: 12,
+              fontSize: 16,
               lineHeight: "18px",
               ...row1,
               position: "relative",
               flexShrink: 0
             }}>
-            {"Pago seguro · Precios con impuestos incluidos"}
+            {"Pago seguro - Precios con impuestos incluidos"}
           </span>
         </div>
       </div>
-      <div data-figma-id="650:2710" style={{
-          minWidth: 0,
-          display: "flex",
-          padding: "2px 0 4px",
-          boxSizing: "border-box",
-          justifyContent: "center",
-          position: "relative",
-          height: "max-content",
-          flexShrink: 0,
-          alignSelf: "stretch"
-        }}>
-        <div data-figma-id="650:2711" style={fixedLayer(144, 4, {
-            background: "#1a1a1a",
-            borderRadius: 9999
-          })} />
-      </div>
+      <div data-figma-id="650:2710" data-proto-home-indicator="1" style={{
+          display: "none"
+        }} />
     </div>
   </div>
   </>;

@@ -156,7 +156,7 @@ export const STOCK: StockItem[] = [
   },
   {
     id: 'queso',
-    name: 'Queso chedar',
+    name: 'Queso cheddar',
     category: 'Lácteos',
     stockValue: '1',
     minValue: '2',
@@ -288,7 +288,7 @@ export const MOVEMENTS: Movement[] = [
     lot: 'PAN-0511',
     receivedBy: 'Camila Ruiz',
     originalDate: '05 nov 2026',
-    when: 'Hoy · 11:05',
+    when: 'Hoy - 11:05',
     type: 'entrada',
     badge: 'Original',
   },
@@ -304,23 +304,23 @@ export const MOVEMENTS: Movement[] = [
     lot: 'TOC-0311',
     receivedBy: 'Camila Ruiz',
     originalDate: '04 nov 2026',
-    when: 'Ayer · 18:40',
+    when: 'Ayer - 18:40',
     type: 'salida',
     badge: 'Original',
   },
   {
     id: 'mov-181',
     label: 'MOV-181',
-    product: 'Queso chedar',
+    product: 'Queso cheddar',
     qty: '+5 kg',
-    headline: 'Queso chedar  +5 kg',
+    headline: 'Queso cheddar  +5 kg',
     currentValue: '5 kg',
     unit: 'kg',
     defaultNewValue: '5',
     lot: 'QUE-0211',
     receivedBy: 'Jaramillo',
     originalDate: '04 nov 2026',
-    when: 'Ayer · 09:10',
+    when: 'Ayer - 09:10',
     type: 'entrada',
     badge: 'Original',
   },
@@ -330,9 +330,9 @@ export const ORDERS: OrderRow[] = [
   {
     id: 'ped-1048',
     code: 'PED-1048',
-    channel: 'Local · Mesa 4',
+    channel: 'Local - Mesa 4',
     total: '$ 62.600',
-    when: 'Hoy · 13:48',
+    when: 'Hoy - 13:48',
     utilidad: '$ 18.200',
     headline: '2 menús del día - Mesa 04',
     originalTotal: '$ 44.000',
@@ -362,9 +362,9 @@ export const ORDERS: OrderRow[] = [
     code: 'PED-1047',
     channel: 'Domicilio',
     total: '$ 38.400',
-    when: 'Hoy · 12:15',
+    when: 'Hoy - 12:15',
     utilidad: '$ 12.500',
-    headline: 'Domicilio · 3 ítems',
+    headline: 'Domicilio - 3 ítems',
     originalTotal: '$ 38.400',
     mesa: '—',
     originalDate: '06 nov 2026',
@@ -390,13 +390,13 @@ export const ORDERS: OrderRow[] = [
   {
     id: 'ped-1046',
     code: 'PED-1046',
-    channel: 'Local · Mesa 2',
+    channel: 'Para llevar',
     total: '$ 21.400',
-    when: 'Hoy · 11:02',
+    when: 'Hoy - 11:02',
     utilidad: '$ 7.800',
-    headline: '1 menú del día - Mesa 02',
+    headline: 'Para llevar - 2 ítems',
     originalTotal: '$ 21.400',
-    mesa: '02',
+    mesa: '—',
     originalDate: '06 nov 2026',
     items: [
       {
@@ -419,35 +419,136 @@ export const ORDERS: OrderRow[] = [
   },
 ];
 
-/** Datos de estadísticas alineados con las pantallas móvil. */
-export const STATS_NUMBERS = {
-  period: 'Hoy',
-  netSales: '$1.420.000',
-  yesterdayCut: '$1.310.000',
-  grossProfit: '$880.000',
-  margin: '62% margen',
-  variation: '+$70.000',
-  ordersCount: '50 órdenes',
-  pace: 'Ritmo: 4,8 / hr',
-  minSale: '$1.100.000',
-  missingMin: '$500.000',
-  completedPct: 30,
-  closedOrders: '47 pedidos cerrados',
-  accumulated: '322 pedidos acumulados',
-  weekSales: '$9.150.000',
-  topDay: 'Jueves',
-  topDaySales: '$810.000',
-  topDayNote: 'El día con más ventas de los últimos 7 días ha sido el jueves. Con $810.000.',
-  weekBars: [
-    { day: 'Lun', pct: 42 },
-    { day: 'Mar', pct: 55 },
-    { day: 'Mié', pct: 48 },
-    { day: 'Jue', pct: 100 },
-    { day: 'Vie', pct: 72 },
-    { day: 'Sáb', pct: 88 },
-    { day: 'Dom', pct: 63 },
-  ],
+/** Periodo del filtro de estadísticas (HU filtro día/semana/mes). */
+export type StatsPeriod = 'dia' | 'semana' | 'mes';
+
+export const STATS_PERIOD_LABEL: Record<StatsPeriod, string> = {
+  dia: 'Hoy',
+  semana: 'Esta semana',
+  mes: 'Este mes',
 };
+
+type StatsNumbers = {
+  period: string;
+  netSales: string;
+  yesterdayCut: string;
+  grossProfit: string;
+  margin: string;
+  variation: string;
+  ordersCount: string;
+  pace: string;
+  minSale: string;
+  missingMin: string;
+  completedPct: number;
+  closedOrders: string;
+  accumulated: string;
+  weekSales: string;
+  topDay: string;
+  topDaySales: string;
+  topDayNote: string;
+  weekBars: { day: string; pct: number }[];
+  chartTitle: string;
+};
+
+/** Datos de estadísticas alineados con las pantallas móvil (prototipo por periodo). */
+export const STATS_BY_PERIOD: Record<StatsPeriod, StatsNumbers> = {
+  dia: {
+    period: 'Hoy',
+    netSales: '$1.420.000',
+    yesterdayCut: '$1.310.000',
+    grossProfit: '$880.000',
+    margin: '62% margen',
+    variation: '+$70.000',
+    ordersCount: '50 órdenes',
+    pace: 'Ritmo: 4,8 / hr',
+    minSale: '$1.100.000',
+    missingMin: '$500.000',
+    completedPct: 30,
+    closedOrders: '47 pedidos cerrados',
+    accumulated: '322 pedidos acumulados',
+    weekSales: '$9.150.000',
+    topDay: 'Jueves',
+    topDaySales: '$810.000',
+    topDayNote: 'Comparativa vs ayer al mismo corte.',
+    weekBars: [
+      { day: 'Lun', pct: 42 },
+      { day: 'Mar', pct: 55 },
+      { day: 'Mié', pct: 48 },
+      { day: 'Jue', pct: 100 },
+      { day: 'Vie', pct: 72 },
+      { day: 'Sáb', pct: 88 },
+      { day: 'Dom', pct: 63 },
+    ],
+    chartTitle: 'Ventas por días (últimos 7 días)',
+  },
+  semana: {
+    period: 'Esta semana',
+    netSales: '$9.150.000',
+    yesterdayCut: 'Semana ant. $8.420.000',
+    grossProfit: '$5.670.000',
+    margin: '62% margen',
+    variation: '+$730.000',
+    ordersCount: '312 órdenes',
+    pace: 'Ritmo: ~45 / día',
+    minSale: '$7.700.000',
+    missingMin: '$0 (superado)',
+    completedPct: 100,
+    closedOrders: '298 pedidos cerrados',
+    accumulated: '322 pedidos acumulados',
+    weekSales: '$9.150.000',
+    topDay: 'Jueves',
+    topDaySales: '$810.000',
+    topDayNote: 'El día pico de la semana fue el jueves ($810.000).',
+    weekBars: [
+      { day: 'Lun', pct: 42 },
+      { day: 'Mar', pct: 55 },
+      { day: 'Mié', pct: 48 },
+      { day: 'Jue', pct: 100 },
+      { day: 'Vie', pct: 72 },
+      { day: 'Sáb', pct: 88 },
+      { day: 'Dom', pct: 63 },
+    ],
+    chartTitle: 'Ventas por día de la semana',
+  },
+  mes: {
+    period: 'Este mes',
+    netSales: '$38.400.000',
+    yesterdayCut: 'Mes ant. $35.100.000',
+    grossProfit: '$23.800.000',
+    margin: '62% margen',
+    variation: '+$3.300.000',
+    ordersCount: '1.280 órdenes',
+    pace: 'Ritmo: ~43 / día',
+    minSale: '$33.000.000',
+    missingMin: '$0 (superado)',
+    completedPct: 100,
+    closedOrders: '1.210 pedidos cerrados',
+    accumulated: '1.280 en el mes',
+    weekSales: 'Prom. semanal $9.600.000',
+    topDay: 'Semana 2',
+    topDaySales: '$10.200.000',
+    topDayNote: 'La semana 2 del mes concentró más ventas.',
+    weekBars: [
+      { day: 'S1', pct: 70 },
+      { day: 'S2', pct: 100 },
+      { day: 'S3', pct: 82 },
+      { day: 'S4', pct: 91 },
+    ],
+    chartTitle: 'Ventas por semana del mes',
+  },
+};
+
+/** @deprecated Preferir STATS_BY_PERIOD / statsForPeriod */
+export const STATS_NUMBERS = STATS_BY_PERIOD.dia;
+
+export function statsForPeriod(period: StatsPeriod): StatsNumbers {
+  return STATS_BY_PERIOD[period];
+}
+
+/** Insumos bajo / agotado / próximo al mínimo → reposición sugerida. */
+export function stockAlerts() {
+  return STOCK.filter((s) => s.status !== 'ok');
+}
 
 export const STATS_CHANNELS = {
   delivery: {
@@ -455,14 +556,21 @@ export const STATS_CHANNELS = {
     subtitle: 'Envíos recibidos por medios electrónicos',
     sales: '$923.000',
     profit: '$572.000',
-    share: 65,
+    share: 50,
   },
   salon: {
-    title: 'Restaurante',
-    subtitle: 'Pedidos realizados en el restaurante Whopper King',
+    title: 'Restaurante (salón)',
+    subtitle: 'Pedidos en mesa en Whopper King',
     sales: '$497.000',
     profit: '$308.000',
-    share: 35,
+    share: 30,
+  },
+  takeaway: {
+    title: 'Para llevar',
+    subtitle: 'Pedidos recogidos en el local sin mesa',
+    sales: '$286.000',
+    profit: '$165.000',
+    share: 20,
   },
   difference: '$426.000',
 };

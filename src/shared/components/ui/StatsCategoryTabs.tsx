@@ -79,7 +79,7 @@ const labelBox: CSSProperties = {
   alignItems: 'center',
   justifyContent: 'flex-start',
   fontFamily: "'Manrope', system-ui, sans-serif",
-  fontSize: 12,
+  fontSize: 16,
   fontWeight: 500,
   lineHeight: '15px',
   textAlign: 'center',

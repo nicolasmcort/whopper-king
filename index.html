@@ -2,17 +2,34 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5"
+    />
     <meta
       name="description"
       content="Pide hamburguesas, almuerzos y bebidas en Whopper King (Pasto). Menú, carrito y pago en local o a domicilio."
     />
     <meta name="theme-color" content="#ed6047" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Inicio · Whopper King</title>
+    <!-- LCP: hero Inicio (WebP) descubrible en el HTML inicial -->
+    <link
+      rel="preload"
+      as="image"
+      href="/figma-assets/a86a1986-9af3-483e-8ba2-ce441b5ed50f.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
+    <title>Inicio - Whopper King</title>
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Cognito/buffer en Vite: `global` no existe en el navegador
+      if (typeof globalThis !== 'undefined' && typeof globalThis.global === 'undefined') {
+        globalThis.global = globalThis;
+      }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

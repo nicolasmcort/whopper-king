@@ -64,7 +64,7 @@ export function SmsTelefono() {
           marginBottom: 16,
         }}
       >
-        <ClientPhoneCallIcon size={24} color="#ed6047" />
+        <ClientPhoneCallIcon size={24} color="#b83d2c" />
       </div>
       <span
         style={{
@@ -99,7 +99,7 @@ export function SmsTelefono() {
       <div
         data-proto-action="confirmar"
         style={{
-          background: '#ed6047',
+          background: '#b83d2c',
           borderRadius: 16,
           width: '100%',
           minHeight: 52,
@@ -143,7 +143,7 @@ export function SmsTelefono() {
         <span
           style={{
             fontFamily: "'Inter', system-ui, sans-serif",
-            color: '#82776e',
+            color: '#635a52',
             fontSize: 16,
             fontWeight: 500,
             lineHeight: '22px',

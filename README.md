@@ -1,6 +1,6 @@
 # Whopper King — Prototipo UX (Vite + React)
 
-Prototipo interactivo cliente + admin, organizado por **features** y **shared** (Módulo II · Hito 2).
+Prototipo interactivo cliente + admin, organizado por **features** y **shared** (Módulo II - Hito 2).
 
 ## Cómo correrlo
 
@@ -30,7 +30,7 @@ Traspaso a otro directorio: `../Hitos/Hito 2/Guia_Traspaso_Modular.md`
 | Pantalla | URL |
 |---|---|
 | Inicio cliente | `/#/whopper-inicio` |
-| Menú / Almuerzo | `/#/menu` · `/#/menu-almuerzo` |
+| Menú / Almuerzo | `/#/menu` - `/#/menu-almuerzo` |
 | Carrito local | `/#/tu-carrito-local` |
 | Inventario (admin) | `/#/inventario` |
 | Números del negocio | `/#/numeros-negocio` |

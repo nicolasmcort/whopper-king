@@ -67,7 +67,7 @@ const layout2: React.CSSProperties = {
   overflow: "hidden"
 };
 const text1: React.CSSProperties = {
-  color: "#82776e",
+  color: "#635a52",
   fontWeight: 400,
   fontVariationSettings: "\"wght\" 400"
 };
@@ -133,7 +133,7 @@ const font_Inter_13: React.CSSProperties = {
   ...text1,
   whiteSpace: "nowrap",
   fontSize: 13,
-  lineHeight: "17.88px",
+  lineHeight: "16px",
   textOverflow: "ellipsis"
 };
 export function EligeCMoPagarEnElLocalTarjeta() {
@@ -152,7 +152,7 @@ export function EligeCMoPagarEnElLocalTarjeta() {
         <path id="figma-vector-595" d="M0 0L13.288 0" fillRule="nonzero" />
       </defs>
     </svg>
-  <div data-figma-id="650:2933" style={rootLayer("100%", 889, {
+  <div data-figma-id="650:2933" style={rootLayer("100%", "auto", {
       background: "linear-gradient(#fffcf8, #fffcf8), linear-gradient(#f0ece6, #f0ece6)",
       backgroundColor: "#ffffff",
       boxShadow: "0px 8px 10px -6px rgba(0, 0, 0, 0.1), 0px 20px 25px -5px rgba(0, 0, 0, 0.1)",
@@ -163,66 +163,15 @@ export function EligeCMoPagarEnElLocalTarjeta() {
     <div data-figma-id="650:2934" style={{
         ...col1,
         minWidth: 0,
-        padding: "0 0 62px",
+        padding: "0 0 14px",
         boxSizing: "border-box",
         position: "relative",
-        height: 791,
+        height: "auto",
         flexShrink: 0,
         alignSelf: "stretch"
       }}>
-      <div data-figma-id="679:1696" style={{
-          ...layout1,
-          overflow: "hidden",
-          display: "flex",
-          padding: "0 26px",
-          boxSizing: "border-box",
-          alignItems: "center",
-          position: "relative",
-          height: 48,
-          flexShrink: 0,
-          alignSelf: "stretch"
-        }}>
-        <span data-figma-id="679:1697" style={{
-            ...font_Inter,
-            color: "#29241f",
-            whiteSpace: "pre",
-            fontSize: 14,
-            fontWeight: 600,
-            lineHeight: "17px",
-            position: "relative",
-            flexShrink: 0
-          }}>
-          {"9:41"}
-        </span>
-        <div data-figma-id="679:1698" style={fixedLayer(71, "max-content", {
-            overflow: "hidden",
-            display: "flex",
-            alignItems: "center",
-            gap: 5
-          })}>
-          <div data-figma-id="679:1699" style={fixedLayer(18, 18, {
-              overflow: "hidden"
-            })}>
-            <svg data-figma-id="679:1700" viewBox="0 0 19.2 12.226" preserveAspectRatio="none" style={absoluteLayer("0%", "21.93%", "96%", "61.14%")}>
-              <use href="#figma-vector-115-corners-3-0" fill="#29241f" />
-            </svg>
-          </div>
-          <div data-figma-id="679:1701" style={fixedLayer(18, 18, {
-              overflow: "hidden"
-            })}>
-            <svg data-figma-id="679:1702" viewBox="0 0 17.142 12.328" preserveAspectRatio="none" style={absoluteLayer("5%", "16.68%", "85.709%", "61.641%")}>
-              <use href="#figma-vector-116-corners-3-0" fill="#29241f" />
-            </svg>
-          </div>
-          <div data-figma-id="679:1703" style={fixedLayer(25, 18, {
-              overflow: "hidden"
-            })}>
-            <svg data-figma-id="679:1704" viewBox="0 0 27.328 13" preserveAspectRatio="none" style={absoluteLayer("0%", "20%", "97.6%", "65%")}>
-              <use href="#figma-vector-117-corners-3-0" fill="#29241f" />
-            </svg>
-          </div>
-        </div>
-      </div>
+      <div data-figma-id="679:1696" data-proto-status-bar="1" aria-hidden="true" style={{ display: "none" }} />
+
       <div data-figma-id="650:2952" style={{
           ...layout1,
           display: "flex",
@@ -273,7 +222,7 @@ export function EligeCMoPagarEnElLocalTarjeta() {
           padding: "0 16px",
           boxSizing: "border-box",
           position: "relative",
-          height: 621,
+          height: "auto",
           flexShrink: 0,
           alignSelf: "stretch"
         }}>
@@ -311,13 +260,13 @@ export function EligeCMoPagarEnElLocalTarjeta() {
                   ...font_Inter,
                   ...text2,
                   color: "#29241f",
-                  fontSize: 15,
+                  fontSize: 16,
                   lineHeight: "18.75px",
                   ...row4,
                   position: "relative",
                   flexShrink: 0
                 }}>
-                {"Mesa 7 · Pedido en el local"}
+                {"Mesa 7 - Pedido en el local"}
               </span>
             </div>
           </div>
@@ -352,7 +301,7 @@ export function EligeCMoPagarEnElLocalTarjeta() {
                     ...font_Inter,
                     color: "#34745c",
                     whiteSpace: "pre",
-                    fontSize: 13,
+                    fontSize: 16,
                     fontWeight: 500,
                     fontVariationSettings: "\"wght\" 500",
                     lineHeight: "16.25px",
@@ -360,7 +309,7 @@ export function EligeCMoPagarEnElLocalTarjeta() {
                     position: "relative",
                     flexShrink: 0
                   }}>
-                  {"Te lo llevamos a la mesa · 15–25 min"}
+                  {"Te lo llevamos a la mesa - 15–25 min"}
                 </span>
               </div>
             </div>
@@ -395,7 +344,7 @@ export function EligeCMoPagarEnElLocalTarjeta() {
                 ...font_Inter,
                 ...text1,
                 whiteSpace: "pre",
-                fontSize: 14,
+                fontSize: 16,
                 lineHeight: "21px",
                 ...row4,
                 position: "absolute",
@@ -424,7 +373,7 @@ export function EligeCMoPagarEnElLocalTarjeta() {
             padding: "24px 0 0",
             boxSizing: "border-box",
             position: "relative",
-            height: 425,
+            height: "auto",
             flexShrink: 0,
             alignSelf: "stretch"
           }}>
@@ -432,7 +381,7 @@ export function EligeCMoPagarEnElLocalTarjeta() {
               ...col1,
               minWidth: 0,
               position: "relative",
-              height: 401,
+              height: "auto",
               flexShrink: 0,
               alignSelf: "stretch"
             }}>
@@ -488,7 +437,7 @@ export function EligeCMoPagarEnElLocalTarjeta() {
                       ...font_Inter,
                       ...text1,
                       whiteSpace: "pre",
-                      fontSize: 13,
+                      fontSize: 16,
                       lineHeight: "19.5px",
                       ...row3,
                       position: "relative",
@@ -504,7 +453,7 @@ export function EligeCMoPagarEnElLocalTarjeta() {
                 ...col1,
                 minWidth: 0,
                 position: "relative",
-                height: 340,
+                height: "auto",
                 flexShrink: 0,
                 alignSelf: "stretch"
               }}>
@@ -561,7 +510,7 @@ export function EligeCMoPagarEnElLocalTarjeta() {
                         ...font_Inter,
                         ...text1,
                         whiteSpace: "pre",
-                        fontSize: 13,
+                        fontSize: 16,
                         lineHeight: "17.88px",
                         ...row4,
                         position: "absolute",
@@ -601,22 +550,22 @@ export function EligeCMoPagarEnElLocalTarjeta() {
                           overflow: "hidden"
                         })}>
                         <svg data-figma-id="802:3997" viewBox="-0.833 -0.833 5 8.333" preserveAspectRatio="none" style={absoluteLayer("calc(15% - 0.833px)", "calc(20% - 0.833px)", "calc(16.667% + 1.667px)", "calc(33.333% + 1.667px)")}>
-                          <use href="#figma-vector-594" fill="transparent" stroke="#ed6047" strokeWidth={1.667} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
+                          <use href="#figma-vector-594" fill="transparent" stroke="#b83d2c" strokeWidth={1.667} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                         <svg data-figma-id="802:3998" viewBox="-0.833 -833.333 14.954 1667.667" preserveAspectRatio="none" style={absoluteLayer("calc(18.56% - 0.833px)", "calc(36.666% - 0.833px)", "calc(66.438% + 1.667px)", 1)}>
-                          <path d="M0 0L13.288 0" fill="transparent" fillRule="nonzero" stroke="#ed6047" strokeWidth={1.667} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
+                          <path d="M0 0L13.288 0" fill="transparent" fillRule="nonzero" stroke="#b83d2c" strokeWidth={1.667} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                         <svg data-figma-id="802:3999" viewBox="-0.833 -0.833 5 8.333" preserveAspectRatio="none" style={absoluteLayer("calc(84.165% - 0.833px)", "calc(78.334% - 0.833px)", "calc(16.667% + 1.667px)", "calc(33.333% + 1.667px)", {
                             transformOrigin: "top left",
                             transform: "matrix(-1, 0, 0, -1, 0, 0)"
                           })}>
-                          <use href="#figma-vector-594" fill="transparent" stroke="#ed6047" strokeWidth={1.667} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
+                          <use href="#figma-vector-594" fill="transparent" stroke="#b83d2c" strokeWidth={1.667} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                         <svg data-figma-id="802:4000" viewBox="-0.833 -833.333 14.954 1667.667" preserveAspectRatio="none" style={absoluteLayer("calc(82.5% - 0.833px)", "calc(61.666% - 0.833px)", "calc(66.438% + 1.667px)", 1, {
                             transformOrigin: "top left",
                             transform: "matrix(-1, 0, 0, -1, 0, 0)"
                           })}>
-                          <path d="M0 0L13.288 0" fill="transparent" fillRule="nonzero" stroke="#ed6047" strokeWidth={1.667} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
+                          <path d="M0 0L13.288 0" fill="transparent" fillRule="nonzero" stroke="#b83d2c" strokeWidth={1.667} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                       </div>
                     </div>
@@ -669,7 +618,7 @@ export function EligeCMoPagarEnElLocalTarjeta() {
                 }}>
                 <div data-figma-id="650:3022" style={{
                     background: "#fff1eb",
-                    boxShadow: "inset 0 0 0 1px #ed6047",
+                    boxShadow: "inset 0 0 0 1px #b83d2c",
                     borderRadius: 16,
                     ...row5,
                     position: "relative",
@@ -679,12 +628,12 @@ export function EligeCMoPagarEnElLocalTarjeta() {
                   }}>
                   <div data-figma-id="650:3023" style={fixedLayer(34, 20, col2)}>
                     <div data-figma-id="650:3024" style={fixedLayer(20, 20, {
-                        boxShadow: "inset 0 0 0 1px #ed6047",
+                        boxShadow: "inset 0 0 0 1px #b83d2c",
                         borderRadius: 9999,
                         ...row1
                       })}>
                       <div data-figma-id="650:3025" style={fixedLayer(10, 10, {
-                          background: "#ed6047",
+                          background: "#b83d2c",
                           borderRadius: 9999
                         })} />
                     </div>
@@ -697,7 +646,7 @@ export function EligeCMoPagarEnElLocalTarjeta() {
                       <div data-figma-id="650:3028" style={fixedLayer(20, 20, {
                           overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
                         })}>
-                        <ClientCardIcon size={20} color="#ed6047" />
+                        <ClientCardIcon size={20} color="#b83d2c" />
           </div>
                     </div>
                   </div>
@@ -771,7 +720,7 @@ export function EligeCMoPagarEnElLocalTarjeta() {
               alignItems: "center",
               justifyContent: "center"
             })}>
-            <ClientCashIcon size={20} color="#ed6047" />
+            <ClientCashIcon size={20} color="#b83d2c" />
           </div>
                     </div>
                   </div>
@@ -803,7 +752,7 @@ export function EligeCMoPagarEnElLocalTarjeta() {
                           ...font_Inter,
                           ...text1,
                           whiteSpace: "pre",
-                          fontSize: 13,
+                          fontSize: 16,
                           lineHeight: "17.88px",
                           ...row4,
                           position: "absolute",
@@ -822,17 +771,17 @@ export function EligeCMoPagarEnElLocalTarjeta() {
         <div data-figma-id="650:3051" style={{
             ...col1,
             minWidth: 0,
-            padding: "24px 0 0",
+            padding: "12px 0 0",
             boxSizing: "border-box",
             position: "relative",
-            height: 71,
+            height: "auto",
             flexShrink: 0,
             alignSelf: "stretch"
           }}>
           <div data-figma-id="650:3052" style={{
               minWidth: 0,
               display: "flex",
-              padding: "8px 0 24px",
+              padding: "6px 0",
               boxSizing: "border-box",
               alignItems: "center",
               justifyContent: "center",
@@ -844,7 +793,7 @@ export function EligeCMoPagarEnElLocalTarjeta() {
             <div data-figma-id="650:3053" style={fixedLayer(14, 14, {
                 overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
               })}>
-              <ClientLockIcon size={14} color="#82776e" />
+              <ClientLockIcon size={14} color="#635a52" />
           </div>
             <div data-figma-id="650:3056" style={fixedLayer("max-content", 15, {
                 ...col1,
@@ -855,7 +804,7 @@ export function EligeCMoPagarEnElLocalTarjeta() {
                   ...font_Inter,
                   ...text1,
                   whiteSpace: "pre",
-                  fontSize: 12,
+                  fontSize: 16,
                   lineHeight: "15px",
                   ...row4,
                   position: "relative",
@@ -870,10 +819,11 @@ export function EligeCMoPagarEnElLocalTarjeta() {
     </div>
     <div data-figma-id="650:3058" style={{
         background: "#fffcf8",
+        marginTop: 8,
         boxShadow: "inset 0 1px 0 0 #ebe4dc",
         ...col1,
         minWidth: 0,
-        padding: "13px 16px 8px",
+        padding: "10px 16px 8px",
         boxSizing: "border-box",
         position: "relative",
         height: 98,
@@ -881,7 +831,7 @@ export function EligeCMoPagarEnElLocalTarjeta() {
         alignSelf: "stretch"
       }}>
       <div data-figma-id="650:3059" style={{
-          background: "#ed6047",
+          background: "#b83d2c",
           borderRadius: 16,
           filter: "drop-shadow(0px 1px 2px rgba(0, 0, 0, 0.05))",
           ...layout1,

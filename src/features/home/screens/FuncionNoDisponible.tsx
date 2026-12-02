@@ -1,5 +1,5 @@
 const MASCOT_URL =
-  'https://storage.googleapis.com/storage.magicpath.ai/user/426091581041446912/figma-assets/0355044e-9a24-46a6-a40c-7853e3d0f90a.png';
+  '/figma-assets/0355044e-9a24-46a6-a40c-7853e3d0f90a.png';
 
 /** Modal centrado: «Esta opción aún no está disponible». */
 export function FuncionNoDisponible() {
@@ -66,7 +66,7 @@ export function FuncionNoDisponible() {
         data-figma-id="404:692"
         data-proto-action="cerrar"
         style={{
-          background: '#ed6047',
+          background: '#b83d2c',
           borderRadius: 90,
           minHeight: 52,
           height: 52,

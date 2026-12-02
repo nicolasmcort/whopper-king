@@ -20,7 +20,7 @@ const base = (
     viewBox={viewBox}
     fill="none"
     aria-hidden
-    style={{ display: 'block', flexShrink: 0, ...style }}
+    style={{ display: 'block', flexShrink: 0, overflow: 'visible', ...style }}
     {...attrs}
   >
     {children}
@@ -42,30 +42,27 @@ export function ClientBackIcon({ size = 20, color = '#29241f', style }: Props) {
   );
 }
 
-/** Cubiertos — pedido en el local. */
-export function ClientUtensilsIcon({ size = 20, color = '#ed6047', style }: Props) {
+/**
+ * Cubiertos — silueta rellena legible a 16–22px:
+ * tenedor (3 dientes) + cuchillo, más anchos que el trazo Figma original.
+ */
+export function ClientUtensilsIcon({ size = 20, color = '#b83d2c', style }: Props) {
   return base(
     size,
     style,
     <>
+      {/* Tenedor */}
       <path
-        d="M7 3v8a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"
-        stroke={color}
-        strokeWidth={1.5}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d="M3.1 2h1.55v5.1H3.1V2Zm2.55 0H7.2v5.1H5.65V2Zm2.55 0h1.55v5.1H8.2V2ZM4.55 7.4h4.7v1.35c0 .85-.55 1.55-1.35 1.8V21H5.9V10.55c-.8-.25-1.35-.95-1.35-1.8V7.4Z"
+        fill={color}
       />
-      <path d="M9 13v8" stroke={color} strokeWidth={1.5} strokeLinecap="round" />
-      <path d="M7 3h4" stroke={color} strokeWidth={1.5} strokeLinecap="round" />
+      {/* Cuchillo */}
       <path
-        d="M16 3v6a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"
-        stroke={color}
-        strokeWidth={1.5}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d="M14.2 2.15c.35 0 .7.05 1.05.15 2.35.7 3.85 3.05 3.85 5.95 0 2.55-1.15 4.55-3.05 5.35V21h-1.85V2.15h0Z"
+        fill={color}
       />
-      <path d="M18 11v10" stroke={color} strokeWidth={1.5} strokeLinecap="round" />
     </>,
+    '0 0 20 23',
   );
 }
 
@@ -130,7 +127,7 @@ export function ClientDrinkCupIcon({ size = 22, color = '#29241f', style }: Prop
 }
 
 /** Pin / domicilio — Mi cuenta (Figma fill). */
-export function ClientPinIcon({ size = 20, color = '#ed6047', style }: Props) {
+export function ClientPinIcon({ size = 20, color = '#b83d2c', style }: Props) {
   return base(
     size,
     style,
@@ -160,7 +157,7 @@ export function ClientClockIcon({ size = 16, color = '#2d8659', style }: Props) 
 }
 
 /** Candado — pago seguro. */
-export function ClientLockIcon({ size = 14, color = '#82776e', style }: Props) {
+export function ClientLockIcon({ size = 14, color = '#635a52', style }: Props) {
   return base(
     size,
     style,
@@ -214,8 +211,8 @@ export function ClientStoreIcon({ size = 18, color = '#29241f', style }: Props) 
   );
 }
 
-/** Bolsa / restaurante — Mi cuenta (Figma fill). */
-export function ClientBagIcon({ size = 20, color = '#ed6047', style }: Props) {
+/** Bolsa / restaurante — Mi cuenta (path Figma fill). */
+export function ClientBagIcon({ size = 20, color = '#b83d2c', style }: Props) {
   return base(
     size,
     style,
@@ -227,8 +224,8 @@ export function ClientBagIcon({ size = 20, color = '#ed6047', style }: Props) {
   );
 }
 
-/** Auriculares — Contacto Mi cuenta (Figma fill). */
-export function ClientHeadphonesIcon({ size = 20, color = '#ed6047', style }: Props) {
+/** Auriculares — Contacto Mi cuenta (path Figma fill). */
+export function ClientHeadphonesIcon({ size = 20, color = '#b83d2c', style }: Props) {
   return base(
     size,
     style,
@@ -241,7 +238,7 @@ export function ClientHeadphonesIcon({ size = 20, color = '#ed6047', style }: Pr
 }
 
 /** Tarjeta — mismo gesto que pago móvil. */
-export function ClientCardIcon({ size = 20, color = '#ed6047', style }: Props) {
+export function ClientCardIcon({ size = 20, color = '#b83d2c', style }: Props) {
   return base(
     size,
     style,
@@ -262,7 +259,7 @@ export function ClientCardIcon({ size = 20, color = '#ed6047', style }: Props) {
 }
 
 /** Efectivo — billete + moneda (pago móvil). */
-export function ClientCashIcon({ size = 20, color = '#ed6047', style }: Props) {
+export function ClientCashIcon({ size = 20, color = '#b83d2c', style }: Props) {
   return base(
     size,
     style,
@@ -288,7 +285,7 @@ export function ClientCashIcon({ size = 20, color = '#ed6047', style }: Props) {
 }
 
 /** Nequi — marca simplificada (N), trazo como en pago móvil. */
-export function ClientNequiIcon({ size = 20, color = '#ed6047', style }: Props) {
+export function ClientNequiIcon({ size = 20, color = '#b83d2c', style }: Props) {
   return base(
     size,
     style,
@@ -304,7 +301,7 @@ export function ClientNequiIcon({ size = 20, color = '#ed6047', style }: Props) 
 }
 
 /** Bre-B — flechas opuestas (mismo gesto que pago móvil). */
-export function ClientBrebIcon({ size = 20, color = '#ed6047', style }: Props) {
+export function ClientBrebIcon({ size = 20, color = '#b83d2c', style }: Props) {
   return base(
     size,
     style,
@@ -328,7 +325,7 @@ export function ClientBrebIcon({ size = 20, color = '#ed6047', style }: Props) {
 }
 
 /** Basura — quitar ítem (qty = 1). */
-export function ClientTrashIcon({ size = 16, color = '#ed6047', style }: Props) {
+export function ClientTrashIcon({ size = 16, color = '#b83d2c', style }: Props) {
   return base(
     size,
     style,
@@ -336,19 +333,19 @@ export function ClientTrashIcon({ size = 16, color = '#ed6047', style }: Props) 
       <path
         d="M4 7h16"
         stroke={color}
-        strokeWidth={1.4}
+        strokeWidth={1.85}
         strokeLinecap="round"
       />
       <path
         d="M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7"
         stroke={color}
-        strokeWidth={1.4}
+        strokeWidth={1.85}
         strokeLinecap="round"
       />
       <path
         d="M6.5 7l.8 11.2A1.5 1.5 0 0 0 8.8 19.5h6.4a1.5 1.5 0 0 0 1.5-1.3L17.5 7"
         stroke={color}
-        strokeWidth={1.4}
+        strokeWidth={1.85}
         strokeLinejoin="round"
       />
     </>,
@@ -356,7 +353,7 @@ export function ClientTrashIcon({ size = 16, color = '#ed6047', style }: Props) 
 }
 
 /** Ayuda (?). */
-export function ClientHelpIcon({ size = 20, color = '#82776e', style }: Props) {
+export function ClientHelpIcon({ size = 20, color = '#635a52', style }: Props) {
   return base(
     size,
     style,
@@ -373,7 +370,7 @@ export function ClientHelpIcon({ size = 20, color = '#82776e', style }: Props) {
   );
 }
 
-export function ClientChevronRightIcon({ size = 12, color = '#82776e', style }: Props) {
+export function ClientChevronRightIcon({ size = 12, color = '#635a52', style }: Props) {
   return base(
     size,
     style,
@@ -387,7 +384,7 @@ export function ClientChevronRightIcon({ size = 12, color = '#82776e', style }: 
   );
 }
 
-export function ClientAlertIcon({ size = 28, color = '#ed6047', style }: Props) {
+export function ClientAlertIcon({ size = 28, color = '#b83d2c', style }: Props) {
   return base(
     size,
     style,
@@ -399,7 +396,7 @@ export function ClientAlertIcon({ size = 28, color = '#ed6047', style }: Props) 
   );
 }
 
-export function ClientCheckIcon({ size = 18, color = '#ed6047', style }: Props) {
+export function ClientCheckIcon({ size = 18, color = '#b83d2c', style }: Props) {
   return base(
     size,
     style,
@@ -413,7 +410,7 @@ export function ClientCheckIcon({ size = 18, color = '#ed6047', style }: Props) 
   );
 }
 
-export function ClientEyeIcon({ size = 20, color = '#82776e', style }: Props) {
+export function ClientEyeIcon({ size = 20, color = '#635a52', style }: Props) {
   return base(
     size,
     style,
@@ -429,7 +426,7 @@ export function ClientEyeIcon({ size = 20, color = '#82776e', style }: Props) {
   );
 }
 
-export function ClientShieldIcon({ size = 20, color = '#ed6047', style }: Props) {
+export function ClientShieldIcon({ size = 20, color = '#b83d2c', style }: Props) {
   return base(
     size,
     style,
@@ -443,8 +440,8 @@ export function ClientShieldIcon({ size = 20, color = '#ed6047', style }: Props)
   );
 }
 
-/** Headset PQRS — Mi cuenta (Figma fill). */
-export function ClientHeadsetIcon({ size = 20, color = '#ed6047', style }: Props) {
+/** Headset PQRS — Mi cuenta (path Figma fill). */
+export function ClientHeadsetIcon({ size = 20, color = '#b83d2c', style }: Props) {
   return base(
     size,
     style,
@@ -456,23 +453,22 @@ export function ClientHeadsetIcon({ size = 20, color = '#ed6047', style }: Props
   );
 }
 
-/** Casa — path Mis direcciones (Figma). */
-export function ClientHomeIcon({ size = 20, color = '#ed6047', style }: Props) {
+/** Casa — tab bar / mis direcciones (trazo grueso + margen para no recortar). */
+export function ClientHomeIcon({ size = 20, color = '#b83d2c', style }: Props) {
   return base(
     size,
     style,
     <path
-      d="M70.25 185L79.204 176.045C79.644 175.606 80.356 175.606 80.795 176.045L89.75 185M72.5 182.75V192.875C72.5 193.496 73.004 194 73.625 194H77.75V189.125C77.75 188.504 78.254 188 78.875 188H81.125C81.746 188 82.25 188.504 82.25 189.125V194H86.375C86.996 194 87.5 193.496 87.5 192.875V182.75M76.25 194H84.5"
+      d="M4.5 10.8 12 4.6l7.5 6.2V19a1 1 0 0 1-1 1h-4.4v-5.2H9.9V20H5.5a1 1 0 0 1-1-1v-8.2Z"
       stroke={color}
-      strokeWidth={2}
+      strokeWidth={2.25}
       strokeLinecap="round"
       strokeLinejoin="round"
     />,
-    '68 173 24 24',
   );
 }
 
-export function ClientUserIcon({ size = 20, color = '#ed6047', style }: Props) {
+export function ClientUserIcon({ size = 20, color = '#b83d2c', style }: Props) {
   return base(
     size,
     style,
@@ -499,7 +495,7 @@ export function ClientSearchIcon({ size = 20, color = '#29241f', style }: Props)
   );
 }
 
-export function ClientHeartIcon({ size = 20, color = '#ed6047', style }: Props) {
+export function ClientHeartIcon({ size = 20, color = '#b83d2c', style }: Props) {
   return base(
     size,
     style,
@@ -512,7 +508,7 @@ export function ClientHeartIcon({ size = 20, color = '#ed6047', style }: Props) 
   );
 }
 
-export function ClientLogoutIcon({ size = 20, color = '#ed6047', style }: Props) {
+export function ClientLogoutIcon({ size = 20, color = '#b83d2c', style }: Props) {
   return base(
     size,
     style,
@@ -548,7 +544,7 @@ export function ClientCloseIcon({ size = 20, color = '#29241f', style }: Props) 
 }
 
 /** Lápiz editar — path Mis direcciones (Figma). */
-export function ClientEditIcon({ size = 16, color = '#82776e', style }: Props) {
+export function ClientEditIcon({ size = 16, color = '#635a52', style }: Props) {
   return base(
     size,
     style,
@@ -564,7 +560,7 @@ export function ClientEditIcon({ size = 16, color = '#82776e', style }: Props) {
 }
 
 /** Maletín / trabajo — path Mis direcciones (Figma). */
-export function ClientBriefcaseIcon({ size = 20, color = '#ed6047', style }: Props) {
+export function ClientBriefcaseIcon({ size = 20, color = '#b83d2c', style }: Props) {
   return base(
     size,
     style,
@@ -580,7 +576,7 @@ export function ClientBriefcaseIcon({ size = 20, color = '#ed6047', style }: Pro
 }
 
 /** Tres puntos verticales — path Mis direcciones (Figma). */
-export function ClientMoreVerticalIcon({ size = 20, color = '#82776e', style }: Props) {
+export function ClientMoreVerticalIcon({ size = 20, color = '#635a52', style }: Props) {
   return base(
     size,
     style,
@@ -603,7 +599,7 @@ export function ClientMoreVerticalIcon({ size = 20, color = '#82776e', style }: 
 }
 
 /** Estrella outline. */
-export function ClientStarIcon({ size = 20, color = '#82776e', style }: Props) {
+export function ClientStarIcon({ size = 20, color = '#635a52', style }: Props) {
   return base(
     size,
     style,
@@ -617,7 +613,7 @@ export function ClientStarIcon({ size = 20, color = '#82776e', style }: Props) {
 }
 
 /** Teléfono dispositivo — Contactos / Llamar al celular (Figma stroke). */
-export function ClientPhoneIcon({ size = 20, color = '#ed6047', style }: Props) {
+export function ClientPhoneIcon({ size = 20, color = '#b83d2c', style }: Props) {
   return base(
     size,
     style,
@@ -656,7 +652,7 @@ export function ClientPhoneCallIcon({ size = 17, color = '#1a50f3', style }: Pro
 }
 
 /** Horario / reloj — Contactos (Figma fill). */
-export function ClientScheduleIcon({ size = 17, color = '#ed6047', style }: Props) {
+export function ClientScheduleIcon({ size = 17, color = '#b83d2c', style }: Props) {
   return base(
     size,
     style,
@@ -694,7 +690,7 @@ export function ClientWhatsAppIcon({ size = 40, color = '#16a34a', style }: Prop
 }
 
 /** Instagram — cámara clásica (rojo marca por defecto, como en Conocenos). */
-export function ClientInstagramIcon({ size = 20, color = '#ed6047', style }: Props) {
+export function ClientInstagramIcon({ size = 20, color = '#b83d2c', style }: Props) {
   return base(
     size,
     style,
@@ -719,7 +715,7 @@ export function ClientFacebookIcon({ size = 20, color = '#1877f2', style }: Prop
 }
 
 /** Sobre — verificación por correo / recuperar contraseña. */
-export function ClientMailIcon({ size = 22, color = '#ed6047', style }: Props) {
+export function ClientMailIcon({ size = 22, color = '#b83d2c', style }: Props) {
   return base(
     size,
     style,

@@ -79,9 +79,9 @@ const font_Manrope_16: React.CSSProperties = {
 const font_Inter_12: React.CSSProperties = {
   ...font_Inter,
   ...text1,
-  color: "#82776e",
+  color: "#635a52",
   whiteSpace: "normal",
-  fontSize: 12,
+  fontSize: 16,
   lineHeight: "17px"
 };
 
@@ -95,7 +95,7 @@ export function PrivacidadYDatos() {
     <div data-figma-id="342:1557" style={{
         background: "#fffcf8",
         ...col1,
-        padding: "0 16px 32px",
+        padding: "0 16px 16px",
         boxSizing: "border-box",
         width: "100%",
         position: "relative",
@@ -187,7 +187,7 @@ export function PrivacidadYDatos() {
               <div data-figma-id="342:1567" style={fixedLayer(22, 22, {
                   overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
                 })}>
-                <ClientShieldIcon size={20} color="#ed6047" />
+                <ClientShieldIcon size={20} color="#b83d2c" />
               </div>
             </div>
           </div>
@@ -210,7 +210,7 @@ export function PrivacidadYDatos() {
                 ...font_Inter,
                 ...text1,
                 ...text3,
-                fontSize: 13,
+                fontSize: 16,
                 minWidth: 0,
                 position: "relative",
                 flexShrink: 0,
@@ -249,9 +249,9 @@ export function PrivacidadYDatos() {
             <span data-figma-id="342:1579" style={{
                 ...font_Inter,
                 ...text1,
-                color: "#82776e",
+                color: "#635a52",
                 whiteSpace: "normal",
-                fontSize: 13,
+                fontSize: 16,
                 lineHeight: "20px",
                 minWidth: 0,
                 position: "relative",
@@ -291,14 +291,14 @@ export function PrivacidadYDatos() {
                   ...font_Inter,
                   ...text1,
                   ...text3,
-                  fontSize: 12,
+                  fontSize: 16,
                   minWidth: 0,
                   position: "relative",
                   flexShrink: 0,
                   alignSelf: "stretch",
                   whiteSpace: "pre-line"
                 }}>
-                {"• Identificación y registro de clientes para gestión de pedidos.\n• Envío de notificaciones operativas del estado de entrega vía WhatsApp o SMS.\n• No comercializamos, cedemos ni compartimos tu información personal con terceros ni entidades financieras."}
+                {"- Identificación y registro de clientes para gestión de pedidos.\n- Envío de notificaciones operativas del estado de entrega vía WhatsApp o SMS.\n- No comercializamos, cedemos ni compartimos tu información personal con terceros ni entidades financieras."}
               </span>
             </div>
 
@@ -332,7 +332,7 @@ export function PrivacidadYDatos() {
                   ...font_Inter,
                   ...text1,
                   ...text3,
-                  fontSize: 12,
+                  fontSize: 16,
                   minWidth: 0,
                   position: "relative",
                   flexShrink: 0,
@@ -356,9 +356,9 @@ export function PrivacidadYDatos() {
           }}>
           <span data-figma-id="342:1594" style={{
               ...font_Inter,
-              color: "#82776e",
+              color: "#635a52",
               whiteSpace: "pre",
-              fontSize: 13,
+              fontSize: 16,
               fontWeight: 600,
               fontVariationSettings: "\"wght\" 600",
               lineHeight: "16px",
@@ -379,7 +379,7 @@ export function PrivacidadYDatos() {
               alignSelf: "stretch",
               whiteSpace: "pre-line"
             }}>
-            {"Whopper King Las Cuadras · NIT 000.000.000-0 ·\ndatos@whopperking.co"}
+            {"Whopper King Las Cuadras - NIT 000.000.000-0 -\ndatos@whopperking.co"}
           </span>
         </div>
 
@@ -409,12 +409,12 @@ export function PrivacidadYDatos() {
             <div data-figma-id="342:1599" style={fixedLayer(16, 16, {
                 overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
               })}>
-              <ClientAlertIcon size={16} color="#ed6047" />
+              <ClientAlertIcon size={16} color="#b83d2c" />
             </div>
             <span data-figma-id="342:1604" style={{
                 ...font_Manrope,
                 ...text2,
-                color: "#ed6047",
+                color: "#b83d2c",
                 display: "flex",
                 alignItems: "center",
                 position: "relative",
@@ -443,8 +443,8 @@ export function PrivacidadYDatos() {
               alignSelf: "stretch",
               borderTop: "1px dashed #f5d3cb"
             }}>
-            <div data-figma-id="342:1609" style={{
-                background: "#ed6047",
+            <div data-figma-id="342:1609" data-proto-action="eliminar cuenta" style={{
+                background: "#b83d2c",
                 borderRadius: 12,
                 filter: "drop-shadow(0px 2px 8px rgba(189, 65, 45, 0.25))",
                 ...row1,
@@ -479,9 +479,9 @@ export function PrivacidadYDatos() {
             <span data-figma-id="342:1618" style={{
                 ...font_Inter,
                 ...text1,
-                color: "#82776e",
+                color: "#635a52",
                 whiteSpace: "pre-line",
-                fontSize: 11,
+                fontSize: 16,
                 lineHeight: "15px",
                 textAlign: "center",
                 ...row1,
