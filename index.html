@@ -2,18 +2,37 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5"
+    />
     <meta
       name="description"
       content="Pide hamburguesas, almuerzos y bebidas en Whopper King (Pasto). Menú, carrito y pago en local o a domicilio."
     />
     <meta name="theme-color" content="#ed6047" />
     <link rel="icon" type="image/svg+xml" href="/whopper-king/favicon.svg" />
-    <title>Inicio · Whopper King</title>
-    <script type="module" crossorigin src="/whopper-king/assets/index-ylGiCJNX.js"></script>
-    <link rel="stylesheet" crossorigin href="/whopper-king/assets/index-DcUbhUjr.css">
-  </head>
+    <!-- LCP: hero Inicio (WebP) descubrible en el HTML inicial -->
+    <link
+      rel="preload"
+      as="image"
+      href="/whopper-king/figma-assets/a86a1986-9af3-483e-8ba2-ce441b5ed50f.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
+    <title>Inicio - Whopper King</title>
+    <script type="module" crossorigin src="/whopper-king/assets/index-k0j261Cq.js"></script>
+    <link rel="modulepreload" crossorigin href="/whopper-king/assets/react-vendor-DPFsPZMR.js">
+    <link rel="modulepreload" crossorigin href="/whopper-king/assets/cognito-DlaGa_pH.js">
+    <link rel="stylesheet" crossorigin href="/whopper-king/assets/index-hDDpqgZQ.css">
+  <link rel="manifest" href="/whopper-king/manifest.webmanifest"></head>
   <body>
-    <div id="root"></div>
+    <div id="root"></div>
+    <script>
+      // Cognito/buffer en Vite: `global` no existe en el navegador
+      if (typeof globalThis !== 'undefined' && typeof globalThis.global === 'undefined') {
+        globalThis.global = globalThis;
+      }
+    </script>
   </body>
 </html>
