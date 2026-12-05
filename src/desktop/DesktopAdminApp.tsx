@@ -1985,7 +1985,7 @@ function EditMovimientoPage({ navigate }: { navigate: NavFn }) {
         <form
           className="dk-panel dk-form dk-form--wide"
           style={{ maxWidth: 'none' }}
-          onSubmit={(e: FormEvent) => {
+          onSubmit={(e: FormEvent<HTMLFormElement>) => {
             e.preventDefault();
             const fd = new FormData(e.currentTarget);
             const nuevo = String(fd.get('nuevo') || '').trim();
@@ -2169,7 +2169,7 @@ function EditPedidoPage({ navigate }: { navigate: NavFn }) {
         <form
           className="dk-panel dk-form dk-form--wide"
           style={{ maxWidth: 'none' }}
-          onSubmit={(e: FormEvent) => {
+          onSubmit={(e: FormEvent<HTMLFormElement>) => {
             e.preventDefault();
             void import('@/shared/api/adminOpsApi').then((api) => {
               api.setCorrDraft({

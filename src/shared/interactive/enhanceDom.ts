@@ -4278,7 +4278,9 @@ function mountAdminEntradaForm(
         productSelect?.setAttribute('data-proto-admin-field', 'producto');
         productSelect?.setAttribute('data-proto-entrada-product', '1');
 
-        const byId = new Map(insumos.map((i) => [String(i.id_insumo), i]));
+        const byId = new Map(
+          insumos.map((i) => [String(i.id_insumo), i] as const),
+        );
         const syncFromProduct = () => {
           const id = productSelect?.value || '';
           paintSummary(byId.get(id));
@@ -5878,8 +5880,9 @@ function ensureAdminMoreDrawer(
     el.remove(),
   );
 
-  scrim = document.createElement('button');
-  scrim.type = 'button';
+  const scrimBtn = document.createElement('button');
+  scrimBtn.type = 'button';
+  scrim = scrimBtn;
   scrim.setAttribute('data-proto-admin-more-scrim', '1');
   scrim.setAttribute('data-open', '0');
   scrim.setAttribute('aria-label', 'Cerrar menú');
@@ -6870,6 +6873,7 @@ function pinPaymentCta(root: HTMLElement) {
       .forEach((el) => el.remove());
     return;
   }
+  const paySource: HTMLElement = source;
 
   // Barra limpia (no clonar Figma)
   let bar = host.querySelector<HTMLElement>(
@@ -6945,16 +6949,16 @@ function pinPaymentCta(root: HTMLElement) {
     'box-shadow:0 1px 2px rgba(0,0,0,0.05)',
   ].join(';');
 
-  source.setAttribute('data-proto-pay-cta-source', '1');
-  source.setAttribute('aria-hidden', 'true');
-  source.style.setProperty('visibility', 'hidden', 'important');
-  source.style.setProperty('pointer-events', 'none', 'important');
-  source.style.setProperty('height', '0', 'important');
-  source.style.setProperty('min-height', '0', 'important');
-  source.style.setProperty('max-height', '0', 'important');
-  source.style.setProperty('overflow', 'hidden', 'important');
-  source.style.setProperty('padding', '0', 'important');
-  source.style.setProperty('margin', '0', 'important');
+  paySource.setAttribute('data-proto-pay-cta-source', '1');
+  paySource.setAttribute('aria-hidden', 'true');
+  paySource.style.setProperty('visibility', 'hidden', 'important');
+  paySource.style.setProperty('pointer-events', 'none', 'important');
+  paySource.style.setProperty('height', '0', 'important');
+  paySource.style.setProperty('min-height', '0', 'important');
+  paySource.style.setProperty('max-height', '0', 'important');
+  paySource.style.setProperty('overflow', 'hidden', 'important');
+  paySource.style.setProperty('padding', '0', 'important');
+  paySource.style.setProperty('margin', '0', 'important');
 
   const scroll =
     root.querySelector<HTMLElement>('[data-proto-scroll]') ||
