@@ -145,4 +145,32 @@ export const MSG = {
     'No se pudo abrir Google',
     'Revise la conexión e intente de nuevo',
   ),
+  noCargoPqrs: errorMsg(
+    'No se pudieron cargar las PQRS',
+    'Revise la conexión e intente de nuevo',
+  ),
+  sinConexion: errorMsg(
+    'No hay conexión con el servidor',
+    'Revise internet o la API e intente de nuevo',
+  ),
 } as const;
+
+/** Evita toasts crudos tipo «Failed to fetch» / TypeError de red. */
+export function friendlyApiError(err: unknown, fallback: string): string {
+  if (!(err instanceof Error) || !err.message) return fallback;
+  const raw = err.message.trim();
+  const low = raw.toLowerCase();
+  if (
+    low === 'failed to fetch' ||
+    low === 'networkerror when attempting to fetch resource.' ||
+    low.includes('networkerror') ||
+    low.includes('network request failed') ||
+    low === 'load failed' ||
+    low === 'fetch failed'
+  ) {
+    return MSG.sinConexion;
+  }
+  // Mensajes de API en inglés muy técnicos → fallback
+  if (/^(typeerror|syntaxerror|aborterror)/i.test(raw)) return fallback;
+  return raw.length > 160 ? fallback : raw;
+}

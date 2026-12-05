@@ -1,5 +1,5 @@
 /**
- * RNF-18 · sondeo mínimo de disponibilidad (health + menú + shell Pages).
+ * RNF-18 - sondeo mínimo de disponibilidad (health + menú + shell Pages).
  * Uso: node scripts/rnf18-uptime.mjs
  * Env: API_URL, FRONT_URL, SAMPLES (default 20), INTERVAL_MS (default 2000)
  */

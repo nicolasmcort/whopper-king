@@ -46,7 +46,7 @@ function FieldShell({ children }: { children: React.ReactNode }) {
         padding: '0 16px',
         boxSizing: 'border-box',
         width: '100%',
-        minWidth: 0,
+  minWidth: 0,
         position: 'relative',
       }}
     >
@@ -107,7 +107,7 @@ export function MisDatos() {
   const inputStyle: React.CSSProperties = {
     ...fontInter,
     flex: 1,
-    minWidth: 0,
+      minWidth: 0,
     width: '100%',
     border: 'none',
     outline: 'none',
@@ -165,14 +165,14 @@ export function MisDatos() {
         <span
           style={{
             ...fontManrope,
-            fontSize: 22,
+                fontSize: 22,
             fontWeight: 700,
             letterSpacing: '-0.4px',
             lineHeight: '30px',
           }}
         >
           Mis datos
-        </span>
+            </span>
       </div>
 
       <form
@@ -193,7 +193,7 @@ export function MisDatos() {
             style={{
               width: 80,
               height: 80,
-              borderRadius: 40,
+                borderRadius: 40,
               background: '#f5efe7',
               boxShadow: 'inset 0 0 0 3px #fff1eb',
               display: 'flex',
@@ -211,14 +211,14 @@ export function MisDatos() {
               }}
             >
               {avatar}
-            </span>
+              </span>
           </div>
         </div>
 
         <label style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <span style={{ ...fontInter, fontSize: 16, fontWeight: 600, color: INK }}>
+          <span style={{ ...fontInter, fontSize: 15, fontWeight: 500, color: MUTED }}>
             Nombre completo
-          </span>
+                </span>
           <FieldShell>
             <input
               className="proto-field"
@@ -233,7 +233,7 @@ export function MisDatos() {
         </label>
 
         <label style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <span style={{ ...fontInter, fontSize: 16, fontWeight: 600, color: INK }}>Celular</span>
+          <span style={{ ...fontInter, fontSize: 15, fontWeight: 500, color: MUTED }}>Celular</span>
           <FieldShell>
             <input
               className="proto-field"
@@ -249,7 +249,7 @@ export function MisDatos() {
         </label>
 
         <label style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <span style={{ ...fontInter, fontSize: 16, fontWeight: 600, color: INK }}>Correo</span>
+          <span style={{ ...fontInter, fontSize: 15, fontWeight: 500, color: MUTED }}>Correo</span>
           <FieldShell>
             <input
               className="proto-field"
@@ -318,7 +318,7 @@ export function MisDatos() {
             background: CORAL,
             color: '#ffffff',
             ...fontManrope,
-            fontSize: 16,
+              fontSize: 16,
             fontWeight: 700,
             cursor: 'pointer',
             boxShadow: '0 6px 16px rgba(237, 96, 71, 0.35)',

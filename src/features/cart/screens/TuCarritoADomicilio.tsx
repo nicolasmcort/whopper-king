@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import {
   ClientBackIcon,
   ClientUtensilsIcon,
@@ -373,7 +373,7 @@ export function TuCarritoADomicilio() {
             </div>
           </div>
           <div data-figma-id="650:2620" style={{
-              ...row1,
+              display: "none", ...row1,
               minWidth: 0,
               position: "relative",
               height: "max-content",
@@ -396,7 +396,7 @@ export function TuCarritoADomicilio() {
                   position: "relative",
                   flexShrink: 0
                 }}>
-                {"Llega en 35–50 min"}
+                {""}
               </span>
             </div>
           </div>

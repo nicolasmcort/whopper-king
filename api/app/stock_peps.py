@@ -116,11 +116,11 @@ def descontar_insumo_peps(
     nota_final = nota or ""
     if consumos:
         detalle = ", ".join(f"L{c['id_lote']}−{c['cantidad']}" for c in consumos)
-        nota_final = (nota_final + " · PEPS " + detalle).strip(" ·")
+        nota_final = (nota_final + " - PEPS " + detalle).strip(" - ")
     if restante > 0.0005:
         nota_final = (
-            f"{nota_final} · sin lote para {round(restante, 3)} (solo stock agregado)"
-        ).strip(" ·")
+            f"{nota_final} - sin lote para {round(restante, 3)} (solo stock agregado)"
+        ).strip(" - ")
 
     insert_movimiento(
         cur,

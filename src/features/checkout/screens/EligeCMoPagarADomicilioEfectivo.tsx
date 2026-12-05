@@ -220,13 +220,14 @@ export function EligeCMoPagarADomicilioEfectivo() {
             </div>
           </div>
           <div data-figma-id="653:4109" style={{
+              display: "none",
               minWidth: 0,
               position: "relative",
               height: 12,
               flexShrink: 0,
               alignSelf: "stretch"
             }}>
-            <div data-figma-id="653:4110" style={{
+            <div data-figma-id="653:4110" style={{ display: "none",
                 ...row1,
                 gap: 6,
                 position: "absolute",
@@ -251,7 +252,7 @@ export function EligeCMoPagarADomicilioEfectivo() {
                     position: "relative",
                     flexShrink: 0
                   }}>
-                  {"Llega en 35–50 min"}
+                  {""}
                 </span>
               </div>
             </div>

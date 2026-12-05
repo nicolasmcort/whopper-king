@@ -1,5 +1,5 @@
 """
-HU-015 · Cuadrar el conteo de la semana (físico vs sistema).
+HU-015 - Cuadrar el conteo de la semana (físico vs sistema).
 """
 
 from __future__ import annotations

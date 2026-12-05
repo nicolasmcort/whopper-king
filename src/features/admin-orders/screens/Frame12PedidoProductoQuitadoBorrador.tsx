@@ -513,7 +513,7 @@ export function Frame12PedidoProductoQuitadoBorrador() {
             flexGrow: 1,
             flexBasis: 0
           }}>
-          {"Porque sí."}
+          {"Porque…"}
         </span>
       </div>
     </div>

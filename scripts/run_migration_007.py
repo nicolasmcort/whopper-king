@@ -37,7 +37,7 @@ def main() -> None:
         where table_name='pedido' and column_name='stock_descontado'
         """
     )
-    print("007 applied · stock_descontado col", cur.fetchone()[0])
+    print("007 applied - stock_descontado col", cur.fetchone()[0])
     cur.close()
     conn.close()
 

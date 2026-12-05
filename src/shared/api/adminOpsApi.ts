@@ -32,10 +32,34 @@ export type StatsResumen = {
   alertas_stock: number;
 };
 
+export type StatsCanalFila = {
+  canal: string;
+  titulo?: string;
+  ventas: number;
+  pedidos: number;
+  utilidades?: number;
+  share_pct: number;
+  share_utilidad_pct?: number;
+};
+
+export type StatsCanalComparar = {
+  clave: string;
+  titulo: string;
+  ventas: number;
+  utilidades: number;
+  pedidos: number;
+  share_pct: number;
+  share_utilidad_pct: number;
+};
+
 export type StatsCanal = {
   periodo: string;
   total_ventas: number;
-  canales: { canal: string; ventas: number; pedidos: number; share_pct: number }[];
+  total_utilidades?: number;
+  origen?: string;
+  canales: StatsCanalFila[];
+  /** Domicilios vs Salón para la barra Comparar canales. */
+  comparar?: StatsCanalComparar[];
 };
 
 export type MargenPlato = {
@@ -73,6 +97,20 @@ export type CorreccionRow = {
 
 export function fetchInsumos(alerta = false) {
   return apiFetch<InsumoRow[]>(`/api/v1/insumos${alerta ? '?alerta=true' : ''}`);
+}
+
+export function actualizarAlertaInsumo(
+  idInsumo: number,
+  body: { stock_minimo: number; unidad?: string },
+) {
+  return apiFetch<
+    InsumoRow & {
+      mensaje: string;
+    }
+  >(`/api/v1/insumos/${idInsumo}`, {
+    method: 'PATCH',
+    body: JSON.stringify(body),
+  });
 }
 
 export type ProveedorRow = { id_proveedor: number; nombre: string };
@@ -182,7 +220,7 @@ export function confirmarPedidoAdmin(id: number) {
   }>(`/api/v1/pedidos/${id}/confirmar`, { method: 'POST' });
 }
 
-/** RNF-21 · Anula y revierte inventario si se había descontado. */
+/** RNF-21 - Anula y revierte inventario si se había descontado. */
 export function anularPedidoAdmin(id: number) {
   return apiFetch<{
     id_pedido: number;
@@ -210,7 +248,7 @@ export type MovimientoStockRow = {
   ya_revertido?: boolean;
 };
 
-/** RNF-20 · Listado auditado desde Neon. */
+/** RNF-20 - Listado auditado desde Neon. */
 export function fetchMovimientosStock(limite = 80) {
   return apiFetch<MovimientoStockRow[]>(`/api/v1/movimientos?limite=${limite}`);
 }
@@ -224,7 +262,9 @@ export function revertirMovimientoStock(id: number) {
 }
 
 export function fetchPedidoDetalleAdmin(id: number) {
-  return apiFetch<PedidoDetalleAdmin>(`/api/v1/pedidos/${id}`);
+  // /detalle evita el choque con GET /pedidos/{id} del router cliente
+  // (que respondía 403 «Pedido de otro cliente» al personal admin).
+  return apiFetch<PedidoDetalleAdmin>(`/api/v1/pedidos/${id}/detalle`);
 }
 
 export function corregirPedidoAdmin(
@@ -297,7 +337,7 @@ export type CierreDia = {
   pedidos: number;
   unidades: number;
   canales: { canal: string; ventas: number; pedidos: number }[];
-  consumo_insumos: { insumo: string; unidad: string; cantidad: number }[];
+  consumo_insumos: { insumo: string; unidad: string; cantidad: number; costo?: number }[];
   entradas?: { insumo: string; unidad: string; cantidad: number }[];
   correcciones: { movimientos: number; cantidad_ajustada: number };
   movimientos_inventario?: { cantidad: number; total_unidades: number };
@@ -350,6 +390,94 @@ export function fetchMargenes(periodo: string) {
   return apiFetch<{ platos: MargenPlato[] }>(
     `/api/v1/estadisticas/margen-plato?periodo=${periodo}`,
   );
+}
+
+export type ConsumoInsumoFila = {
+  insumo: string;
+  unidad: string;
+  cantidad: number;
+  costo: number;
+};
+
+export function fetchStatsConsumo(periodo: string) {
+  return apiFetch<{
+    periodo: string;
+    origen?: string;
+    insumos: ConsumoInsumoFila[];
+    costo_total: number;
+    vacio: boolean;
+    mensaje: string | null;
+  }>(`/api/v1/estadisticas/consumo-insumos?periodo=${periodo}`);
+}
+
+/** Misma fuente PC + móvil: endpoint de consumo o fallback fichas × unidades. */
+export async function loadStatsConsumo(periodo: string): Promise<{
+  insumos: ConsumoInsumoFila[];
+  costo_total: number;
+  origen: string;
+}> {
+  try {
+    const c = await fetchStatsConsumo(periodo);
+    if (c && !c.vacio && c.insumos.length > 0) {
+      let insumos = c.insumos;
+      let costo_total = c.costo_total || 0;
+      if (costo_total <= 0) {
+        const stock = await fetchInsumos().catch(() => [] as InsumoRow[]);
+        insumos = c.insumos.map((row) => {
+          if (row.costo > 0) return row;
+          const hit = stock.find(
+            (s) => s.nombre.trim().toLowerCase() === row.insumo.trim().toLowerCase(),
+          );
+          const costo = Math.round(row.cantidad * (hit?.costo_unitario || 0));
+          return { ...row, costo };
+        });
+        costo_total = Math.round(insumos.reduce((s, x) => s + (x.costo || 0), 0));
+      }
+      return { insumos, costo_total, origen: c.origen || 'api' };
+    }
+  } catch {
+    /* fallback abajo */
+  }
+
+  const [m, productos] = await Promise.all([
+    fetchMargenes(periodo),
+    fetchProductosFicha(),
+  ]);
+  const sold = (m.platos || []).filter((x) => (x.unidades || 0) > 0);
+  const acc = new Map<string, ConsumoInsumoFila>();
+  await Promise.all(
+    sold.slice(0, 16).map(async (plate) => {
+      const pf =
+        productos.find((x) => x.id_seleccionable === plate.id_seleccionable) ||
+        productos.find(
+          (x) => x.nombre.trim().toLowerCase() === plate.nombre.trim().toLowerCase(),
+        );
+      if (!pf || pf.n_insumos <= 0) return;
+      const receta = await fetchReceta(pf.id_producto).catch(() => null);
+      if (!receta?.lineas?.length) return;
+      for (const line of receta.lineas) {
+        const nombre = line.nombre || `Insumo ${line.id_insumo}`;
+        const cant = line.cantidad_receta * plate.unidades;
+        const prev = acc.get(nombre) || {
+          insumo: nombre,
+          unidad: line.unidad || '',
+          cantidad: 0,
+          costo: 0,
+        };
+        prev.cantidad += cant;
+        prev.costo += cant * (line.costo_unitario || 0);
+        acc.set(nombre, prev);
+      }
+    }),
+  );
+  const insumos = [...acc.values()]
+    .map((x) => ({ ...x, costo: Math.round(x.costo) }))
+    .sort((a, b) => b.cantidad - a.cantidad);
+  return {
+    insumos,
+    costo_total: Math.round(insumos.reduce((s, x) => s + (x.costo || 0), 0)),
+    origen: 'fichas',
+  };
 }
 
 export function fetchHistorialPrecios() {

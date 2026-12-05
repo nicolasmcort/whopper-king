@@ -1,6 +1,7 @@
 import React from 'react';
 import { StatsCategoryTabs } from '@/shared/components/ui/StatsCategoryTabs';
 import { InventarioNavIcon } from '@/shared/components/ui/InventarioNavIcon';
+import { STATS_PLATES, STATS_PLATES_TOTAL_UNITS } from '@/desktop/adminCatalog';
 type LayerValue = string | number;
 const absoluteLayer = (left: LayerValue, top: LayerValue, width: LayerValue, height: LayerValue, style: React.CSSProperties = {}): React.CSSProperties => ({
   position: "absolute",
@@ -145,12 +146,12 @@ const row3: React.CSSProperties = {
   padding: "12px 14px",
   boxSizing: "border-box"
 };
-const surface4: React.CSSProperties = {
-  background: "url(\"/figma-assets/995f152c-6ad0-425d-8860-d45247369bcf.jpg\")",
-  backgroundSize: "183.513% 100%",
-  backgroundPosition: "50% 0%",
-  backgroundRepeat: "no-repeat"
-};
+const plateThumb = (image: string): React.CSSProperties => ({
+  background: image ? `url("${image}")` : '#e8eaed',
+  backgroundSize: 'cover',
+  backgroundPosition: 'center',
+  backgroundRepeat: 'no-repeat',
+});
 const row6: React.CSSProperties = {
   ...row1,
   minWidth: 0,
@@ -257,83 +258,6 @@ const font_PlusJakartaS_11: React.CSSProperties = {
   letterSpacing: "0.44px",
   textAlign: "center"
 };
-function Insumo1CarneDeRes(p: {
-  "data-figma-id": string;
-  width: number;
-  text: string;
-  text2: string;
-  text3: string;
-}) {
-  return <div data-figma-id={p["data-figma-id"]} style={fixedLayer(313, 67.077, {
-    ...surface5,
-    ...col8
-  })}>
-      <div data-figma-id="738:9040" style={{
-      ...row7,
-      position: "relative",
-      flexShrink: 0,
-      alignSelf: "stretch"
-    }}>
-        <div data-figma-id="738:9035" style={fixedLayer(p.width, "max-content", {
-        ...row1,
-        gap: 4
-      })}>
-          <div data-figma-id="738:9036" style={fixedLayer("max-content", 22, col2)}>
-            <span data-figma-id="738:9037" style={{
-            ...font_PlusJakartaS_16,
-            ...row1,
-            position: "relative",
-            flexShrink: 0
-          }}>
-              {p.text}
-            </span>
-          </div>
-        </div>
-        <div data-figma-id="738:9038" style={fixedLayer("max-content", 22, col9)}>
-          <span data-figma-id="738:9039" style={{
-          ...font_PlusJakartaS_14b,
-          ...row8,
-          position: "relative",
-          flexShrink: 0
-        }}>
-            {p.text2}
-          </span>
-        </div>
-      </div>
-      <div data-figma-id="738:9047" style={{
-      ...row9,
-      position: "relative",
-      flexShrink: 0,
-      alignSelf: "stretch"
-    }}>
-        <div data-figma-id="738:9048" style={{
-        ...col1,
-        position: "relative",
-        height: 14,
-        flexShrink: 1,
-        flexGrow: 1,
-        flexBasis: 0
-      }}>
-          <span data-figma-id="738:9049" style={{
-          ...font_PlusJakartaS_12b,
-          ...row1,
-          position: "relative",
-          flexShrink: 0
-        }}>
-            {"Costo"}
-          </span>
-        </div>
-        <span data-figma-id="738:9050" style={{
-        ...font_PlusJakartaS_14,
-        ...row1,
-        position: "relative",
-        flexShrink: 0
-      }}>
-          {p.text3}
-        </span>
-      </div>
-    </div>;
-}
 function Part(p: {
   "data-figma-id": string;
   viewBox: string;
@@ -462,76 +386,25 @@ export function Frame3PlatosInsumosYUtilidad() {
         background: "#f7f9fb",
         minWidth: 0,
         display: "flex",
-        padding: "10px 20px 20px",
+        padding: "10px 16px 120px",
         boxSizing: "border-box",
         flexDirection: "column",
-        gap: 30,
+        gap: 16,
         position: "relative",
-        height: 1108.309,
+        height: "max-content",
         flexShrink: 0,
-        alignSelf: "stretch"
+        alignSelf: "stretch",
+        overflow: "visible",
+        width: "100%",
+        maxWidth: "100%"
       }}>
-      <div data-figma-id="738:9272" style={{
-          ...row1,
-          minWidth: 0,
-          padding: "0 20px 0 15px",
-          boxSizing: "border-box",
-          gap: 4,
-          position: "relative",
-          height: "max-content",
-          flexShrink: 0,
-          alignSelf: "stretch"
-        }}>
-        <div data-figma-id="738:9258" style={{
-            ...row1,
-            minWidth: 0,
-            gap: 4,
-            position: "relative",
-            height: "max-content",
-            flexShrink: 1,
-            flexGrow: 1,
-            flexBasis: 0
-          }}>
-          <div data-figma-id="738:9259" style={fixedLayer(8, 8, {
-              background: "#2457c5",
-              borderRadius: 9999
-            })} />
-          <div data-figma-id="738:9260" style={fixedLayer("max-content", 14, col2)}>
-            <span data-figma-id="738:9261" style={{
-                ...font_PlusJakartaS,
-                ...text1,
-                ...text4,
-                color: "#2457c5",
-                letterSpacing: "0.55px",
-                textTransform: "uppercase",
-                ...row1,
-                position: "relative",
-                flexShrink: 0
-              }}>
-              {"EN TIEMPO REAL"}
-            </span>
-          </div>
-        </div>
-        <div data-figma-id="586:2554" style={fixedLayer(40, 40, {
-            ...surface2,
-            ...row2,
-            justifyContent: "center"
-          })}>
-          <svg width={18} height={18} viewBox="0 0 24 24" aria-hidden>
-            <path
-              d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5a5 5 0 0 1-8.9 3.1L6.7 16.5A7.97 7.97 0 0 0 12 20a8 8 0 0 0 5.65-13.65Z"
-              fill="#434655"
-            />
-          </svg>
-        </div>
-      </div>
       <div data-figma-id="586:2220" style={{
           minWidth: 0,
           display: "flex",
           flexDirection: "column",
-          gap: 30,
+          gap: 16,
           position: "relative",
-          height: 1008.309,
+          height: "auto",
           flexShrink: 0,
           alignSelf: "stretch"
         }}>
@@ -541,75 +414,16 @@ export function Frame3PlatosInsumosYUtilidad() {
             borderRadius: 16,
             minWidth: 0,
             display: "flex",
-            padding: "20px 0 30px",
+            padding: "18px 0 24px",
             boxSizing: "border-box",
             flexDirection: "column",
             gap: 8,
             position: "relative",
-            height: 468,
+            height: "max-content",
             flexShrink: 0,
-            alignSelf: "stretch"
+            alignSelf: "stretch",
+            overflow: "visible"
           }}>
-          <div data-figma-id="738:9025" style={fixedLayer(350, "max-content", {
-              ...row1,
-              overflow: "hidden",
-              padding: "5px 20px 15px",
-              boxSizing: "border-box",
-              gap: 8
-            })}>
-            <div data-figma-id="738:9000" style={fixedLayer(108, "max-content", {
-                background: "#eff1f5",
-                boxShadow: "inset 0 0 0 1px #2457c5",
-                borderRadius: 90,
-                ...row3
-              })}>
-              <span data-figma-id="738:9001" style={{
-                  ...font_Manrope,
-                  color: "#2457c5",
-                  fontSize: 16,
-                  fontWeight: 800,
-                  lineHeight: "17px",
-                  position: "relative",
-                  flexShrink: 0
-                }}>
-                {"Und vendidas"}
-              </span>
-            </div>
-            <div data-figma-id="738:9002" style={fixedLayer(103, "max-content", {
-                boxShadow: "inset 0 0 0 1px #93afeb",
-                borderRadius: 90,
-                ...row3
-              })}>
-              <span data-figma-id="738:9003" style={{
-                  ...font_Manrope,
-                  color: "#111827",
-                  fontSize: 16,
-                  fontWeight: 600,
-                  lineHeight: "17px",
-                  position: "relative",
-                  flexShrink: 0
-                }}>
-                {"Ventas netas"}
-              </span>
-            </div>
-            <div data-figma-id="738:9004" style={fixedLayer(87, "max-content", {
-                boxShadow: "inset 0 0 0 1px #93afeb",
-                borderRadius: 90,
-                ...row3
-              })}>
-              <span data-figma-id="738:9005" style={{
-                  ...font_Manrope,
-                  color: "#111827",
-                  fontSize: 16,
-                  fontWeight: 600,
-                  lineHeight: "17px",
-                  position: "relative",
-                  flexShrink: 0
-                }}>
-                {"Utilidades"}
-              </span>
-            </div>
-          </div>
           <div data-figma-id="586:2257" style={{
               ...row1,
               ...layout2,
@@ -618,7 +432,8 @@ export function Frame3PlatosInsumosYUtilidad() {
               position: "relative",
               height: "max-content",
               flexShrink: 0,
-              alignSelf: "stretch"
+              alignSelf: "stretch",
+              paddingTop: 4,
             }}>
             <div data-figma-id="586:2258" style={fixedLayer(100, "max-content", {
                 ...row1,
@@ -646,61 +461,77 @@ export function Frame3PlatosInsumosYUtilidad() {
                   position: "relative",
                   flexShrink: 0
                 }}>
-                {"34 und vendidas en total"}
+                {STATS_PLATES_TOTAL_UNITS}
               </span>
             </div>
           </div>
-          <div data-figma-id="586:2265" style={fixedLayer(350, 313, {
+          <div data-figma-id="586:2265" style={{
               ...row1,
+              width: "100%",
+              maxWidth: 350,
+              height: "max-content",
               flexDirection: "column",
-              gap: 8
-            })}>
-            <div data-figma-id="733:8378" style={fixedLayer(314, 99, {
+              gap: 8,
+              padding: "0 12px 8px",
+              boxSizing: "border-box",
+              overflow: "visible",
+              alignSelf: "stretch"
+            }}>
+            {STATS_PLATES.map((plate, index) => {
+              const rank = index + 1;
+              const isFirst = rank === 1;
+              return (
+            <div key={plate.productId} data-figma-id={rank === 1 ? "733:8378" : rank === 2 ? "733:8422" : "733:8466"} style={{
                 ...surface3,
-                ...col3
-              })}>
-              <div data-figma-id="733:8346" style={{
+                ...col3,
+                width: "100%",
+                maxWidth: 330,
+                height: "max-content",
+                overflow: "visible"
+              }}>
+              <div style={{
                   ...row4,
                   position: "relative",
                   height: "max-content",
                   flexShrink: 0,
                   alignSelf: "stretch"
                 }}>
-                <div data-figma-id="733:8347" style={fixedLayer(64, 64, {
+                <div style={fixedLayer(64, 64, {
                     ...col4,
                     borderRadius: 12
                   })}>
-                  <div data-figma-id="733:8348" style={{
-                      ...surface4,
+                  <div
+                    data-proto-product={plate.productId}
+                    style={{
+                      ...plateThumb(plate.image),
                       ...layout7,
                       position: "relative",
                       flexShrink: 1,
                       flexGrow: 1,
                       flexBasis: 0,
                       alignSelf: "stretch"
-                    }} />
-                  <div data-figma-id="733:8349" style={absoluteLayer(4, 4, 24, 24, {
-                      ...surface1,
-                      background: "#0037b0",
-                      borderRadius: 9999,
+                    }}
+                  />
+                  <div style={absoluteLayer(4, 4, 24, 24, {
+                      ...(isFirst
+                        ? { ...surface1, background: "#0037b0", borderRadius: 9999 }
+                        : surface2),
                       ...row5
                     })}>
-                    <span data-figma-id="733:8350" style={{
-                        ...font_PlusJakartaS,
-                        ...text1,
-                        ...text4,
-                        color: "#ffffff",
-                        letterSpacing: "0.44px",
+                    <span style={{
+                        ...(isFirst
+                          ? { ...font_PlusJakartaS, ...text1, ...text4, color: "#ffffff", letterSpacing: "0.44px" }
+                          : font_PlusJakartaS_11),
                         textAlign: "center",
                         ...row2,
                         position: "relative",
                         flexShrink: 0
                       }}>
-                      {"#1"}
+                      {`#${rank}`}
                     </span>
                   </div>
                 </div>
-                <div data-figma-id="733:8351" style={{
+                <div style={{
                     ...row1,
                     ...layout5,
                     minWidth: 0,
@@ -710,50 +541,54 @@ export function Frame3PlatosInsumosYUtilidad() {
                     flexGrow: 1,
                     flexBasis: 0
                   }}>
-                  <div data-figma-id="733:8352" style={{
+                  <div style={{
                       ...row6,
                       position: "relative",
                       height: "max-content",
                       flexShrink: 0,
                       alignSelf: "stretch"
                     }}>
-                    <div data-figma-id="733:8353" style={fixedLayer("max-content", 22, col5)}>
-                      <span data-figma-id="733:8354" style={{
+                    <div style={fixedLayer("max-content", 22, col5)}>
+                      <span style={{
                           ...font_PlusJakartaS_16,
                           ...row1,
                           position: "relative",
-                          flexShrink: 0
+                          flexShrink: 0,
+                          whiteSpace: "nowrap",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          maxWidth: 160
                         }}>
-                        {"Whopper Clásica"}
+                        {plate.name}
                       </span>
                     </div>
-                    <div data-figma-id="733:8355" style={fixedLayer("max-content", 20, {
-                        background: "#dce1ff",
+                    <div style={fixedLayer("max-content", 20, {
+                        background: isFirst ? "#dce1ff" : "#eceef0",
                         borderRadius: 9999,
                         ...col6
                       })}>
-                      <span data-figma-id="733:8356" style={{
+                      <span style={{
                           ...font_PlusJakartaS_12,
                           ...row1,
                           position: "relative",
                           flexShrink: 0
                         }}>
-                        {"18 und"}
+                        {plate.units}
                       </span>
                     </div>
                   </div>
-                  <div data-figma-id="733:8357" style={{
+                  <div style={{
                       ...col7,
                       position: "relative",
                       height: 49,
                       flexShrink: 0,
                       alignSelf: "stretch"
                     }}>
-                    <div data-figma-id="733:8358" style={fixedLayer(208, "max-content", {
+                    <div style={fixedLayer(208, "max-content", {
                         ...row1,
                         ...layout1
                       })}>
-                      <div data-figma-id="733:8359" style={{
+                      <div style={{
                           ...col1,
                           position: "relative",
                           height: 14,
@@ -761,7 +596,7 @@ export function Frame3PlatosInsumosYUtilidad() {
                           flexGrow: 1,
                           flexBasis: 0
                         }}>
-                        <span data-figma-id="733:8360" style={{
+                        <span style={{
                             ...font_PlusJakartaS_12b,
                             ...row1,
                             position: "relative",
@@ -770,20 +605,20 @@ export function Frame3PlatosInsumosYUtilidad() {
                           {"Ventas netas"}
                         </span>
                       </div>
-                      <span data-figma-id="733:8361" style={{
+                      <span style={{
                           ...font_PlusJakartaS_14,
                           ...row1,
                           position: "relative",
                           flexShrink: 0
                         }}>
-                        {"$432.000"}
+                        {plate.sales}
                       </span>
                     </div>
-                    <div data-figma-id="733:8368" style={fixedLayer(208, "max-content", {
+                    <div style={fixedLayer(208, "max-content", {
                         ...row1,
                         ...layout1
                       })}>
-                      <div data-figma-id="733:8369" style={{
+                      <div style={{
                           ...col1,
                           position: "relative",
                           height: 14,
@@ -791,7 +626,7 @@ export function Frame3PlatosInsumosYUtilidad() {
                           flexGrow: 1,
                           flexBasis: 0
                         }}>
-                        <span data-figma-id="733:8370" style={{
+                        <span style={{
                             ...font_PlusJakartaS_12b,
                             ...row1,
                             position: "relative",
@@ -800,415 +635,119 @@ export function Frame3PlatosInsumosYUtilidad() {
                           {"Utilidades"}
                         </span>
                       </div>
-                      <span data-figma-id="733:8371" style={{
+                      <span style={{
                           ...font_PlusJakartaS_14,
                           ...row1,
                           position: "relative",
                           flexShrink: 0
                         }}>
-                        {"$268.000"}
+                        {plate.profit}
                       </span>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-            <div data-figma-id="733:8422" style={fixedLayer(314, 99, {
-                ...surface3,
-                ...col3
-              })}>
-              <div data-figma-id="733:8346~2" style={{
-                  ...row4,
-                  position: "relative",
-                  height: "max-content",
-                  flexShrink: 0,
-                  alignSelf: "stretch"
-                }}>
-                <div data-figma-id="733:8347~2" style={fixedLayer(64, 64, {
-                    ...col4,
-                    borderRadius: 12
-                  })}>
-                  <div data-figma-id="733:8348~2" style={{
-                      ...surface4,
-                      ...layout7,
-                      position: "relative",
-                      flexShrink: 1,
-                      flexGrow: 1,
-                      flexBasis: 0,
-                      alignSelf: "stretch"
-                    }} />
-                  <div data-figma-id="733:8349~2" style={absoluteLayer(4, 4, 24, 24, {
-                      ...surface2,
-                      ...row5
-                    })}>
-                    <span data-figma-id="733:8350~2" style={{
-                        ...font_PlusJakartaS_11,
-                        ...row2,
-                        position: "relative",
-                        flexShrink: 0
-                      }}>
-                      {"#2"}
-                    </span>
-                  </div>
-                </div>
-                <div data-figma-id="733:8351~2" style={{
-                    ...row1,
-                    ...layout5,
-                    minWidth: 0,
-                    position: "relative",
-                    height: 73,
-                    flexShrink: 1,
-                    flexGrow: 1,
-                    flexBasis: 0
-                  }}>
-                  <div data-figma-id="733:8352~2" style={{
-                      ...row6,
-                      position: "relative",
-                      height: "max-content",
-                      flexShrink: 0,
-                      alignSelf: "stretch"
-                    }}>
-                    <div data-figma-id="733:8353~2" style={fixedLayer("max-content", 22, col5)}>
-                      <span data-figma-id="733:8354~2" style={{
-                          ...font_PlusJakartaS_16,
-                          ...row1,
-                          position: "relative",
-                          flexShrink: 0
-                        }}>
-                        {"Doble Bacon King"}
-                      </span>
-                    </div>
-                    <div data-figma-id="733:8355~2" style={fixedLayer("max-content", 20, {
-                        background: "#eceef0",
-                        borderRadius: 9999,
-                        ...col6
-                      })}>
-                      <span data-figma-id="733:8356~2" style={{
-                          ...font_PlusJakartaS_12,
-                          ...row1,
-                          position: "relative",
-                          flexShrink: 0
-                        }}>
-                        {"9 und"}
-                      </span>
-                    </div>
-                  </div>
-                  <div data-figma-id="733:8357~2" style={{
-                      ...col7,
-                      position: "relative",
-                      height: 49,
-                      flexShrink: 0,
-                      alignSelf: "stretch"
-                    }}>
-                    <div data-figma-id="733:8358~2" style={fixedLayer(208, "max-content", {
-                        ...row1,
-                        ...layout1
-                      })}>
-                      <div data-figma-id="733:8359~2" style={{
-                          ...col1,
-                          position: "relative",
-                          height: 14,
-                          flexShrink: 1,
-                          flexGrow: 1,
-                          flexBasis: 0
-                        }}>
-                        <span data-figma-id="733:8360~2" style={{
-                            ...font_PlusJakartaS_12b,
-                            ...row1,
-                            position: "relative",
-                            flexShrink: 0
-                          }}>
-                          {"Ventas netas"}
-                        </span>
-                      </div>
-                      <span data-figma-id="733:8361~2" style={{
-                          ...font_PlusJakartaS_14,
-                          ...row1,
-                          position: "relative",
-                          flexShrink: 0
-                        }}>
-                        {"$288.000"}
-                      </span>
-                    </div>
-                    <div data-figma-id="733:8368~2" style={fixedLayer(208, "max-content", {
-                        ...row1,
-                        ...layout1
-                      })}>
-                      <div data-figma-id="733:8369~2" style={{
-                          ...col1,
-                          position: "relative",
-                          height: 14,
-                          flexShrink: 1,
-                          flexGrow: 1,
-                          flexBasis: 0
-                        }}>
-                        <span data-figma-id="733:8370~2" style={{
-                            ...font_PlusJakartaS_12b,
-                            ...row1,
-                            position: "relative",
-                            flexShrink: 0
-                          }}>
-                          {"Utilidades"}
-                        </span>
-                      </div>
-                      <span data-figma-id="733:8371~2" style={{
-                          ...font_PlusJakartaS_14,
-                          ...row1,
-                          position: "relative",
-                          flexShrink: 0
-                        }}>
-                        {"$178.000"}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div data-figma-id="733:8466" style={fixedLayer(314, 99, {
-                ...surface3,
-                ...col3
-              })}>
-              <div data-figma-id="733:8346~3" style={{
-                  ...row4,
-                  position: "relative",
-                  height: "max-content",
-                  flexShrink: 0,
-                  alignSelf: "stretch"
-                }}>
-                <div data-figma-id="733:8347~3" style={fixedLayer(64, 64, {
-                    ...col4,
-                    borderRadius: 12
-                  })}>
-                  <div data-figma-id="733:8348~3" style={{
-                      ...surface4,
-                      ...layout7,
-                      position: "relative",
-                      flexShrink: 1,
-                      flexGrow: 1,
-                      flexBasis: 0,
-                      alignSelf: "stretch"
-                    }} />
-                  <div data-figma-id="733:8349~3" style={absoluteLayer(4, 4, 24, 24, {
-                      ...surface2,
-                      ...row5
-                    })}>
-                    <span data-figma-id="733:8350~3" style={{
-                        ...font_PlusJakartaS_11,
-                        ...row2,
-                        position: "relative",
-                        flexShrink: 0
-                      }}>
-                      {"#3"}
-                    </span>
-                  </div>
-                </div>
-                <div data-figma-id="733:8351~3" style={{
-                    ...row1,
-                    ...layout5,
-                    minWidth: 0,
-                    position: "relative",
-                    height: 73,
-                    flexShrink: 1,
-                    flexGrow: 1,
-                    flexBasis: 0
-                  }}>
-                  <div data-figma-id="733:8352~3" style={{
-                      ...row6,
-                      position: "relative",
-                      height: "max-content",
-                      flexShrink: 0,
-                      alignSelf: "stretch"
-                    }}>
-                    <div data-figma-id="733:8353~3" style={fixedLayer("max-content", 22, col5)}>
-                      <span data-figma-id="733:8354~3" style={{
-                          ...font_PlusJakartaS_16,
-                          ...row1,
-                          position: "relative",
-                          flexShrink: 0
-                        }}>
-                        {"Pollo Crispy"}
-                      </span>
-                    </div>
-                    <div data-figma-id="733:8355~3" style={fixedLayer("max-content", 20, {
-                        background: "#eceef0",
-                        borderRadius: 9999,
-                        ...col6
-                      })}>
-                      <span data-figma-id="733:8356~3" style={{
-                          ...font_PlusJakartaS_12,
-                          ...row1,
-                          position: "relative",
-                          flexShrink: 0
-                        }}>
-                        {"7 und"}
-                      </span>
-                    </div>
-                  </div>
-                  <div data-figma-id="733:8357~3" style={{
-                      ...col7,
-                      position: "relative",
-                      height: 49,
-                      flexShrink: 0,
-                      alignSelf: "stretch"
-                    }}>
-                    <div data-figma-id="733:8358~3" style={fixedLayer(208, "max-content", {
-                        ...row1,
-                        ...layout1
-                      })}>
-                      <div data-figma-id="733:8359~3" style={{
-                          ...col1,
-                          position: "relative",
-                          height: 14,
-                          flexShrink: 1,
-                          flexGrow: 1,
-                          flexBasis: 0
-                        }}>
-                        <span data-figma-id="733:8360~3" style={{
-                            ...font_PlusJakartaS_12b,
-                            ...row1,
-                            position: "relative",
-                            flexShrink: 0
-                          }}>
-                          {"Ventas netas"}
-                        </span>
-                      </div>
-                      <span data-figma-id="733:8361~3" style={{
-                          ...font_PlusJakartaS_14,
-                          ...row1,
-                          position: "relative",
-                          flexShrink: 0
-                        }}>
-                        {"$154.000"}
-                      </span>
-                    </div>
-                    <div data-figma-id="733:8368~3" style={fixedLayer(208, "max-content", {
-                        ...row1,
-                        ...layout1
-                      })}>
-                      <div data-figma-id="733:8369~3" style={{
-                          ...col1,
-                          position: "relative",
-                          height: 14,
-                          flexShrink: 1,
-                          flexGrow: 1,
-                          flexBasis: 0
-                        }}>
-                        <span data-figma-id="733:8370~3" style={{
-                            ...font_PlusJakartaS_12b,
-                            ...row1,
-                            position: "relative",
-                            flexShrink: 0
-                          }}>
-                          {"Utilidades"}
-                        </span>
-                      </div>
-                      <span data-figma-id="733:8371~3" style={{
-                          ...font_PlusJakartaS_14,
-                          ...row1,
-                          position: "relative",
-                          flexShrink: 0
-                        }}>
-                        {"$95.000"}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+              );
+            })}
           </div>
         </div>
-        <div data-figma-id="586:2346" style={{
-            ...surface1,
+        <div
+          data-figma-id="586:2346"
+          data-proto-insumos-panel="1"
+          style={{
             background: "#ffffff",
             boxShadow: "inset 0 0 0 1px #000000",
             borderRadius: 16,
-            ...row1,
-            ...layout4,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "stretch",
+            gap: 12,
+            padding: "16px",
+            boxSizing: "border-box",
+            width: "100%",
+            maxWidth: "100%",
             minWidth: 0,
-            gap: 14,
-            position: "relative",
-            height: 432.309,
+            height: "auto",
+            overflow: "hidden",
             flexShrink: 0,
-            alignSelf: "stretch"
-          }}>
-          <div data-figma-id="586:2336" style={fixedLayer(314, "max-content", {
-              ...row1,
-              padding: "0 4px",
-              boxSizing: "border-box",
-              justifyContent: "space-between"
-            })}>
-            <div data-figma-id="586:2337" style={fixedLayer(344, "max-content", {
-                ...row1,
-                gap: 4
-              })}>
-              <div data-figma-id="586:2340" style={fixedLayer("max-content", 28, {
-                  display: "flex",
-                  padding: "0 8.64px 0 0",
-                  boxSizing: "border-box",
-                  flexDirection: "column"
-                })}>
-                <span data-figma-id="586:2341" style={{
-                    ...font_PlusJakartaS_20,
-                    ...row1,
-                    position: "relative",
-                    width: 335,
-                    flexShrink: 0
-                  }}>
-                  {"Insumos utilizados hoy"}
-                </span>
-              </div>
-            </div>
-          </div>
-          <div data-figma-id="586:2347" style={{
-              background: "#ffffff",
-              borderRadius: 12,
-              ...row1,
-              ...layout3,
+            alignSelf: "stretch",
+          }}
+        >
+          <span
+            data-figma-id="586:2341"
+            style={{
+              fontFamily: "'Plus Jakarta Sans', 'Manrope', system-ui, sans-serif",
+              fontSize: 20,
+              fontWeight: 700,
+              lineHeight: "28px",
+              color: "#191c1e",
+              width: "100%",
               minWidth: 0,
+            }}
+          >
+            {"Insumos utilizados hoy"}
+          </span>
+          <div
+            data-figma-id="586:2347"
+            data-proto-insumo-cost-row="1"
+            style={{
+              display: "flex",
+              alignItems: "baseline",
               justifyContent: "space-between",
-              position: "relative",
-              height: "max-content",
-              flexShrink: 0,
-              alignSelf: "stretch"
-            }}>
-            <div data-figma-id="586:2348" style={fixedLayer(306, "max-content", {
-                ...row1,
-                gap: 4
-              })}>
-              <div data-figma-id="586:2352" style={fixedLayer(306, "max-content", {
-                  ...row1,
-                  justifyContent: "space-between"
-                })}>
-                <div data-figma-id="586:2353" style={fixedLayer(185, 14, col2)}>
-                  <span data-figma-id="586:2354" style={{
-                      ...font_PlusJakartaS_12b,
-                      ...row1,
-                      position: "relative",
-                      width: 195,
-                      flexShrink: 0
-                    }}>
-                    {"Costo total de insumos del día"}
-                  </span>
-                </div>
-                <div data-figma-id="586:2355" style={fixedLayer(77, 22, col2)}>
-                  <span data-figma-id="586:2356" style={{
-                      ...font_PlusJakartaS,
-                      ...text1,
-                      ...text5,
-                      ...row1,
-                      position: "relative",
-                      flexShrink: 0
-                    }}>
-                    {"$899.000"}
-                  </span>
-                </div>
-              </div>
-            </div>
+              gap: 10,
+              width: "100%",
+              maxWidth: "100%",
+              minWidth: 0,
+              boxSizing: "border-box",
+            }}
+          >
+            <span
+              data-figma-id="586:2354"
+              style={{
+                fontFamily: "'Plus Jakarta Sans', 'Manrope', system-ui, sans-serif",
+                fontSize: 12,
+                fontWeight: 600,
+                lineHeight: "16px",
+                color: "#434655",
+                whiteSpace: "normal",
+                overflowWrap: "break-word",
+                flex: "1 1 auto",
+                minWidth: 0,
+              }}
+            >
+              {"Costo total de insumos del día"}
+            </span>
+            <span
+              data-figma-id="586:2356"
+              style={{
+                fontFamily: "'Plus Jakarta Sans', 'Manrope', system-ui, sans-serif",
+                fontWeight: 700,
+                color: "#0037b0",
+                fontSize: 16,
+                lineHeight: "22px",
+                whiteSpace: "nowrap",
+                flex: "0 0 auto",
+              }}
+            >
+              {"—"}
+            </span>
           </div>
-          <Insumo1CarneDeRes data-figma-id="738:9052" width={98} text="Carne de res" text2="4.8 Kg" text3="$288.000" />
-          <Insumo1CarneDeRes data-figma-id="738:9065" width={92} text="Pan brioche" text2="34 unidades" text3="$180.000" />
-          <Insumo1CarneDeRes data-figma-id="738:9078" width={110} text="Queso chedar" text2="1.8 Kg" text3="$221.000" />
-          <Insumo1CarneDeRes data-figma-id="738:9091" width={90} text="Papa criolla" text2="5.2 Kg" text3="$210.000" />
+          {/* Ancla para hidratar filas vivas; se reemplaza en enhanceDom. */}
+          <div
+            data-figma-id="738:9052"
+            data-proto-insumos-list="1"
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "stretch",
+              gap: 10,
+              width: "100%",
+              maxWidth: "100%",
+              minWidth: 0,
+              boxSizing: "border-box",
+            }}
+          />
         </div>
         <div data-figma-id="586:2503" style={{
             background: "#2457c5",

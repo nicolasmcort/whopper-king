@@ -1,4 +1,4 @@
-/** RNF-32 · Exportar reportes a Excel (CSV UTF-8) y PDF (impresión del navegador). */
+/** RNF-32 - Exportar reportes a Excel (CSV UTF-8) y PDF (impresión del navegador). */
 
 export type ReportTable = {
   title: string;

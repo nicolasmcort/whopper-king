@@ -2,8 +2,8 @@ import React from 'react';
 import { isAdminApp } from '@/config/appRole';
 import {
   ClientBackIcon,
-  ClientGoogleIcon,
   ClientEyeIcon,
+  ClientGoogleIcon,
 } from '@/shared/components/ui/ClientUiIcons';
 
 const LOGIN_BURGER_IMG = `${import.meta.env.BASE_URL}login-burger.png`;
@@ -91,14 +91,16 @@ export function IniciarSesionNueva() {
         boxSizing: "border-box",
       }}>
       {/* Status bar Figma (9:41 / batería) retirada */}
-      <div data-figma-id="585:2332" style={fixedLayer(402, 52, {
+      <div data-figma-id="585:2332" style={fixedLayer(402, isAdminApp ? 56 : 52, {
           ...row1,
           minWidth: 0,
-          minHeight: 52,
-          padding: "12px 20px 4px",
+          minHeight: isAdminApp ? 56 : 52,
+          padding: isAdminApp ? "16px 20px 8px" : "12px 20px 4px",
           boxSizing: "border-box",
-          gap: 12
+          gap: 12,
+          justifyContent: isAdminApp ? "center" : undefined,
         })}>
+        {!isAdminApp ? (
         <div data-figma-id="585:2333" style={fixedLayer(44, 40)}>
           <div data-figma-id="585:2334" style={{
               position: "absolute",
@@ -114,15 +116,16 @@ export function IniciarSesionNueva() {
             <ClientBackIcon size={20} color="#29241f" />
           </div>
         </div>
-        <div data-figma-id="585:2335" style={fixedLayer("max-content", 30, col1)}>
+        ) : null}
+        <div data-figma-id="585:2335" style={fixedLayer("max-content", isAdminApp ? 32 : 30, col1)}>
           <span data-figma-id="585:2336" style={{
               ...font_Manrope,
               color: "#29241f",
-              fontSize: 16,
+              fontSize: isAdminApp ? 24 : 16,
               fontWeight: 800,
               fontVariationSettings: "\"wght\" 800",
-              lineHeight: "30.052px",
-              letterSpacing: "-0.2px",
+              lineHeight: isAdminApp ? "32px" : "30.052px",
+              letterSpacing: isAdminApp ? "-0.3px" : "-0.2px",
               ...row1,
               position: "relative",
               flexShrink: 0

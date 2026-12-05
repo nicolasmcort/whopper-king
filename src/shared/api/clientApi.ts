@@ -1,4 +1,5 @@
 import { MSG } from '@/shared/ui/userMessages';
+import { repairUtf8Label } from '@/shared/auth/textEncoding';
 import { apiFetch, ApiError } from './client';
 
 export type DireccionApi = {
@@ -105,11 +106,21 @@ export async function ensureClienteProfile(input: {
     const patch: { nombre?: string; telefono?: string } = {};
     const phone = (input.telefono || '').trim();
     if (phone && phone !== (me.telefono || '').trim()) patch.telefono = phone;
-    const name = (input.nombre || '').trim();
-    if (name && name !== (me.nombre || '').trim()) {
+    const name = repairUtf8Label(input.nombre || '');
+    const meName = repairUtf8Label(me.nombre || '');
+    if (name && name !== meName) {
+      const looksBroken = /ï¿½|\uFFFD|Ã./.test(me.nombre || '');
       const looksLikeEmailLocal =
-        !me.nombre || me.nombre.trim().toLowerCase() === (me.correo || '').split('@')[0]?.toLowerCase();
-      if (looksLikeEmailLocal || name.length > (me.nombre || '').length) patch.nombre = name;
+        !meName ||
+        meName.toLowerCase() === (me.correo || '').split('@')[0]?.toLowerCase();
+      // No pisar un nombre bueno de BD con uno peor/mojibake de Google
+      const incomingBroken = /ï¿½|\uFFFD|Ã./.test(input.nombre || '');
+      if (
+        !incomingBroken &&
+        (looksBroken || looksLikeEmailLocal || name.length > meName.length)
+      ) {
+        patch.nombre = name;
+      }
     }
     let next = me;
     if (Object.keys(patch).length) {
@@ -144,7 +155,7 @@ export async function ensureClienteProfile(input: {
   }
 }
 
-/** RNF-28 · Registrar autorización con fecha en servidor. */
+/** RNF-28 - Registrar autorización con fecha en servidor. */
 export async function recordClienteConsentimiento(): Promise<Cliente> {
   return apiFetch<Cliente>('/api/v1/clientes/me/consentimiento', {
     method: 'POST',
@@ -152,7 +163,7 @@ export async function recordClienteConsentimiento(): Promise<Cliente> {
   });
 }
 
-/** RNF-28 · Descargar/consultar datos del titular. */
+/** RNF-28 - Descargar/consultar datos del titular. */
 export async function exportMyClienteData(): Promise<ClienteExportacion> {
   return apiFetch<ClienteExportacion>('/api/v1/clientes/me/exportacion');
 }
@@ -285,13 +296,13 @@ export async function createPedido(input: {
   });
 }
 
-/** HU-002 · Pedido sin sesión (invitado). */
+/** HU-002 - Pedido sin sesión (invitado). Contacto opcional en local/para llevar. */
 export async function createPedidoInvitado(input: {
   canal: 'local' | 'domicilio' | 'para_llevar';
   numero_mesa?: string | null;
   lineas: { id_seleccionable: number; cantidad: number }[];
-  nombre: string;
-  telefono: string;
+  nombre?: string;
+  telefono?: string;
   metodo_pago?: string | null;
   entrega?: EntregaPedido | null;
 }): Promise<Pedido> {

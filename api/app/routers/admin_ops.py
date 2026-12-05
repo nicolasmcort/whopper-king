@@ -55,7 +55,7 @@ CalidadLote = Literal["ok", "regular", "rechazado"]
 
 
 class EntradaLoteIn(BaseModel):
-    """HU-013 · registrar mercancía recibida."""
+    """HU-013 - registrar mercancía recibida."""
 
     id_insumo: int | None = None
     nombre_insumo: str | None = None
@@ -74,13 +74,14 @@ class EntradaLoteIn(BaseModel):
 
 def _period_bounds(periodo: str) -> tuple[datetime, datetime]:
     now = datetime.now(timezone.utc)
+    today_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
     if periodo == "mes":
-        start = now - timedelta(days=30)
-    elif periodo == "semana":
-        start = now - timedelta(days=7)
-    else:
-        start = now.replace(hour=0, minute=0, second=0, microsecond=0)
-    return start, now
+        return now - timedelta(days=30), now
+    if periodo == "semana":
+        return now - timedelta(days=7), now
+    if periodo == "ayer":
+        return today_start - timedelta(days=1), today_start
+    return today_start, now
 
 
 def _qty_sql() -> str:
@@ -92,7 +93,7 @@ def listar_insumos(
     alerta: bool = Query(False),
     _user: dict = Depends(require_staff),
 ):
-    """HU-014 · Stock desde Neon (también cocina)."""
+    """HU-014 - Stock desde Neon (también cocina)."""
     with get_conn() as conn:
         with conn.cursor() as cur:
             cur.execute(
@@ -106,7 +107,14 @@ def listar_insumos(
                          else 'ok'
                        end as estado
                 from insumo
-                order by nombre
+                order by
+                  case
+                    when cantidad_actual <= 0 then 0
+                    when cantidad_actual <= stock_minimo * 0.5 then 1
+                    when cantidad_actual <= stock_minimo then 2
+                    else 3
+                  end,
+                  nombre
                 """
             )
             rows = cur.fetchall()
@@ -119,13 +127,83 @@ def listar_insumos(
             "unidad": r[4],
             "costo_unitario": r[5],
             "estado": r[6],
-            "en_alerta": r[6] != "ok",
+            # Solo Agotado / Debajo del mínimo (no «próximo»).
+            "en_alerta": r[6] in ("agotado", "bajo"),
         }
         for r in rows
     ]
     if alerta:
         items = [i for i in items if i["en_alerta"]]
     return items
+
+
+class InsumoAlertaIn(BaseModel):
+    """HU-014 - umbral mínimo y unidad de alerta del insumo."""
+
+    stock_minimo: float = Field(ge=0)
+    unidad: str | None = None
+
+
+@router.patch("/insumos/{id_insumo}")
+def actualizar_alerta_insumo(
+    id_insumo: int,
+    body: InsumoAlertaIn,
+    _user: dict = Depends(require_staff),
+):
+    """Actualiza stock mínimo (y opcionalmente unidad) para la alerta de inventario."""
+    unidad = normalize_unit(body.unidad) if body.unidad else None
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "select id_insumo, unidad from insumo where id_insumo = %s",
+                (id_insumo,),
+            )
+            row = cur.fetchone()
+            if not row:
+                raise HTTPException(404, "Insumo no encontrado")
+            if unidad:
+                cur.execute(
+                    """
+                    update insumo
+                       set stock_minimo = %s, unidad = %s
+                     where id_insumo = %s
+                    returning id_insumo, nombre, cantidad_actual::float, stock_minimo::float, unidad
+                    """,
+                    (body.stock_minimo, unidad, id_insumo),
+                )
+            else:
+                cur.execute(
+                    """
+                    update insumo
+                       set stock_minimo = %s
+                     where id_insumo = %s
+                    returning id_insumo, nombre, cantidad_actual::float, stock_minimo::float, unidad
+                    """,
+                    (body.stock_minimo, id_insumo),
+                )
+            updated = cur.fetchone()
+            conn.commit()
+    assert updated is not None
+    stock = float(updated[2] or 0)
+    minimo = float(updated[3] or 0)
+    if stock <= 0:
+        estado = "agotado"
+    elif stock <= minimo * 0.5:
+        estado = "bajo"
+    elif stock <= minimo:
+        estado = "proximo"
+    else:
+        estado = "ok"
+    return {
+        "id_insumo": updated[0],
+        "nombre": updated[1],
+        "cantidad_actual": stock,
+        "stock_minimo": minimo,
+        "unidad": updated[4],
+        "estado": estado,
+        "en_alerta": estado in ("agotado", "bajo"),
+        "mensaje": "Alerta de stock actualizada",
+    }
 
 
 @router.get("/proveedores")
@@ -209,7 +287,7 @@ def listar_lotes(
 
 @router.post("/lotes/entrada")
 def registrar_entrada(body: EntradaLoteIn, user: dict = Depends(require_staff)):
-    """HU-013 · anota entrada: stock sube; lote con fecha, proveedor, precio, lugar."""
+    """HU-013 - anota entrada: stock sube; lote con fecha, proveedor, precio, lugar."""
     if body.cantidad is None or not body.fecha or body.precio is None:
         raise HTTPException(400, "Faltan la cantidad, la fecha o el precio.")
     try:
@@ -338,7 +416,7 @@ def registrar_entrada(body: EntradaLoteIn, user: dict = Depends(require_staff)):
                 conv_note = ""
                 if body.unidad and normalize_unit(body.unidad) != normalize_unit(und):
                     conv_note = (
-                        f" · convertido {body.cantidad} {normalize_unit(body.unidad)}"
+                        f" - convertido {body.cantidad} {normalize_unit(body.unidad)}"
                         f" → {cantidad_stock} {und}"
                     )
                 cur.execute(
@@ -352,10 +430,10 @@ def registrar_entrada(body: EntradaLoteIn, user: dict = Depends(require_staff)):
                         "entrada_compra" if entra_stock else "entrada_rechazada",
                         cantidad_stock if entra_stock else 0,
                         actor,
-                        f"lote {id_lote} · {ubic_label} · {prov_nombre} · "
-                        f"${body.precio:.0f}/{und} · calidad {body.calidad}"
+                        f"lote {id_lote} - {ubic_label} - {prov_nombre} - "
+                        f"${body.precio:.0f}/{und} - calidad {body.calidad}"
                         + conv_note
-                        + (f" · {body.nota}" if body.nota else ""),
+                        + (f" - {body.nota}" if body.nota else ""),
                     ),
                 )
                 conn.commit()
@@ -383,7 +461,7 @@ def registrar_entrada(body: EntradaLoteIn, user: dict = Depends(require_staff)):
 @router.get("/pedidos")
 def listar_pedidos_admin(
     lugar: str | None = None,
-    periodo: Literal["dia", "semana", "mes"] = "semana",
+    periodo: Literal["dia", "ayer", "semana", "mes"] = "semana",
     _user: dict = Depends(require_admin),
 ):
     """Listado admin (Mapa API §3.6)."""
@@ -589,7 +667,7 @@ def listar_movimientos(
     tipo: str | None = None,
     _user: dict = Depends(require_staff),
 ):
-    """RNF-20 · Historial auditado (fecha, hora, actor). No se borran filas."""
+    """RNF-20 - Historial auditado (fecha, hora, actor). No se borran filas."""
     clauses = ["1=1"]
     params: list[Any] = []
     if id_insumo is not None:
@@ -645,7 +723,7 @@ async def revertir_movimiento(
     id_movimiento: int,
     user: dict = Depends(require_admin),
 ):
-    """RNF-20 · Compensa un movimiento con otro (nunca borra el original)."""
+    """RNF-20 - Compensa un movimiento con otro (nunca borra el original)."""
     actor = user.get("sub")
     with get_conn() as conn:
         with conn.cursor() as cur:
@@ -680,7 +758,7 @@ async def revertir_movimiento(
                     receipt_number=receipt,
                     item_name=item,
                     turno=turno,
-                    nota=f"revierte #{mid}" + (f" · {nota}" if nota else ""),
+                    nota=f"revierte #{mid}" + (f" - {nota}" if nota else ""),
                     id_movimiento_origen=mid,
                 )
                 sentido = "salida"
@@ -694,7 +772,7 @@ async def revertir_movimiento(
                     receipt_number=receipt,
                     item_name=item,
                     turno=turno,
-                    nota=f"revierte #{mid}" + (f" · {nota}" if nota else ""),
+                    nota=f"revierte #{mid}" + (f" - {nota}" if nota else ""),
                     id_movimiento_origen=mid,
                 )
                 sentido = "entrada"
@@ -708,9 +786,13 @@ async def revertir_movimiento(
     }
 
 
-@router.get("/pedidos/{id_pedido}")
+@router.get("/pedidos/{id_pedido}/detalle")
 def detalle_pedido_admin(id_pedido: int, _user: dict = Depends(require_admin)):
-    """Detalle + líneas para UI de corrección HU-010 (provisional)."""
+    """Detalle + líneas para UI de corrección HU-010.
+
+    Ruta `/detalle` (no `GET /pedidos/{id}`): esa la usa el router de cliente
+    con `require_cliente` y devolvía «Pedido de otro cliente» al staff.
+    """
     with get_conn() as conn:
         with conn.cursor() as cur:
             cur.execute(
@@ -848,7 +930,7 @@ async def confirmar_pedido(id_pedido: int, user: dict = Depends(require_admin)):
 
 @router.post("/pedidos/{id_pedido}/anular")
 async def anular_pedido(id_pedido: int, user: dict = Depends(require_admin)):
-    """RNF-21 · Anula el pedido y revierte el descuento de inventario si aplica."""
+    """RNF-21 - Anula el pedido y revierte el descuento de inventario si aplica."""
     actor = user.get("sub")
     with get_conn() as conn:
         with conn.cursor() as cur:
@@ -1071,10 +1153,10 @@ def _has_loyverse_sales(cur, start, end) -> bool:
 
 @router.get("/estadisticas/resumen")
 def stats_resumen(
-    periodo: Literal["dia", "semana", "mes"] = "dia",
+    periodo: Literal["dia", "ayer", "semana", "mes"] = "dia",
     _user: dict = Depends(require_admin),
 ):
-    """HU-005 · prioriza ventas Loyverse si hay recibos importados."""
+    """HU-005 - prioriza ventas Loyverse si hay recibos importados."""
     start, end = _period_bounds(periodo)
     q = _qty_sql()
     with get_conn() as conn:
@@ -1111,7 +1193,8 @@ def stats_resumen(
             cur.execute(
                 """
                 select count(*) from insumo
-                where cantidad_actual <= stock_minimo
+                where cantidad_actual <= 0
+                   or cantidad_actual <= stock_minimo * 0.5
                 """
             )
             alertas = cur.fetchone()[0]
@@ -1127,67 +1210,194 @@ def stats_resumen(
     }
 
 
+def _canal_label(canal: str) -> str:
+    return {
+        "domicilio": "Domicilios",
+        "local": "Salón",
+        "para_llevar": "Para llevar",
+    }.get(canal, canal.replace("_", " ").title())
+
+
+def _costos_ficha_map(cur) -> dict[int, float]:
+    """id_seleccionable → costo ficha (insumos + MO + empaque)."""
+    cur.execute(
+        """
+        select p.id_seleccionable,
+               coalesce(sum(dr.cantidad_receta * i.costo_unitario), 0)::float
+        from producto p
+        join detalle_receta dr on dr.id_producto = p.id_producto
+        join insumo i on i.id_insumo = dr.id_insumo
+        group by p.id_seleccionable
+        """
+    )
+    return {
+        int(r[0]): float(r[1]) * (1 + MO_PCT) * (1 + PACK_PCT) for r in cur.fetchall()
+    }
+
+
+def _agg_canal_buckets(
+    rows: list[tuple[str, float, int, float]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], float, float]:
+    """rows: (canal, ventas, pedidos, utilidades)."""
+    total_v = sum(r[1] for r in rows) or 1.0
+    total_u = sum(max(0.0, r[3]) for r in rows) or 1.0
+    canales = [
+        {
+            "canal": r[0],
+            "titulo": _canal_label(r[0]),
+            "ventas": round(r[1], 2),
+            "pedidos": int(r[2]),
+            "utilidades": round(r[3], 2),
+            "share_pct": round(100.0 * r[1] / total_v, 1),
+            "share_utilidad_pct": round(100.0 * max(0.0, r[3]) / total_u, 1),
+        }
+        for r in rows
+    ]
+    # Barra Comparar canales: Domicilios vs Salón (local + para llevar).
+    buckets = {
+        "domicilio": {
+            "clave": "domicilio",
+            "titulo": "Domicilios",
+            "ventas": 0.0,
+            "utilidades": 0.0,
+            "pedidos": 0,
+        },
+        "salon": {
+            "clave": "salon",
+            "titulo": "Salón",
+            "ventas": 0.0,
+            "utilidades": 0.0,
+            "pedidos": 0,
+        },
+    }
+    for r in rows:
+        key = "domicilio" if r[0] == "domicilio" else "salon"
+        buckets[key]["ventas"] += r[1]
+        buckets[key]["utilidades"] += max(0.0, r[3])
+        buckets[key]["pedidos"] += int(r[2])
+    bv = sum(b["ventas"] for b in buckets.values()) or 1.0
+    bu = sum(b["utilidades"] for b in buckets.values()) or 1.0
+    comparar = []
+    for b in (buckets["domicilio"], buckets["salon"]):
+        comparar.append(
+            {
+                **b,
+                "ventas": round(b["ventas"], 2),
+                "utilidades": round(b["utilidades"], 2),
+                "share_pct": round(100.0 * b["ventas"] / bv, 1),
+                "share_utilidad_pct": round(100.0 * b["utilidades"] / bu, 1),
+            }
+        )
+    return canales, comparar, sum(r[1] for r in rows), sum(max(0.0, r[3]) for r in rows)
+
+
 @router.get("/estadisticas/ventas-canal")
 def stats_canal(
-    periodo: Literal["dia", "semana", "mes"] = "semana",
+    periodo: Literal["dia", "ayer", "semana", "mes"] = "semana",
     _user: dict = Depends(require_admin),
 ):
+    """Ventas y utilidades brutas por canal (barra Comparar canales)."""
     start, end = _period_bounds(periodo)
     q = _qty_sql()
     with get_conn() as conn:
         with conn.cursor() as cur:
+            costos = _costos_ficha_map(cur)
             origen = "loyverse" if _has_loyverse_sales(cur, start, end) else "app"
             if origen == "loyverse":
                 cur.execute(
                     """
-                    select coalesce(canal, 'local') as canal,
-                           coalesce(sum(total_money), 0)::float as ventas,
-                           count(*) as pedidos
+                    select coalesce(v.canal, 'local') as canal,
+                           coalesce(sum(l.price * l.quantity), 0)::float as ventas,
+                           count(distinct v.receipt_number) as pedidos,
+                           l.id_seleccionable,
+                           coalesce(sum(l.quantity), 0)::float as und,
+                           coalesce(sum(l.price * l.quantity), 0)::float as ventas_linea
+                    from venta_loyverse v
+                    join venta_loyverse_linea l on l.receipt_number = v.receipt_number
+                    where v.receipt_date >= %s and v.receipt_date <= %s
+                    group by coalesce(v.canal, 'local'), l.id_seleccionable
+                    """,
+                    (start, end),
+                )
+                by_canal: dict[str, list[float]] = {}
+                for canal, _ventas, _pedidos, id_sel, und, ventas_linea in cur.fetchall():
+                    slot = by_canal.setdefault(canal, [0.0, 0.0])
+                    slot[0] += float(ventas_linea)
+                    if id_sel and id_sel in costos:
+                        slot[1] += max(
+                            0.0,
+                            float(ventas_linea) - costos[int(id_sel)] * float(und),
+                        )
+                cur.execute(
+                    """
+                    select coalesce(canal, 'local'), count(*)
                     from venta_loyverse
                     where receipt_date >= %s and receipt_date <= %s
                     group by coalesce(canal, 'local')
                     """,
                     (start, end),
                 )
+                pedidos_map = {r[0]: int(r[1]) for r in cur.fetchall()}
+                rows = [
+                    (c, vals[0], pedidos_map.get(c, 0), vals[1])
+                    for c, vals in by_canal.items()
+                ]
             else:
                 cur.execute(
                     f"""
                     select coalesce(p.lugar, 'local') as canal,
                            coalesce(sum(d.precio_unitario * {q}), 0)::float as ventas,
-                           count(distinct p.id_pedido) as pedidos
+                           d.id_seleccionable,
+                           coalesce(sum({q}), 0)::float as und
                     from pedido p
                     join detalle_pedido d on d.id_pedido = p.id_pedido
                     where p.fecha >= %s and p.fecha <= %s
                       and p.estado not in ('anulado', 'cancelado')
-                    group by coalesce(p.lugar, 'local')
+                    group by coalesce(p.lugar, 'local'), d.id_seleccionable
                     """,
                     (start, end),
                 )
-            rows = cur.fetchall()
-    total = sum(r[1] for r in rows) or 1.0
-    canales = [
-        {
-            "canal": r[0],
-            "ventas": r[1],
-            "pedidos": r[2],
-            "share_pct": round(100.0 * r[1] / total, 1),
-        }
-        for r in rows
-    ]
+                by_canal = {}
+                for canal, ventas, id_sel, und in cur.fetchall():
+                    slot = by_canal.setdefault(canal, [0.0, 0.0])
+                    slot[0] += float(ventas)
+                    if id_sel and id_sel in costos:
+                        slot[1] += max(
+                            0.0, float(ventas) - costos[int(id_sel)] * float(und)
+                        )
+                cur.execute(
+                    """
+                    select coalesce(lugar, 'local'), count(*)
+                    from pedido
+                    where fecha >= %s and fecha <= %s
+                      and estado not in ('anulado', 'cancelado')
+                    group by coalesce(lugar, 'local')
+                    """,
+                    (start, end),
+                )
+                pedidos_map = {r[0]: int(r[1]) for r in cur.fetchall()}
+                rows = [
+                    (c, vals[0], pedidos_map.get(c, 0), vals[1])
+                    for c, vals in by_canal.items()
+                ]
+
+    canales, comparar, total_v, total_u = _agg_canal_buckets(rows)
     return {
         "periodo": periodo,
         "canales": canales,
-        "total_ventas": sum(r[1] for r in rows),
+        "comparar": comparar,
+        "total_ventas": round(total_v, 2),
+        "total_utilidades": round(total_u, 2),
         "origen": origen,
     }
 
 
 @router.get("/estadisticas/ventas-plato-canal")
 def stats_plato_canal(
-    periodo: Literal["dia", "semana", "mes"] = "semana",
+    periodo: Literal["dia", "ayer", "semana", "mes"] = "semana",
     _user: dict = Depends(require_admin),
 ):
-    """HU-005 · unidades por plato y canal (origen Loyverse si hay sync)."""
+    """HU-005 - unidades por plato y canal (origen Loyverse si hay sync)."""
     start, end = _period_bounds(periodo)
     q = _qty_sql()
     with get_conn() as conn:
@@ -1298,7 +1508,8 @@ def _build_cierre_payload(cur, start: datetime, end: datetime, d: Any) -> dict[s
         cur.execute(
             """
             select i.nombre, i.unidad, i.id_insumo,
-                   coalesce(sum(dr.cantidad_receta * l.quantity), 0)::float
+                   coalesce(sum(dr.cantidad_receta * l.quantity), 0)::float,
+                   coalesce(i.costo_unitario, 0)::float
             from venta_loyverse v
             join venta_loyverse_linea l on l.receipt_number = v.receipt_number
             join seleccionable s on s.id_seleccionable = l.id_seleccionable
@@ -1306,7 +1517,7 @@ def _build_cierre_payload(cur, start: datetime, end: datetime, d: Any) -> dict[s
             join detalle_receta dr on dr.id_producto = p.id_producto
             join insumo i on i.id_insumo = dr.id_insumo
             where v.receipt_date >= %s and v.receipt_date <= %s
-            group by i.id_insumo, i.nombre, i.unidad
+            group by i.id_insumo, i.nombre, i.unidad, i.costo_unitario
             """,
             (start, end),
         )
@@ -1342,7 +1553,8 @@ def _build_cierre_payload(cur, start: datetime, end: datetime, d: Any) -> dict[s
         cur.execute(
             f"""
             select i.nombre, i.unidad, i.id_insumo,
-                   coalesce(sum(dr.cantidad_receta * {q}), 0)::float
+                   coalesce(sum(dr.cantidad_receta * {q}), 0)::float,
+                   coalesce(i.costo_unitario, 0)::float
             from pedido p
             join detalle_pedido d on d.id_pedido = p.id_pedido
             join producto pr on pr.id_seleccionable = d.id_seleccionable
@@ -1350,7 +1562,7 @@ def _build_cierre_payload(cur, start: datetime, end: datetime, d: Any) -> dict[s
             join insumo i on i.id_insumo = dr.id_insumo
             where p.fecha >= %s and p.fecha <= %s
               and p.estado not in ('anulado', 'cancelado')
-            group by i.id_insumo, i.nombre, i.unidad
+            group by i.id_insumo, i.nombre, i.unidad, i.costo_unitario
             """,
             (start, end),
         )
@@ -1406,7 +1618,8 @@ def _build_cierre_payload(cur, start: datetime, end: datetime, d: Any) -> dict[s
     n_mov, qty_mov = cur.fetchone()
 
     diferencias = []
-    for nombre, unidad, id_insumo, esperado in esperado_rows:
+    for row in esperado_rows:
+        nombre, unidad, id_insumo, esperado = row[0], row[1], row[2], row[3]
         reg = registrado_map.get(id_insumo)
         registrado = float(reg[3]) if reg else 0.0
         diff = round(registrado - float(esperado), 3)
@@ -1452,6 +1665,7 @@ def _build_cierre_payload(cur, start: datetime, end: datetime, d: Any) -> dict[s
                 "insumo": r[0],
                 "unidad": r[1],
                 "cantidad": float(r[3]),
+                "costo": round(float(r[3]) * float(r[4] if len(r) > 4 else 0), 0),
             }
             for r in esperado_rows
         ],
@@ -1487,7 +1701,7 @@ def stats_cierre_dia(
     fecha: str | None = Query(None),
     _user: dict = Depends(require_admin),
 ):
-    """HU-007 · ventas + consumo + movimientos + diferencias del día."""
+    """HU-007 - ventas + consumo + movimientos + diferencias del día."""
     try:
         start, end, d = _day_bounds_bogota(fecha)
     except ValueError as exc:
@@ -1543,7 +1757,7 @@ def abrir_cierre_dia(
     fecha: str | None = Query(None),
     user: dict = Depends(require_admin),
 ):
-    """Inicia el cronómetro del cierre (HU-007 · medir minutos)."""
+    """Inicia el cronómetro del cierre (HU-007 - medir minutos)."""
     try:
         _, _, d = _day_bounds_bogota(fecha)
     except ValueError as exc:
@@ -1634,12 +1848,99 @@ def cerrar_cierre_dia(
     }
 
 
-@router.get("/estadisticas/margen-plato")
-def stats_margen(
-    periodo: Literal["dia", "semana", "mes"] = "semana",
+@router.get("/estadisticas/consumo-insumos")
+def stats_consumo_insumos(
+    periodo: Literal["dia", "ayer", "semana", "mes"] = "dia",
     _user: dict = Depends(require_admin),
 ):
-    """HU-006 · margen = (precio - costo_ficha) / precio."""
+    """Consumo estimado por fichas en el periodo (Loyverse + app, misma fuente PC/móvil)."""
+    start, end = _period_bounds(periodo)
+    q = _qty_sql()
+    merged: dict[tuple[str, str], dict[str, float | str]] = {}
+
+    def _add_rows(rows: list) -> None:
+        for r in rows:
+            nombre, unidad, cant, costo_u = r[0], r[1], float(r[2] or 0), float(r[3] or 0)
+            if cant <= 0:
+                continue
+            key = (nombre, unidad)
+            prev = merged.get(key)
+            if prev:
+                prev["cantidad"] = float(prev["cantidad"]) + cant
+                prev["costo"] = float(prev["costo"]) + cant * costo_u
+            else:
+                merged[key] = {
+                    "insumo": nombre,
+                    "unidad": unidad,
+                    "cantidad": cant,
+                    "costo": cant * costo_u,
+                }
+
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            has_lv = _has_loyverse_sales(cur, start, end)
+            cur.execute(
+                """
+                select i.nombre, i.unidad,
+                       coalesce(sum(dr.cantidad_receta * l.quantity), 0)::float,
+                       coalesce(i.costo_unitario, 0)::float
+                from venta_loyverse v
+                join venta_loyverse_linea l on l.receipt_number = v.receipt_number
+                join producto p on p.id_seleccionable = l.id_seleccionable
+                join detalle_receta dr on dr.id_producto = p.id_producto
+                join insumo i on i.id_insumo = dr.id_insumo
+                where v.receipt_date >= %s and v.receipt_date <= %s
+                group by i.id_insumo, i.nombre, i.unidad, i.costo_unitario
+                """,
+                (start, end),
+            )
+            _add_rows(cur.fetchall())
+            cur.execute(
+                f"""
+                select i.nombre, i.unidad,
+                       coalesce(sum(dr.cantidad_receta * {q}), 0)::float,
+                       coalesce(i.costo_unitario, 0)::float
+                from pedido p
+                join detalle_pedido d on d.id_pedido = p.id_pedido
+                join producto pr on pr.id_seleccionable = d.id_seleccionable
+                join detalle_receta dr on dr.id_producto = pr.id_producto
+                join insumo i on i.id_insumo = dr.id_insumo
+                where p.fecha >= %s and p.fecha <= %s
+                  and p.estado not in ('anulado', 'cancelado')
+                group by i.id_insumo, i.nombre, i.unidad, i.costo_unitario
+                """,
+                (start, end),
+            )
+            _add_rows(cur.fetchall())
+            origen = "loyverse+app" if has_lv else "app"
+
+    insumos = [
+        {
+            "insumo": str(v["insumo"]),
+            "unidad": str(v["unidad"]),
+            "cantidad": float(v["cantidad"]),
+            "costo": round(float(v["costo"]), 0),
+        }
+        for v in merged.values()
+    ]
+    insumos.sort(key=lambda x: x["cantidad"], reverse=True)
+    costo_total = round(sum(x["costo"] for x in insumos), 0)
+    return {
+        "periodo": periodo,
+        "origen": origen,
+        "insumos": insumos,
+        "costo_total": costo_total,
+        "vacio": len(insumos) == 0,
+        "mensaje": "No hay consumo estimado en este periodo." if not insumos else None,
+    }
+
+
+@router.get("/estadisticas/margen-plato")
+def stats_margen(
+    periodo: Literal["dia", "ayer", "semana", "mes"] = "semana",
+    _user: dict = Depends(require_admin),
+):
+    """HU-006 - margen = (precio - costo_ficha) / precio."""
     start, end = _period_bounds(periodo)
     q = _qty_sql()
     with get_conn() as conn:
@@ -1710,7 +2011,7 @@ def historial_precios(
     id_seleccionable: int | None = None,
     _user: dict = Depends(require_admin),
 ):
-    """Tabla 10 · precios en el tiempo (seed + cambios futuros)."""
+    """Tabla 10 - precios en el tiempo (seed + cambios futuros)."""
     with get_conn() as conn:
         with conn.cursor() as cur:
             if id_seleccionable:
@@ -1893,7 +2194,7 @@ def get_receta_historial(
     limit: int = Query(40, ge=1, le=200),
     _user: dict = Depends(require_admin),
 ):
-    """HU-008 · cambios de gramaje / modo de porción."""
+    """HU-008 - cambios de gramaje / modo de porción."""
     with get_conn() as conn:
         with conn.cursor() as cur:
             cur.execute(

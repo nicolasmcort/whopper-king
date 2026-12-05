@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { ClientCartIcon, ClientCartIconOutline } from '@/shared/components/ui/ClientCartIcon';
 import {
   ClientBackIcon,
@@ -220,13 +220,14 @@ export function EligeCMoPagarADomicilioNequi() {
             </div>
           </div>
           <div data-figma-id="653:3716" style={{
+              display: "none",
               minWidth: 0,
               position: "relative",
               height: 12,
               flexShrink: 0,
               alignSelf: "stretch"
             }}>
-            <div data-figma-id="653:3717" style={{
+            <div data-figma-id="653:3717" style={{ display: "none",
                 ...row1,
                 gap: 6,
                 position: "absolute",
@@ -251,7 +252,7 @@ export function EligeCMoPagarADomicilioNequi() {
                     position: "relative",
                     flexShrink: 0
                   }}>
-                  {"Llega en 35–50 min"}
+                  {""}
                 </span>
               </div>
             </div>

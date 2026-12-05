@@ -1,5 +1,5 @@
 /**
- * RNF-28 · Derechos del titular en pantalla Privacidad (móvil Figma).
+ * RNF-28 - Derechos del titular en pantalla Privacidad (móvil Figma).
  * Muestra fecha de autorización, exportar JSON y atajo a Mis datos.
  */
 import {

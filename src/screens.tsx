@@ -425,25 +425,36 @@ export const screens: Screen[] = [
   {
     id: 'fichas-tecnicas',
     name: 'Fichas técnicas',
-    // Desktop nativo renderiza FichasPage; este frame es fallback móvil.
-    Component: Frame01Inventario,
+    // Móvil: shell tipo Inventario; desktop: DesktopAdminApp.
+    Component: L(
+      () => import('@/desktop/AdminMobileExtraScreens'),
+      'AdminMobileFichas',
+    ),
   },
   {
     id: 'cocina',
     name: 'Cocina - Producción y merma',
-    // App nativa (CocinaPanel) en todos los anchos del build admin.
-    Component: Frame01Inventario,
+    // Móvil: shell tipo Inventario; desktop: CocinaPanel vía DesktopAdminApp.
+    Component: L(
+      () => import('@/desktop/AdminMobileExtraScreens'),
+      'AdminMobileCocina',
+    ),
   },
   {
     id: 'conteo-semana',
     name: 'Conteo semanal',
-    Component: Frame01Inventario,
+    Component: L(
+      () => import('@/desktop/AdminMobileExtraScreens'),
+      'AdminMobileConteo',
+    ),
   },
   {
     id: 'atencion-pqrs',
     name: 'Atención - PQRS',
-    // DesktopAdminApp renderiza AtencionPqrsPage; frame móvil reutiliza inventario.
-    Component: Frame01Inventario,
+    Component: L(
+      () => import('@/desktop/AdminMobileExtraScreens'),
+      'AdminMobileAtencionPqrs',
+    ),
   },
   {
     id: 'no-implementada',
@@ -501,6 +512,12 @@ export const screens: Screen[] = [
   { id: 'menu', name: '[Cliente] Menú- Whopper King', Component: MenWhopperKing },
   { id: 'menu-almuerzo', name: '[Cliente] Almuerzo- Whopper King', Component: AlmuerzoWhopperKing },
   { id: 'menu-burgers', name: '[Cliente] Burgers - Whopper King', Component: BurgersWhopperKing },
+  {
+    id: 'menu-favoritos',
+    name: '[Cliente] Los Favoritos - Whopper King',
+    // Misma UI Figma que Favoritos; en desktop nativo MenuPage filtra FAVORITE_PRODUCT_IDS
+    Component: BurgersWhopperKing,
+  },
   {
     id: 'menu-burgers-00',
     name: '[Cliente] Burgers - Whopper King 00',

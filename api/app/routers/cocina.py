@@ -151,7 +151,7 @@ def cocina_hoy(
 
 @router.post("/produccion")
 def registrar_produccion(body: ProduccionIn, user: dict = Depends(require_cocina)):
-    """HU-011 · baja granel; si aplica, entra lo preparado."""
+    """HU-011 - baja granel; si aplica, entra lo preparado."""
     if body.id_insumo_preparado is not None and (
         body.cantidad_entrada is None or body.cantidad_entrada <= 0
     ):
@@ -260,7 +260,7 @@ def registrar_produccion(body: ProduccionIn, user: dict = Depends(require_cocina
 
 @router.post("/mermas")
 def registrar_merma(body: MermaIn, user: dict = Depends(require_cocina)):
-    """HU-012 · descarte con motivo y quién asume el costo."""
+    """HU-012 - descarte con motivo y quién asume el costo."""
     if not body.motivo or not body.asume_costo:
         raise HTTPException(400, "Falta el motivo o quién asume el costo.")
 

@@ -108,6 +108,9 @@ export function PQRS() {
   const descLen = Math.min(descripcion.length, MAX_DESC);
   const contactLocked = usarCuenta;
   const [enviando, setEnviando] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [successOpen, setSuccessOpen] = useState(false);
+  const [radicado, setRadicado] = useState<string>('');
 
   const applyAccountContact = (checked: boolean) => {
     setUsarCuenta(checked);
@@ -148,14 +151,18 @@ export function PQRS() {
         evidencia: evidenciaNombre,
       });
       showAuthToast(`Radicado ${out.num_radicado}`, 'ok');
-      window.dispatchEvent(
-        new CustomEvent('wk-navigate', { detail: { id: 'pqrs-radicacion' } }),
-      );
+      setRadicado(out.num_radicado);
+      setSuccessOpen(true);
     } catch (e) {
       showAuthToast(e instanceof Error ? e.message : 'No se pudo radicar la PQRS.');
     } finally {
       setEnviando(false);
     }
+  };
+
+  const openConfirm = () => {
+    if (enviando) return;
+    setConfirmOpen(true);
   };
 
   return (
@@ -617,8 +624,8 @@ export function PQRS() {
               minWidth: 0,
             }}
           >
-            Tiempo de Respuesta Oficial: recibirás una confirmación y respuesta en un plazo de{' '}
-            <strong style={{ color: '#5d3f3d', fontWeight: 600 }}>24 a 48 horas hábiles</strong>.
+            Importante: <strong style={{ color: '#5d3f3d', fontWeight: 600 }}>conserva tu número de radicado</strong>{' '}
+            para hacer seguimiento a tu solicitud.
           </p>
         </div>
       </div>
@@ -636,17 +643,15 @@ export function PQRS() {
         }}
       >
         <div
-          data-proto-action="enviar"
+          data-proto-live-ui="pqrs-submit"
           role="button"
           tabIndex={0}
           aria-disabled={enviando}
-          onClick={() => {
-            if (!enviando) void radicar();
-          }}
+          onClick={openConfirm}
           onKeyDown={(e) => {
             if ((e.key === 'Enter' || e.key === ' ') && !enviando) {
               e.preventDefault();
-              void radicar();
+              openConfirm();
             }
           }}
           style={{
@@ -675,6 +680,267 @@ export function PQRS() {
           </span>
         </div>
       </div>
+
+      {confirmOpen ? (
+        <div
+          data-proto-live-ui="pqrs-confirm"
+          onClick={() => {
+            if (!enviando) setConfirmOpen(false);
+          }}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            zIndex: 40,
+            background: 'rgba(0,0,0,0.25)',
+            backdropFilter: 'blur(2px)',
+            WebkitBackdropFilter: 'blur(2px)',
+            display: 'flex',
+            alignItems: 'flex-end',
+            justifyContent: 'center',
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: '100%',
+              maxWidth: 520,
+              background: '#fffcf8',
+              borderRadius: '28px 28px 0 0',
+              boxSizing: 'border-box',
+              padding: '12px 24px 24px',
+              boxShadow: '0 -10px 30px rgba(0,0,0,0.18)',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: 12,
+            }}
+          >
+            <div style={{ width: 40, height: 6, borderRadius: 9999, background: '#d2cac2' }} />
+            <div
+              style={{
+                width: 64,
+                height: 64,
+                borderRadius: 9999,
+                background: '#faf5f0',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: '#b83d2c',
+                fontSize: 36,
+                lineHeight: 1,
+                fontWeight: 700,
+              }}
+            >
+              ?
+            </div>
+            <h3
+              style={{
+                margin: 0,
+                ...fontManrope,
+                fontSize: 28,
+                fontWeight: 700,
+                letterSpacing: '-0.5px',
+                color: '#1c1b1b',
+                textAlign: 'center',
+              }}
+            >
+              ¿Confirmar radicación?
+            </h3>
+            <p
+              style={{
+                margin: 0,
+                ...fontInter,
+                color: '#5d3f3d',
+                fontSize: 16,
+                lineHeight: '22px',
+                textAlign: 'center',
+              }}
+            >
+              Revisa que tus datos y descripción sean correctos antes de enviar.
+            </p>
+            <button
+              type="button"
+              disabled={enviando}
+              onClick={() => {
+                if (enviando) return;
+                setConfirmOpen(false);
+                void radicar();
+              }}
+              style={{
+                marginTop: 8,
+                width: '100%',
+                minHeight: 48,
+                borderRadius: 12,
+                border: 'none',
+                background: '#b83d2c',
+                color: '#fff',
+                ...fontManrope,
+                fontSize: 16,
+                fontWeight: 700,
+                cursor: enviando ? 'wait' : 'pointer',
+                opacity: enviando ? 0.7 : 1,
+              }}
+            >
+              {enviando ? 'Radicando…' : 'Sí, radicar PQRS'}
+            </button>
+            <button
+              type="button"
+              disabled={enviando}
+              onClick={() => setConfirmOpen(false)}
+              style={{
+                width: '100%',
+                minHeight: 40,
+                border: 'none',
+                background: 'transparent',
+                color: '#5d3f3d',
+                ...fontManrope,
+                fontSize: 16,
+                fontWeight: 500,
+                cursor: enviando ? 'default' : 'pointer',
+              }}
+            >
+              Volver a revisar
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      {successOpen ? (
+        <div
+          data-proto-live-ui="pqrs-success"
+          onClick={() => setSuccessOpen(false)}
+          style={{
+            position: 'absolute',
+            inset: 0,
+            zIndex: 41,
+            background: 'rgba(0,0,0,0.28)',
+            backdropFilter: 'blur(2px)',
+            WebkitBackdropFilter: 'blur(2px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 16,
+            boxSizing: 'border-box',
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: '100%',
+              maxWidth: 360,
+              maxHeight: '78vh',
+              overflowY: 'auto',
+              background: '#fffcf8',
+              borderRadius: 24,
+              boxShadow: '0 18px 40px rgba(0,0,0,0.20)',
+              boxSizing: 'border-box',
+              padding: 24,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: 12,
+            }}
+          >
+            <div
+              style={{
+                width: 64,
+                height: 64,
+                borderRadius: 9999,
+                background: '#faf5f0',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <path
+                  d="M3 12.5L8.7 18L21 6"
+                  stroke="#b83d2c"
+                  strokeWidth="2.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
+            <h3
+              style={{
+                margin: 0,
+                ...fontManrope,
+                fontSize: 24,
+                fontWeight: 700,
+                color: '#1c1b1b',
+                textAlign: 'center',
+              }}
+            >
+              ¡Tu PQRS fue radicada!
+            </h3>
+            <div
+              style={{
+                width: '100%',
+                borderRadius: 14,
+                background: '#f6f3f2',
+                boxShadow: 'inset 0 0 0 1px #e0bfb9',
+                padding: '12px 14px',
+                boxSizing: 'border-box',
+                textAlign: 'center',
+              }}
+            >
+              <div style={{ ...fontInter, fontSize: 13, fontWeight: 700, color: '#5d3f3d' }}>
+                NÚMERO DE RADICADO
+              </div>
+              <div
+                style={{
+                  ...fontManrope,
+                  fontSize: 28,
+                  fontWeight: 800,
+                  color: '#b83d2c',
+                  lineHeight: '32px',
+                  marginTop: 4,
+                  wordBreak: 'break-word',
+                }}
+              >
+                {radicado}
+              </div>
+            </div>
+            <p
+              style={{
+                margin: 0,
+                ...fontInter,
+                fontSize: 16,
+                lineHeight: '22px',
+                color: '#5d3f3d',
+                textAlign: 'center',
+              }}
+            >
+              Hemos recibido tu solicitud correctamente. Conserva este radicado para seguimiento.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSuccessOpen(false);
+                window.dispatchEvent(
+                  new CustomEvent('wk-navigate', { detail: { id: 'whopper-inicio' } }),
+                );
+              }}
+              style={{
+                marginTop: 4,
+                width: '100%',
+                minHeight: 48,
+                borderRadius: 12,
+                border: 'none',
+                background: '#b83d2c',
+                color: '#fff',
+                ...fontManrope,
+                fontSize: 16,
+                fontWeight: 700,
+                cursor: 'pointer',
+              }}
+            >
+              Entendido
+            </button>
+          </div>
+        </div>
+      ) : null}
 
       <style>{`
         .pqrs-chips-scroll::-webkit-scrollbar { display: none; }

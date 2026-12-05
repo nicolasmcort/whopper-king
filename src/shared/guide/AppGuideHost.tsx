@@ -10,6 +10,7 @@ import {
   OPEN_GUIDE_EVENT,
   navigateGuideScreen,
   pageGuideFor,
+  resolvePageGuideKey,
   setGuideTourActive,
   topicsFor,
   type GuideAudience,
@@ -28,8 +29,21 @@ function resolveAudience(forced?: GuideAudience): GuideAudience {
   return 'client';
 }
 
-function isVisible(el: HTMLElement): boolean {
+function isPresent(el: HTMLElement): boolean {
   if (el.closest('[data-proto-tabbar-source]')) return false;
+  if (el.closest('.wk-guide-overlay')) return false;
+  const r = el.getBoundingClientRect();
+  // Permitir fuera del viewport: prepareStep hace scrollIntoView.
+  if (r.width < 4 && r.height < 4) return false;
+  const s = getComputedStyle(el);
+  if (s.display === 'none' || s.visibility === 'hidden' || Number(s.opacity) === 0) {
+    return false;
+  }
+  return true;
+}
+
+function isVisible(el: HTMLElement): boolean {
+  if (!isPresent(el)) return false;
   const r = el.getBoundingClientRect();
   if (r.width < 8 || r.height < 8) return false;
   if (
@@ -38,10 +52,6 @@ function isVisible(el: HTMLElement): boolean {
     r.right < 4 ||
     r.left > window.innerWidth - 4
   ) {
-    return false;
-  }
-  const s = getComputedStyle(el);
-  if (s.display === 'none' || s.visibility === 'hidden' || s.opacity === '0') {
     return false;
   }
   return true;
@@ -59,15 +69,17 @@ function scoreTarget(el: HTMLElement): number {
   return score;
 }
 
-function findBySelector(selector: string): HTMLElement | null {
+function findBySelector(
+  selector: string,
+  opts?: { allowOffscreen?: boolean },
+): HTMLElement | null {
   const parts = selector.split(',').map((s) => s.trim()).filter(Boolean);
+  const ok = opts?.allowOffscreen ? isPresent : isVisible;
   const candidates: HTMLElement[] = [];
   for (const sel of parts) {
     try {
       document.querySelectorAll<HTMLElement>(sel).forEach((el) => {
-        if (isVisible(el) && !el.closest('.wk-guide-overlay')) {
-          candidates.push(el);
-        }
+        if (ok(el)) candidates.push(el);
       });
     } catch {
       /* selector inválido */
@@ -79,8 +91,112 @@ function findBySelector(selector: string): HTMLElement | null {
   return candidates[0];
 }
 
-function findTarget(topic: GuideTopic): HTMLElement | null {
-  return findBySelector(topic.selector);
+function findTarget(
+  topic: GuideTopic,
+  opts?: { allowOffscreen?: boolean },
+): HTMLElement | null {
+  return findBySelector(topic.selector, opts);
+}
+
+/** Escala acumulada (p. ej. app-shell__scaler) para convertir px de viewport → scrollTop. */
+function cumulativeScale(el: HTMLElement): number {
+  let scale = 1;
+  let n: HTMLElement | null = el;
+  while (n) {
+    const t = getComputedStyle(n).transform;
+    if (t && t !== 'none') {
+      const m2 = t.match(/^matrix\(([^)]+)\)$/);
+      const m3 = t.match(/^matrix3d\(([^)]+)\)$/);
+      if (m2) {
+        const a = parseFloat(m2[1].split(',')[0] || '1');
+        if (Number.isFinite(a) && a !== 0) scale *= Math.abs(a);
+      } else if (m3) {
+        const a = parseFloat(m3[1].split(',')[0] || '1');
+        if (Number.isFinite(a) && a !== 0) scale *= Math.abs(a);
+      }
+    }
+    n = n.parentElement;
+  }
+  return scale || 1;
+}
+
+function scrollParentFor(el: HTMLElement): HTMLElement | null {
+  let p: HTMLElement | null = el.parentElement;
+  while (p && p !== document.body) {
+    if (
+      p.classList.contains('phone-scroll') ||
+      p.hasAttribute('data-proto-scroll')
+    ) {
+      return p;
+    }
+    const s = getComputedStyle(p);
+    const oy = s.overflowY;
+    if (
+      (oy === 'auto' || oy === 'scroll' || oy === 'overlay') &&
+      p.scrollHeight > p.clientHeight + 8
+    ) {
+      return p;
+    }
+    p = p.parentElement;
+  }
+  return null;
+}
+
+function isFixedGuideChrome(el: HTMLElement): boolean {
+  return !!(
+    el.closest(
+      '[data-proto-fixed-tabbar], [data-proto-tabbar-clone], [data-proto-injected-tabbar]',
+    ) ||
+    el.classList.contains('wk-sync-fab') ||
+    el.classList.contains('wk-guide-fab') ||
+    el.closest('.wk-sync-fab, .wk-guide-fab')
+  );
+}
+
+/**
+ * Trae el ancla al área visible del phone-scroll (compensa scale CSS).
+ * Deja el control en la franja superior para que el diálogo del tour no lo tape.
+ */
+function scrollElementIntoGuideView(el: HTMLElement): void {
+  if (isFixedGuideChrome(el)) return;
+
+  const scroller = scrollParentFor(el);
+  if (scroller) {
+    const scale = cumulativeScale(scroller);
+    const sRect = scroller.getBoundingClientRect();
+    const eRect = el.getBoundingClientRect();
+    // Hueco inferior ≈ diálogo tour (~42dvh) + margen
+    const dialogReserve = Math.min(window.innerHeight * 0.42, 320);
+    const bandTop = sRect.top + 16;
+    const bandBottom = Math.max(bandTop + 80, sRect.bottom - dialogReserve);
+    const desiredCenter = bandTop + (bandBottom - bandTop) * 0.4;
+    const elCenter = eRect.top + Math.min(eRect.height, 80) / 2;
+    const deltaViewport = elCenter - desiredCenter;
+    const maxScroll = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+    scroller.scrollTop = Math.max(
+      0,
+      Math.min(maxScroll, scroller.scrollTop + deltaViewport / scale),
+    );
+    return;
+  }
+
+  try {
+    el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'auto' });
+  } catch {
+    el.scrollIntoView(true);
+  }
+}
+
+function clampSpotlightRect(rect: DOMRect): DOMRect | null {
+  const pad = 10;
+  const left = Math.max(6, rect.left - pad);
+  const top = Math.max(6, rect.top - pad);
+  const width = Math.min(window.innerWidth - left - 6, rect.width + pad * 2);
+  const height = Math.min(window.innerHeight - top - 6, rect.height + pad * 2);
+  // Si sigue fuera de pantalla, no inventar un agujero vacío.
+  if (width < 12 || height < 12) return null;
+  if (rect.bottom < 8 || rect.top > window.innerHeight - 8) return null;
+  return new DOMRect(left, top, width, height);
 }
 
 function Spotlight({
@@ -96,6 +212,7 @@ function Spotlight({
   const top = Math.max(6, rect.top - pad);
   const width = Math.min(window.innerWidth - left - 6, rect.width + pad * 2);
   const height = Math.min(window.innerHeight - top - 6, rect.height + pad * 2);
+  if (width < 12 || height < 12) return null;
   return (
     <div
       className={`wk-guide-spotlight${instant ? ' wk-guide-spotlight--instant' : ''}`}
@@ -165,12 +282,15 @@ export function AppGuideHost() {
     [audience, pageId],
   );
 
-  const current: GuideTopic | undefined =
-    mode === 'tour'
-      ? pageId && pageGuide
-        ? tipToTopic(pageGuide.tips[step] || pageGuide.tips[0], pageId)
-        : topics[step]
-      : undefined;
+  // Memo estable: tipToTopic() nuevo en cada render reiniciaba prepareStep → “Buscando…” eterno.
+  const current: GuideTopic | undefined = useMemo(() => {
+    if (mode !== 'tour') return undefined;
+    if (pageId && pageGuide) {
+      const tip = pageGuide.tips[step] || pageGuide.tips[0];
+      return tip ? tipToTopic(tip, pageId) : undefined;
+    }
+    return topics[step];
+  }, [mode, pageId, pageGuide, step, topics]);
 
   const closeGuide = useCallback(() => {
     setOpen(false);
@@ -182,19 +302,47 @@ export function AppGuideHost() {
     window.dispatchEvent(new Event('wk-guide-closed'));
   }, []);
 
-  const resolveTopicTarget = useCallback((topic: GuideTopic): HTMLElement | null => {
-    let el = findTarget(topic);
-    if (!el && topic.id === 'pago') {
-      el =
-        [...document.querySelectorAll<HTMLElement>('button, [role="button"], a')].find(
-          (n) =>
-            isVisible(n) &&
-            !n.closest('.wk-guide-overlay') &&
-            /nequi/i.test(n.textContent || ''),
-        ) || null;
-    }
-    return el;
-  }, []);
+  const resolveTopicTarget = useCallback(
+    (topic: GuideTopic, opts?: { allowOffscreen?: boolean }): HTMLElement | null => {
+      let el = findTarget(topic, opts);
+      if (!el && topic.id === 'pago') {
+        el =
+          [...document.querySelectorAll<HTMLElement>('button, [role="button"], a')].find(
+            (n) =>
+              (opts?.allowOffscreen ? isPresent(n) : isVisible(n)) &&
+              !n.closest('.wk-guide-overlay') &&
+              /nequi/i.test(n.textContent || ''),
+          ) || null;
+      }
+      // Fallbacks admin móvil (Figma) si faltan data-guide de desktop
+      if (!el && isAdminApp) {
+        const fallbacks: Record<string, string> = {
+          entrada:
+            '[data-figma-id="404:3724"], [data-proto-action*="agregar"], [data-proto-action*="entrada"]',
+          inventario:
+            '[data-figma-id="404:3724"], [data-proto-tabbar-clone] [data-proto-action*="inventario"], [data-wk-admin-mobile-tabs] [data-proto-action*="Inventario"]',
+          pedidos:
+            '[data-proto-tabbar-clone] [data-proto-action*="historial"], [data-wk-admin-mobile-tabs] [data-proto-action*="Historial"], [data-figma-id="404:2299"]',
+          stats:
+            '[data-proto-tabbar-clone] [data-proto-action*="estadisticas"], [data-proto-tabbar-clone] [data-proto-action*="numeros"], [data-wk-admin-mobile-tabs] [data-proto-action*="Estadisticas"]',
+          nav: '[data-wk-admin-mobile-tabs], [data-proto-tabbar-clone][data-proto-admin-tabbar]',
+          mas: '[data-proto-admin-more], [data-guide="admin-mas"]',
+          sync: '.wk-sync-fab',
+          export:
+            '[data-proto-download-wired="1"], [data-proto-stats-extra-actions] button, [data-proto-action*="Descargar"], [data-proto-action*="Exportar"], [data-proto-action*="Actualizar"]',
+          'que-ver':
+            '[data-proto-stats-category], [data-figma-id="733:8243"]',
+          periodo:
+            '[data-proto-stats-period], button[aria-pressed]',
+          metricas: '[data-proto-metric-tab]',
+        };
+        const fb = fallbacks[topic.id];
+        if (fb) el = findBySelector(fb, opts);
+      }
+      return el;
+    },
+    [],
+  );
 
   const prepareStep = useCallback(
     async (topic: GuideTopic, cancelled: () => boolean) => {
@@ -204,6 +352,20 @@ export function AppGuideHost() {
 
       // Antes de navegar: marca tour activo para que enhanceDom no envíe pedidos.
       setGuideTourActive(true);
+
+      const noAnchor =
+        !topic.selector ||
+        topic.selector.includes('__none__') ||
+        topic.selector.trim() === '';
+
+      if (noAnchor) {
+        if (cancelled()) return;
+        setTargetRect(null);
+        setSeeking(false);
+        requestAnimationFrame(() => setSpotInstant(false));
+        return;
+      }
+
       const hash = (location.hash || '').replace(/^#\/?/, '');
       if (topic.screen && hash !== topic.screen) {
         navigateGuideScreen(topic.screen);
@@ -212,41 +374,44 @@ export function AppGuideHost() {
         await new Promise((r) => setTimeout(r, 80));
       }
 
-      for (let i = 0; i < 24; i++) {
+      for (let i = 0; i < 20; i++) {
         if (cancelled()) return;
-        const el = resolveTopicTarget(topic);
+        const el = resolveTopicTarget(topic, { allowOffscreen: true });
         if (el) {
-          const r0 = el.getBoundingClientRect();
-          const nearBottom = r0.top > window.innerHeight * 0.55;
-          const inFixedChrome = !!el.closest(
-            '[data-proto-fixed-tabbar], [data-proto-tabbar-clone], [data-proto-injected-tabbar]',
-          );
-          if (!inFixedChrome) {
-            el.scrollIntoView({
-              block: nearBottom ? 'nearest' : 'center',
-              inline: 'nearest',
-              behavior: 'smooth',
-            });
-            await new Promise((r) => setTimeout(r, 140));
+          // Hasta 3 pasadas: el scale del phone-frame suele dejar el ancla bajo el fold.
+          for (let pass = 0; pass < 3; pass++) {
+            if (cancelled()) return;
+            scrollElementIntoGuideView(el);
+            await new Promise((r) => setTimeout(r, pass === 0 ? 60 : 100));
+            if (cancelled()) return;
+            const r = el.getBoundingClientRect();
+            if (isVisible(el) || (r.top >= 8 && r.bottom <= window.innerHeight - 8)) {
+              break;
+            }
           }
           if (cancelled()) return;
-          const live = resolveTopicTarget(topic) || el;
-          setTargetRect(live.getBoundingClientRect());
+          const live =
+            resolveTopicTarget(topic, { allowOffscreen: true }) || el;
+          const raw = live.getBoundingClientRect();
+          const clamped = clampSpotlightRect(raw);
+          // Si aún no entra, última corrección agresiva al scroller.
+          if (!clamped) {
+            scrollElementIntoGuideView(live);
+            await new Promise((r) => setTimeout(r, 80));
+            if (cancelled()) return;
+            setTargetRect(clampSpotlightRect(live.getBoundingClientRect()));
+          } else {
+            setTargetRect(raw);
+          }
           setSeeking(false);
           requestAnimationFrame(() => setSpotInstant(false));
           return;
         }
-        await new Promise((r) => setTimeout(r, 120));
+        await new Promise((r) => setTimeout(r, 100));
       }
       if (cancelled()) return;
-      if (topic.id === 'aviso' && !topic.selector.includes('__none__')) {
-        const w = Math.min(320, window.innerWidth - 32);
-        setTargetRect(
-          new DOMRect((window.innerWidth - w) / 2, window.innerHeight - 120, w, 56),
-        );
-      } else {
-        setTargetRect(null);
-      }
+      // Sin ancla: mostrar tip igual (no dejar “Buscando…” colgado).
+      setTargetRect(null);
       setSeeking(false);
       requestAnimationFrame(() => setSpotInstant(false));
     },
@@ -273,9 +438,10 @@ export function AppGuideHost() {
       setSeeking(false);
       setStep(0);
       if (detail.page) {
-        const pg = pageGuideFor(aud, detail.page);
+        const pageKey = resolvePageGuideKey(detail.page);
+        const pg = pageGuideFor(aud, pageKey);
         if (pg) {
-          setPageId(detail.page);
+          setPageId(pageKey);
           setMode('page');
         } else {
           setPageId(undefined);
@@ -303,8 +469,13 @@ export function AppGuideHost() {
   useEffect(() => {
     if (!open || mode !== 'tour' || !current) return;
     const onResize = () => {
-      const el = resolveTopicTarget(current);
-      setTargetRect(el ? el.getBoundingClientRect() : null);
+      const el = resolveTopicTarget(current, { allowOffscreen: true });
+      if (!el) {
+        setTargetRect(null);
+        return;
+      }
+      const raw = el.getBoundingClientRect();
+      setTargetRect(clampSpotlightRect(raw) ? raw : null);
     };
     window.addEventListener('resize', onResize);
     window.addEventListener('scroll', onResize, true);
@@ -364,12 +535,10 @@ export function AppGuideHost() {
   const startPageTip = (tipIndex: number) => {
     const tip = pageTips[tipIndex];
     if (!tip) return;
-    if (!tip.selector) {
-      // Solo texto: queda en página, sin tour
-      return;
-    }
+    // Con o sin selector: abre el tip a pantalla completa (spotlight si hay ancla).
     setSpotInstant(true);
     setTargetRect(null);
+    setSeeking(false);
     setStep(tipIndex);
     setMode('tour');
   };
@@ -465,15 +634,12 @@ export function AppGuideHost() {
             {pageTips.map((tip, i) => (
               <div
                 key={tip.id}
-                role={tip.selector ? 'button' : undefined}
-                tabIndex={tip.selector ? 0 : undefined}
-                className={`wk-guide-card${tip.selector ? '' : ' wk-guide-card--static'}`}
+                role="button"
+                tabIndex={0}
+                className="wk-guide-card"
                 data-proto-live-ui="1"
-                onClick={() => {
-                  if (tip.selector) startPageTip(i);
-                }}
+                onClick={() => startPageTip(i)}
                 onKeyDown={(e) => {
-                  if (!tip.selector) return;
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
                     startPageTip(i);
@@ -482,13 +648,16 @@ export function AppGuideHost() {
               >
                 <div className="wk-guide-card__title">{tip.title}</div>
                 <div className="wk-guide-card__body">{tip.body}</div>
-                {tip.selector ? (
-                  <div className="wk-guide-card__hint">Ver en pantalla</div>
-                ) : null}
+                <div className="wk-guide-card__hint">
+                  {tip.selector ? 'Ver en pantalla' : 'Leer tip'}
+                </div>
               </div>
             ))}
           </div>
           <div className="wk-guide-footer">
+            <p className="wk-guide-muted wk-guide-muted--note">
+              ¿Buscas otro tema (fichas, cocina, Loyverse…)? Abre el catálogo completo del panel.
+            </p>
             <button
               type="button"
               className="wk-guide-btn wk-guide-btn--ghost"
@@ -498,7 +667,7 @@ export function AppGuideHost() {
                 setMode('hub');
               }}
             >
-              Catálogo general
+              Abrir catálogo general
             </button>
           </div>
         </>
@@ -572,6 +741,7 @@ export function AppGuideHost() {
       ]
         .filter(Boolean)
         .join(' ')}
+      data-audience={audience}
       data-proto-live-ui="1"
       onClick={() => {
         if (mode === 'hub' || mode === 'page') closeGuide();

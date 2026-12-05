@@ -220,6 +220,130 @@ img.broken-image-fallback {
   }
 }
 
+@keyframes wk-stats-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.wk-stats-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 72px;
+  padding: 16px 12px;
+  box-sizing: border-box;
+  color: #5c6270;
+  font-family: 'Plus Jakarta Sans', 'Manrope', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.wk-stats-loading__spin {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #c5d4f0;
+  border-top-color: #2457c5;
+  animation: wk-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+.wk-stats-loading__label {
+  animation: wk-stats-pulse 1.2s ease-in-out infinite;
+}
+
+/* Panel «Más» admin móvil (☰ → PQRS / fichas / conteo / cocina / logout) */
+.wk-admin-more-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  border: none;
+  padding: 0;
+  margin: 0;
+  background: rgba(20, 28, 45, 0.42);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+.wk-admin-more-scrim[data-open='1'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+.wk-admin-more-drawer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 91;
+  width: min(78%, 280px);
+  box-sizing: border-box;
+  padding: 18px 14px 24px;
+  background: #f7f9fc;
+  border-right: 1px solid #d7e0f0;
+  box-shadow: 8px 0 28px rgba(20, 40, 80, 0.18);
+  transform: translateX(-104%);
+  transition: transform 0.2s ease;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wk-admin-more-drawer[data-open='1'] {
+  transform: translateX(0);
+}
+.wk-admin-more-drawer__title {
+  margin: 4px 8px 10px;
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #2457c5;
+}
+.wk-admin-more-drawer__item {
+  appearance: none;
+  border: none;
+  background: #fff;
+  text-align: left;
+  border-radius: 14px;
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: 0 1px 0 rgba(36, 87, 197, 0.06);
+  font-family: 'Manrope', system-ui, sans-serif;
+  color: #1f2937;
+}
+.wk-admin-more-drawer__item strong {
+  font-size: 15px;
+  font-weight: 750;
+}
+.wk-admin-more-drawer__item small {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 550;
+}
+.wk-admin-more-drawer__item:active {
+  background: #eef3fb;
+}
+.wk-admin-more-drawer__item--danger {
+  margin-top: 8px;
+  color: #b42318;
+  background: #fff5f4;
+}
+.wk-admin-more-drawer__item--danger small {
+  color: #912018;
+}
+
 /* Prototipo interactivo sobre frames MagicPath */
 .proto-pressable {
   cursor: pointer !important;
@@ -353,6 +477,28 @@ select.proto-field {
   -webkit-appearance: none;
 }
 
+/* Desplegables: flecha propia separada del borde derecho; clic habilitado */
+select.proto-field,
+select.proto-field--select,
+.phone-frame select.proto-field,
+.phone-scroll select.proto-field,
+.phone-frame select.proto-field--select,
+.phone-scroll select.proto-field--select {
+  cursor: pointer !important;
+  caret-color: transparent !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  /* No usar shorthand `background:` en inline styles: anula la flecha. */
+  background-color: transparent !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%235c6270' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 12px 8px !important;
+  padding-right: 36px !important;
+  pointer-events: auto !important;
+  z-index: 2;
+}
+
 /* Checkboxes / radios: no heredar appearance:none de .proto-field */
 .phone-frame input[type='checkbox'],
 .phone-frame input[type='radio'],
@@ -442,6 +588,15 @@ textarea.proto-field::placeholder {
 .phone-scroll [style*='font-size: 16px'],
 .app-main [style*='font-size: 16px'] {
   font-size: 14px !important;
+}
+
+/* Precios de menú unificados (P2 Revision V2) — gana al remap 16→14. */
+.phone-frame [data-proto-menu-price='1'],
+.phone-scroll [data-proto-menu-price='1'],
+.app-main [data-proto-menu-price='1'] {
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
 }
 
 /* Status bar del mockup (hora / señal / batería): oculta en todas las UIs */
@@ -736,6 +891,35 @@ textarea.proto-field::placeholder {
 
 /* Tab bar clonada: anclada al phone-frame, fuera del scroll.
    height fija: evita que top/bottom la estiren y tapen Mi cuenta u otras pantallas. */
+/* Tab bar cliente: mismo tamaño activo/inactivo; solo cambia el color. */
+.phone-frame > [data-proto-tabbar-clone] [data-proto-action],
+.phone-scroll [data-proto-fixed-tabbar] [data-proto-action],
+.phone-frame > [data-proto-tabbar-clone] [data-proto-action] *,
+.phone-scroll [data-proto-fixed-tabbar] [data-proto-action] * {
+  transform: none !important;
+  scale: none !important;
+}
+.phone-frame > [data-proto-tabbar-clone] span,
+.phone-scroll [data-proto-fixed-tabbar] span,
+.phone-frame > [data-proto-tabbar-clone] p,
+.phone-scroll [data-proto-fixed-tabbar] p {
+  font-size: 10px !important;
+  line-height: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+}
+/* Solo tab bar cliente: no forzar SVG 22px en admin (rompe Estadísticas). */
+.phone-frame > [data-proto-tabbar-clone]:not([data-proto-admin-tabbar]) svg,
+.phone-scroll [data-proto-fixed-tabbar]:not([data-proto-admin-tabbar]) svg,
+.phone-frame > [data-proto-tabbar-clone]:not([data-proto-admin-tabbar]) img,
+.phone-scroll [data-proto-fixed-tabbar]:not([data-proto-admin-tabbar]) img {
+  width: 22px !important;
+  height: 22px !important;
+  max-width: 22px !important;
+  max-height: 22px !important;
+  transform: none !important;
+}
+
 .phone-frame > [data-proto-tabbar-clone] {
   position: absolute !important;
   left: 0 !important;
@@ -752,6 +936,430 @@ textarea.proto-field::placeholder {
   pointer-events: auto !important;
   overflow: hidden !important;
   background: #ffffff !important;
+}
+
+/* Admin: barra un poco más alta (Figma ~64) y sin recortar labels. */
+.phone-frame > [data-proto-tabbar-clone][data-proto-admin-tabbar] {
+  height: 64px !important;
+  max-height: 64px !important;
+  min-height: 64px !important;
+  overflow: visible !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+}
+
+/* Admin tabs: ícono arriba, label abajo, sin solaparse (Estadísticas). */
+.phone-frame > [data-proto-tabbar-clone][data-proto-admin-tabbar] [data-proto-action="inventario"],
+.phone-frame > [data-proto-tabbar-clone][data-proto-admin-tabbar] [data-proto-action="historial"],
+.phone-frame > [data-proto-tabbar-clone][data-proto-admin-tabbar] [data-proto-action="estadisticas"] {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  height: 52px !important;
+  min-height: 52px !important;
+  max-height: 52px !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+.phone-frame > [data-proto-tabbar-clone][data-proto-admin-tabbar] [data-proto-action] svg,
+.phone-frame > [data-proto-tabbar-clone][data-proto-admin-tabbar] [data-proto-action] img {
+  width: 18px !important;
+  height: 18px !important;
+  max-width: 18px !important;
+  max-height: 18px !important;
+  flex-shrink: 0 !important;
+  display: block !important;
+  overflow: hidden !important;
+}
+.phone-frame > [data-proto-tabbar-clone][data-proto-admin-tabbar] [data-proto-action] span {
+  font-size: 11px !important;
+  line-height: 13px !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+}
+
+/* Hueco inferior: solo tab (evita espacio muerto bajo Actualizar ventas / cards). */
+.app-shell--admin .phone-scroll[data-proto-has-tabbar='1'] {
+  padding-bottom: 68px !important;
+  box-sizing: border-box !important;
+}
+
+/* Inventario: Stock / Mín. (sin steppers) no se pisan. */
+.app-shell--admin .phone-scroll [data-figma-id^='752:1944']:not([data-proto-qty-wired]),
+.app-shell--admin .phone-scroll [data-figma-id^='752:1945']:not([data-proto-min-wired]) {
+  width: 72px !important;
+  max-width: 72px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+}
+
+.app-shell--admin .phone-scroll [data-proto-qty-wired='1'] {
+  width: auto !important;
+  max-width: none !important;
+  overflow: visible !important;
+  white-space: nowrap !important;
+}
+
+/* Stats: Descargar + Exportar PDF pegados (sync = FAB ↻). */
+.app-shell--admin .phone-scroll [data-proto-stats-extra-actions] {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.app-shell--admin .phone-scroll [data-proto-stats-extra-actions] > * {
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  align-self: stretch !important;
+}
+
+/* Platos e insumos: panel fluido, filas a ancho completo (sin escalera). */
+.app-shell--admin .phone-scroll [data-figma-id='586:2220'],
+.app-shell--admin .phone-scroll [data-figma-id='586:2219'] {
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  align-items: stretch !important;
+}
+
+.app-shell--admin .phone-scroll [data-proto-insumos-panel],
+.app-shell--admin .phone-scroll [data-figma-id='586:2346'] {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  padding: 16px !important;
+  gap: 12px !important;
+}
+
+.app-shell--admin .phone-scroll [data-proto-insumo-cost-row],
+.app-shell--admin .phone-scroll [data-figma-id='586:2347'] {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='586:2341'],
+.app-shell--admin .phone-scroll [data-figma-id='586:2354'] {
+  width: auto !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='586:2354'] {
+  flex: 1 1 auto !important;
+  line-height: 16px !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='586:2356'] {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+}
+
+.app-shell--admin .phone-scroll [data-proto-insumos-list] {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.app-shell--admin .phone-scroll [data-proto-insumo-row] {
+  width: 100% !important;
+  max-width: 100% !important;
+  align-self: stretch !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.app-shell--admin .phone-scroll [data-proto-stats-action='pdf'] {
+  width: 100% !important;
+  height: 40px !important;
+  border-radius: 9999px !important;
+  border: 1.5px solid #93afeb !important;
+  background: #ffffff !important;
+  font-size: 14px !important;
+  padding: 0 14px !important;
+  box-sizing: border-box !important;
+}
+
+/* Inventario: raíz / búsqueda+chips sin recorte */
+.app-shell--admin .phone-scroll [data-figma-id='404:3720'],
+.app-shell--admin .phone-scroll [data-figma-id='404:3725'],
+.app-shell--admin .phone-scroll [data-figma-id='404:3722'] {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='404:3727'] {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding-bottom: 12px !important;
+  margin-bottom: 8px !important;
+}
+
+/* Chips inventario: 2×2 compacto */
+.app-shell--admin .phone-scroll [data-figma-id='138:1575'] {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  row-gap: 6px !important;
+  column-gap: 6px !important;
+  align-content: flex-start !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='138:1575'] > [data-proto-inv-filter],
+.app-shell--admin .phone-scroll [data-figma-id='138:1575'] > [data-figma-id='138:1576'],
+.app-shell--admin .phone-scroll [data-figma-id='138:1575'] > [data-figma-id='138:1578'] {
+  flex: 1 1 calc(50% - 6px) !important;
+  max-width: calc(50% - 6px) !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  padding: 10px 8px !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='138:1580'] {
+  display: none !important;
+}
+
+/* Historial: Modificar / Eliminar lado a lado (boceto) */
+.app-shell--admin .phone-scroll [data-figma-id='795:3011'],
+.app-shell--admin .phone-scroll [data-figma-id='795:3081'] {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='795:3011'] > [data-figma-id='795:2973'],
+.app-shell--admin .phone-scroll [data-figma-id='795:3011'] > [data-figma-id='795:2974'],
+.app-shell--admin .phone-scroll [data-figma-id='795:3081'] > [data-figma-id='795:2973'],
+.app-shell--admin .phone-scroll [data-figma-id='795:3081'] > [data-figma-id='795:2974'] {
+  flex: 1 1 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  box-sizing: border-box !important;
+}
+
+/* Inventario: fila = Producto | Stock | Mín. (mismo eje que el header) */
+.app-shell--admin .phone-scroll [data-figma-id='404:3728'] {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='404:3728'] > [data-figma-id='752:2040'] {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='404:3728'] > [data-figma-id='404:3730'],
+.app-shell--admin .phone-scroll [data-figma-id='404:3728'] > [data-figma-id='404:3731'] {
+  flex: 0 0 72px !important;
+  width: 72px !important;
+  max-width: 72px !important;
+  text-align: center !important;
+}
+
+.app-shell--admin .phone-scroll [data-proto-inv-row='1'],
+.app-shell--admin .phone-scroll [data-figma-id='752:1956'],
+.app-shell--admin .phone-scroll [data-figma-id='752:1977'],
+.app-shell--admin .phone-scroll [data-figma-id='752:1984'],
+.app-shell--admin .phone-scroll [data-figma-id='752:1991'],
+.app-shell--admin .phone-scroll [data-figma-id='752:2026'],
+.app-shell--admin .phone-scroll [data-figma-id='752:2044'] {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+  min-height: 56px !important;
+  cursor: pointer !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id^='752:1941'] {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  overflow: visible !important;
+  gap: 2px !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id^='752:1942'],
+.app-shell--admin .phone-scroll [data-figma-id^='752:1943'] {
+  overflow: visible !important;
+  white-space: normal !important;
+  max-width: none !important;
+  width: auto !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id^='752:1944'],
+.app-shell--admin .phone-scroll [data-figma-id^='752:1945'] {
+  display: block !important;
+  flex: 0 0 72px !important;
+  width: 72px !important;
+  max-width: 72px !important;
+  min-width: 72px !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.app-shell--admin .phone-scroll [data-proto-inv-step] {
+  touch-action: manipulation;
+}
+
+/* Historial: artboards/cols no cortan Ajustes / botones */
+.app-shell--admin .phone-scroll [data-figma-id='713:1660'],
+.app-shell--admin .phone-scroll [data-figma-id='713:2080'] {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Historial: header sticky encima de listas vivas */
+.app-shell--admin .phone-scroll [data-figma-id='713:1661'],
+.app-shell--admin .phone-scroll [data-figma-id='713:2081'] {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 40 !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+}
+
+.app-shell--admin .phone-scroll [data-proto-ped-live-list],
+.app-shell--admin .phone-scroll [data-proto-mov-live-list] {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='792:3163'],
+.app-shell--admin .phone-scroll [data-figma-id='792:3253'] {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+  box-sizing: border-box !important;
+  margin-left: 0 !important;
+  align-self: stretch !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='795:3140'],
+.app-shell--admin .phone-scroll [data-figma-id='795:3174'] {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-bottom: 24px !important;
+  box-sizing: border-box !important;
+  margin-bottom: 10px !important;
+  margin-left: 0 !important;
+}
+
+/* Stats: lista por días sin borde inferior cortado */
+.app-shell--admin .phone-scroll [data-figma-id='733:8827'] {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding-bottom: 16px !important;
+  margin-bottom: 8px !important;
+  box-sizing: border-box !important;
+}
+
+/* Card «Ventas por días»: padding inferior para que Jueves no roce el borde */
+.app-shell--admin .phone-scroll [data-figma-id='738:8901'] {
+  padding-bottom: 14px !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='738:8940'] {
+  padding-bottom: 4px !important;
+  overflow: visible !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='586:2061'] {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding-top: 8px !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.app-shell--admin .phone-scroll [data-proto-stats-extra-actions] {
+  margin: 0 !important;
+  gap: 8px !important;
+}
+
+.app-shell--admin .phone-frame {
+  background: #f7f9fb !important;
 }
 
 /* Original dentro del scroll: colapsado (evita hueco / espacio muerto bajo el contenido) */
@@ -851,6 +1459,293 @@ textarea.proto-field::placeholder {
   min-width: 0 !important;
 }
 
+/* Escaneo QR: artboard absolute — llenar el phone-frame (layout JS reancla sheet/stage) */
+.phone-scroll [data-figma-id='646:2336'] {
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+/* —— Admin móvil (Estadísticas y siblings Figma): anti-desborde ——
+   Las exportan a 350px fijos + padding anidado → se salen del marco 402. */
+.app-shell--admin .phone-scroll [style*='width: 350px'],
+.app-shell--admin .phone-scroll [style*='width:350px'] {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Columna de stats: un solo padding horizontal (sin 20+20 anidados). */
+.app-shell--admin .phone-scroll [data-figma-id='586:2001'],
+.app-shell--admin .phone-scroll [data-figma-id='586:2544'],
+.app-shell--admin .phone-scroll [data-figma-id='586:2219'] {
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  padding-bottom: 24px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='738:9441'],
+.app-shell--admin .phone-scroll [data-figma-id='738:9272'] {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='586:2002'] {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Tarjetas con altura fija: dejan respirar filas y chips. */
+.app-shell--admin .phone-scroll [data-figma-id='586:2067'],
+.app-shell--admin .phone-scroll [data-figma-id='586:2086'],
+.app-shell--admin .phone-scroll [data-figma-id='733:8823'],
+.app-shell--admin .phone-scroll [data-figma-id='738:8901'],
+.app-shell--admin .phone-scroll [data-figma-id='586:2066'],
+.app-shell--admin .phone-scroll [data-figma-id='586:2085'],
+.app-shell--admin .phone-scroll [data-figma-id='738:8861'],
+.app-shell--admin .phone-scroll [data-figma-id='738:8900'] {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+/* Chips Ventas / Utilidades: ancho al texto, sin clip. */
+.app-shell--admin .phone-scroll [data-proto-metric-tab='1'],
+.app-shell--admin .phone-scroll [data-figma-id='738:9000'],
+.app-shell--admin .phone-scroll [data-figma-id='738:9002'],
+.app-shell--admin .phone-scroll [data-figma-id='738:9004'],
+.app-shell--admin .phone-scroll [data-figma-id='738:9000~2'],
+.app-shell--admin .phone-scroll [data-figma-id='738:9002~2'],
+.app-shell--admin .phone-scroll [data-figma-id='738:9004~2'] {
+  width: auto !important;
+  max-width: 100% !important;
+  flex: 0 1 auto !important;
+  overflow: visible !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='738:9010'],
+.app-shell--admin .phone-scroll [data-figma-id='738:9018'],
+.app-shell--admin .phone-scroll [data-figma-id='738:9009'] {
+  flex-wrap: wrap !important;
+  overflow: visible !important;
+  row-gap: 8px !important;
+}
+
+/* Resumen «día con más ventas»: deja de ser absolute+pre. */
+.app-shell--admin .phone-scroll [data-figma-id='738:8997'] {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  white-space: normal !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='738:8997'] > span {
+  position: static !important;
+  white-space: normal !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Filas label/valor: no empujar el monto fuera. */
+.app-shell--admin .phone-scroll [data-figma-id='586:2039'],
+.app-shell--admin .phone-scroll [data-figma-id='733:8828'],
+.app-shell--admin .phone-scroll [data-figma-id='733:8839'],
+.app-shell--admin .phone-scroll [data-figma-id='733:8850'] {
+  gap: 8px !important;
+  align-items: flex-start !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='586:2039'] > div,
+.app-shell--admin .phone-scroll [data-figma-id='733:8828'] > div,
+.app-shell--admin .phone-scroll [data-figma-id='733:8839'] > div,
+.app-shell--admin .phone-scroll [data-figma-id='733:8850'] > div {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='586:2039'] span,
+.app-shell--admin .phone-scroll [data-figma-id='733:8828'] span,
+.app-shell--admin .phone-scroll [data-figma-id='733:8839'] span,
+.app-shell--admin .phone-scroll [data-figma-id='733:8850'] span {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+
+/*
+ * Headers admin con «Cerrar» (detalle, agregar, editar…):
+ * título a la izquierda, 20px/800, mismo inset horizontal que el contenido (20px).
+ * El export Figma centra el título en una caja de 200px y a veces usa 16px.
+ */
+.app-shell--admin .phone-scroll [data-figma-id='752:2332'],
+.app-shell--admin .phone-scroll [data-figma-id='752:2342'],
+.app-shell--admin .phone-scroll [data-figma-id='752:2578'],
+.app-shell--admin .phone-scroll [data-figma-id='788:2741'],
+.app-shell--admin .phone-scroll [data-proto-admin-close-header] {
+  width: 100% !important;
+  max-width: 100% !important;
+  align-self: stretch !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+/* Editar pedido: barra a todo el ancho del phone-scroll */
+.app-shell--admin .phone-scroll [data-figma-id='788:2788'] {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  align-self: stretch !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+  z-index: 2 !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='752:2300'] {
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  gap: 12px !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='752:2303'],
+.app-shell--admin .phone-scroll [data-figma-id='752:2352'] {
+  width: auto !important;
+  max-width: none !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='752:2304'] {
+  display: block !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  text-align: left !important;
+  font-family: 'Manrope', system-ui, sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  line-height: 28px !important;
+  letter-spacing: -0.2px !important;
+  color: #000000 !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  width: auto !important;
+  max-width: 100% !important;
+}
+
+/* Editar pedido: artboard sin padding lateral (la barra va edge-to-edge) */
+.app-shell--admin .phone-scroll [data-figma-id='404:3376'] {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  padding-bottom: 36px !important;
+  align-items: stretch !important;
+  overflow: visible !important;
+  gap: 24px !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='404:3376'] > :not([data-figma-id='788:2788']) {
+  margin-left: 20px !important;
+  margin-right: 20px !important;
+  max-width: calc(100% - 40px) !important;
+  box-sizing: border-box !important;
+}
+
+.app-shell--admin .phone-scroll [data-proto-ped-edit-host] {
+  position: relative !important;
+  z-index: 1 !important;
+  width: auto !important;
+  align-self: stretch !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='752:2293'] {
+  flex: 0 0 auto !important;
+  background: #ffffff !important;
+  box-shadow: inset 0 0 0 1px #93afeb !important;
+  border-radius: 90px !important;
+}
+
+/* Header stats: avatar no se come el borde. */
+.app-shell--admin .phone-scroll [data-figma-id='404:2116'] {
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  gap: 8px !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='404:2117'],
+.app-shell--admin .phone-scroll [data-figma-id='404:2121'],
+.app-shell--admin .phone-scroll [data-figma-id='404:2122'],
+.app-shell--admin .phone-scroll [data-proto-admin-more] {
+  width: 44px !important;
+  height: 44px !important;
+  flex: 0 0 44px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.app-shell--admin .phone-scroll [data-proto-admin-more-icon] {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  pointer-events: none !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='404:2122'] {
+  border-radius: 9999px !important;
+  overflow: hidden !important;
+}
+
+/* Ocultar «AT» del export Figma hasta que wireAdminAccountAvatar marque iniciales reales */
+.app-shell--admin .phone-scroll [data-figma-id='404:2122'] span:not([data-proto-avatar-initials='1']),
+.app-shell--admin .phone-scroll [data-figma-id='404:2121'] span:not([data-proto-avatar-initials='1']) {
+  color: transparent !important;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='404:785'],
+.app-shell--admin .phone-scroll [data-proto-avatar-initials='1'] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  color: inherit !important;
+}
+
 @media (max-width: 1023px) {
   html,
   body,
@@ -896,6 +1791,43 @@ textarea.proto-field::placeholder {
 
 .app-sidebar__logo--admin {
   color: #2457c5;
+}
+
+/* Login admin: CTA azul con texto blanco; “¿Olvidaste…?” en azul. */
+.app-shell--admin .phone-scroll [data-figma-id='585:2384'] {
+  background: #2457c5 !important;
+  filter: drop-shadow(0 6px 16px rgba(36, 87, 197, 0.35)) !important;
+}
+.app-shell--admin .phone-scroll [data-figma-id='585:2384'] span,
+.app-shell--admin .phone-scroll [data-figma-id='585:2386'] {
+  color: #ffffff !important;
+}
+.app-shell--admin .phone-scroll [data-figma-id='585:2379'],
+.app-shell--admin .phone-scroll [data-figma-id='585:2379'] span {
+  color: #2457c5 !important;
+}
+.app-shell--admin .phone-scroll [data-figma-id='585:2318'],
+.app-shell--admin .phone-scroll [data-figma-id='585:2319'] {
+  background: #f7f9fb !important;
+}
+.app-shell--admin .phone-scroll [data-figma-id='585:2333'],
+.app-shell--admin .phone-scroll [data-figma-id='585:2334'] {
+  visibility: hidden !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+/* Sin flecha atrás: título más grande y centrado */
+.app-shell--admin .phone-scroll [data-figma-id='585:2332'] {
+  justify-content: center !important;
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+}
+.app-shell--admin .phone-scroll [data-figma-id='585:2336'] {
+  font-size: 24px !important;
+  line-height: 32px !important;
+  letter-spacing: -0.3px !important;
 }
 
 .app-sidebar__tag {

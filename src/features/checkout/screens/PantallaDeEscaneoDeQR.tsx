@@ -206,19 +206,21 @@ export function PantallaDeEscaneoDeQR() {
     <div data-figma-id="646:2353" data-proto-status-bar="1" aria-hidden="true" style={{ display: "none" }} />
     <div data-figma-id="646:2372" style={{
       display: "flex",
-      padding: "8px 24px 4px",
+      padding: "8px 16px 4px 12px",
       boxSizing: "border-box",
       flexDirection: "column",
       position: "absolute",
       left: 0,
-      top: 32,
+      top: 28,
       height: 56,
-      right: 0
+      right: 0,
+      zIndex: 6
     }}>
       <div data-figma-id="646:2373" style={fixedLayer(44, 44, {
         background: "#ffffff",
         borderRadius: 9999,
-        ...row2
+        ...row2,
+        flexShrink: 0
       })}>
         <div data-figma-id="646:2374" style={absoluteLayer(0, 0, 44, 44, {
           ...surface1,

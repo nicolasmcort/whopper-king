@@ -60,7 +60,7 @@ def actualizar(
     body: DireccionIn,
     cliente: dict = Depends(require_cliente),
 ):
-    """HU-001 · Corregir una dirección guardada."""
+    """HU-001 - Corregir una dirección guardada."""
     with get_conn() as conn:
         with conn.cursor() as cur:
             cur.execute(

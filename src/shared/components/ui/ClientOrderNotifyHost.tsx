@@ -59,16 +59,26 @@ function BellBadge({ count }: { count: number }) {
 }
 
 function syncBellBadge(count: number) {
+  // Nunca en el botón «?» de guía (342:1130): solo campana / notificaciones.
+  document
+    .querySelectorAll<HTMLElement>(
+      '[data-figma-id="342:1130"] [data-proto-notify-badge], [data-proto-action="guia"] [data-proto-notify-badge]',
+    )
+    .forEach((el) => el.remove());
+
   const bells = document.querySelectorAll<HTMLElement>(
-    '[data-figma-id="342:1130"], [data-proto-action="notificaciones"], .dk-nav__notify',
+    '[data-proto-action="notificaciones"], .dk-nav__notify',
   );
   bells.forEach((bell) => {
     const host =
-      bell.getAttribute('data-figma-id') === '342:1130' ||
-      bell.getAttribute('data-proto-action') === 'notificaciones'
+      bell.getAttribute('data-proto-action') === 'notificaciones' ||
+      bell.classList.contains('dk-nav__notify')
         ? bell
-        : bell.closest<HTMLElement>('[data-figma-id="342:1130"], [data-proto-action="notificaciones"]');
+        : bell.closest<HTMLElement>(
+            '[data-proto-action="notificaciones"], .dk-nav__notify',
+          );
     if (!host) return;
+    if (host.getAttribute('data-proto-action') === 'guia') return;
     if (getComputedStyle(host).position === 'static') {
       host.style.position = 'relative';
     }
@@ -270,7 +280,7 @@ export function ClientOrderNotifyHost() {
                   }}
                 >
                   {snap.pedidoId
-                    ? `Pedido ${snap.numero || `#${snap.pedidoId}`} · ${labelForEstado(snap.estado)}`
+                    ? `Pedido ${snap.numero || `#${snap.pedidoId}`} - ${labelForEstado(snap.estado)}`
                     : 'Seguimiento de tu pedido en la app'}
                 </div>
               </div>

@@ -105,7 +105,7 @@ function accountDeliveryDefaults() {
     apartamento: detailParts[0] || '',
     indicaciones: detailParts.slice(1).join(' - ') || '',
     resumenDireccion: addr
-      ? [addr.line, addr.detail].filter(Boolean).join(' · ')
+      ? [addr.line, addr.detail].filter(Boolean).join(' - ')
       : '',
   };
 }
@@ -352,7 +352,7 @@ export function EntregaDomicilioInvitado() {
               Resumen de tu cuenta
             </span>
             <span style={{ ...fontInter, fontSize: 16, color: INK }}>
-              {defaults.nombre || '—'} · {defaults.telefono || 'Sin celular'}
+              {defaults.nombre || '—'} - {defaults.telefono || 'Sin celular'}
             </span>
             <span style={{ ...fontInter, fontSize: 16, color: INK, lineHeight: '20px' }}>
               {defaults.resumenDireccion || 'Sin dirección guardada'}

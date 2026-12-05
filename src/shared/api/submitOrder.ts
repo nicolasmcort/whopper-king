@@ -1,4 +1,5 @@
 import {
+  cartTotals,
   getCart,
   getLastOrder,
   getOrderForSummary,
@@ -9,8 +10,6 @@ import {
   getDeliveryDraft,
   hasValidDeliveryDraft,
 } from '@/shared/checkout/deliveryDraft';
-import { getAccountContact } from '@/shared/account/profile';
-import { readGuestProfile } from '@/shared/account/guest';
 import {
   createPedido,
   createPedidoInvitado,
@@ -20,6 +19,7 @@ import {
 } from './clientApi';
 import { getAuthState } from '@/shared/auth/session';
 import { showAuthToast } from '@/shared/auth/uiToast';
+import { resolveGuestOrderContact } from '@/shared/checkout/guestOrderContact';
 import { MSG } from '@/shared/ui/userMessages';
 
 function buildLineas(
@@ -97,6 +97,32 @@ export async function submitCartOrder(opts?: {
       if (opts?.metodoPago) {
         await payPedido(pedido.id_pedido, opts.metodoPago);
       }
+      try {
+        const { saveOrderReceipt } = await import('@/shared/orders/orderReceipt');
+        const totals = cartTotals(items, fulfillment);
+        saveOrderReceipt({
+          numero: pedido.numero_pedido,
+          pedidoId: pedido.id_pedido,
+          metodoPago: opts?.metodoPago || null,
+          canal: fulfillment,
+          mesa:
+            canal === 'local' && cart.tableNumber > 0
+              ? String(cart.tableNumber)
+              : null,
+          contactoNombre: draft?.contactoNombre || null,
+          contactoTelefono: draft?.contactoTelefono || null,
+          direccion: draft?.direccion || null,
+          barrio: draft?.barrio || null,
+          apartamento: draft?.apartamento || null,
+          createdAt: new Date().toISOString(),
+          items: items.map((i) => ({ ...i })),
+          subtotal: totals.subtotal,
+          delivery: totals.delivery,
+          total: totals.total,
+        });
+      } catch {
+        /* ignore */
+      }
       clearDeliveryDraft();
       try {
         sessionStorage.setItem('wk_last_pedido_id', String(pedido.id_pedido));
@@ -113,37 +139,65 @@ export async function submitCartOrder(opts?: {
       return pedido.id_pedido;
     }
 
-    // —— Invitado (HU-002) ——
-    const contact = getAccountContact();
-    const guest = readGuestProfile();
-    const nombre =
-      draft?.contactoNombre ||
-      contact.nombre ||
-      guest?.nombre ||
-      '';
-    const telefono =
-      draft?.contactoTelefono ||
-      contact.telefono ||
-      guest?.telefono ||
-      '';
-
-    if (!nombre.trim() || telefono.replace(/\D/g, '').length < 7) {
+    // —— Invitado (HU-002): sin cuenta. Domicilio exige contacto; local no. ——
+    const guestContact = resolveGuestOrderContact();
+    if (canal === 'domicilio' && !guestContact) {
       showAuthToast(MSG.faltaNombreTelefono);
       return null;
     }
 
+    const mesa =
+      canal === 'local' && cart.tableNumber > 0
+        ? String(cart.tableNumber)
+        : null;
+    // Local / para llevar: contacto técnico (mesa) si el invitado no lo dio.
+    // Así no pedimos ficha en sala y sigue compatible con la API.
+    const anonNombre =
+      canal === 'local' && mesa
+        ? `Mesa ${mesa}`
+        : canal === 'para_llevar'
+          ? 'Para llevar'
+          : 'Invitado';
+    const anonTelefono =
+      canal === 'local' && mesa
+        ? `300${mesa.padStart(7, '0')}`
+        : '3000000000';
+
     const pedido = await createPedidoInvitado({
       canal,
-      numero_mesa:
-        canal === 'local' && cart.tableNumber > 0
-          ? String(cart.tableNumber)
-          : null,
+      numero_mesa: mesa,
       lineas,
-      nombre: nombre.trim(),
-      telefono: telefono.trim(),
+      nombre: guestContact?.nombre || (canal === 'domicilio' ? '' : anonNombre),
+      telefono:
+        guestContact?.telefono || (canal === 'domicilio' ? '' : anonTelefono),
       metodo_pago: opts?.metodoPago || null,
       entrega: entregaPayload,
     });
+
+    try {
+      const { saveOrderReceipt } = await import('@/shared/orders/orderReceipt');
+      const totals = cartTotals(items, fulfillment);
+      saveOrderReceipt({
+        numero: pedido.numero_pedido,
+        pedidoId: pedido.id_pedido,
+        metodoPago: opts?.metodoPago || null,
+        canal: fulfillment,
+        mesa,
+        contactoNombre: guestContact?.nombre || draft?.contactoNombre || null,
+        contactoTelefono:
+          guestContact?.telefono || draft?.contactoTelefono || null,
+        direccion: draft?.direccion || null,
+        barrio: draft?.barrio || null,
+        apartamento: draft?.apartamento || null,
+        createdAt: new Date().toISOString(),
+        items: items.map((i) => ({ ...i })),
+        subtotal: totals.subtotal,
+        delivery: totals.delivery,
+        total: totals.total,
+      });
+    } catch {
+      /* ignore */
+    }
 
     clearDeliveryDraft();
 

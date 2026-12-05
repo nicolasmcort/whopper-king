@@ -582,7 +582,7 @@ export function Frame10ConfirmarCambiosPED1048() {
             flexGrow: 1,
             flexBasis: 0
           }}>
-          {"Porque sí."}
+          {"Porque…"}
         </span>
       </div>
       <div data-figma-id="404:3457" style={fixedLayer(362, 92, {
@@ -852,7 +852,7 @@ export function Frame10ConfirmarCambiosPED1048() {
           width: 362,
           flexShrink: 0
         }}>
-        {"Motivo: Porque sí."}
+        {"Motivo: Porque…"}
       </span>
       <span data-figma-id="792:2952" style={fixedLayer(362, 48, {
           ...font_Manrope,

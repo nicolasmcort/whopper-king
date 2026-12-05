@@ -1,4 +1,4 @@
-# RNF-05 (matriz Hito 1) — Tipografía · cambio Hito 2
+# RNF-05 (matriz Hito 1) — Tipografía - cambio Hito 2
 
 ## Cambio oficial (PDF Hito 2, sección 5 — «Cambios al Hito 1»)
 

@@ -22,7 +22,7 @@ _optional_bearer = HTTPBearer(auto_error=False)
 HU001_FALTA = "Falta el nombre o el teléfono."
 HU001_NO_GUARDO = "No se pudo guardar el registro. Intente de nuevo."
 
-# RNF-28 · Finalidad informada al titular (Ley 1581 / Decreto 1377)
+# RNF-28 - Finalidad informada al titular (Ley 1581 / Decreto 1377)
 FINALIDAD_TRATAMIENTO = (
     "Identificación y gestión de pedidos; notificaciones operativas del estado "
     "del pedido; atención de PQRS. No se comercializa ni cede a terceros con fines comerciales."
@@ -53,7 +53,7 @@ def _phone_digits(raw: str | None) -> str:
 
 @router.post("", response_model=ClienteOut, status_code=201)
 def crear_cliente(body: ClienteCreate, user: dict = Depends(require_user)):
-    """HU-001 · Registro. Vincula perfil BD al JWT Cognito (sin contraseña en BD)."""
+    """HU-001 - Registro. Vincula perfil BD al JWT Cognito (sin contraseña en BD)."""
     sub = user["sub"]
     correo = body.correo or user.get("email")
     nombre = (body.nombre or "").strip()
@@ -132,7 +132,7 @@ def crear_cliente(body: ClienteCreate, user: dict = Depends(require_user)):
 
 @router.get("/lookup", response_model=ClienteLookupOut)
 def lookup_por_telefono(telefono: str = Query(..., min_length=7)):
-    """HU-001 · Si el teléfono ya está registrado, devolver nombre y direcciones previas."""
+    """HU-001 - Si el teléfono ya está registrado, devolver nombre y direcciones previas."""
     wanted = _phone_digits(telefono)
     if len(wanted) < 7:
         raise HTTPException(status_code=400, detail=HU001_FALTA)
@@ -194,7 +194,7 @@ def registrar_consentimiento(
     body: ClienteConsentIn,
     cliente: dict = Depends(require_cliente),
 ):
-    """RNF-28 · Persistir autorización con fecha y finalidad informada."""
+    """RNF-28 - Persistir autorización con fecha y finalidad informada."""
     if not body.consentimiento_tratamiento:
         raise HTTPException(
             status_code=400,
@@ -233,7 +233,7 @@ def registrar_consentimiento(
 
 @router.get("/me/exportacion")
 def exportar_datos_titular(cliente: dict = Depends(require_cliente)):
-    """RNF-28 · Derecho de consulta: paquete JSON con los datos del titular."""
+    """RNF-28 - Derecho de consulta: paquete JSON con los datos del titular."""
     id_cliente = cliente["id_cliente"]
     dirs = fetch_direcciones(id_cliente)
     with get_conn() as conn:
@@ -331,7 +331,7 @@ def actualizar_cliente(
     body: ClienteUpdate,
     cliente: dict = Depends(require_cliente),
 ):
-    """HU-001 · Corregir datos del cliente."""
+    """HU-001 - Corregir datos del cliente."""
     if cliente["id_cliente"] != id_cliente:
         raise HTTPException(status_code=403, detail="No puedes editar otro cliente")
     fields = []
@@ -385,7 +385,7 @@ def actualizar_cliente(
 
 @router.delete("/{id_cliente}", status_code=204)
 def borrar_cliente(id_cliente: int, cliente: dict = Depends(require_cliente)):
-    """HU-01 · Supresión (Ley 1581)."""
+    """HU-01 - Supresión (Ley 1581)."""
     if cliente["id_cliente"] != id_cliente:
         raise HTTPException(status_code=403, detail="No puedes borrar otro cliente")
     get_or_404_cliente_by_id(id_cliente)

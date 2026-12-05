@@ -17,6 +17,7 @@ import {
 } from '@/shared/api/cocinaApi';
 import { openAppGuide } from '@/shared/guide/guideContent';
 import { ClientHelpIcon } from '@/shared/components/ui/ClientUiIcons';
+import { ADMIN_INK, AdminKitchenIcon } from './AdminUiIcons';
 import { RESTAURANT_LOGO, RESTAURANT_LOGO_LOCAL } from './catalog';
 
 type Tab = 'produccion' | 'merma' | 'hoy';
@@ -24,6 +25,8 @@ type Tab = 'produccion' | 'merma' | 'hoy';
 type Props = {
   navigate: (id: string) => void;
   onLogout: () => void;
+  /** Dentro del shell móvil (☰ + tabs): sin cabecera/pie de escritorio. */
+  embedded?: boolean;
 };
 
 const TURNO_LABEL: Record<string, string> = {
@@ -48,7 +51,7 @@ function Logo({ size = 36 }: { size?: number }) {
   );
 }
 
-export function CocinaPanel({ navigate, onLogout }: Props) {
+export function CocinaPanel({ navigate, onLogout, embedded = false }: Props) {
   const auth = getAuthState().auth as AuthSession | null;
   const role = getStaffRole(auth);
   const canSwitch = role === 'tecnico';
@@ -178,13 +181,16 @@ export function CocinaPanel({ navigate, onLogout }: Props) {
           <Logo size={34} />
           <span className="dk-brand__text">
             <span className="dk-brand__name dk-brand__name--admin">Whopper King</span>
-            <span className="dk-brand__tag">Cocina</span>
+            <span className="dk-brand__tag" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <AdminKitchenIcon size={14} color="#1a7a4c" />
+              Cocina
+            </span>
           </span>
         </button>
         <div className="dk-cocina-meta">
           <span>
             Turno {TURNO_LABEL[turno?.turno || ''] || turno?.turno || '—'}
-            {turno ? ` · ${turno.hora_local}` : ''}
+            {turno ? ` - ${turno.hora_local}` : ''}
           </span>
           <span className="dk-hint">{auth?.email}</span>
         </div>
@@ -210,9 +216,9 @@ export function CocinaPanel({ navigate, onLogout }: Props) {
             className="dk-nav__btn dk-nav__guide"
             data-proto-action="guia"
             aria-label="Guía del panel"
-            onClick={() => openAppGuide('admin')}
+            onClick={() => openAppGuide({ audience: 'admin', page: 'cocina' })}
           >
-            <ClientHelpIcon size={18} color="#29241f" />
+            <ClientHelpIcon size={18} color={ADMIN_INK} />
             Guía
           </button>
           {canSwitch && canAccessAdminPanel(auth) ? (
@@ -251,7 +257,7 @@ export function CocinaPanel({ navigate, onLogout }: Props) {
                   <option value="">Elegir…</option>
                   {insumosOpts.map((i) => (
                     <option key={i.id_insumo} value={i.id_insumo}>
-                      {i.nombre} ({i.unidad}) · stock {i.cantidad_actual}
+                      {i.nombre} ({i.unidad}) - stock {i.cantidad_actual}
                     </option>
                   ))}
                 </select>
@@ -321,7 +327,7 @@ export function CocinaPanel({ navigate, onLogout }: Props) {
                   <option value="">Elegir…</option>
                   {insumosOpts.map((i) => (
                     <option key={`m-${i.id_insumo}`} value={i.id_insumo}>
-                      {i.nombre} ({i.unidad}) · stock {i.cantidad_actual}
+                      {i.nombre} ({i.unidad}) - stock {i.cantidad_actual}
                     </option>
                   ))}
                 </select>
@@ -388,8 +394,7 @@ export function CocinaPanel({ navigate, onLogout }: Props) {
                       ? ` → +${p.cantidad_entrada} ${p.unidad_preparado} ${p.insumo_preparado}`
                       : ''}
                     <small>
-                      {' '}
-                      · {TURNO_LABEL[p.turno] || p.turno}
+                      {' '} - {TURNO_LABEL[p.turno] || p.turno}
                     </small>
                   </span>
                 </div>
@@ -404,8 +409,7 @@ export function CocinaPanel({ navigate, onLogout }: Props) {
                   <span>
                     −{m.cantidad} {m.unidad} {m.insumo}
                     <small>
-                      {' '}
-                      · {m.motivo} · asume {m.asume_costo} · ${' '}
+                      {' '} - {m.motivo} - asume {m.asume_costo} - ${' '}
                       {Math.round(m.costo_estimado).toLocaleString('es-CO')}
                     </small>
                   </span>

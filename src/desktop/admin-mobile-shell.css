@@ -1,0 +1,341 @@
+/* Shell móvil admin (PQRS / Fichas / Conteo): misma disposición que Inventario Figma */
+
+.wk-admin-mobile-shell {
+  min-height: 100%;
+  box-sizing: border-box;
+  background: #f4f6fa;
+  padding-bottom: 72px;
+  font-family: 'Manrope', system-ui, sans-serif;
+  color: #1f2937;
+}
+
+.wk-admin-mobile-top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid #e2e8f0;
+  backdrop-filter: blur(8px);
+}
+
+.wk-admin-mobile-more,
+.wk-admin-mobile-avatar {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef3fb;
+  color: #2457c5;
+  padding: 0;
+}
+
+.wk-admin-mobile-avatar {
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.wk-admin-mobile-title {
+  flex: 1 1 auto;
+  margin: 0;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.wk-admin-mobile-body {
+  padding: 14px 14px 24px;
+  box-sizing: border-box;
+}
+
+.wk-admin-mobile-body .dk-admin-head {
+  margin-bottom: 12px;
+}
+
+/* El título ya va en la cabecera tipo Inventario */
+.wk-admin-mobile-body .dk-admin-head .dk-admin-title,
+.wk-admin-mobile-body .dk-admin-head h1 {
+  display: none;
+}
+
+.wk-admin-mobile-body .dk-admin-head .dk-eyebrow {
+  margin-bottom: 4px;
+}
+
+/* Barra inferior anclada al phone-frame (portal) */
+.phone-frame > .wk-admin-mobile-tabs {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  height: 64px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  gap: 4px;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid #e8eef8;
+  margin: 0;
+}
+
+.wk-admin-mobile-tabs__btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  border-radius: 14px;
+  padding: 4px 6px;
+  color: #64748b;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.wk-admin-mobile-tabs__btn.is-active {
+  background: rgba(36, 87, 197, 0.12);
+  color: #2457c5;
+  font-weight: 750;
+}
+
+.wk-admin-mobile-tabs__btn span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.app-shell--admin .phone-scroll:has([data-proto-admin-mobile='1']) {
+  padding-bottom: 68px !important;
+  box-sizing: border-box !important;
+}
+
+/* Cocina embebida: sin cabecera/pie de escritorio; tabs locales compactas */
+.wk-admin-mobile-body .dk--cocina-embedded {
+  background: transparent;
+  min-height: 0;
+}
+
+.wk-admin-mobile-body .dk--cocina-embedded .dk-main--cocina {
+  padding: 0;
+}
+
+.dk-cocina-embedded-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.dk-cocina-meta--embedded {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.dk-nav--cocina-embedded {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+}
+
+.dk-nav--cocina-embedded .dk-nav__btn {
+  padding: 8px 12px;
+  font-size: 13px;
+  min-height: 40px;
+}
+
+/* —— PQRS en shell móvil: stats en 3 columnas, cards compactas —— */
+.wk-admin-mobile-body .dk-pqrs__stats.dk-stat-grid,
+.wk-admin-mobile-body .dk-pqrs__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.wk-admin-mobile-body .dk-pqrs__stats .dk-stat-card {
+  padding: 10px 8px;
+  border-radius: 12px;
+  gap: 4px;
+  min-width: 0;
+}
+
+.wk-admin-mobile-body .dk-pqrs__stats .dk-stat-card span {
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.wk-admin-mobile-body .dk-pqrs__stats .dk-stat-card strong {
+  font-size: 20px;
+}
+
+.wk-admin-mobile-body .dk-pqrs__head {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin-bottom: 12px;
+  gap: 10px;
+}
+
+.wk-admin-mobile-body .dk-pqrs__head .dk-eyebrow,
+.wk-admin-mobile-body .dk-pqrs__head .dk-admin-title {
+  display: none;
+}
+
+.wk-admin-mobile-body .dk-pqrs__sla {
+  margin: 0;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.wk-admin-mobile-body .dk-pqrs__filters {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+}
+
+.wk-admin-mobile-body .dk-pqrs__filters .dk-pill {
+  flex: 1 1 0;
+  justify-content: center;
+  text-align: center;
+  min-height: 36px;
+}
+
+.wk-admin-mobile-body .dk-pqrs__card {
+  padding: 14px;
+  margin: 0;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.wk-admin-mobile-body .dk-pqrs__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wk-admin-mobile-body .dk-pqrs__card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.wk-admin-mobile-body .dk-pqrs__radicado {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  word-break: break-word;
+}
+
+.wk-admin-mobile-body .dk-pqrs__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #64748b;
+}
+
+.wk-admin-mobile-body .dk-pqrs__chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eef3fb;
+  color: #2457c5;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.wk-admin-mobile-body .dk-pqrs__body {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #1f2937;
+  white-space: pre-wrap;
+}
+
+.wk-admin-mobile-body .dk-pqrs__reply {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.wk-admin-mobile-body .dk-pqrs__reply textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 12px;
+  border: 1px solid #d0d9ea;
+  padding: 10px 12px;
+  font: inherit;
+  font-weight: 500;
+  resize: vertical;
+  min-height: 72px;
+  background: #fff;
+}
+
+.wk-admin-mobile-body .dk-pqrs__submit {
+  width: 100%;
+  margin-top: 10px;
+  justify-content: center;
+}
+
+.wk-admin-mobile-body .dk-pqrs__card.is-vencida {
+  border-color: #f5c2c0;
+  background: #fffbfb;
+}
+
+.wk-admin-mobile-body .dk-badge-admin--warn {
+  background: #fee4e2;
+  color: #b42318;
+}
+
+/* Tabs inferiores: siempre 3 columnas visibles; por encima de clones residuales */
+.phone-frame > .wk-admin-mobile-tabs {
+  z-index: 80;
+  display: flex !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  height: 64px !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.phone-frame > .wk-admin-mobile-tabs .wk-admin-mobile-tabs__btn {
+  flex: 1 1 0;
+  max-width: none;
+  min-width: 0;
+}

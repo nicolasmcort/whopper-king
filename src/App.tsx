@@ -13,6 +13,7 @@ import { ClientBottomTabBar } from '@/shared/components/layout/ClientBottomTabBa
 import { ClientOrderNotifyHost } from '@/shared/components/ui/ClientOrderNotifyHost';
 import { AppGuideHost } from '@/shared/guide/AppGuideHost';
 import { GuideFab } from '@/shared/guide/GuideFab';
+import { AdminSyncFab } from '@/shared/admin/AdminSyncFab';
 import { OfflineBanner } from '@/shared/components/ui/OfflineBanner';
 import { enhanceFrame } from '@/shared/interactive/enhanceDom';
 import { shouldReplaceHistory, type NavTarget } from '@/shared/interactive/navMap';
@@ -25,7 +26,7 @@ import {
 } from '@/config/appRole';
 import { canAccessStaffApp } from '@/shared/auth/cognito';
 import { startAdminIdleTimeout } from '@/shared/auth/idleTimeout';
-import { getAuthState, subscribeAuth } from '@/shared/auth/session';
+import { getAuthState, markAuthReady, subscribeAuth } from '@/shared/auth/session';
 import { setFulfillment } from '@/features/cart/state/store';
 import {
   adminNavFor,
@@ -44,6 +45,9 @@ const DesktopAdminApp = lazy(() =>
 );
 
 function ScreenFallback() {
+  const brand = isAdminApp ? '#2457c5' : '#b83d2c';
+  const track = isAdminApp ? '#d0e4ff' : '#ebe4dc';
+  const bg = isAdminApp ? '#f7f9fb' : '#fffcf8';
   return (
     <div
       style={{
@@ -56,7 +60,7 @@ function ScreenFallback() {
         fontFamily: "'Manrope', system-ui, sans-serif",
         fontSize: 16,
         fontWeight: 600,
-        background: '#fffcf8',
+        background: bg,
       }}
       aria-busy="true"
     >
@@ -65,8 +69,8 @@ function ScreenFallback() {
           width: 36,
           height: 36,
           borderRadius: 999,
-          border: '3px solid #ebe4dc',
-          borderTopColor: '#b83d2c',
+          border: `3px solid ${track}`,
+          borderTopColor: brand,
           animation: 'wk-spin 0.8s linear infinite',
         }}
       />
@@ -258,12 +262,10 @@ function App() {
 
   /**
    * Cliente: Figma en móvil/tablet, UI nativa en desktop.
-   * Admin: Figma móvil en móvil/tablet; UI nativa en desktop.
-   * Cocina: siempre nativa (tablet/celular con letra grande).
+   * Admin: Figma / shell móvil (☰ + tabs) en móvil-tablet; UI nativa en desktop.
    */
   const useNativeClient = isDesktop && isClientApp;
-  const useNativeAdmin =
-    isAdminApp && (isDesktop || currentId === 'cocina');
+  const useNativeAdmin = isAdminApp && isDesktop;
   const useNativeDesktop = useNativeClient || useNativeAdmin;
   /** Cliente móvil/tablet: llenar ancho (anti-recorte). Admin nativo no usa marco 402. */
   const fillViewport = !useNativeDesktop && (isMobile || bp === 'tablet');
@@ -422,8 +424,14 @@ function App() {
     const authScreens = new Set(['login', 'recuperar-contrasena']);
     const guard = () => {
       const { auth, ready } = getAuthState();
-      if (!ready) return;
       const id = currentIdRef.current;
+      // Sin ready aún: no montar paneles protegidos (evita «Cargando…» eterno)
+      if (!ready) {
+        if (!authScreens.has(id) && id !== 'registro') {
+          applyScreen('login', ['login']);
+        }
+        return;
+      }
       if (id === 'registro') {
         applyScreen('login', ['login']);
         return;
@@ -434,7 +442,15 @@ function App() {
     };
     guard();
     const unsub = subscribeAuth(guard);
-    return unsub;
+    // Failsafe ready (misma idea que DesktopAdminApp)
+    const t = window.setTimeout(() => {
+      markAuthReady();
+      guard();
+    }, 2500);
+    return () => {
+      unsub();
+      window.clearTimeout(t);
+    };
   }, [applyScreen, currentId]);
 
   /** RNF-27: 15 min sin actividad → cerrar sesión (equipos compartidos). */
@@ -553,7 +569,12 @@ function App() {
       <OfflineBanner />
       {showSidebar ? (
         <AdminDesktopNav
-          active={adminNavFor(underId && isAdminScreen(underId) ? underId : current.id)}
+          active={(() => {
+            const tab = adminNavFor(underId && isAdminScreen(underId) ? underId : current.id);
+            return tab === 'inventario' || tab === 'historial' || tab === 'estadisticas'
+              ? tab
+              : undefined;
+          })()}
         />
       ) : null}
 

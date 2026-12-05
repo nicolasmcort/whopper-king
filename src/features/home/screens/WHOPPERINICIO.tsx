@@ -193,7 +193,11 @@ export function WHOPPERINICIO() {
               flexDirection: "column",
               justifyContent: "center"
             })}>
-            <div data-figma-id="679:1636" style={fixedLayer("max-content", 44, col1)}>
+            <div data-figma-id="679:1636" style={fixedLayer("max-content", 44, {
+                ...col1,
+                position: "relative",
+                overflow: "visible"
+              })}>
               <div data-figma-id="679:1637" style={fixedLayer(44, 44, {
                   background: "#ffffff",
                   boxShadow: "inset 0 0 0 1px #ebe5de",

@@ -305,7 +305,7 @@ export function EligeCMoPagarEnElLocalEfectivo() {
                     position: "relative",
                     flexShrink: 0
                   }}>
-                  {"Te lo llevamos a la mesa - 15–25 min"}
+                  {"Te lo llevamos a la mesa"}
                 </span>
               </div>
             </div>

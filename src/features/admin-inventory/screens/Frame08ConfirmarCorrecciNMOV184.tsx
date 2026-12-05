@@ -387,7 +387,7 @@ export function Frame08ConfirmarCorrecciNMOV184() {
               flexGrow: 1,
               flexBasis: 0
             }}>
-            {"Porque sí."}
+            {"Porque…"}
           </span>
         </div>
       </div>
@@ -687,7 +687,7 @@ export function Frame08ConfirmarCorrecciNMOV184() {
           width: 362,
           flexShrink: 0
         }}>
-        {"Motivo: Porque sí."}
+        {"Motivo: Porque…"}
       </span>
       <span data-figma-id="404:3514" style={fixedLayer(362, 48, {
           ...font_Manrope,

@@ -1,5 +1,5 @@
 /**
- * RNF-33 · Snapshot diario Neon + retención ≥ 30 días.
+ * RNF-33 - Snapshot diario Neon + retención ≥ 30 días.
  *
  * Uso:
  *   NEON_API_KEY=... NEON_PROJECT_ID=late-paper-69946892 NEON_BRANCH_ID=br-solitary-fog-bde6dqbm \

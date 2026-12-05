@@ -1,6 +1,12 @@
 /* Guía in-app (RNF-06/36). Aislada de estilos Figma / .proto-* */
 
 .wk-guide-overlay {
+  /* Cliente (coral) por defecto; admin sobrescribe con data-audience="admin" */
+  --wk-guide-brand: #b83d2c;
+  --wk-guide-brand-soft: #fff0ed;
+  --wk-guide-brand-ink: #8f2e22;
+  --wk-guide-scrim: rgba(41, 36, 31, 0.42);
+  --wk-guide-spot-scrim: rgba(41, 36, 31, 0.48);
   position: fixed;
   inset: 0;
   z-index: 100000;
@@ -13,12 +19,22 @@
     max(20px, env(safe-area-inset-bottom, 0px))
     max(20px, env(safe-area-inset-left, 0px));
   box-sizing: border-box;
-  background: rgba(41, 36, 31, 0.42);
+  background: var(--wk-guide-scrim);
+}
+
+.wk-guide-overlay[data-audience='admin'] {
+  --wk-guide-brand: #2457c5;
+  --wk-guide-brand-soft: #e8eef9;
+  --wk-guide-brand-ink: #1e3a7a;
+  --wk-guide-scrim: rgba(20, 36, 72, 0.45);
+  --wk-guide-spot-scrim: rgba(20, 36, 72, 0.5);
+  /* Solo variables: el fondo lo controlan .wk-guide-overlay / --tour
+     para no tapar el recorte del spotlight (especificidad de [data-audience]). */
 }
 
 .wk-guide-overlay--tour {
-  /* Bloquea clics en la app: la guía solo explica, no completa flujos. */
-  background: transparent;
+  /* El oscurecido lo hace el spotlight (agujero claro); no un scrim full-screen. */
+  background: transparent !important;
   align-items: flex-end;
   padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
   pointer-events: auto;
@@ -37,8 +53,9 @@
 .wk-guide-spotlight {
   position: fixed;
   border-radius: 16px;
-  box-shadow: 0 0 0 9999px rgba(41, 36, 31, 0.48);
-  border: 2.5px solid #b83d2c;
+  background: transparent;
+  box-shadow: 0 0 0 9999px var(--wk-guide-spot-scrim);
+  border: 2.5px solid var(--wk-guide-brand);
   pointer-events: none;
   z-index: 100001;
   transition: left 180ms ease, top 180ms ease, width 180ms ease, height 180ms ease;
@@ -187,6 +204,11 @@
   font: inherit;
 }
 
+.wk-guide-card:hover {
+  border-color: var(--wk-guide-brand);
+  background: var(--wk-guide-brand-soft);
+}
+
 .wk-guide-card:focus-visible {
   outline: 2.5px solid #2563eb;
   outline-offset: 2px;
@@ -231,7 +253,7 @@
   font-family: 'Inter', system-ui, sans-serif;
   font-size: 13px;
   font-weight: 650;
-  color: #b83d2c;
+  color: var(--wk-guide-brand);
 }
 
 .wk-guide-card--static {
@@ -244,6 +266,7 @@
 }
 
 .wk-guide-fab {
+  --wk-guide-brand: #b83d2c;
   appearance: none;
   position: fixed;
   right: max(14px, env(safe-area-inset-right, 0px));
@@ -254,7 +277,7 @@
   border-radius: 9999px;
   border: 1px solid #ebe4dc;
   background: #fffcf8;
-  color: #b83d2c;
+  color: var(--wk-guide-brand);
   font-family: 'Inter', system-ui, sans-serif;
   font-size: 22px;
   font-weight: 800;
@@ -266,7 +289,75 @@
   justify-content: center;
 }
 
+.wk-guide-fab[data-audience='admin'] {
+  --wk-guide-brand: #2457c5;
+  border-color: #c5d4f0;
+  background: #f4f6fa;
+  color: #2457c5;
+  box-shadow: 0 8px 24px rgba(36, 87, 197, 0.18);
+}
+
+/* Dentro del phone-frame (admin): absolute bajo el scale, pegado a la tab bar */
+.phone-frame > .wk-guide-fab[data-audience='admin'] {
+  position: absolute;
+  right: 12px;
+  /* tab admin ~64px; FAB 42px → ~4px de aire sobre la barra */
+  bottom: 68px;
+  z-index: 80;
+  width: 42px;
+  height: 42px;
+  font-size: 19px;
+  box-shadow: 0 4px 14px rgba(36, 87, 197, 0.2);
+}
+
 .wk-guide-fab:focus-visible {
+  outline: 2.5px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Sync FAB (↻): mismo lenguaje que el «?», apilado encima */
+.wk-sync-fab {
+  appearance: none;
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right, 0px));
+  /* Encima del FAB de guía (~48px + gap) */
+  bottom: max(134px, calc(60px + 48px + 12px + env(safe-area-inset-bottom, 0px) + 12px));
+  z-index: 90000;
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  border: 1px solid #c5d4f0;
+  background: #f4f6fa;
+  color: #2457c5;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(36, 87, 197, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phone-frame > .wk-sync-fab {
+  position: absolute;
+  right: 12px;
+  /* Sobre el ? (bottom 68 + 42 + 8) */
+  bottom: 118px;
+  z-index: 80;
+  width: 42px;
+  height: 42px;
+  font-size: 20px;
+  box-shadow: 0 4px 14px rgba(36, 87, 197, 0.2);
+}
+
+.wk-sync-fab:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.wk-sync-fab:focus-visible {
   outline: 2.5px solid #2563eb;
   outline-offset: 2px;
 }
@@ -276,6 +367,22 @@
     bottom: max(24px, env(safe-area-inset-bottom, 0px));
     right: max(24px, env(safe-area-inset-right, 0px));
   }
+
+  .wk-sync-fab {
+    bottom: max(84px, calc(24px + 48px + 12px + env(safe-area-inset-bottom, 0px)));
+    right: max(24px, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* Admin nativo (PC y celular): FABs encima del footer, sin tapar «Cerrar sesión» */
+.app-shell--native-admin .wk-guide-fab {
+  bottom: max(96px, calc(80px + env(safe-area-inset-bottom, 0px)));
+  right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.app-shell--native-admin .wk-sync-fab {
+  bottom: max(156px, calc(80px + 48px + 12px + env(safe-area-inset-bottom, 0px)));
+  right: max(16px, env(safe-area-inset-right, 0px));
 }
 
 .wk-guide-body {
@@ -361,7 +468,7 @@
 }
 
 .wk-guide-btn--primary {
-  background: #b83d2c;
+  background: var(--wk-guide-brand);
   color: #fff;
 }
 

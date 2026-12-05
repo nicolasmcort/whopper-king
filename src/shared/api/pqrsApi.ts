@@ -19,7 +19,7 @@ export type Pqrs = {
 
 export const LAST_PQRS_KEY = 'wk_last_pqrs_radicado';
 
-/** RNF-30 · Radicar PQRS con número de radicado en servidor. */
+/** RNF-30 - Radicar PQRS con número de radicado en servidor. */
 export async function createPqrs(input: {
   tipo: PqrsTipo;
   descripcion: string;
@@ -72,6 +72,7 @@ export function fetchAdminPqrs(opts?: {
   const qs = q.toString();
   return apiFetch<{ resumen: PqrsAdminResumen; items: PqrsAdminItem[] }>(
     `/api/v1/pqrs/admin${qs ? `?${qs}` : ''}`,
+    { timeoutMs: 20_000 },
   );
 }
 

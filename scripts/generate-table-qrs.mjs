@@ -51,7 +51,7 @@ async function pngWithLabel(n) {
   <rect width="420" height="560" rx="28" fill="${CREAm}"/>
   <rect x="18" y="18" width="384" height="524" rx="22" fill="#fff" stroke="#ebe4dc"/>
   <text x="210" y="70" text-anchor="middle" font-family="Manrope,Segoe UI,sans-serif" font-size="22" font-weight="800" fill="${BRAND}">Whopper King</text>
-  <text x="210" y="98" text-anchor="middle" font-family="Manrope,Segoe UI,sans-serif" font-size="14" fill="#635a52">Las Cuadras · Pasto</text>
+  <text x="210" y="98" text-anchor="middle" font-family="Manrope,Segoe UI,sans-serif" font-size="14" fill="#635a52">Las Cuadras - Pasto</text>
   <image href="${qrDataUrl}" x="70" y="130" width="280" height="280"/>
   <text x="210" y="450" text-anchor="middle" font-family="Manrope,Segoe UI,sans-serif" font-size="18" font-weight="700" fill="${INK}">Mesa ${n}</text>
   <text x="210" y="490" text-anchor="middle" font-family="Manrope,Segoe UI,sans-serif" font-size="36" font-weight="800" fill="${BRAND}">${code}</text>

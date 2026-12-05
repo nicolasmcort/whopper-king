@@ -1,7 +1,14 @@
 import type { AuthSession } from './cognito';
-import { canAccessStaffApp, getCurrentSession, signOut as cognitoSignOut } from './cognito';
+import {
+  buildCognitoLogoutUrl,
+  canAccessStaffApp,
+  getCurrentSession,
+  signOut as cognitoSignOut,
+} from './cognito';
 import type { Cliente } from '@/shared/api/clientApi';
 import { isAdminApp, isClientApp } from '@/config/appRole';
+
+const POST_LOGOUT_HASH_KEY = 'wk_post_logout_hash';
 
 type Listener = () => void;
 
@@ -102,12 +109,63 @@ export async function bootstrapAuth(): Promise<void> {
   emit();
 }
 
-export function logout() {
+export function logout(options?: {
+  /**
+   * También cierra la cookie del Hosted UI (Google).
+   * Usar en “Cerrar sesión” del usuario; en limpiezas internas dejar false.
+   */
+  clearHostedUi?: boolean;
+  /** Hash al que quedar tras cerrar sesión (default #/login). */
+  afterHash?: string;
+}) {
   cognitoSignOut();
   clearLocalAccountCaches();
   state.auth = null;
   state.cliente = null;
   emit();
+  if (typeof window === 'undefined') return;
+
+  const hash = options?.afterHash || '#/login';
+  const normalized = hash.startsWith('#') ? hash : `#/${hash.replace(/^\//, '')}`;
+
+  // Quedar en la SPA: un assign a Cognito /logout desmontaba React y, al volver,
+  // a veces dejaba #root vacío (pantalla en blanco en cliente desktop).
+  if (window.location.hash !== normalized) {
+    window.location.hash = normalized;
+  }
+
+  if (!options?.clearHostedUi) return;
+
+  try {
+    sessionStorage.setItem(POST_LOGOUT_HASH_KEY, normalized);
+    localStorage.setItem(POST_LOGOUT_HASH_KEY, normalized);
+  } catch {
+    /* ignore */
+  }
+
+  // Soltar cookie SSO en iframe. index.html detecta iframe y NO monta React
+  // (antes el iframe cargaba otra SPA completa → cuelgues / SW rotos).
+  try {
+    const existing = document.getElementById('wk-cognito-logout-frame');
+    existing?.remove();
+    const iframe = document.createElement('iframe');
+    iframe.id = 'wk-cognito-logout-frame';
+    iframe.setAttribute('aria-hidden', 'true');
+    iframe.tabIndex = -1;
+    iframe.style.cssText =
+      'position:fixed;width:0;height:0;border:0;visibility:hidden;pointer-events:none';
+    iframe.src = buildCognitoLogoutUrl(`${window.location.origin}/`);
+    document.body.appendChild(iframe);
+    window.setTimeout(() => {
+      try {
+        iframe.remove();
+      } catch {
+        /* ignore */
+      }
+    }, 2500);
+  } catch (e) {
+    console.warn('cognito hosted logout iframe', e);
+  }
 }
 
 /** Marca ready si el bootstrap se cortó por timeout (evita gate eterno). */

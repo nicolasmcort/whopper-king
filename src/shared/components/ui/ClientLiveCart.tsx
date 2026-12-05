@@ -791,7 +791,7 @@ export function mountLiveCart(
     reactRoot.render(
       <LiveCartBody
         onAddMore={() => {
-          navigate('whopper-inicio');
+          navigate('menu-burgers-00');
         }}
         onFulfillment={(next) => {
           // Solo cambia modo en el carrito vivo (no saltar a la UI Figma de domicilio)
@@ -823,12 +823,13 @@ export function mountLiveCart(
 /** Actualiza barras «Tu carrito…» en menús según el store (incluye clon fijo). */
 export function syncMenuCartBars(root: HTMLElement) {
   const { count, total } = cartTotals();
+  // El número va solo en el cuadro; no repetirlo en el texto.
   const label =
     count === 0
       ? 'Tu carrito está vacío'
       : count === 1
-        ? '1 producto en tu carrito'
-        : `${count} productos en tu carrito`;
+        ? 'producto en tu carrito'
+        : 'productos en tu carrito';
   const money = formatCOP(total);
 
   const scopes = [
@@ -865,7 +866,7 @@ export function syncMenuCartBars(root: HTMLElement) {
       for (const s of spans) {
         const t = (s.textContent || '').trim();
         if (/^\d+$/.test(t) && t.length <= 3) {
-          s.textContent = String(count);
+          s.textContent = formatCartBadgeLabel(count);
           break;
         }
       }
@@ -891,6 +892,16 @@ function fitCartBadge(el: HTMLElement, span: HTMLElement, count: number) {
   span.style.whiteSpace = 'nowrap';
   span.style.fontSize = count > 9 ? '9px' : '10px';
   span.style.lineHeight = '12px';
+  // Anclar al wrap del carrito (no al header con el «?»)
+  const anchor =
+    el.closest<HTMLElement>('[data-figma-id="679:1636"], [data-figma-id="679:1635"]') ||
+    el.parentElement;
+  if (anchor && getComputedStyle(anchor).position === 'static') {
+    anchor.style.position = 'relative';
+  }
+  el.style.position = 'absolute';
+  el.style.top = '-6px';
+  el.style.right = '-6px';
   el.style.display = count === 0 ? 'none' : 'flex';
   el.style.alignItems = 'center';
   el.style.justifyContent = 'center';
@@ -900,14 +911,27 @@ function fitCartBadge(el: HTMLElement, span: HTMLElement, count: number) {
   el.style.padding = count > 9 ? '0 6px' : '0 5px';
   el.style.boxSizing = 'border-box';
   el.style.borderRadius = '9999px';
+  el.style.zIndex = '2';
+  el.style.pointerEvents = 'none';
 }
 
 /** Badge numérico del ícono carrito en Inicio (y similares). */
 export function syncHeaderCartBadge(root: HTMLElement) {
   const { count } = cartTotals();
 
+  // El «?» de guía no lleva badge de carrito
+  root
+    .querySelectorAll<HTMLElement>(
+      '[data-figma-id="342:1130"] [data-proto-cart-badge], [data-proto-action="guia"] [data-proto-cart-badge]',
+    )
+    .forEach((el) => el.remove());
+
   const marked = root.querySelectorAll<HTMLElement>('[data-proto-cart-badge="1"]');
   marked.forEach((el) => {
+    if (el.closest('[data-proto-action="guia"], [data-figma-id="342:1130"]')) {
+      el.style.display = 'none';
+      return;
+    }
     const span =
       el.querySelector<HTMLElement>('[data-figma-id="679:1643"]') ||
       el.querySelector('span');
@@ -919,12 +943,16 @@ export function syncHeaderCartBadge(root: HTMLElement) {
     const shell =
       byId.closest<HTMLElement>('[data-proto-cart-badge="1"]') ||
       byId.parentElement;
-    if (shell) fitCartBadge(shell, byId, count);
+    if (shell && !shell.closest('[data-proto-action="guia"], [data-figma-id="342:1130"]')) {
+      fitCartBadge(shell, byId, count);
+    }
   }
 
-  // Badge coral del header (círculo rojo con número)
+  // Badge coral del header (círculo rojo con número) — solo junto al carrito
   root.querySelectorAll<HTMLElement>('div').forEach((el) => {
     if (el.hasAttribute('data-proto-cart-badge')) return;
+    if (el.closest('[data-proto-action="guia"], [data-figma-id="342:1130"]')) return;
+    if (!el.closest('[data-figma-id="679:1635"], [data-figma-id="679:1636"]')) return;
     const bg = (el.style.background || '').toLowerCase();
     const isBadge =
       (bg.includes('#b83d2c') || bg.includes('237, 96, 71') || bg.includes('rgb(237, 96, 71)')) &&

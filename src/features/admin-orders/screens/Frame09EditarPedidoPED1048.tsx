@@ -170,59 +170,78 @@ export function Frame09EditarPedidoPED1048() {
       background: "#f7f9fb",
       ...row1,
       minWidth: 0,
-      padding: "0 20px",
+      padding: "0 0 36px",
       boxSizing: "border-box",
       flexDirection: "column",
-      alignItems: "center",
-      gap: 30
+      alignItems: "stretch",
+      gap: 24,
+      overflow: "visible"
     })}>
-    <div data-figma-id="788:2788" style={fixedLayer(402, 64, {
-        background: "rgba(255, 255, 255, 0.8)",
+    <div data-figma-id="788:2788" data-proto-admin-close-header="1" style={{
+        position: "relative",
+        width: "100%",
+        maxWidth: "100%",
+        margin: 0,
+        height: 64,
+        flexShrink: 0,
+        alignSelf: "stretch",
+        background: "rgba(255, 255, 255, 0.96)",
         filter: "drop-shadow(0px 1px 8px rgba(0, 0, 0, 0.04))",
         backdropFilter: "blur(48px)",
         display: "flex",
-        flexDirection: "column"
-      })}>
+        flexDirection: "column",
+        boxSizing: "border-box",
+        overflow: "visible",
+        zIndex: 2
+      }}>
       <div data-figma-id="752:2300" style={{
           minWidth: 0,
           display: "flex",
-          padding: "0 30px",
+          padding: "0 20px",
           boxSizing: "border-box",
           alignItems: "center",
           justifyContent: "space-between",
+          gap: 12,
           position: "relative",
           height: 64,
           flexShrink: 0,
-          alignSelf: "stretch"
+          alignSelf: "stretch",
+          overflow: "visible"
         }}>
-        <div aria-hidden style={{ width: 112, flex: "0 0 112px" }} />
         <div data-figma-id="752:2303" style={{
-            ...row1,
-            flex: 1,
+            display: "flex",
+            overflow: "visible",
+            flex: "1 1 auto",
             minWidth: 0,
+            maxWidth: "none",
             height: 28,
             flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
+            alignItems: "flex-start",
+            justifyContent: "center"
           }}>
             <span data-figma-id="752:2304" style={{
                 ...font_Manrope,
                 ...text3,
-                textAlign: "center",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
+                textAlign: "left",
+                display: "block",
+                letterSpacing: "-0.2px",
                 position: "relative",
-                flexShrink: 0
+                flexShrink: 1,
+                minWidth: 0,
+                maxWidth: "100%",
+                overflow: "visible",
+                whiteSpace: "nowrap"
               }}>
               {"Editar pedido"}
             </span>
         </div>
-        <div data-figma-id="752:2293" style={fixedLayer(112, 52, {
+        <div data-figma-id="752:2293" style={fixedLayer("auto", 52, {
             ...surface3,
-            ...row1,
+            display: "flex",
+            overflow: "hidden",
             ...layout1,
             minWidth: 0,
+            flex: "0 0 auto",
             gap: 5
           })}>
           <div data-figma-id="404:797" style={fixedLayer(20, 20)}>
@@ -684,32 +703,49 @@ export function Frame09EditarPedidoPED1048() {
         </div>
       </div>
     </div>
-    <div data-figma-id="404:3416" style={fixedLayer(362, "max-content", {
-        ...surface1,
-        background: "#2457c5",
-        ...row3
-      })}>
-      <span data-figma-id="404:812~8" style={{
-          ...font_Manrope,
-          ...text2,
-          color: "#ffffff",
-          position: "relative",
-          flexShrink: 0
+    <div data-figma-id="788:2764-ped" style={{
+        position: "relative",
+        width: "100%",
+        maxWidth: 362,
+        padding: "8px 0 12px",
+        boxSizing: "border-box",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "stretch",
+        gap: 12,
+        flexShrink: 0
+      }}>
+      <div data-figma-id="404:3416" style={{
+          ...surface1,
+          background: "#2457c5",
+          ...row3,
+          width: "100%",
+          alignSelf: "stretch"
         }}>
-        {"Revisar pedido"}
-      </span>
-    </div>
-    <div data-figma-id="404:3417" style={fixedLayer(362, "max-content", {
-        ...surface3,
-        ...row3
-      })}>
-      <span data-figma-id="404:812~9" style={{
-          ...font_Manrope_16,
-          position: "relative",
-          flexShrink: 0
+        <span data-figma-id="404:812~8" style={{
+            ...font_Manrope,
+            ...text2,
+            color: "#ffffff",
+            position: "relative",
+            flexShrink: 0
+          }}>
+          {"Revisar pedido"}
+        </span>
+      </div>
+      <div data-figma-id="404:3417" style={{
+          ...surface3,
+          ...row3,
+          width: "100%",
+          alignSelf: "stretch"
         }}>
-        {"Cancelar"}
-      </span>
+        <span data-figma-id="404:812~9" style={{
+            ...font_Manrope_16,
+            position: "relative",
+            flexShrink: 0
+          }}>
+          {"Cancelar"}
+        </span>
+      </div>
     </div>
   </div>
   </>;

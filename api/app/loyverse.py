@@ -342,7 +342,7 @@ async def ensure_insumo_tracked(
     }
     store_id = settings.loyverse_store_id or None
     cat_cache: dict[str, str] = {}
-    label = f"Insumo · {nombre}"
+    label = f"Insumo - {nombre}"
 
     async with httpx.AsyncClient(timeout=45.0) as client:
         category_id = await _ensure_category(client, headers, cat_cache, "otros")
@@ -527,6 +527,7 @@ def _canal_from_receipt(receipt: dict[str, Any]) -> str:
             "local": "local",
             "salon": "local",
             "salón": "local",
+            "restaurante": "local",
             "domicilio": "domicilio",
             "delivery": "domicilio",
             "para_llevar": "para_llevar",
@@ -535,11 +536,88 @@ def _canal_from_receipt(receipt: dict[str, Any]) -> str:
         }
         return aliases.get(raw, raw or "local")
     dining = (receipt.get("dining_option") or "").strip().lower()
-    if "domicilio" in dining or "delivery" in dining:
+    if "domicilio" in dining or "delivery" in dining or "home" in dining:
         return "domicilio"
-    if "llevar" in dining or "take" in dining:
+    if "llevar" in dining or "take" in dining or "pickup" in dining:
         return "para_llevar"
+    if "dine" in dining or "salon" in dining or "salón" in dining or "mesa" in dining:
+        return "local"
     return "local"
+
+
+def ensure_demo_canal_ventas() -> dict[str, Any]:
+    """
+    Recibos DEMO-CANAL-* para Comparar canales (Ventas vs Utilidades).
+    Domicilio: combos + papas/gaseosa (sin ficha → suben ventas).
+    Salón: Pollo (mejor margen). No descuenta inventario.
+    """
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                "DELETE FROM venta_loyverse_linea WHERE receipt_number LIKE 'DEMO-CANAL-%'"
+            )
+            cur.execute(
+                "DELETE FROM venta_loyverse WHERE receipt_number LIKE 'DEMO-CANAL-%'"
+            )
+            now = datetime.now(timezone.utc)
+            headers = [
+                # receipt, hours_ago, total, canal
+                ("DEMO-CANAL-DOM-1", 2, 73200, "domicilio"),
+                ("DEMO-CANAL-DOM-2", 24, 77600, "domicilio"),
+                ("DEMO-CANAL-DOM-3", 72, 49300, "domicilio"),
+                ("DEMO-CANAL-LOC-1", 3, 53700, "local"),
+                ("DEMO-CANAL-LOC-2", 48, 53700, "local"),
+                ("DEMO-CANAL-LLV-1", 28, 18900, "para_llevar"),
+            ]
+            for number, hours_ago, total, canal in headers:
+                cur.execute(
+                    """
+                    INSERT INTO venta_loyverse (
+                      receipt_number, store_id, receipt_date, total_money,
+                      canal, note, stock_descontado
+                    ) VALUES (%s, 'demo', %s, %s, %s, %s, true)
+                    """,
+                    (
+                        number,
+                        now - timedelta(hours=hours_ago),
+                        total,
+                        canal,
+                        f"canal:{canal} demo UI comparar",
+                    ),
+                )
+            lines = [
+                ("DEMO-CANAL-DOM-1", "Maxi Combo Whopper", 2, 29900),
+                ("DEMO-CANAL-DOM-1", "Papas grandes", 1, 8900),
+                ("DEMO-CANAL-DOM-1", "Gaseosa 400ml", 1, 4500),
+                ("DEMO-CANAL-DOM-2", "Maxi Combo Whopper", 2, 29900),
+                ("DEMO-CANAL-DOM-2", "Papas grandes", 2, 8900),
+                ("DEMO-CANAL-DOM-3", "Maxi Combo Whopper", 1, 29900),
+                ("DEMO-CANAL-DOM-3", "Papas grandes", 1, 8900),
+                ("DEMO-CANAL-DOM-3", "Gaseosa 400ml", 1, 4500),
+                ("DEMO-CANAL-LOC-1", "Pollo Whopper King", 3, 17900),
+                ("DEMO-CANAL-LOC-2", "Pollo Whopper King", 2, 17900),
+                ("DEMO-CANAL-LOC-2", "Texana Especial", 1, 21900),
+                ("DEMO-CANAL-LLV-1", "Whopper", 1, 18900),
+            ]
+            for number, name, qty, price in lines:
+                cur.execute(
+                    """
+                    INSERT INTO venta_loyverse_linea (
+                      receipt_number, item_name, quantity, price, id_seleccionable
+                    )
+                    SELECT %s, %s, %s, %s, s.id_seleccionable
+                    FROM seleccionable s
+                    WHERE lower(s.nombre) = lower(%s)
+                    LIMIT 1
+                    """,
+                    (number, name, qty, price, name),
+                )
+            cur.execute(
+                "SELECT count(*) FROM venta_loyverse WHERE receipt_number LIKE 'DEMO-CANAL-%'"
+            )
+            n = int(cur.fetchone()[0])
+        conn.commit()
+    return {"status": "ok", "demo_recibos": n}
 
 
 def _turno_from_dt(dt: datetime) -> str:
@@ -633,7 +711,7 @@ async def sync_receipts_and_stock(
                     skipped += 1
                     continue
 
-                # RNF-21 · VOID/REFUND: reponer stock del recibo original (nunca borrar)
+                # RNF-21 - VOID/REFUND: reponer stock del recibo original (nunca borrar)
                 if rtype in ("VOID", "REFUND", "CANCEL", "CANCELLED"):
                     ref = (
                         str(
@@ -724,7 +802,7 @@ async def sync_receipts_and_stock(
                 canal = _canal_from_receipt(receipt)
                 total = float(receipt.get("total_money") or 0)
                 note = receipt.get("note")
-                # RNF-31 · no duplicar descuento si el pedido de la app ya bajó stock
+                # RNF-31 - no duplicar descuento si el pedido de la app ya bajó stock
                 id_pedido_link = None
                 skip_stock = False
                 note_s = str(note or "").strip()
@@ -866,7 +944,7 @@ async def sync_receipts_and_stock(
                             item_name=item_name,
                             turno=turno,
                             nota=(
-                                f"Loyverse {number} · {item_name} ×{qty} "
+                                f"Loyverse {number} - {item_name} ×{qty} "
                                 f"→ −{salida} {unidad} ({nom_i})"
                             ),
                         )

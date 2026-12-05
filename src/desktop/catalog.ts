@@ -81,13 +81,51 @@ export const IMG = {
 } as const;
 
 export const CATEGORIES: DeskCategory[] = [
-  { id: 'menu-burgers', label: 'Whoppers', hint: 'Hamburguesas', icon: 'burger' },
-  { id: 'menu-almuerzo', label: 'Almuerzos y menús', hint: 'Menú del día', icon: 'lunch' },
-  { id: 'menu-pollo', label: 'Pollo', hint: 'Pollo', icon: 'chicken' },
-  { id: 'menu-carne', label: 'Carne', hint: 'Res', icon: 'meat' },
-  { id: 'menu-pescado', label: 'Pescado', hint: 'Mar', icon: 'fish' },
-  { id: 'menu-bebidas', label: 'Bebidas', hint: 'Para acompañar', icon: 'drink' },
+  {
+    id: 'menu-burgers',
+    label: 'Whoppers',
+    hint: 'Clásicas a la parrilla, combos y ediciones de la casa',
+    icon: 'burger',
+  },
+  {
+    id: 'menu-almuerzo',
+    label: 'Almuerzos y menús',
+    hint: 'Platos del día con proteína, guarnición y bebida',
+    icon: 'lunch',
+  },
+  {
+    id: 'menu-pollo',
+    label: 'Pollo',
+    hint: 'Grillé, familiar y milanesas para compartir',
+    icon: 'chicken',
+  },
+  {
+    id: 'menu-carne',
+    label: 'Carne',
+    hint: 'Cortes y mixes a la brasa',
+    icon: 'meat',
+  },
+  {
+    id: 'menu-pescado',
+    label: 'Pescado',
+    hint: 'Filetes y trucha fresca',
+    icon: 'fish',
+  },
+  {
+    id: 'menu-bebidas',
+    label: 'Bebidas',
+    hint: 'Gaseosas, jugos y acompañamientos',
+    icon: 'drink',
+  },
 ];
+
+/** Favoritos del menú (paridad con pestaña «Los Favoritos» en celular). */
+export const FAVORITE_PRODUCT_IDS = [
+  'whopper-king',
+  'whopper',
+  'cow-boy',
+  'todo-terreno',
+] as const;
 
 export const PRODUCTS: DeskProduct[] = [
   {
@@ -383,6 +421,11 @@ export const PRODUCTS: DeskProduct[] = [
 export function productsForScreen(screenId: string): DeskProduct[] {
   if (screenId === 'menu' || screenId === 'menu-burgers-00' || screenId === 'menu-hamburguesas') {
     return PRODUCTS.filter((p) => p.category === 'menu-burgers');
+  }
+  if (screenId === 'menu-favoritos') {
+    return FAVORITE_PRODUCT_IDS.map((id) => PRODUCTS.find((p) => p.id === id)).filter(
+      (p): p is DeskProduct => !!p,
+    );
   }
   return PRODUCTS.filter((p) => p.category === screenId);
 }

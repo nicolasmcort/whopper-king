@@ -257,7 +257,7 @@ export async function refreshOrderStatus(opts?: {
         title: `Pedido ${num}`,
         body: changed
           ? `Tu pedido ahora está: ${label}.`
-          : `Seguimiento activo · estado: ${label}.`,
+          : `Seguimiento activo - estado: ${label}.`,
         estado: next,
         pedidoId: id,
         browser: Boolean(changed || opts?.forceNotify),

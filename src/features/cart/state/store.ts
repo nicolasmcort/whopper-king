@@ -60,9 +60,32 @@ export function plateCodeForTable(tableNumber: number): string {
   return TABLE_PLATE_CODES[tableNumber] ?? TABLE_PLATE_CODES[1];
 }
 
-/** Extrae un código de mesa (WK-01 o legado) desde texto/URL. */
+/** Extrae un código de mesa (WK-01 o legado) desde texto/URL del QR Notion. */
 export function extractPlateCode(raw: string): string | null {
-  const text = String(raw || '');
+  const text = String(raw || '').trim();
+  if (!text) return null;
+
+  // Deep-link Notion: https://…/?mesa=WK-01#/escaneo-qr (también table|placa)
+  try {
+    const asUrl = text.includes('://')
+      ? new URL(text)
+      : text.startsWith('?') || text.includes('mesa=')
+        ? new URL(text, 'https://whopper-king.pages.dev/')
+        : null;
+    if (asUrl) {
+      const q =
+        asUrl.searchParams.get('mesa') ||
+        asUrl.searchParams.get('table') ||
+        asUrl.searchParams.get('placa');
+      if (q) {
+        const fromQuery = tableNumberFromPlateCodeLoose(q);
+        if (fromQuery != null) return plateCodeForTable(fromQuery);
+      }
+    }
+  } catch {
+    /* no es URL */
+  }
+
   const legacy = text.match(/\bWK-M(\d{2})-[A-Z0-9]+\b/i);
   if (legacy) {
     const n = Number(legacy[1]);
@@ -72,6 +95,29 @@ export function extractPlateCode(raw: string): string | null {
   if (modern) {
     const n = Number(modern[1]);
     if (n >= 1 && n <= TABLE_COUNT) return plateCodeForTable(n);
+  }
+  return null;
+}
+
+/** Resolución sin recursión (solo códigos cortos / legacy). */
+function tableNumberFromPlateCodeLoose(raw: string): number | null {
+  const code = normalizePlateCode(raw);
+  if (!code) return null;
+  for (const [n, plate] of Object.entries(TABLE_PLATE_CODES)) {
+    if (normalizePlateCode(plate) === code) return Number(n);
+  }
+  for (const [n, plate] of Object.entries(LEGACY_TABLE_PLATE_CODES)) {
+    if (normalizePlateCode(plate) === code) return Number(n);
+  }
+  const m = code.match(/^WK-?0*([1-9]|1[0-6])$/i);
+  if (m) {
+    const n = Number(m[1]);
+    if (n >= 1 && n <= TABLE_COUNT) return n;
+  }
+  const legacy = code.match(/^WK-M(\d{2})-[A-Z0-9]+$/i);
+  if (legacy) {
+    const n = Number(legacy[1]);
+    if (n >= 1 && n <= TABLE_COUNT) return n;
   }
   return null;
 }
@@ -110,6 +156,9 @@ export type OrderSnapshot = {
   subtotal: number;
   delivery: number;
   total: number;
+  /** Mesa al confirmar (el carrito vivo se limpia después). */
+  tableNumber: number;
+  tablePlateCode: string;
 };
 
 const WHOPPER_IMG =
@@ -278,6 +327,8 @@ export function commitOrder(): OrderSnapshot {
     subtotal,
     delivery,
     total,
+    tableNumber: bag.state.tableNumber,
+    tablePlateCode: bag.state.tablePlateCode || getTablePlateCode(),
   };
   // El resumen usa lastOrder; el carrito vivo debe quedar vacío (badge → 0).
   bag.state = {
@@ -287,6 +338,35 @@ export function commitOrder(): OrderSnapshot {
     tablePlateCode: '',
   };
   emit();
+  // Refuerza el comprobante en sessionStorage (sobrevive si lastOrder se pierde).
+  try {
+    const snap = bag.lastOrder;
+    void import('@/shared/orders/orderReceipt').then((m) => {
+      const prev = m.readOrderReceipt();
+      if (!snap.items.length) return;
+      m.saveOrderReceipt({
+        numero: prev?.numero || 'Pedido',
+        pedidoId: prev?.pedidoId || 0,
+        metodoPago: prev?.metodoPago || null,
+        canal: prev?.canal || snap.fulfillment,
+        mesa:
+          prev?.mesa ||
+          (snap.tableNumber >= 1 ? String(snap.tableNumber) : null),
+        contactoNombre: prev?.contactoNombre || null,
+        contactoTelefono: prev?.contactoTelefono || null,
+        direccion: prev?.direccion || null,
+        barrio: prev?.barrio || null,
+        apartamento: prev?.apartamento || null,
+        createdAt: prev?.createdAt || new Date().toISOString(),
+        items: snap.items.map((i) => ({ ...i })),
+        subtotal: snap.subtotal,
+        delivery: snap.delivery,
+        total: snap.total,
+      });
+    });
+  } catch {
+    /* ignore */
+  }
   return bag.lastOrder;
 }
 
@@ -300,7 +380,17 @@ export function getOrderForSummary(): OrderSnapshot {
     subtotal,
     delivery,
     total,
+    tableNumber: bag.state.tableNumber,
+    tablePlateCode: bag.state.tablePlateCode,
   };
+}
+
+/** Mesa a mostrar en éxito: prioriza el pedido congelado (tras vaciar el carrito). */
+export function getOrderTableNumber(): number {
+  if (bag.lastOrder && bag.lastOrder.tableNumber >= 1) {
+    return bag.lastOrder.tableNumber;
+  }
+  return bag.state.tableNumber;
 }
 
 export function subscribeCart(listener: () => void): () => void {
@@ -378,7 +468,10 @@ export function normalizePayMethod(method = 'nequi'): string {
 
 export function payScreenForCart(method = 'nequi'): string {
   const prefix = bag.state.fulfillment === 'domicilio' ? 'pago-dom' : 'pago-local';
-  return `${prefix}-${normalizePayMethod(method)}`;
+  let m = normalizePayMethod(method);
+  // Domicilio: sin tarjeta (solo Nequi, Bre-B y efectivo)
+  if (prefix === 'pago-dom' && m === 'tarjeta') m = 'nequi';
+  return `${prefix}-${m}`;
 }
 
 export function cartUnitCount(items = bag.state.items): number {

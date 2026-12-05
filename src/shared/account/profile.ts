@@ -1,4 +1,5 @@
 import { getAuthState } from '@/shared/auth/session';
+import { repairUtf8Label } from '@/shared/auth/textEncoding';
 import type { Cliente } from '@/shared/api/clientApi';
 
 export type AccountContact = {
@@ -53,11 +54,13 @@ export function getAccountContact(): AccountContact {
     (auth?.email || '').trim() ||
     '';
 
-  const nombre =
+  const nombre = repairUtf8Label(
     (stored?.nombre || '').trim() ||
-    (cliente?.nombre || '').trim() ||
-    (correo ? correo.split('@')[0] : '') ||
-    '';
+      (cliente?.nombre || '').trim() ||
+      (auth?.name || '').trim() ||
+      (correo ? correo.split('@')[0] : '') ||
+      '',
+  );
 
   const telefono =
     (stored?.telefono || '').trim() ||
@@ -67,6 +70,44 @@ export function getAccountContact(): AccountContact {
   if (!auth && !cliente && !stored) return emptyContact();
 
   return { nombre, telefono, correo };
+}
+
+/** Iniciales 1–2 letras para avatar (nombre → local del correo). */
+export function accountInitials(fallback = '?'): string {
+  const { nombre, correo } = getAccountContact();
+  const authEmail = (getAuthState().auth?.email || '').trim();
+  const source = (nombre || authEmail || correo || '').trim();
+  if (!source) return fallback;
+
+  const letter = (s: string) => {
+    const m = s.normalize('NFD').replace(/\p{M}/gu, '').match(/[A-Za-z0-9]/);
+    return m ? m[0].toUpperCase() : '';
+  };
+
+  if (source.includes('@')) {
+    const local = source.split('@')[0] || '';
+    const bits = local.split(/[._+\-]+/).filter(Boolean);
+    if (bits.length >= 2) {
+      const a = letter(bits[0]);
+      const b = letter(bits[1]);
+      if (a && b) return a + b;
+    }
+    const compact = bits.join('') || local;
+    const a = letter(compact);
+    const b = letter(compact.slice(1)) || a;
+    return a ? a + (b || a) : fallback;
+  }
+
+  const words = source.split(/\s+/).filter(Boolean);
+  if (words.length >= 2) {
+    const a = letter(words[0]);
+    const b = letter(words[1]);
+    if (a && b) return a + b;
+  }
+  const one = words[0] || source;
+  const a = letter(one);
+  const b = letter(one.slice(1)) || a;
+  return a ? a + (b || a) : fallback;
 }
 
 export function getNotifyChannel(): NotifyChannel {
@@ -82,7 +123,7 @@ export function saveAccountProfile(input: {
 }) {
   const prev = readStored();
   const next: StoredProfile = {
-    nombre: input.nombre.trim(),
+    nombre: repairUtf8Label(input.nombre),
     telefono: input.telefono.trim(),
     correo: input.correo.trim(),
     notify: input.notify === 'sms' || input.notify === 'whatsapp'
@@ -98,7 +139,7 @@ export function saveAccountProfile(input: {
 export function syncProfileFromCliente(cliente: Pick<Cliente, 'nombre' | 'telefono' | 'correo'>) {
   const prev = readStored();
   writeStored({
-    nombre: (cliente.nombre || '').trim(),
+    nombre: repairUtf8Label(cliente.nombre || ''),
     telefono: (cliente.telefono || '').trim(),
     correo: (cliente.correo || '').trim(),
     notify: prev?.notify === 'sms' ? 'sms' : 'whatsapp',

@@ -36,7 +36,7 @@ def main() -> None:
     cur.execute(
         "select count(*) from seleccionable where nombre like '%%Combo Texana%%'"
     )
-    print("008 applied · combos texana", cur.fetchone()[0])
+    print("008 applied - combos texana", cur.fetchone()[0])
     cur.execute(
         """
         select count(*) from information_schema.columns

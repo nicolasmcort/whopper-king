@@ -116,8 +116,8 @@ const chipBtn: CSSProperties = {
   boxShadow: `inset 0 0 0 1px ${LINE}`,
   border: 'none',
   fontFamily: FONT,
-  fontSize: 14,
-  fontWeight: 600,
+            fontSize: 14,
+            fontWeight: 600,
   color: INK,
   cursor: 'pointer',
   display: 'inline-flex',
@@ -142,7 +142,7 @@ function IconBubble({ children }: { children: ReactNode }) {
       }}
     >
       {children}
-    </div>
+          </div>
   );
 }
 
@@ -167,12 +167,12 @@ function QuickCard({
       onClick={onClick}
       style={{
         flex: '1 1 0',
-        minWidth: 0,
+                    minWidth: 0,
         minHeight: 64,
         margin: 0,
         border: 'none',
         background: PILL,
-        borderRadius: 12,
+              borderRadius: 12,
         padding: '10px 12px',
         boxSizing: 'border-box',
         display: 'flex',
@@ -195,7 +195,7 @@ function QuickCard({
         }}
       >
         {icon}
-      </div>
+                </div>
       <div style={{ minWidth: 0, flex: 1 }}>
         <div
           style={{
@@ -210,12 +210,12 @@ function QuickCard({
           }}
         >
           {title}
-        </div>
+              </div>
         <div
           style={{
             fontFamily: FONT,
             fontSize: 12,
-            fontWeight: 400,
+                      fontWeight: 400,
             lineHeight: '16px',
             color: MUTED,
             marginTop: 2,
@@ -225,8 +225,8 @@ function QuickCard({
           }}
         >
           {subtitle}
-        </div>
-      </div>
+                </div>
+              </div>
     </button>
   );
 }
@@ -262,11 +262,11 @@ function InfoRow({
         {lines.map((line, i) => (
           <div key={i} style={{ marginTop: 2 }}>
             {line}
-          </div>
+            </div>
         ))}
-      </div>
+          </div>
       {action ? <div style={{ flex: '0 0 auto', alignSelf: 'center' }}>{action}</div> : null}
-    </div>
+                </div>
   );
 }
 
@@ -303,7 +303,7 @@ function NavRow({
       <div style={{ flex: 1, minWidth: 0 }}>
         <p style={bodyStrong}>{title}</p>
         <p style={{ ...bodyMuted, marginTop: 2 }}>{subtitle}</p>
-      </div>
+              </div>
       <div
         style={{
           width: 44,
@@ -314,7 +314,7 @@ function NavRow({
         }}
       >
         <ClientChevronRightIcon size={14} color={MUTED} />
-      </div>
+            </div>
     </button>
   );
 }
@@ -415,13 +415,13 @@ export function MiCuenta() {
               }}
             >
               {profileInitials(contact.nombre || contact.correo)}
-            </div>
+              </div>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div
                 style={{
                   fontFamily: FONT,
                   fontSize: 18,
-                  fontWeight: 700,
+                      fontWeight: 700,
                   lineHeight: '26px',
                   color: INK,
                   overflow: 'hidden',
@@ -430,12 +430,12 @@ export function MiCuenta() {
                 }}
               >
                 {contact.nombre || 'Tu cuenta'}
-              </div>
+                </div>
               <div
                 style={{
                   fontFamily: FONT,
                   fontSize: 16,
-                  fontWeight: 400,
+                    fontWeight: 400,
                   lineHeight: '22px',
                   color: MUTED,
                   overflow: 'hidden',
@@ -479,7 +479,7 @@ export function MiCuenta() {
                 icon={<ClientHeadphonesIcon size={18} color={CORAL} />}
                 onClick={() => navigateApp('contactos')}
               />
-            </div>
+          </div>
           </section>
 
           <div style={{ height: 1, background: LINE, margin: '18px -16px 0', width: 'calc(100% + 32px)' }} />
@@ -579,7 +579,7 @@ export function MiCuenta() {
                 cursor: 'pointer',
                 fontFamily: FONT,
                 fontSize: 14,
-                fontWeight: 600,
+                      fontWeight: 600,
                 color: CORAL,
               }}
             >
@@ -592,17 +592,17 @@ export function MiCuenta() {
                 margin: 0,
                 textAlign: 'center',
                 fontFamily: FONT,
-                fontSize: 12,
+                      fontSize: 12,
                 lineHeight: '16px',
                 color: MUTED,
               }}
             >
               Comida 100% hecha con amor.
             </p>
-          </div>
-        </div>
+              </div>
+            </div>
       <ClientBottomTabBar active="cuenta" />
-    </div>
+            </div>
   );
 }
 

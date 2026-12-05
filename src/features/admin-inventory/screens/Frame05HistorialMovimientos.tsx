@@ -116,12 +116,12 @@ export function Frame05HistorialMovimientos() {
         <path id="figma-derived-339" d="M12 16L12 9L16 9L16 16L12 16L12 16M6 16L6 0L10 0L10 16L6 16L6 16M0 16L0 5L4 5L4 16L0 16L0 16" fillRule="nonzero" />
       </defs>
     </svg>
-  <div data-figma-id="713:1660" style={rootLayer("100%", 1127, {
+  <div data-figma-id="713:1660" style={rootLayer("100%", "auto", {
       background: "#f7f9fb",
       ...row1,
       minWidth: 0,
-      minHeight: 1000,
-      overflow: "hidden",
+      minHeight: 0,
+      overflow: "visible",
       flexDirection: "column",
       gap: 30
     })}>
@@ -203,7 +203,7 @@ export function Frame05HistorialMovimientos() {
                 position: "relative",
                 flexShrink: 0
               }}>
-              {"AT"}
+              {""}
             </span>
           </div>
         </div>
@@ -376,12 +376,21 @@ export function Frame05HistorialMovimientos() {
         </div>
       </div>
     </div>
-    <div data-figma-id="792:3163" style={fixedLayer(354, 306, {
+    <div data-figma-id="792:3163" style={{
         ...row1,
         flexDirection: "column",
-        justifyContent: "center",
-        gap: 20
-      })}>
+        justifyContent: "flex-start",
+        gap: 20,
+        overflow: "visible",
+        alignSelf: "stretch",
+        width: "100%",
+        maxWidth: "100%",
+        padding: "0 20px",
+        boxSizing: "border-box",
+        position: "relative",
+        height: "auto",
+        flexShrink: 0
+      }}>
       <span data-figma-id="792:3165" style={{
           ...font_Manrope,
           color: "#000000",
@@ -389,21 +398,29 @@ export function Frame05HistorialMovimientos() {
           fontWeight: 800,
           lineHeight: "28px",
           position: "relative",
-          width: 362,
+          width: "100%",
+          maxWidth: "100%",
           flexShrink: 0
         }}>
         {"Movimientos"}
       </span>
-      <div data-figma-id="795:3140" style={fixedLayer(362, 258, {
+      <div data-figma-id="795:3140" style={{
+          position: "relative",
+          width: "100%",
+          maxWidth: "100%",
+          height: "max-content",
+          flexShrink: 0,
           background: "#ffffff",
           boxShadow: "inset 0 0 0 1px #000000",
           borderRadius: 16,
           display: "flex",
-          padding: 17,
+          padding: "17px 17px 20px",
           boxSizing: "border-box",
           flexDirection: "column",
-          gap: 8
-        })}>
+          gap: 8,
+          overflow: "visible",
+          minHeight: 0
+        }}>
         <div data-figma-id="713:1050" style={fixedLayer(330, "max-content", {
             overflow: "hidden",
             display: "flex",
@@ -466,18 +483,27 @@ export function Frame05HistorialMovimientos() {
           }}>
           {"Recibió Luis Rojas"}
         </span>
-        <div data-figma-id="795:3011" style={fixedLayer(322, 52, {
-            overflow: "hidden",
+        <div data-figma-id="795:3011" style={fixedLayer(322, "auto", {
+            overflow: "visible",
             display: "flex",
-            gap: 12
+            flexDirection: "row",
+            alignItems: "stretch",
+            justifyContent: "space-between",
+            gap: 8,
+            alignSelf: "stretch",
+            width: "100%",
+            maxWidth: 322
           })}>
-          <div data-figma-id="795:2973" style={fixedLayer(155, 52, {
+          <div data-figma-id="795:2973" style={fixedLayer("auto", 44, {
               ...surface2,
               ...row1,
               minWidth: 0,
-              minHeight: 52,
+              flex: "1 1 0",
+              width: "auto",
+              maxWidth: "none",
+              minHeight: 44,
               overflow: "hidden",
-              padding: "12px 16px",
+              padding: "10px 12px",
               boxSizing: "border-box",
               justifyContent: "center",
               gap: 5
@@ -499,20 +525,35 @@ export function Frame05HistorialMovimientos() {
               {"Modificar"}
             </span>
           </div>
-          <div data-figma-id="795:2974" style={fixedLayer(155, 52, {
+          <div data-figma-id="795:2974" style={fixedLayer("auto", 44, {
               background: "#fde7e7",
               boxShadow: "inset 0 0 0 1px #e22c2c",
               borderRadius: 26,
               ...row1,
+              flex: "1 1 0",
+              width: "auto",
+              maxWidth: "none",
+              minHeight: 44,
               overflow: "hidden",
-              padding: 7,
+              padding: "10px 12px",
               boxSizing: "border-box",
-              gap: 4
+              justifyContent: "center",
+              gap: 5
             })}>
-            <div data-figma-id="795:2975" style={fixedLayer(44, 44)}>
-              <div data-figma-id="795:2976" style={absoluteLayer(14, 14, 16, 16, {
-                  overflow: "hidden"
-                })}>
+            <div data-figma-id="795:2975" style={fixedLayer(20, 20, {
+              position: "relative",
+              overflow: "hidden",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            })}>
+              <div data-figma-id="795:2976" style={{
+                  position: "relative",
+                  width: 16,
+                  height: 16,
+                  overflow: "hidden",
+                  flexShrink: 0,
+                }}>
                 <svg data-figma-id="795:2977" viewBox="-0.667 -0.667 13.333 1.333" preserveAspectRatio="none" style={absoluteLayer("calc(12.5% - 0.667px)", "calc(25% - 0.667px)", "calc(75% + 1.333px)", "calc(0% + 1.333px)")}>
                   <path d="M0 0L1.333 0L12 0" fill="none" stroke="#e22c2c" strokeWidth={1.333} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="miter" />
                 </svg>
@@ -526,9 +567,8 @@ export function Frame05HistorialMovimientos() {
                 color: "#a50d0d",
                 fontSize: 16,
                 fontWeight: 800,
-                lineHeight: "24px",
+                lineHeight: "22px",
                 position: "relative",
-                width: 99,
                 flexShrink: 0
               }}>
               {"Eliminar"}

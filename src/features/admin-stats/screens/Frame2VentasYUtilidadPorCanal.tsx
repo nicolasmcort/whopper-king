@@ -266,74 +266,18 @@ export function Frame2VentasYUtilidadPorCanal() {
         background: "#f7f9fb",
         ...col1,
         ...layout1,
-        padding: "10px 20px 30px",
+        padding: "10px 16px 120px",
         boxSizing: "border-box",
-        gap: 30,
+        gap: 16,
         minWidth: 0,
         position: "relative",
-        height: 757,
+        height: "auto",
         flexShrink: 0,
-        alignSelf: "stretch"
+        alignSelf: "stretch",
+        width: "100%",
+        maxWidth: "100%"
       }}>
-      <div data-figma-id="738:9441" style={{
-          minWidth: 0,
-          display: "flex",
-          padding: "0 20px 0 15px",
-          boxSizing: "border-box",
-          alignItems: "center",
-          gap: 4,
-          position: "relative",
-          height: "max-content",
-          flexShrink: 0,
-          alignSelf: "stretch"
-        }}>
-        <div data-figma-id="738:9442" style={{
-            minWidth: 0,
-            display: "flex",
-            alignItems: "center",
-            gap: 4,
-            position: "relative",
-            height: "max-content",
-            flexShrink: 1,
-            flexGrow: 1,
-            flexBasis: 0
-          }}>
-          <div data-figma-id="738:9443" style={fixedLayer(8, 8, {
-              background: "#2457c5",
-              borderRadius: 9999
-            })} />
-          <div data-figma-id="738:9444" style={fixedLayer("max-content", 14, col1)}>
-            <span data-figma-id="738:9445" style={{
-                ...font_PlusJakartaS,
-                ...text1,
-                ...text3,
-                color: "#2457c5",
-                letterSpacing: "0.55px",
-                textTransform: "uppercase",
-                ...row2,
-                position: "relative",
-                flexShrink: 0
-              }}>
-              {"EN TIEMPO REAL"}
-            </span>
-          </div>
-        </div>
-        <div data-figma-id="738:9446" style={fixedLayer(40, 40, {
-            ...surface1,
-            background: "#e6e8ea",
-            borderRadius: 9999,
-            ...row3,
-            justifyContent: "center"
-          })}>
-          <svg width={18} height={18} viewBox="0 0 24 24" aria-hidden>
-            <path
-              d="M17.65 6.35A7.95 7.95 0 0 0 12 4V1L7 6l5 5V7c2.76 0 5 2.24 5 5a5 5 0 0 1-8.9 3.1L6.7 16.5A7.97 7.97 0 0 0 12 20a8 8 0 0 0 5.65-13.65Z"
-              fill="#434655"
-            />
-          </svg>
-        </div>
-      </div>
-      <div data-figma-id="738:9619" style={fixedLayer(350, 134, {
+      <div data-figma-id="738:9619" style={fixedLayer("100%", "auto", {
           ...surface2,
           ...col3
         })}>
@@ -480,7 +424,7 @@ export function Frame2VentasYUtilidadPorCanal() {
           </div>
         </div>
       </div>
-      <div data-figma-id="738:9638" style={fixedLayer(350, 134, {
+      <div data-figma-id="738:9638" style={fixedLayer("100%", "auto", {
           ...surface2,
           ...col3
         })}>
@@ -627,7 +571,7 @@ export function Frame2VentasYUtilidadPorCanal() {
           </div>
         </div>
       </div>
-      <div data-figma-id="586:2644" style={fixedLayer(350, 233, {
+      <div data-figma-id="586:2644" style={fixedLayer("100%", "auto", {
           ...surface2,
           ...col3
         })}>
@@ -870,7 +814,7 @@ export function Frame2VentasYUtilidadPorCanal() {
           </div>
         </div>
       </div>
-      <div data-figma-id="586:2683" style={fixedLayer(350, 56, {
+      <div data-figma-id="586:2683" style={fixedLayer("100%", "auto", {
           ...col1,
           padding: "8px 0 0",
           boxSizing: "border-box",

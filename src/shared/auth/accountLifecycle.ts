@@ -6,9 +6,10 @@ import {
   type Cliente,
 } from '@/shared/api/clientApi';
 import { clearGuestProfile } from '@/shared/account/guest';
-import { PROFILE_SETUP_SCREEN } from '@/config/appRole';
+import { PROFILE_SETUP_SCREEN, isAdminApp } from '@/config/appRole';
 import { deleteCurrentUser, type AuthSession } from './cognito';
 import { getAuthState, logout, setCliente } from './session';
+import { repairUtf8Label } from './textEncoding';
 import { showAuthToast } from './uiToast';
 
 function normalizePhone(raw: string | undefined | null): string {
@@ -34,7 +35,7 @@ export async function hydrateClienteProfile(
   opts?: { nombre?: string; telefono?: string },
 ): Promise<Cliente | null> {
   const nombre =
-    (opts?.nombre || '').trim() ||
+    repairUtf8Label(opts?.nombre || '') ||
     session.email.split('@')[0] ||
     'Cliente';
   const telefono = normalizePhone(opts?.telefono) || undefined;
@@ -63,11 +64,16 @@ export async function hydrateClienteProfile(
   }
 }
 
-export function performLogout(opts?: { toast?: boolean }) {
-  logout();
+export function performLogout(opts?: { toast?: boolean; clearHostedUi?: boolean }) {
   clearAccountProfile();
   clearGuestProfile();
   if (opts?.toast !== false) showAuthToast('Sesión cerrada', 'ok');
+  // Limpia Hosted UI en iframe (index.html no monta React dentro del iframe).
+  // El siguiente Google usa prompt=select_account para elegir correo.
+  logout({
+    clearHostedUi: opts?.clearHostedUi !== false,
+    afterHash: isAdminApp ? '#/login' : '#/whopper-inicio',
+  });
 }
 
 /** Borra perfil BD + usuario Cognito y cierra sesión. */

@@ -24,7 +24,7 @@ class ClienteCreate(BaseModel):
     telefono: str | None = Field(default=None, max_length=20)
     correo: EmailStr | None = None
     direccion: DireccionIn | None = None
-    # RNF-28 · Ley 1581 — autorización explícita del titular
+    # RNF-28 - Ley 1581 — autorización explícita del titular
     consentimiento_tratamiento: bool = False
 
 
@@ -113,13 +113,17 @@ class PedidoCreate(BaseModel):
 
 
 class PedidoInvitadoCreate(BaseModel):
-    """HU-002 · Pedido sin sesión Cognito."""
+    """HU-002 - Pedido sin sesión Cognito.
+
+    En local / para llevar el contacto es opcional (mesa basta).
+    En domicilio sí se exige nombre + celular (+ entrega).
+    """
 
     canal: Literal["local", "domicilio", "para_llevar"] = "domicilio"
     numero_mesa: str | None = None
     lineas: list[PedidoLineaIn] = Field(min_length=1)
-    nombre: str = Field(min_length=1, max_length=100)
-    telefono: str = Field(min_length=7, max_length=20)
+    nombre: str = Field(default="", max_length=100)
+    telefono: str = Field(default="", max_length=20)
     entrega: EntregaInvitadoIn | None = None
     metodo_pago: Literal[
         "en_linea", "efectivo", "nequi", "breb", "datáfono", "datafono"

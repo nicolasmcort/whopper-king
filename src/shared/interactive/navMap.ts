@@ -71,8 +71,12 @@ const GLOBAL = normMap({
   inventario: 'inventario',
   historial: 'historial-movimientos',
   estadisticas: 'numeros-negocio',
-  cliente: 'whopper-inicio',
-  'ir a cliente': 'whopper-inicio',
+  fichas: 'fichas-tecnicas',
+  'fichas tecnicas': 'fichas-tecnicas',
+  conteo: 'conteo-semana',
+  atencion: 'atencion-pqrs',
+  // «cliente» en header admin = logout (BY_SCREEN / FIGMA_ID); no usar whopper-inicio aquí.
+  'cerrar sesion': 'login',
 });
 
 /** Atajos comunes entre tabs de Estadísticas */
@@ -108,15 +112,17 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     'agregar al inventario': 'agregar-existente',
     historial: 'historial-movimientos',
     estadisticas: 'numeros-negocio',
+    'detalle-carne': 'detalle-carne',
     'carne de res': 'detalle-carne',
     'pan brioche': 'detalle-carne',
     'papa criolla': 'detalle-carne',
     'arroz blanco': 'detalle-carne',
     tocineta: 'detalle-carne',
     'queso chedar': 'detalle-carne',
-    // Hamburguesa superior → cliente; avatar AT → cuenta
-    cliente: 'whopper-inicio',
-    inicio: 'whopper-inicio',
+    // Hamburguesa → cerrar sesión (login admin); avatar → cuenta
+    cliente: 'login',
+    'cerrar sesion': 'login',
+    inicio: 'login',
     'mi cuenta': 'mi-cuenta',
     cuenta: 'mi-cuenta',
     at: 'mi-cuenta',
@@ -124,22 +130,20 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
   'detalle-carne': {
     cerrar: '__back__',
     agregar: 'agregar-existente',
-    'guardar alerta': 'inventario',
-    movimientos: 'historial-movimientos',
-    lotes: 'detalle-carne',
+    // «Guardar alerta», Lotes y Movimientos: wire en enhanceDom (guardar + tabs).
   },
   'agregar-existente': {
     // Cerrar siempre a inventario (no __back__: el selector nuevo/existente apila historial)
     cerrar: 'inventario',
     cancelar: 'inventario',
-    guardar: 'inventario',
+    // Guardar: API en enhanceDom (mountAdminEntradaForm)
     'nuevo producto': 'agregar-nuevo',
     'producto existente': 'agregar-existente',
   },
   'agregar-nuevo': {
     cerrar: 'inventario',
     cancelar: 'inventario',
-    guardar: 'inventario',
+    // Guardar: API en enhanceDom (mountAdminEntradaForm)
     'producto existente': 'agregar-existente',
     'nuevo producto': 'agregar-nuevo',
   },
@@ -154,8 +158,9 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     'ajustes (1)': 'ajuste-mov-184',
     'mov-184 - 05 nov 2026': 'editar-movimiento',
     'carne de res - lote res-0511': 'detalle-carne',
-    cliente: 'whopper-inicio',
-    inicio: 'whopper-inicio',
+    cliente: 'login',
+    'cerrar sesion': 'login',
+    inicio: 'login',
     'mi cuenta': 'mi-cuenta',
     cuenta: 'mi-cuenta',
   },
@@ -168,23 +173,21 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     eliminar: 'confirmar-eliminacion',
     'ajustes (1)': 'ajuste-ped-1048',
     '#ped-1048 - 06 nov - 09:32': 'editar-pedido',
-    cliente: 'whopper-inicio',
-    inicio: 'whopper-inicio',
+    cliente: 'login',
+    'cerrar sesion': 'login',
+    inicio: 'login',
     'mi cuenta': 'mi-cuenta',
     cuenta: 'mi-cuenta',
   },
   'editar-movimiento': {
     cerrar: 'historial-movimientos',
     cancelar: 'historial-movimientos',
-    'revisar correccion': 'confirmar-correccion',
-    'revisar correción': 'confirmar-correccion',
-    'revisar modificacion': 'confirmar-correccion',
+    // Revisar corrección → API draft en adminHistoryPersist
   },
   'confirmar-correccion': {
     cerrar: 'editar-movimiento',
     cancelar: 'editar-movimiento',
-    'confirmar modificacion': 'historial-movimientos',
-    'revisar modificacion': 'confirmar-correccion',
+    // Confirmar modificación → revertir + re-entrada (adminHistoryPersist)
   },
   'ajuste-mov-184': {
     cerrar: 'historial-movimientos',
@@ -192,14 +195,12 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
   'eliminacion-mov-184': {
     cerrar: 'historial-movimientos',
     cancelar: 'historial-movimientos',
-    'si, eliminar registro': 'confirmar-eliminacion',
-    'mov-184 - entrada': 'confirmar-eliminacion',
-    eliminacion: 'confirmar-eliminacion',
+    // Sí, eliminar → revertir (adminHistoryPersist)
   },
   'confirmar-eliminacion': {
     cerrar: 'eliminacion-mov-184',
     cancelar: 'historial-movimientos',
-    'si, eliminar registro': 'registro-eliminado',
+    // Sí, eliminar registro → revertir (adminHistoryPersist)
   },
   'registro-eliminado': {
     inventario: 'inventario',
@@ -208,8 +209,9 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     movimientos: 'historial-movimientos',
     pedidos: 'historial-pedidos',
     'ver informacion': 'ajuste-mov-184',
-    cliente: 'whopper-inicio',
-    inicio: 'whopper-inicio',
+    cliente: 'login',
+    'cerrar sesion': 'login',
+    inicio: 'login',
     'mi cuenta': 'mi-cuenta',
     cuenta: 'mi-cuenta',
   },
@@ -218,8 +220,9 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     inventario: 'inventario',
     historial: 'historial-movimientos',
     estadisticas: 'numeros-negocio',
-    cliente: 'whopper-inicio',
-    inicio: 'whopper-inicio',
+    cliente: 'login',
+    'cerrar sesion': 'login',
+    inicio: 'login',
     'mi cuenta': 'mi-cuenta',
     cuenta: 'mi-cuenta',
   },
@@ -228,8 +231,9 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     inventario: 'inventario',
     historial: 'historial-movimientos',
     estadisticas: 'numeros-negocio',
-    cliente: 'whopper-inicio',
-    inicio: 'whopper-inicio',
+    cliente: 'login',
+    'cerrar sesion': 'login',
+    inicio: 'login',
     'mi cuenta': 'mi-cuenta',
     cuenta: 'mi-cuenta',
   },
@@ -238,15 +242,16 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     inventario: 'inventario',
     historial: 'historial-movimientos',
     estadisticas: 'numeros-negocio',
-    cliente: 'whopper-inicio',
-    inicio: 'whopper-inicio',
+    cliente: 'login',
+    'cerrar sesion': 'login',
+    inicio: 'login',
     'mi cuenta': 'mi-cuenta',
     cuenta: 'mi-cuenta',
   },
   'editar-pedido': {
     cerrar: 'historial-pedidos',
     cancelar: 'historial-pedidos',
-    'revisar pedido': 'confirmar-pedido',
+    // Revisar pedido → setCorrDraft + confirmar (adminHistoryPersist)
     'agregar producto': 'pedido-anadir',
     'añadir producto': 'pedido-anadir',
     'quitar producto': 'pedido-quitado',
@@ -275,7 +280,7 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     cerrar: 'editar-pedido',
     cancelar: 'editar-pedido',
     'seguir editando': 'editar-pedido',
-    'confirmar pedido': 'historial-pedidos',
+    // Confirmar pedido → corregirPedidoWithOfflineQueue (adminHistoryPersist)
     'quitar producto': 'pedido-quitado',
     'añadir producto': 'pedido-anadir',
     'agregar producto': 'pedido-anadir',
@@ -834,8 +839,8 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     cerrar: 'whopper-inicio',
   },
   privacidad: {
-    volver: 'mi-cuenta',
-    atras: 'mi-cuenta',
+    volver: '__back__',
+    atras: '__back__',
     'mi cuenta': 'mi-cuenta',
     'solicitar eliminacion de cuenta': 'elim-cuenta',
     'solicitar eliminación de cuenta': 'elim-cuenta',
@@ -873,7 +878,14 @@ const BY_SCREEN_RAW: Record<string, Record<string, NavTarget>> = {
     volver: 'whopper-inicio',
     atras: 'whopper-inicio',
   },
-  'pqrs-confirmacion': { continuar: 'pqrs-radicacion', inicio: 'whopper-inicio' },
+  'pqrs-confirmacion': {
+    continuar: 'pqrs-radicacion',
+    'si, radicar pqrs': 'pqrs-radicacion',
+    'sí, radicar pqrs': 'pqrs-radicacion',
+    'volver a revisar': 'pqrs',
+    volver: 'pqrs',
+    inicio: 'whopper-inicio',
+  },
   'pqrs-radicacion': { inicio: 'whopper-inicio', continuar: 'whopper-inicio' },
   'sobre-nosotros': {
     inicio: 'whopper-inicio',
@@ -940,6 +952,11 @@ const BUTTONISH = new Set(
     'inventario',
     'historial',
     'estadisticas',
+    'fichas',
+    'conteo',
+    'atencion',
+    'admin mas',
+    'mas',
     'movimientos',
     'pedidos',
     'lotes',
@@ -999,6 +1016,7 @@ const ADMIN_SCREENS = new Set([
 const FORM_SCREENS = new Set([
   'agregar-existente',
   'agregar-nuevo',
+  'detalle-carne',
   'editar-movimiento',
   'editar-pedido',
   'login',
@@ -1075,17 +1093,25 @@ const FORM_FIELD_VALUES = new Set(
     '2,4',
     '2,4 kg',
     '5',
+    'ana torres',
+    'camila ruiz',
+    'jaramillo',
+    'alba',
   ].map(n),
 );
 
 /** Resumen de auditoría (Registra / Fecha y hora): NUNCA inputs. */
 const READONLY_FORM_VALUES = new Set(
   [
-    'ana torres',
     '06 nov 2026 - 09:41',
     'registra',
     'fecha y hora',
   ].map(n),
+);
+
+/** Quién recibió la mercancía (desplegable en agregar entrada). */
+export const RECEIVER_FIELD_VALUES = new Set(
+  ['ana torres', 'camila ruiz', 'jaramillo', 'alba'].map(n),
 );
 
 export function normalizeLabel(text: string) {
@@ -1175,10 +1201,10 @@ const FIGMA_ID_ACTIONS: Record<string, string> = {
   '585:2384': 'iniciar sesion',
   '585:2385': 'iniciar sesion',
   '585:2386': 'iniciar sesion',
-  // Hamburguesa azul (admin) → cliente inicio
-  '404:2117': 'cliente',
-  '404:2118': 'cliente',
-  // Avatar AT del header admin → Mi cuenta
+  // Hamburguesa (☰) admin → panel «Más» (fichas, conteo, PQRS, cerrar sesión)
+  '404:2117': 'admin mas',
+  '404:2118': 'admin mas',
+  // Avatar iniciales del header admin → Mi cuenta / editar datos
   '404:2121': 'mi cuenta',
   '404:2122': 'mi cuenta',
   '404:785': 'mi cuenta',
@@ -1331,7 +1357,8 @@ export function resolveFigmaNav(screenId: string, figmaId: string): NavTarget | 
   if (action === 'volver' || action === 'atras') return '__back__';
   const dest = resolveNav(screenId, action);
   if (dest) return dest;
-  if (action === 'cliente') return 'whopper-inicio';
+  // «Cliente» / «Ir a cliente» ya no saltan a la app cliente desde el panel
+  if (action === 'cliente' || action === 'ir a cliente') return null;
   if (action === 'carrito') return 'tu-carrito-local';
   if (action === 'mi cuenta' || action === 'cuenta' || action === 'at') return 'mi-cuenta';
   // «Iniciar sesión» del Figma no navega solo: Cognito en mountAuthForms
@@ -1346,6 +1373,16 @@ export function resolveNav(screenId: string, rawLabel: string): NavTarget | null
   if (!key) return null;
   // Métricas de estadísticas: campos editables, nunca navegación
   if (STATS_METRIC_LABELS.has(key)) return null;
+  // Resumen de pedido en pantallas de pago: no es atajo («en el local» ⊂ «pedido en el local»)
+  if (
+    screenId.startsWith('pago-') &&
+    (/pedido en el local/.test(key) ||
+      /pedido a domicilio/.test(key) ||
+      /^mesa\s+\d+/.test(key) ||
+      /te lo llevamos/.test(key))
+  ) {
+    return null;
+  }
   const local = BY_SCREEN[screenId];
   if (local && key in local) return local[key];
   if (local) {
@@ -1359,8 +1396,15 @@ export function resolveNav(screenId: string, rawLabel: string): NavTarget | null
   }
   // En admin, no redirigir a menú/cliente por nombres de producto (“Carne…”, “Pollo…”)
   if (ADMIN_SCREENS.has(screenId)) return null;
-  if (key in CLIENT_GLOBAL) return CLIENT_GLOBAL[key];
-  return bestPartial(key, CLIENT_GLOBAL);
+  const clientDirect = key in CLIENT_GLOBAL ? CLIENT_GLOBAL[key] : null;
+  if (clientDirect) {
+    // Privacidad: el texto legal contiene "Whopper King"; no debe abrir ficha de producto.
+    if (screenId === 'privacidad' && clientDirect === 'producto-ficha') return null;
+    return clientDirect;
+  }
+  const clientPartial = bestPartial(key, CLIENT_GLOBAL);
+  if (screenId === 'privacidad' && clientPartial === 'producto-ficha') return null;
+  return clientPartial;
 }
 
 export function isButtonish(rawLabel: string) {
@@ -1409,9 +1453,18 @@ export function isEditableLabel(rawLabel: string, screenId?: string) {
 
   // Resumen Registra / Fecha y hora: siempre texto fijo
   if (READONLY_FORM_VALUES.has(key)) return false;
+  // «Ana Torres» del resumen no es campo; el del desplegable «Recibido por» sí (FORM_FIELD_VALUES).
   // Chips de métrica en Estadísticas: tabs, nunca input
   if (STATS_METRIC_LABELS.has(key)) return false;
-  if (/^\d{1,2}\s+(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\b/i.test(trimmed)) {
+  // Rangos / labels de fecha del historial admin («05–06 nov 2026», «04 de dic de 2026», «Hoy»)
+  if (
+    /^(hoy|ayer|mes|este mes|periodo|todo el historial|últimos \d+ días|ultimos \d+ dias)$/i.test(
+      trimmed,
+    ) ||
+    /^\d{1,2}([./–—-]\d{1,2})?\s+(de\s+)?(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\b/i.test(
+      trimmed,
+    )
+  ) {
     return false;
   }
   // Asterisco de campo obligatorio (*): NUNCA input (solo ---- de password = 3+)
@@ -1431,7 +1484,7 @@ export function isEditableLabel(rawLabel: string, screenId?: string) {
   // Solo placeholders / valores de formulario explícitos (no celdas de tabla)
   if (/^buscar /i.test(trimmed)) return true;
   if (/^seleccionar /i.test(trimmed)) return true;
-  if (/^porque s[ií]\.?$/i.test(trimmed)) return true;
+  if (/^porque(\s+s[ií])?\.?…?$/i.test(trimmed) || /^porque…$/i.test(trimmed)) return true;
   if (/^aaaaaaaa/i.test(trimmed)) return true;
   if (/^ej[:.]\s*/i.test(trimmed)) return true;
   // Solo placeholders Figma de correo — nunca el email real del perfil/cuenta
@@ -1456,8 +1509,24 @@ export function isEditableLabel(rawLabel: string, screenId?: string) {
   if (/ind[ií]canos|detalle relevante/i.test(trimmed)) return true;
 
   if (screenId && FORM_SCREENS.has(screenId)) {
+    // Detalle de insumo: el nombre del producto es título, no desplegable.
+    if (
+      screenId === 'detalle-carne' &&
+      /^(carne de res|tocineta|queso chedar|queso cheddar|pan brioche|papa criolla|arroz blanco)$/.test(
+        key,
+      )
+    ) {
+      return false;
+    }
     // Solo lista blanca de valores de campo (sin catch-all que convierta el resumen)
     if (FORM_FIELD_VALUES.has(key)) return true;
+    // Números sueltos del card de stock (p. ej. «6,95») no son inputs en detalle.
+    if (screenId === 'detalle-carne' && /^\d+([.,]\d+)?$/.test(key)) {
+      // «5» del stock mínimo sí es editable (vive en shell 404:3587); el catch-all
+      // de enhanceFormFields + forceAdminFormShells lo cablea. Aquí evitamos que
+      // el valor grande del card se convierta por el pase de candidates.
+      return false;
+    }
     if (/^\d+([.,]\d+)?$/.test(key)) return true;
     if (/^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(key)) return true;
     if (/^kilogramos|^gramos|^litros|^unidades/i.test(trimmed)) return true;
@@ -1518,5 +1587,12 @@ export function shouldReplaceHistory(fromId: string, toId: string): boolean {
   // Confirmar eliminación no debe quedar en el historial al volver a la lista
   if (fromId === 'confirmar-elim-direccion' && toId === 'mis-direcciones') return true;
   if (fromId === 'agregar-direccion' && toId === 'mis-direcciones') return true;
+  // Tabs Historial Movimientos ↔ Pedidos: reemplazar (evita flash de pantalla previa)
+  if (
+    (fromId === 'historial-movimientos' && toId === 'historial-pedidos') ||
+    (fromId === 'historial-pedidos' && toId === 'historial-movimientos')
+  ) {
+    return true;
+  }
   return REPLACE_VARIANT_SCREENS.has(fromId) && REPLACE_VARIANT_SCREENS.has(toId);
 }

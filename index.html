@@ -29,7 +29,204 @@
       if (typeof globalThis !== 'undefined' && typeof globalThis.global === 'undefined') {
         globalThis.global = globalThis;
       }
+
+      /**
+       * Flags tempranos (antes del bundle):
+       * - iframe / oauth_logout: no montar React (Cognito /logout)
+       * - ?code=: overlay + failsafe de entrada
+       */
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search);
+          var inIframe = false;
+          try {
+            inIframe = window.self !== window.top;
+          } catch (e) {
+            inIframe = true;
+          }
+
+          // Cognito redirige el iframe de logout aquí: página vacía, sin SPA
+          if (q.has('oauth_logout') || (inIframe && !q.has('code') && !q.has('error'))) {
+            window.__WK_SKIP_APP = true;
+            document.documentElement.style.background = '#ffffff';
+            var root = document.getElementById('root');
+            if (root) root.innerHTML = '';
+            return;
+          }
+
+          window.__WK_SKIP_APP = false;
+
+          function isAdminHostEarly() {
+            try {
+              if (location.port === '5174') return true;
+              if (/admin/i.test(location.hostname)) return true;
+            } catch (e) {}
+            return false;
+          }
+
+          var pickingGoogle = false;
+          try {
+            pickingGoogle =
+              sessionStorage.getItem('wk_google_pick') === '1' ||
+              localStorage.getItem('wk_google_pick') === '1';
+          } catch (e) {}
+
+          var isOAuth = q.has('code') || q.has('error');
+          if (!isOAuth && !pickingGoogle) {
+            // Limpiar ?wk_boot= basura de failsafes previos sin recargar en bucle
+            if (q.has('wk_boot')) {
+              q.delete('wk_boot');
+              var clean =
+                location.pathname +
+                (q.toString() ? '?' + q.toString() : '') +
+                location.hash;
+              history.replaceState({}, document.title, clean);
+            }
+            return;
+          }
+
+          // Tras Cognito /logout: aviso mientras main sigue a authorize
+          if (pickingGoogle && !isOAuth) {
+            var pickEl = document.createElement('div');
+            pickEl.id = 'wk-boot';
+            pickEl.setAttribute('role', 'status');
+            var adminPick = isAdminHostEarly();
+            pickEl.style.cssText =
+              'position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;padding:28px;text-align:center;font:600 16px/1.45 system-ui,sans-serif;color:#29241f;' +
+              (adminPick ? 'background:#f7f9fb' : 'background:#f7f4ef');
+            pickEl.textContent = 'Elige la cuenta de Google…';
+            document.body.appendChild(pickEl);
+            return;
+          }
+
+          // Tirar SW/caché obsoleta
+          try {
+            if (navigator.serviceWorker) {
+              navigator.serviceWorker.getRegistrations().then(function (regs) {
+                regs.forEach(function (r) {
+                  r.unregister();
+                });
+              });
+            }
+            if (window.caches && caches.keys) {
+              caches.keys().then(function (keys) {
+                keys.forEach(function (k) {
+                  caches.delete(k);
+                });
+              });
+            }
+          } catch (e) {}
+
+          function isAdminHost() {
+            try {
+              if (location.port === '5174') return true;
+              if (/admin/i.test(location.hostname)) return true;
+              if ((document.documentElement.dataset.appRole || '') === 'admin')
+                return true;
+            } catch (e) {}
+            return false;
+          }
+
+          function homeHash() {
+            // Formato del router: #/login | #/whopper-inicio
+            return isAdminHost() ? '#/login' : '#/whopper-inicio';
+          }
+
+          function bootDone() {
+            return !!(window.__wkBootDone || !document.getElementById('wk-boot'));
+          }
+
+          function forceEnter() {
+            if (window.__wkBootDone) return;
+            if (sessionStorage.getItem('wk_force_enter') === '1') {
+              // Evitar bucle de replaces
+              sessionStorage.removeItem('wk_force_enter');
+              var el = document.getElementById('wk-boot');
+              if (el) {
+                el.innerHTML =
+                  '<div style="max-width:360px;padding:24px;text-align:center;font:600 15px/1.45 system-ui,sans-serif;color:#29241f">No pudo completar el login solo.<br/><br/>Pulsa <b>Recargar app</b> o cierra la pestaña y abre de nuevo <code>127.0.0.1:5174</code>.</div>';
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.textContent = 'Recargar app';
+                b.style.cssText =
+                  'margin-top:16px;min-height:48px;padding:12px 22px;border:0;border-radius:14px;background:#2457c5;color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer';
+                b.onclick = function () {
+                  location.href = location.origin + '/' + homeHash();
+                  location.reload();
+                };
+                el.appendChild(b);
+              }
+              return;
+            }
+            try {
+              sessionStorage.setItem('wk_force_enter', '1');
+              location.replace(location.origin + '/' + homeHash());
+              setTimeout(function () {
+                if (!window.__wkBootDone) location.reload();
+              }, 200);
+            } catch (e) {
+              location.href = location.origin + '/' + homeHash();
+            }
+          }
+
+          function paintBoot(stuck) {
+            if (window.__wkBootDone) return;
+            var admin = isAdminHost();
+            var el = document.getElementById('wk-boot');
+            if (!el) {
+              el = document.createElement('div');
+              el.id = 'wk-boot';
+              el.setAttribute('role', 'status');
+              document.body.appendChild(el);
+            }
+            el.style.cssText =
+              'position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px;text-align:center;font:600 16px/1.45 system-ui,sans-serif;color:#29241f;' +
+              (admin ? 'background:#f7f9fb' : 'background:#f7f4ef');
+            el.innerHTML = '';
+            var title = document.createElement('div');
+            title.textContent = q.has('error')
+              ? 'No se pudo iniciar sesión con Google'
+              : stuck
+                ? 'La sesión tarda más de lo normal'
+                : 'Completando inicio de sesión con Google…';
+            el.appendChild(title);
+
+            if (stuck) {
+              var hint = document.createElement('div');
+              hint.style.cssText =
+                'max-width:340px;font:500 14px/1.5 system-ui,sans-serif;color:#5c534a';
+              hint.textContent =
+                'Si no entra sola, pulsa el botón. Debe pedirte elegir cuenta de Google.';
+              el.appendChild(hint);
+
+              var btn = document.createElement('button');
+              btn.type = 'button';
+              btn.textContent = admin ? 'Ir al login' : 'Entrar a la app';
+              btn.style.cssText =
+                'margin-top:4px;min-height:48px;padding:12px 22px;border:0;border-radius:14px;background:' +
+                (admin ? '#2457c5' : '#b83d2c') +
+                ';color:#fff;font:700 15px/1.2 system-ui,sans-serif;cursor:pointer';
+              btn.onclick = forceEnter;
+              el.appendChild(btn);
+            }
+          }
+
+          paintBoot(false);
+          setTimeout(function () {
+            if (bootDone()) return;
+            paintBoot(true);
+          }, 2500);
+          setTimeout(function () {
+            if (bootDone()) return;
+            forceEnter();
+          }, 6000);
+        } catch (e) {}
+      })();
     </script>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module">
+      if (!window.__WK_SKIP_APP) {
+        import('/src/main.tsx');
+      }
+    </script>
   </body>
 </html>

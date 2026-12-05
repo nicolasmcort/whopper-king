@@ -1,3 +1,4 @@
+import secrets
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -11,6 +12,26 @@ from ..schemas import (
     PedidoPagoIn,
     PedidoLineaOut,
 )
+
+
+def _canal_code(canal: str) -> str:
+    c = (canal or "").strip().lower()
+    if c == "domicilio":
+        return "DOM"
+    if c in ("para_llevar", "para-llevar", "llevar"):
+        return "LLE"
+    return "LOC"
+
+
+def _nuevo_numero_pedido(canal: str) -> str:
+    """
+    Código largo y único por pedido (local o domicilio).
+    Ej: WK-DOM-20261204-160955-A3F9C2B1E4  (≤ 50 chars)
+    """
+    now = datetime.now(timezone.utc)
+    stamp = now.strftime("%Y%m%d-%H%M%S")
+    token = secrets.token_hex(5).upper()
+    return f"WK-{_canal_code(canal)}-{stamp}-{token}"
 
 router = APIRouter(prefix="/pedidos", tags=["pedidos"])
 
@@ -75,13 +96,44 @@ def _phone_digits(raw: str) -> str:
     return "".join(ch for ch in raw if ch.isdigit())
 
 
-def _ensure_guest_cliente(cur, nombre: str, telefono: str) -> int:
-    """Cliente técnico para invitado (sin Cognito real). Reutiliza por teléfono."""
+def _ensure_guest_cliente(
+    cur,
+    nombre: str,
+    telefono: str,
+    *,
+    canal: str = "domicilio",
+    numero_mesa: str | None = None,
+) -> int:
+    """Cliente técnico para invitado (sin Cognito real).
+
+    Con celular: reutiliza por teléfono.
+    En local/para llevar sin celular: cliente anónimo por mesa (o genérico).
+    """
     digits = _phone_digits(telefono)
-    if len(digits) < 7:
-        raise HTTPException(status_code=400, detail="Falta el nombre o el teléfono.")
-    sub = f"guest-{digits}"[:64]
-    correo = f"guest-{digits}@guest.whopperking.local"
+    if len(digits) >= 7:
+        sub = f"guest-{digits}"[:64]
+        correo = f"guest-{digits}@guest.whopperking.local"
+        phone = telefono.strip()
+        display = (nombre or "").strip() or "Invitado"
+    else:
+        mesa_digits = "".join(ch for ch in (numero_mesa or "") if ch.isdigit())
+        if canal in ("local", "para_llevar") and mesa_digits:
+            key = f"mesa-{mesa_digits}"
+            display = (nombre or "").strip() or f"Mesa {mesa_digits}"
+        elif canal in ("local", "para_llevar"):
+            key = "local-anon"
+            display = (nombre or "").strip() or (
+                "Para llevar" if canal == "para_llevar" else "Cliente en local"
+            )
+        else:
+            raise HTTPException(
+                status_code=400, detail="Falta el nombre o el teléfono."
+            )
+        sub = f"guest-{key}"[:64]
+        correo = f"guest-{key}@guest.whopperking.local"
+        # Teléfono sintético solo para cumplir NOT NULL / unicidad técnica
+        phone = f"000{mesa_digits.zfill(7)}" if mesa_digits else "0000000000"
+
     cur.execute(
         """
         select id_cliente from cliente
@@ -90,7 +142,7 @@ def _ensure_guest_cliente(cur, nombre: str, telefono: str) -> int:
            or regexp_replace(coalesce(telefono, ''), '[^0-9]', '', 'g') = %s
         limit 1
         """,
-        (telefono.strip(), sub, digits),
+        (phone, sub, _phone_digits(phone)),
     )
     row = cur.fetchone()
     if row:
@@ -99,7 +151,7 @@ def _ensure_guest_cliente(cur, nombre: str, telefono: str) -> int:
             update cliente set nombre = %s, telefono = %s
             where id_cliente = %s
             """,
-            (nombre.strip(), telefono.strip(), row[0]),
+            (display, phone, row[0]),
         )
         return row[0]
     cur.execute(
@@ -108,7 +160,7 @@ def _ensure_guest_cliente(cur, nombre: str, telefono: str) -> int:
         values (%s, %s, %s, %s)
         returning id_cliente
         """,
-        (sub, correo, nombre.strip(), telefono.strip()),
+        (sub, correo, display, phone),
     )
     return cur.fetchone()[0]
 
@@ -140,9 +192,7 @@ def _insert_pedido(
     metodo_pago: str | None = None,
     estado: str = "recibido",
 ) -> int:
-    numero = (
-        f"WK-{datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S')}-{id_cliente}"
-    )
+    numero = _nuevo_numero_pedido(canal)
     cur.execute(
         """
         insert into pedido (
@@ -201,7 +251,7 @@ def _precios_lineas(cur, ids: list[int]) -> dict:
 
 @router.post("/invitado", response_model=PedidoOut, status_code=201)
 def crear_pedido_invitado(body: PedidoInvitadoCreate):
-    """HU-002 · Pedido sin cuenta. La dirección de domicilio va en el pedido, no en libreta."""
+    """HU-002 - Pedido sin cuenta. La dirección de domicilio va en el pedido, no en libreta."""
     nombre = (body.nombre or "").strip()
     telefono = (body.telefono or "").strip()
     if not nombre or len(_phone_digits(telefono)) < 7:
@@ -253,7 +303,7 @@ def crear_pedido_invitado(body: PedidoInvitadoCreate):
 
 @router.post("", response_model=PedidoOut, status_code=201)
 def crear_pedido(body: PedidoCreate, cliente: dict = Depends(require_cliente)):
-    """HU-02 · Armar y enviar pedido (estado recibido). No descuenta inventario."""
+    """HU-02 - Armar y enviar pedido (estado recibido). No descuenta inventario."""
     ids = [l.id_seleccionable for l in body.lineas]
     nota = _format_entrega_nota(body.entrega) if body.entrega else None
     contacto_nombre = (body.contacto_nombre or "").strip() or None
@@ -283,9 +333,19 @@ def crear_pedido(body: PedidoCreate, cliente: dict = Depends(require_cliente)):
 
 @router.get("/{id_pedido}", response_model=PedidoOut)
 def obtener_pedido(id_pedido: int, cliente: dict = Depends(require_cliente)):
-    """HU-04 · Estado del pedido (aviso cuando pase a confirmado)."""
+    """HU-04 - Estado del pedido (aviso cuando pase a confirmado)."""
     pedido = _load_pedido(id_pedido)
     if pedido.id_cliente != cliente["id_cliente"]:
+        # Staff a veces tiene fila en `cliente`; el detalle admin está en
+        # GET /api/v1/pedidos/{id}/detalle — mensaje claro si chocan rutas.
+        from ..auth import is_admin_user
+
+        jwt_user = cliente.get("jwt") or {}
+        if is_admin_user(jwt_user):
+            raise HTTPException(
+                status_code=403,
+                detail="Usa GET /api/v1/pedidos/{id}/detalle para personal del local",
+            )
         raise HTTPException(status_code=403, detail="Pedido de otro cliente")
     return pedido
 
@@ -296,7 +356,7 @@ def registrar_pago(
     body: PedidoPagoIn,
     cliente: dict = Depends(require_cliente),
 ):
-    """HU-03 · Pago opcional. No guarda datos de tarjeta."""
+    """HU-03 - Pago opcional. No guarda datos de tarjeta."""
     pedido = _load_pedido(id_pedido)
     if pedido.id_cliente != cliente["id_cliente"]:
         raise HTTPException(status_code=403, detail="Pedido de otro cliente")

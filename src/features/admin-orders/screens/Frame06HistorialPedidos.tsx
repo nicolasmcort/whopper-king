@@ -121,7 +121,7 @@ export function Frame06HistorialPedidos() {
       ...row1,
       minWidth: 0,
       minHeight: 0,
-      overflow: "hidden",
+      overflow: "visible",
       flexDirection: "column",
       gap: 30
     })}>
@@ -207,7 +207,7 @@ export function Frame06HistorialPedidos() {
                 position: "relative",
                 flexShrink: 0
               }}>
-              {"AT"}
+              {""}
             </span>
           </div>
         </div>
@@ -388,9 +388,10 @@ export function Frame06HistorialPedidos() {
         flexDirection: "column",
         gap: 20,
         position: "relative",
-        height: 272,
+        height: "auto",
         flexShrink: 0,
-        alignSelf: "stretch"
+        alignSelf: "stretch",
+        overflow: "visible"
       }}>
       <span data-figma-id="713:2095" style={{
           ...font_Manrope,
@@ -405,15 +406,17 @@ export function Frame06HistorialPedidos() {
         }}>
         {"Pedidos"}
       </span>
-      <div data-figma-id="795:3174" style={fixedLayer(362, 230, {
+      <div data-figma-id="795:3174" style={fixedLayer(362, "max-content", {
           background: "#ffffff",
           boxShadow: "inset 0 0 0 1px #000000",
           borderRadius: 16,
           display: "flex",
-          padding: 17,
+          padding: "17px 17px 20px",
           boxSizing: "border-box",
           flexDirection: "column",
-          gap: 8
+          gap: 8,
+          overflow: "visible",
+          minHeight: 230
         })}>
         <div data-figma-id="713:1173" style={fixedLayer(330, "max-content", {
             overflow: "hidden",
@@ -468,18 +471,27 @@ export function Frame06HistorialPedidos() {
           }}>
           {"2 menús del día - Mesa 04"}
         </span>
-        <div data-figma-id="795:3081" style={fixedLayer(322, 52, {
-            overflow: "hidden",
+        <div data-figma-id="795:3081" style={fixedLayer(322, "auto", {
+            overflow: "visible",
             display: "flex",
-            gap: 12
+            flexDirection: "row",
+            alignItems: "stretch",
+            justifyContent: "space-between",
+            gap: 8,
+            alignSelf: "stretch",
+            width: "100%",
+            maxWidth: 322
           })}>
-          <div data-figma-id="795:2973" style={fixedLayer(155, 52, {
+          <div data-figma-id="795:2973" style={fixedLayer("auto", 44, {
               ...surface2,
               ...row1,
               minWidth: 0,
-              minHeight: 52,
+              flex: "1 1 0",
+              width: "auto",
+              maxWidth: "none",
+              minHeight: 44,
               overflow: "hidden",
-              padding: "12px 16px",
+              padding: "10px 12px",
               boxSizing: "border-box",
               justifyContent: "center",
               gap: 5
@@ -501,15 +513,18 @@ export function Frame06HistorialPedidos() {
               {"Modificar"}
             </span>
           </div>
-          <div data-figma-id="795:2974" style={fixedLayer(155, 52, {
+          <div data-figma-id="795:2974" style={fixedLayer("auto", 44, {
               background: "#fde7e7",
               boxShadow: "inset 0 0 0 1px #e22c2c",
               borderRadius: 26,
               ...row1,
               minWidth: 0,
-              minHeight: 52,
+              flex: "1 1 0",
+              width: "auto",
+              maxWidth: "none",
+              minHeight: 44,
               overflow: "hidden",
-              padding: "12px 14px",
+              padding: "10px 12px",
               boxSizing: "border-box",
               justifyContent: "center",
               alignItems: "center",

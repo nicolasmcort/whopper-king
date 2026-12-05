@@ -538,7 +538,7 @@ export function Contactos() {
                     display: "block",
                     width: "100%"
                   }}>
-                  {"Whopper King · Las Cuadras · Pasto · Nariño"}
+                  {"Whopper King - Las Cuadras - Pasto - Nariño"}
                 </span>
               </div>
             </div>

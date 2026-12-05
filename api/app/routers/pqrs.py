@@ -1,5 +1,5 @@
 """
-PQRS · RNF-30: radicado, plazo 15 días hábiles, listado y atención admin.
+PQRS - RNF-30: radicado, plazo 15 días hábiles, listado y atención admin.
 """
 
 from __future__ import annotations
@@ -42,14 +42,15 @@ def _row_out(r) -> PqrsOut:
     )
 
 
+# Prefijo pqrs.: evita AmbiguousColumn al hacer JOIN con cliente (ambos tienen id_cliente).
 _SELECT = """
-    select id_pqrs, tipo, descripcion, evidencia, num_radicado,
-           id_cliente, creado_en,
-           coalesce(estado, 'abierta'), fecha_limite, respuesta, atendido_en,
+    select pqrs.id_pqrs, pqrs.tipo, pqrs.descripcion, pqrs.evidencia, pqrs.num_radicado,
+           pqrs.id_cliente, pqrs.creado_en,
+           coalesce(pqrs.estado, 'abierta'), pqrs.fecha_limite, pqrs.respuesta, pqrs.atendido_en,
            case
-             when coalesce(estado, 'abierta') = 'abierta'
-              and fecha_limite is not null
-              and fecha_limite < current_date
+             when coalesce(pqrs.estado, 'abierta') = 'abierta'
+              and pqrs.fecha_limite is not null
+              and pqrs.fecha_limite < current_date
              then true else false
            end as vencida
 """
@@ -109,13 +110,15 @@ def listar_admin(
     solo_venccidas: bool = Query(False),
     _user: dict = Depends(require_admin),
 ):
-    """Panel de atención · alertas por vencimiento (RNF-30)."""
+    """Panel de atención - alertas por vencimiento (RNF-30)."""
     clauses = ["1=1"]
     if solo_abiertas:
-        clauses.append("coalesce(estado, 'abierta') = 'abierta'")
+        clauses.append("coalesce(pqrs.estado, 'abierta') = 'abierta'")
     if solo_venccidas:
         clauses.append(
-            "coalesce(estado, 'abierta') = 'abierta' and fecha_limite < current_date"
+            "coalesce(pqrs.estado, 'abierta') = 'abierta' "
+            "and pqrs.fecha_limite is not null "
+            "and pqrs.fecha_limite < current_date"
         )
     with get_conn() as conn:
         with conn.cursor() as cur:
@@ -127,12 +130,13 @@ def listar_admin(
                 join cliente c on c.id_cliente = pqrs.id_cliente
                 where {" and ".join(clauses)}
                 order by
-                  case when coalesce(estado,'abierta')='abierta'
-                        and fecha_limite < current_date then 0
-                       when coalesce(estado,'abierta')='abierta' then 1
+                  case when coalesce(pqrs.estado,'abierta')='abierta'
+                        and pqrs.fecha_limite is not null
+                        and pqrs.fecha_limite < current_date then 0
+                       when coalesce(pqrs.estado,'abierta')='abierta' then 1
                        else 2 end,
-                  fecha_limite nulls last,
-                  creado_en desc
+                  pqrs.fecha_limite nulls last,
+                  pqrs.creado_en desc
                 """
             )
             rows = cur.fetchall()
@@ -160,7 +164,7 @@ def listar_admin(
         base = _row_out(r[:12])
         items.append(
             {
-                **base.model_dump(),
+                **base.model_dump(mode="json"),
                 "cliente_nombre": r[12],
                 "cliente_correo": r[13],
                 "cliente_telefono": r[14],

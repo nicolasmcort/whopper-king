@@ -64,7 +64,8 @@ $sshArgs = @(
   '-o',"CertificateFile=$env:USERPROFILE\.ssh\whopper-king-tmp-cert.pub"
 )
 scp @sshArgs $tgz "ubuntu@${ip}:/home/ubuntu/api.tgz"
-ssh @sshArgs "ubuntu@$ip" @'
+# Remoto en LF: "set -o pipefail" con CRLF de Windows rompe bash ("invalid option name").
+$remote = @'
 set -euo pipefail
 cd /home/ubuntu/whopper-api
 sudo systemctl stop whopper-api || true
@@ -80,6 +81,10 @@ sleep 4
 curl -sS http://127.0.0.1:8000/health
 echo
 systemctl is-active whopper-api
-'@
+'@ -replace "`r`n", "`n"
+$remotePath = Join-Path $env:TEMP 'wk-deploy-api-remote.sh'
+[System.IO.File]::WriteAllText($remotePath, $remote + "`n")
+scp @sshArgs $remotePath "ubuntu@${ip}:/tmp/wk-deploy-api.sh"
+ssh @sshArgs "ubuntu@$ip" "bash /tmp/wk-deploy-api.sh"
 
 Write-Host "API: https://3-145-177-172.sslip.io/health"

@@ -145,46 +145,69 @@ export function Frame07EditarMovimientoMOV184() {
       alignItems: "center",
       gap: 30
     })}>
-    <div data-figma-id="788:2741" style={fixedLayer(402, 64, {
+    <div data-figma-id="788:2741" data-proto-admin-close-header="1" style={{
+        position: "relative",
+        width: "100%",
+        maxWidth: "100%",
+        height: 64,
+        flexShrink: 0,
+        alignSelf: "stretch",
         background: "rgba(255, 255, 255, 0.8)",
         filter: "drop-shadow(0px 1px 8px rgba(0, 0, 0, 0.04))",
         backdropFilter: "blur(48px)",
         display: "flex",
-        flexDirection: "column"
-      })}>
+        flexDirection: "column",
+        boxSizing: "border-box"
+      }}>
       <div data-figma-id="752:2300" style={{
           minWidth: 0,
           display: "flex",
-          padding: "0 30px",
+          padding: "0 20px",
           boxSizing: "border-box",
           alignItems: "center",
           justifyContent: "space-between",
+          gap: 12,
           position: "relative",
           height: 64,
           flexShrink: 0,
           alignSelf: "stretch"
         }}>
-        <div data-figma-id="752:2303" style={fixedLayer("max-content", 28, {
+        <div data-figma-id="752:2303" style={{
             ...row1,
-            maxWidth: 200,
+            position: "relative",
+            flex: "1 1 auto",
+            minWidth: 0,
+            maxWidth: "none",
+            height: 28,
             flexDirection: "column",
-            alignItems: "center"
-          })}>
-          <div data-figma-id="752:2352" style={fixedLayer(200, 28, {
+            alignItems: "flex-start",
+            justifyContent: "center"
+          }}>
+          <div data-figma-id="752:2352" style={{
               ...row1,
-              maxWidth: 200,
+              position: "relative",
+              width: "auto",
+              maxWidth: "100%",
+              height: 28,
               flexDirection: "column",
+              alignItems: "flex-start",
               justifyContent: "center"
-            })}>
+            }}>
             <span data-figma-id="752:2304" style={{
                 ...font_Manrope,
                 ...text3,
-                textAlign: "center",
+                textAlign: "left",
                 display: "flex",
                 alignItems: "center",
-                justifyContent: "center",
+                justifyContent: "flex-start",
+                letterSpacing: "-0.2px",
                 position: "relative",
-                flexShrink: 0
+                flexShrink: 1,
+                minWidth: 0,
+                maxWidth: "100%",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap"
               }}>
               {"Movimientos"}
             </span>
@@ -405,7 +428,7 @@ export function Frame07EditarMovimientoMOV184() {
             flexGrow: 1,
             flexBasis: 0
           }}>
-          {"Porque sí."}
+          {"Porque…"}
         </span>
       </div>
     </div>

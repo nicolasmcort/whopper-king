@@ -100,31 +100,33 @@ export function PedidoExitosoLocal() {
         <path id="figma-vector-117-corners-3-0" d="M18.5 0C20.55 0 21.576 0 22.382 0.343C23.406 0.778 24.222 1.594 24.657 2.618C25 3.424 25 4.45 25 6.5C25 8.55 25 9.576 24.657 10.382L24.571 10.571C24.119 11.507 23.342 12.249 22.382 12.657L22.228 12.718C21.443 13 20.422 13 18.5 13L6.5 13L5.142 12.995C3.951 12.979 3.223 12.914 2.618 12.657C1.658 12.249 0.881 11.507 0.429 10.571L0.343 10.382C0 9.576 0 8.55 0 6.5C0 4.578 0 3.557 0.282 2.772L0.343 2.618C0.751 1.658 1.493 0.881 2.429 0.429L2.618 0.343C3.223 0.086 3.951 0.021 5.142 0.005L6.5 0L18.5 0ZM6.5 1C5.461 1 4.733 1 4.162 1.04C3.601 1.079 3.268 1.153 3.01 1.263C2.223 1.597 1.597 2.223 1.263 3.01C1.153 3.268 1.079 3.601 1.04 4.162C1 4.733 1 5.461 1 6.5C1 7.539 1 8.267 1.04 8.838C1.079 9.399 1.153 9.732 1.263 9.99C1.597 10.777 2.223 11.403 3.01 11.737C3.268 11.847 3.601 11.921 4.162 11.96C4.733 12 5.461 12 6.5 12L18.5 12C19.539 12 20.267 12 20.838 11.96C21.399 11.921 21.732 11.847 21.99 11.737C22.777 11.403 23.403 10.777 23.737 9.99C23.847 9.732 23.921 9.399 23.96 8.838C24 8.267 24 7.539 24 6.5C24 5.461 24 4.733 23.96 4.162C23.921 3.601 23.847 3.268 23.737 3.01C23.403 2.223 22.777 1.597 21.99 1.263C21.732 1.153 21.399 1.079 20.838 1.04C20.267 1 19.539 1 18.5 1L6.5 1ZM19 2C20.4 2 21.1 2 21.635 2.272C22.105 2.512 22.488 2.895 22.728 3.365C23 3.9 23 4.6 23 6L23 7C23 8.4 23 9.1 22.728 9.635C22.488 10.105 22.105 10.488 21.635 10.727C21.1 11 20.4 11 19 11L6 11C4.6 11 3.9 11 3.365 10.727C2.895 10.488 2.512 10.105 2.272 9.635C2 9.1 2 8.4 2 7L2 6C2 4.6 2 3.9 2.272 3.365C2.512 2.895 2.895 2.512 3.365 2.272C3.9 2 4.6 2 6 2L19 2ZM26 4.5C26.805 4.845 27.328 5.648 27.328 6.538C27.328 7.428 26.805 8.23 26 8.575L26 4.5Z" fillRule="nonzero" />
       </defs>
     </svg>
-  <div data-figma-id="654:4470" style={rootLayer("100%", 881.025, {
+  <div data-figma-id="654:4470" style={rootLayer("100%", "auto", {
       background: "linear-gradient(#fffcf8, #fffcf8), linear-gradient(#ece5dc, #ece5dc)",
       backgroundColor: "#ffffff",
       boxShadow: "0px 25px 50px -12px rgba(0, 0, 0, 0.25)",
       minWidth: 0,
+      minHeight: "100%",
       overflow: "hidden",
       display: "flex",
       flexDirection: "column",
-      gap: 14.5
+      gap: 8
     })}>
     <div data-figma-id="654:4471" style={{
         minWidth: 0,
         display: "flex",
         flexDirection: "column",
         position: "relative",
-        height: 726.525,
+        height: "auto",
         flexShrink: 0,
-        alignSelf: "stretch"
+        alignSelf: "stretch",
+        flexGrow: 1
       }}>
       <div data-figma-id="654:4472" data-proto-status-bar="1" aria-hidden="true" style={{ display: "none" }} />
 
       <div data-figma-id="654:4481" style={{
           ...row1,
           minWidth: 0,
-          padding: "12px 20px 8px",
+          padding: "8px 20px 0",
           boxSizing: "border-box",
           position: "relative",
           height: "max-content",
@@ -139,24 +141,26 @@ export function PedidoExitosoLocal() {
       <div data-figma-id="654:4485" style={{
           minWidth: 0,
           display: "flex",
-          padding: "8px 20px 16px",
+          padding: "4px 20px 8px",
           boxSizing: "border-box",
           flexDirection: "column",
-          gap: 20,
+          gap: 24,
           position: "relative",
-          height: 618.525,
+          height: "auto",
           flexShrink: 0,
-          alignSelf: "stretch"
+          alignSelf: "stretch",
+          flexGrow: 1
         }}>
         <div data-figma-id="654:4486" style={{
             ...row1,
             minWidth: 0,
-            padding: "4px 0 0",
+            padding: "0 0 4px",
             boxSizing: "border-box",
             flexDirection: "column",
-            gap: 4.9,
+            alignItems: "center",
+            gap: 10,
             position: "relative",
-            height: 166.525,
+            height: "auto",
             flexShrink: 0,
             alignSelf: "stretch"
           }}>
@@ -178,52 +182,48 @@ export function PedidoExitosoLocal() {
           <div data-figma-id="654:4490" style={{
               ...row1,
               minWidth: 0,
-              padding: "7.1px 0 0",
+              padding: 0,
               boxSizing: "border-box",
               flexDirection: "column",
               position: "relative",
-              height: 42.1,
+              height: "auto",
               flexShrink: 0,
               alignSelf: "stretch"
             }}>
             <span data-figma-id="654:4491" style={{
                 ...font_Manrope,
-                fontSize: 16,
-                lineHeight: "38.248px",
+                fontSize: 28,
+                lineHeight: "36px",
                 textAlign: "center",
                 ...row2,
                 position: "relative",
                 flexShrink: 0
               }}>
-              {"¡Pedido en preparación!"}
+              {"¡Pedido recibido!"}
             </span>
           </div>
-          <div data-figma-id="654:4492" style={fixedLayer(280, 46.625, {
+          <div data-figma-id="654:4492" style={{
               ...row1,
-              maxWidth: 280,
-              padding: "0 0 0.625px",
+              width: "100%",
+              maxWidth: 320,
+              margin: "0 auto",
+              padding: "0 8px 8px",
               boxSizing: "border-box",
-              flexDirection: "column"
-            })}>
-            <span data-figma-id="654:4493" style={fixedLayer(274, 46, {
+              flexDirection: "column",
+              alignItems: "center"
+            }}>
+            <span data-figma-id="654:4493" style={{
                 ...font_Inter,
                 color: "#635a52",
                 whiteSpace: "normal",
                 fontSize: 16,
                 fontVariationSettings: "\"wght\" 400",
                 lineHeight: "22.75px",
-                textAlign: "center"
-              })}>
-              <span style={{
-                  position: "absolute",
-                  top: 0,
-                  whiteSpace: "pre",
-                  lineHeight: "22.75px",
-                  left: "50%",
-                  transform: "translateX(-50%)",
-                  width: 274,
-                  textAlign: "center"
-                }}>{"Ya lo estamos preparando. Te lo llevamos\na la Mesa 7."}</span>
+                textAlign: "center",
+                width: "100%",
+                display: "block"
+              }}>
+              {"Tu pedido quedó registrado. Lo preparamos apenas se confirme el pago. Te lo llevamos a la Mesa 7."}
             </span>
           </div>
         </div>
@@ -237,7 +237,7 @@ export function PedidoExitosoLocal() {
             boxSizing: "border-box",
             flexDirection: "column",
             position: "relative",
-            height: 143,
+            height: "auto",
             flexShrink: 0,
             alignSelf: "stretch"
           }}>
@@ -264,27 +264,45 @@ export function PedidoExitosoLocal() {
                 {"Pedido #PED-1049"}
               </span>
             </div>
-            <div data-figma-id="654:4498" style={fixedLayer(155, "max-content", {
+            <div data-figma-id="654:4498" style={{
                 background: "#eae2d7",
                 boxShadow: "inset 0 0 0 1px #e0d7cc",
                 borderRadius: 9999,
-                ...row1,
-                padding: "5px 11px",
+                display: "inline-flex",
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "center",
+                padding: "6px 12px",
                 boxSizing: "border-box",
-                gap: 6
-              })}>
-              <div data-figma-id="654:4499" style={fixedLayer(14, 14, {
-                  overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
-                })}>
+                gap: 6,
+                width: "auto",
+                maxWidth: "100%",
+                minHeight: 28,
+                height: "auto",
+                flexShrink: 0,
+                position: "relative"
+              }}>
+              <div data-figma-id="654:4499" style={{
+                  width: 14,
+                  height: 14,
+                  overflow: "hidden",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexShrink: 0
+                }}>
                 <ClientLockIcon size={14} color="#635a52" />
           </div>
               <span data-figma-id="654:4501" style={{
                   ...font_Inter,
-                  ...text1,
                   color: "#635a52",
-                  fontSize: 16,
+                  fontSize: 13,
+                  fontWeight: 600,
+                  fontVariationSettings: "\"wght\" 600",
                   lineHeight: "16px",
-                  ...row1,
+                  whiteSpace: "nowrap",
+                  display: "inline-flex",
+                  alignItems: "center",
                   position: "relative",
                   flexShrink: 0
                 }}>
@@ -300,7 +318,7 @@ export function PedidoExitosoLocal() {
               flexDirection: "column",
               gap: 10,
               position: "relative",
-              height: 70,
+              height: "auto",
               flexShrink: 0,
               alignSelf: "stretch"
             }}>
@@ -331,40 +349,6 @@ export function PedidoExitosoLocal() {
                     flexShrink: 0
                   }}>
                   {"Mesa 7 - Pedido en el local"}
-                </span>
-              </div>
-            </div>
-            <div data-figma-id="654:4509" style={{
-                ...row1,
-                minWidth: 0,
-                gap: 10,
-                position: "relative",
-                height: "max-content",
-                flexShrink: 0,
-                alignSelf: "stretch"
-              }}>
-              <div data-figma-id="654:4510" style={fixedLayer(24, 24, row2)}>
-                <div data-figma-id="654:4511" style={fixedLayer(20, 20, {
-                    overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center"
-                  })}>
-                  <ClientClockIcon size={20} color="#34745c" />
-          </div>
-              </div>
-              <div data-figma-id="654:4514" style={fixedLayer("max-content", 20, col1)}>
-                <span data-figma-id="654:4515" style={{
-                    ...font_Inter,
-                    ...text2,
-                    ...text3,
-                    color: "#34745c",
-                    ...row1,
-                    position: "relative",
-                    flexShrink: 0
-                  }}>
-                  <span data-figma-text-run="0" style={{}}>{"Tiempo estimado: "}</span><span data-figma-text-run="1" style={{
-                      fontFamily: "'Inter', system-ui, sans-serif",
-                      fontWeight: 600,
-                      fontVariationSettings: "\"wght\" 600"
-                    }}>{"15–25 min"}</span>
                 </span>
               </div>
             </div>
@@ -586,12 +570,13 @@ export function PedidoExitosoLocal() {
         background: "#fffcf8",
         ...row1,
         minWidth: 0,
-        padding: "8px 20px 20px",
+        padding: "12px 20px 20px",
         boxSizing: "border-box",
         flexDirection: "column",
-        gap: 12,
+        gap: 8,
         position: "relative",
-        height: 140,
+        height: "auto",
+        marginTop: "auto",
         flexShrink: 0,
         alignSelf: "stretch"
       }}>
@@ -621,35 +606,10 @@ export function PedidoExitosoLocal() {
           {"Finalizar"}
         </span>
       </div>
-      <div data-figma-id="654:4544" style={{
-          ...row1,
-          minWidth: 0,
-          padding: "2.5px 0 9.5px",
-          boxSizing: "border-box",
-          flexDirection: "column",
-          position: "relative",
-          height: 32,
-          flexShrink: 0,
-          alignSelf: "stretch"
-        }}>
-        <span data-figma-id="654:4545" style={{
-            ...font_Inter,
-            ...text1,
-            ...text2,
-            color: "#bd412d",
-            textAlign: "center",
-            ...row2,
-            position: "relative",
-            flexShrink: 0
-          }}>
-          {"Prefiero pagar en línea ahora"}
-        </span>
+      <div data-figma-id="654:4544" aria-hidden="true" style={{ display: "none" }}>
+        <span data-figma-id="654:4545">{"Prefiero pagar en línea ahora"}</span>
       </div>
-      <div data-figma-id="654:4546" style={fixedLayer(128, 4, {
-          opacity: 0.9,
-          background: "#29241f",
-          borderRadius: 9999
-        })} />
+      <div data-figma-id="654:4546" aria-hidden="true" style={{ display: "none" }} />
     </div>
   </div>
   </>;

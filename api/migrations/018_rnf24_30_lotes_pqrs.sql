@@ -1,4 +1,4 @@
--- RNF-24 · alertas de vencimiento / trazabilidad lotes
+-- RNF-24 - alertas de vencimiento / trazabilidad lotes
 CREATE INDEX IF NOT EXISTS idx_lote_vencimiento
   ON lote (vencimiento)
   WHERE cantidad_restante IS NULL OR cantidad_restante > 0;
@@ -6,7 +6,7 @@ CREATE INDEX IF NOT EXISTS idx_lote_vencimiento
 ALTER TABLE lote
   ADD COLUMN IF NOT EXISTS es_perecedero BOOLEAN NOT NULL DEFAULT TRUE;
 
--- RNF-30 · SLA 15 días hábiles + atención
+-- RNF-30 - SLA 15 días hábiles + atención
 ALTER TABLE pqrs
   ADD COLUMN IF NOT EXISTS estado VARCHAR(30) NOT NULL DEFAULT 'abierta';
 
@@ -25,7 +25,7 @@ ALTER TABLE pqrs
 CREATE INDEX IF NOT EXISTS idx_pqrs_estado_limite
   ON pqrs (estado, fecha_limite);
 
--- RNF-31 · vínculo opcional pedido ↔ recibo Loyverse (evitar doble descuento)
+-- RNF-31 - vínculo opcional pedido ↔ recibo Loyverse (evitar doble descuento)
 ALTER TABLE pedido
   ADD COLUMN IF NOT EXISTS loyverse_receipt_number VARCHAR(64);
 

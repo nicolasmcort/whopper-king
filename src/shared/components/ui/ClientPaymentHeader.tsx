@@ -74,6 +74,19 @@ export function mountPaymentHeader(root: HTMLElement): () => void {
           return;
         }
 
+        // ETA mock del export Figma — no aplica
+        if (/^Llega en\s*\d+/i.test(t)) {
+          let hide: HTMLElement | null = el.parentElement;
+          for (let i = 0; i < 4 && hide && hide !== root; i++) {
+            if (/Llega en/i.test(norm(hide.textContent || ''))) {
+              hide.style.setProperty('display', 'none', 'important');
+              break;
+            }
+            hide = hide.parentElement;
+          }
+          return;
+        }
+
         // Contador corto en tarjeta local: "3 productos"
         if (/^\d+\s+productos?$/i.test(t)) {
           setText(el, countLabel);

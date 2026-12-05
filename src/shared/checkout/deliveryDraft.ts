@@ -30,11 +30,9 @@ export function clearDeliveryDraft() {
 
 export function hasValidDeliveryDraft(): boolean {
   if (!draft) return false;
-  if (draft.useAccountInfo) return true;
   const phoneOk = draft.contactoTelefono.replace(/\D/g, '').length >= 7;
-  return (
-    draft.contactoNombre.trim().length >= 2 &&
-    phoneOk &&
-    draft.direccion.trim().length >= 3
-  );
+  const nameOk = draft.contactoNombre.trim().length >= 2;
+  const dirOk = draft.direccion.trim().length >= 3;
+  // Con o sin cuenta: hace falta nombre, celular y dirección de esta entrega
+  return nameOk && phoneOk && dirOk;
 }

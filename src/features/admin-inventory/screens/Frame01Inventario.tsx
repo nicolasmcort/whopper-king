@@ -119,17 +119,41 @@ function VerProductoTocinetaDestinoPrevistoCarneDeRes(p: {
   text3: string;
   text4: string;
 }) {
-  return <div data-figma-id={p["data-figma-id"]} style={fixedLayer(360, "max-content", {
+  return <div data-figma-id={p["data-figma-id"]} style={{
+    position: "relative",
+    display: "flex",
+    flexDirection: "row",
+    flexWrap: "nowrap",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+    width: "100%",
+    maxWidth: "100%",
+    height: "max-content",
+    flexShrink: 0,
+    boxSizing: "border-box",
     background: "#fde7e7",
-    ...row4
-  })}>
-      <div data-figma-id="752:1941" style={fixedLayer(142, 52, col1)}>
+    overflow: "visible",
+    padding: "12px 20px"
+  }}>
+      <div data-figma-id="752:1941" style={{
+        position: "relative",
+        display: "flex",
+        flexDirection: "column",
+        flex: "1 1 auto",
+        width: "auto",
+        minWidth: 0,
+        minHeight: 52,
+        gap: 2,
+        overflow: "visible"
+      }}>
         <span data-figma-id="752:1942" style={{
         ...font_Manrope_16b,
         minWidth: 0,
         position: "relative",
         flexShrink: 0,
-        alignSelf: "stretch"
+        alignSelf: "stretch",
+        whiteSpace: "normal"
       }}>
           {p.text}
         </span>
@@ -138,7 +162,9 @@ function VerProductoTocinetaDestinoPrevistoCarneDeRes(p: {
         minWidth: 0,
         position: "relative",
         flexShrink: 0,
-        alignSelf: "stretch"
+        alignSelf: "stretch",
+        whiteSpace: "normal",
+        overflow: "visible"
       }}>
           {p.text2}
         </span>
@@ -146,16 +172,30 @@ function VerProductoTocinetaDestinoPrevistoCarneDeRes(p: {
       <span data-figma-id="752:1944" style={{
       ...font_Manrope_16d,
       position: "relative",
-      width: 58,
-      flexShrink: 0
+      display: "block",
+      flex: "0 0 72px",
+      width: 72,
+      maxWidth: 72,
+      minWidth: 72,
+      textAlign: "center",
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap"
     }}>
         {p.text3}
       </span>
       <span data-figma-id="752:1945" style={{
       ...font_Manrope_16,
       position: "relative",
-      width: 58,
-      flexShrink: 0
+      display: "block",
+      flex: "0 0 72px",
+      width: 72,
+      maxWidth: 72,
+      minWidth: 72,
+      textAlign: "center",
+      overflow: "hidden",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap"
     }}>
         {p.text4}
       </span>
@@ -183,7 +223,7 @@ export function Frame01Inventario() {
       background: "#f7f9fb",
       ...row1,
       minWidth: 0,
-      overflow: "hidden",
+      overflow: "visible",
       flexDirection: "column",
       gap: 20
     })}>
@@ -276,13 +316,13 @@ export function Frame01Inventario() {
     </div>
     <div data-figma-id="404:3722" style={fixedLayer(362, "auto", {
         ...row1,
-        overflow: "hidden",
+        overflow: "visible",
         flexDirection: "column",
-        justifyContent: "center",
+        justifyContent: "flex-start",
         gap: 20
       })}>
-      <div data-figma-id="404:3725" style={fixedLayer(362, 104, {
-          overflow: "hidden",
+      <div data-figma-id="404:3725" style={fixedLayer(362, "auto", {
+          overflow: "visible",
           display: "flex",
           flexDirection: "column",
           gap: 10
@@ -326,8 +366,10 @@ export function Frame01Inventario() {
         </div>
         <div data-figma-id="138:1575" style={{
             minWidth: 0,
-            overflow: "hidden",
+            overflow: "visible",
             display: "flex",
+            flexWrap: "nowrap",
+            alignItems: "center",
             gap: 8,
             position: "relative",
             height: "max-content",
@@ -452,19 +494,21 @@ export function Frame01Inventario() {
               flexShrink: 0,
               alignSelf: "stretch"
             }}>
-            {"El registro original se conserva para consultar su historial."}
+            {"Selecciona una fila para ver los datos del producto"}
           </span>
         </div>
       </div>
-      <div data-figma-id="404:3727" style={fixedLayer(362, 509, {
+      <div data-figma-id="404:3727" style={fixedLayer(362, "auto", {
           background: "#eff1f5",
           border: "1.5px solid #000000",
           borderRadius: 16,
-          overflow: "hidden",
+          overflow: "visible",
           display: "flex",
           padding: 0,
+          paddingBottom: 12,
           boxSizing: "border-box",
-          flexDirection: "column"
+          flexDirection: "column",
+          minHeight: 0
         })}>
         <div data-figma-id="404:3728" style={{
             boxShadow: "inset 0 -1px 0 0 #000000",
@@ -502,7 +546,7 @@ export function Frame01Inventario() {
               ...text3,
               color: "#14306c",
               position: "relative",
-              width: 76,
+              width: 72,
               flexShrink: 0
             }}>
             {"Stock"}
@@ -510,7 +554,7 @@ export function Frame01Inventario() {
           <span data-figma-id="404:3731" style={{
               ...font_Manrope_16,
               position: "relative",
-              width: 66,
+              width: 72,
               flexShrink: 0
             }}>
             {"Mín."}
@@ -519,21 +563,42 @@ export function Frame01Inventario() {
         <VerProductoTocinetaDestinoPrevistoCarneDeRes data-figma-id="752:1956" text="Tocineta" text2="Agotado" text3="0 kg" text4="2 kg" />
         <VerProductoTocinetaDestinoPrevistoCarneDeRes data-figma-id="752:1977" text="Carne de res" text2="Debajo del minimo" text3="2,4 kg" text4="5 kg" />
         <VerProductoTocinetaDestinoPrevistoCarneDeRes data-figma-id="752:1984" text="Queso chedar" text2="Debajo del minimo" text3="1 kg" text4="2 kg" />
-        <div data-figma-id="752:1991" style={fixedLayer(360, "max-content", {
+        <div data-figma-id="752:1991" style={{
+            position: "relative",
+            display: "flex",
+            flexDirection: "row",
+            flexWrap: "nowrap",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 8,
+            width: "100%",
+            maxWidth: "100%",
+            height: "max-content",
+            flexShrink: 0,
+            boxSizing: "border-box",
             background: "#faf0d1",
             boxShadow: "inset 0 1px 0 0 #000000",
-            ...row1,
-            ...layout1,
-            overflow: "hidden",
+            overflow: "visible",
             padding: "13px 20px 12px"
-          })}>
-          <div data-figma-id="752:1941~4" style={fixedLayer(142, 52, col1)}>
+          }}>
+          <div data-figma-id="752:1941~4" style={{
+              position: "relative",
+              display: "flex",
+              flexDirection: "column",
+              flex: "1 1 auto",
+              width: "auto",
+              minWidth: 0,
+              minHeight: 52,
+              gap: 2,
+              overflow: "visible"
+            }}>
             <span data-figma-id="752:1942~4" style={{
                 ...font_Manrope_16b,
                 minWidth: 0,
                 position: "relative",
                 flexShrink: 0,
-                alignSelf: "stretch"
+                alignSelf: "stretch",
+                whiteSpace: "normal"
               }}>
               {"Pan brioche"}
             </span>
@@ -545,7 +610,9 @@ export function Frame01Inventario() {
                 minWidth: 0,
                 position: "relative",
                 flexShrink: 0,
-                alignSelf: "stretch"
+                alignSelf: "stretch",
+                whiteSpace: "normal",
+                overflow: "visible"
               }}>
               {"Próximo"}
             </span>
@@ -553,31 +620,69 @@ export function Frame01Inventario() {
           <span data-figma-id="752:1944~4" style={{
               ...font_Manrope_16d,
               position: "relative",
-              width: 58,
-              flexShrink: 0
+              display: "block",
+              flex: "0 0 72px",
+              width: 72,
+              maxWidth: 72,
+              minWidth: 72,
+              textAlign: "center",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap"
             }}>
             {"24 und"}
           </span>
           <span data-figma-id="752:1945~4" style={{
               ...font_Manrope_16,
               position: "relative",
-              width: 58,
-              flexShrink: 0
+              display: "block",
+              flex: "0 0 72px",
+              width: 72,
+              maxWidth: 72,
+              minWidth: 72,
+              textAlign: "center",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap"
             }}>
             {"20 und"}
           </span>
         </div>
-        <div data-figma-id="752:2026" style={fixedLayer(360, "max-content", {
+        <div data-figma-id="752:2026" style={{
+            position: "relative",
+            display: "flex",
+            flexDirection: "row",
+            flexWrap: "nowrap",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 8,
+            width: "100%",
+            maxWidth: "100%",
+            height: "max-content",
+            flexShrink: 0,
+            boxSizing: "border-box",
             background: "#faf0d1",
-            ...row4
-          })}>
-          <div data-figma-id="752:1941~5" style={fixedLayer(142, 52, col1)}>
+            overflow: "visible",
+            padding: "12px 20px"
+          }}>
+          <div data-figma-id="752:1941~5" style={{
+              position: "relative",
+              display: "flex",
+              flexDirection: "column",
+              flex: "1 1 auto",
+              width: "auto",
+              minWidth: 0,
+              minHeight: 52,
+              gap: 2,
+              overflow: "visible"
+            }}>
             <span data-figma-id="752:1942~5" style={{
                 ...font_Manrope_16b,
                 minWidth: 0,
                 position: "relative",
                 flexShrink: 0,
-                alignSelf: "stretch"
+                alignSelf: "stretch",
+                whiteSpace: "normal"
               }}>
               {"Papa criolla"}
             </span>
@@ -589,7 +694,9 @@ export function Frame01Inventario() {
                 minWidth: 0,
                 position: "relative",
                 flexShrink: 0,
-                alignSelf: "stretch"
+                alignSelf: "stretch",
+                whiteSpace: "normal",
+                overflow: "visible"
               }}>
               {"Próximo"}
             </span>
@@ -597,35 +704,70 @@ export function Frame01Inventario() {
           <span data-figma-id="752:1944~5" style={{
               ...font_Manrope_16d,
               position: "relative",
-              width: 58,
-              flexShrink: 0
+              display: "block",
+              flex: "0 0 72px",
+              width: 72,
+              maxWidth: 72,
+              minWidth: 72,
+              textAlign: "center",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap"
             }}>
             {"6 kg"}
           </span>
           <span data-figma-id="752:1945~5" style={{
               ...font_Manrope_16,
               position: "relative",
-              width: 58,
-              flexShrink: 0
+              display: "block",
+              flex: "0 0 72px",
+              width: 72,
+              maxWidth: 72,
+              minWidth: 72,
+              textAlign: "center",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap"
             }}>
             {"5 kg"}
           </span>
         </div>
-        <div data-figma-id="752:2044" style={fixedLayer(360, "max-content", {
+        <div data-figma-id="752:2044" style={{
+            position: "relative",
+            display: "flex",
+            flexDirection: "row",
+            flexWrap: "nowrap",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 8,
+            width: "100%",
+            maxWidth: "100%",
+            height: "max-content",
+            flexShrink: 0,
+            boxSizing: "border-box",
             background: "#ffffff",
             boxShadow: "inset 0 1px 0 0 #000000",
-            ...row1,
-            ...layout1,
-            overflow: "hidden",
+            overflow: "visible",
             padding: "13px 20px 12px"
-          })}>
-          <div data-figma-id="752:1941~6" style={fixedLayer(142, 52, col1)}>
+          }}>
+          <div data-figma-id="752:1941~6" style={{
+              position: "relative",
+              display: "flex",
+              flexDirection: "column",
+              flex: "1 1 auto",
+              width: "auto",
+              minWidth: 0,
+              minHeight: 52,
+              gap: 2,
+              overflow: "visible"
+            }}>
             <span data-figma-id="752:1942~6" style={{
                 ...font_Manrope_16b,
                 minWidth: 0,
                 position: "relative",
                 flexShrink: 0,
-                alignSelf: "stretch"
+                alignSelf: "stretch",
+                whiteSpace: "normal"
               }}>
               {"Arroz blanco"}
             </span>
@@ -637,7 +779,9 @@ export function Frame01Inventario() {
                 minWidth: 0,
                 position: "relative",
                 flexShrink: 0,
-                alignSelf: "stretch"
+                alignSelf: "stretch",
+                whiteSpace: "normal",
+                overflow: "visible"
               }}>
               {"Disponible"}
             </span>
@@ -645,22 +789,36 @@ export function Frame01Inventario() {
           <span data-figma-id="752:1944~6" style={{
               ...font_Manrope_16d,
               position: "relative",
-              width: 58,
-              flexShrink: 0
+              display: "block",
+              flex: "0 0 72px",
+              width: 72,
+              maxWidth: 72,
+              minWidth: 72,
+              textAlign: "center",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap"
             }}>
             {"18 kg"}
           </span>
           <span data-figma-id="752:1945~6" style={{
               ...font_Manrope_16,
               position: "relative",
-              width: 58,
-              flexShrink: 0
+              display: "block",
+              flex: "0 0 72px",
+              width: 72,
+              maxWidth: 72,
+              minWidth: 72,
+              textAlign: "center",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap"
             }}>
             {"8 kg"}
           </span>
         </div>
       </div>
-      <div data-figma-id="404:3724" style={fixedLayer(362, "max-content", {
+      <div data-figma-id="404:3724" data-guide="admin-entrada" style={fixedLayer(362, "max-content", {
           background: "#2457c5",
           boxShadow: "inset 0 0 0 1px #2457c5",
           borderRadius: 90,

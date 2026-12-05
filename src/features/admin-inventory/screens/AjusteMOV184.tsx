@@ -253,7 +253,7 @@ export function AjusteMOV184() {
         flexDirection: "column",
         gap: 12
       })}>
-      <Group3 data-figma-id="792:3071" text="Motivo" text2="Porque sí." />
+      <Group3 data-figma-id="792:3071" text="Motivo" text2="Porque…" />
       <Group3 data-figma-id="792:3072" text="Responsable" text2="Ana Torres" />
       <Group3 data-figma-id="792:3083" text="Fecha del ajuste" text2="06 nov 2026 - 09:41" />
     </div>

@@ -4,6 +4,7 @@ import { isAdminApp, isClientApp } from '@/config/appRole';
 import {
   openAppGuide,
   pageGuideFor,
+  resolvePageGuideKey,
   screenHasHeaderGuide,
   type GuideAudience,
 } from './guideContent';
@@ -13,6 +14,15 @@ function currentScreenId(): string {
   return (location.hash || '').replace(/^#\/?/, '') || 'whopper-inicio';
 }
 
+function fabHost(): HTMLElement {
+  // Admin móvil: dentro del phone-frame para que el scale no deje el ? a media pantalla.
+  if (isAdminApp) {
+    const frame = document.querySelector<HTMLElement>('.app-shell--admin .phone-frame');
+    if (frame) return frame;
+  }
+  return document.body;
+}
+
 /**
  * Botón ? flotante en pantallas sin guía en el header.
  * Abre la guía contextual de la página (tips del flujo actual).
@@ -20,11 +30,11 @@ function currentScreenId(): string {
 export function GuideFab() {
   const [screen, setScreen] = useState(currentScreenId);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [host, setHost] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
     const onHash = () => setScreen(currentScreenId());
     const onGuide = (e: Event) => {
-      // Si el host abre, ocultamos el FAB debajo del overlay
       setGuideOpen(true);
       void e;
     };
@@ -39,31 +49,32 @@ export function GuideFab() {
     };
   }, []);
 
-  // Sync: si no hay overlay, el FAB puede mostrarse
   useEffect(() => {
     const tick = () => {
       setGuideOpen(!!document.querySelector('.wk-guide-overlay'));
+      setHost(fabHost());
     };
+    tick();
     const id = window.setInterval(tick, 400);
     return () => window.clearInterval(id);
-  }, []);
+  }, [screen]);
 
-  if (typeof document === 'undefined' || guideOpen) return null;
+  if (typeof document === 'undefined' || guideOpen || !host) return null;
 
   const audience: GuideAudience = isAdminApp ? 'admin' : 'client';
-  // Inicio: el ? del header abre el catálogo general. Menús/login/etc. sin tips → sin FAB.
   if (isClientApp && screenHasHeaderGuide(screen)) return null;
   const page = pageGuideFor(audience, screen);
   if (!page) return null;
 
   const onClick = () => {
-    openAppGuide({ audience, page: screen });
+    openAppGuide({ audience, page: resolvePageGuideKey(screen) });
   };
 
   return createPortal(
     <button
       type="button"
       className="wk-guide-fab"
+      data-audience={audience}
       data-proto-live-ui="1"
       aria-label="Guía de esta pantalla"
       title="Guía"
@@ -71,7 +82,7 @@ export function GuideFab() {
     >
       ?
     </button>,
-    document.body,
+    host,
   );
 }
 

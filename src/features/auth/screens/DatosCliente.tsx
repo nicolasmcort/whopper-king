@@ -11,6 +11,10 @@ import { getAuthState } from '@/shared/auth/session';
 import { showAuthToast } from '@/shared/auth/uiToast';
 import { POST_AUTH_SCREEN } from '@/config/appRole';
 import {
+  consumeCheckoutResume,
+  peekCheckoutResume,
+} from '@/shared/checkout/checkoutResume';
+import {
   HU001_NO_GUARDO,
   lookupClienteByTelefono,
 } from '@/shared/api/clientApi';
@@ -23,13 +27,15 @@ function go(id: string, replace = false) {
 }
 
 /**
- * Paso previo a la app: nombre obligatorio; celular y dirección opcionales.
- * Sirve para pedido rápido sin cuenta y para completar perfil tras Google.
+ * Paso de contacto: nombre (+ celular si es invitado / checkout).
+ * Sirve para pedido sin cuenta y para completar perfil tras Google.
  */
 export function DatosCliente() {
   const { auth, cliente } = getAuthState();
   const guest = readGuestProfile();
   const contact = getAccountContact();
+  const checkoutResume = peekCheckoutResume();
+  const requirePhone = !auth || !!checkoutResume;
 
   const initial = useMemo(() => {
     return {
@@ -91,6 +97,10 @@ export function DatosCliente() {
     const phone = normalizeGuestPhone(telefono);
     if (!name) {
       showAuthToast(MSG.faltaNombre);
+      return;
+    }
+    if (requirePhone && !isValidGuestPhone(phone)) {
+      showAuthToast(MSG.faltaTelefono);
       return;
     }
     if (phone && !isValidGuestPhone(phone)) {
@@ -174,9 +184,15 @@ export function DatosCliente() {
           telefono: phone,
           correo: '',
         });
-        showAuthToast('Puedes pedir sin cuenta. Crea una para guardar direcciones.', 'ok');
+        showAuthToast(
+          checkoutResume
+            ? 'Datos listos. Continúa con el pago.'
+            : 'Puedes pedir sin cuenta. Crea una para guardar direcciones.',
+          'ok',
+        );
       }
-      go(POST_AUTH_SCREEN, true);
+      const resume = consumeCheckoutResume();
+      go(resume || POST_AUTH_SCREEN, true);
     } finally {
       setBusy(false);
     }
@@ -200,14 +216,16 @@ export function DatosCliente() {
     flexDirection: 'column',
     gap: 6,
     fontFamily: "'Manrope', system-ui, sans-serif",
-    fontSize: 16,
-    fontWeight: 700,
-    color: '#201d1d',
+    fontSize: 15,
+    fontWeight: 500,
+    color: '#6b635c',
   };
 
   const labelTitle: CSSProperties = {
     display: 'block',
     lineHeight: 1.3,
+    fontWeight: 500,
+    color: '#6b635c',
   };
 
   return (
@@ -236,7 +254,7 @@ export function DatosCliente() {
         <button
           type="button"
           aria-label="Volver"
-          onClick={() => go(POST_AUTH_SCREEN, true)}
+          onClick={() => go(checkoutResume || POST_AUTH_SCREEN, true)}
           style={{
             width: 44,
             height: 44,
@@ -256,25 +274,13 @@ export function DatosCliente() {
           <div
             style={{
               fontFamily: "'Manrope', system-ui, sans-serif",
-              fontSize: 16,
-              fontWeight: 700,
-              color: '#b83d2c',
-              letterSpacing: '0.04em',
-              textTransform: 'uppercase',
-            }}
-          >
-            {withAccount ? 'Completa tu perfil' : 'Pedido rápido'}
-          </div>
-          <div
-            style={{
-              fontFamily: "'Manrope', system-ui, sans-serif",
               fontSize: 20,
               fontWeight: 800,
               color: '#201d1d',
               lineHeight: '26px',
             }}
           >
-            Tus datos de contacto
+            {checkoutResume ? 'Datos para el domicilio' : 'Tus datos de contacto'}
           </div>
         </div>
       </div>
@@ -316,10 +322,25 @@ export function DatosCliente() {
         </label>
 
         <label style={label}>
-          <span style={labelTitle}>Celular (WhatsApp / SMS)</span>
+          <span style={labelTitle}>
+            Celular (WhatsApp / SMS)
+            {requirePhone ? (
+              <span
+                aria-hidden="true"
+                style={{
+                  color: '#b83d2c',
+                  marginLeft: 3,
+                  fontWeight: 800,
+                }}
+              >
+                *
+              </span>
+            ) : null}
+          </span>
           <input
             type="tel"
             inputMode="tel"
+            required={requirePhone}
             value={telefono}
             onChange={(ev) => {
               lookupDone.current = '';
@@ -382,14 +403,16 @@ export function DatosCliente() {
           >
             {busy
               ? 'Guardando…'
-              : withAccount
-                ? 'Guardar y entrar'
-                : 'Continuar al menú'}
+              : checkoutResume
+                ? 'Guardar y continuar al pago'
+                : withAccount
+                  ? 'Guardar y entrar'
+                  : 'Continuar al menú'}
           </button>
 
           <button
             type="button"
-            onClick={() => go(POST_AUTH_SCREEN, true)}
+            onClick={() => go(checkoutResume || POST_AUTH_SCREEN, true)}
             style={{
               border: 'none',
               background: 'transparent',
@@ -401,7 +424,7 @@ export function DatosCliente() {
               padding: '4px 0',
             }}
           >
-            Ir al menú sin guardar
+            {checkoutResume ? 'Volver al pago' : 'Ir al menú sin guardar'}
           </button>
 
           {!withAccount ? (

@@ -8,6 +8,7 @@ import {
   type ConteoSemana,
   type LineaConteoInput,
 } from '@/shared/api/conteoApi';
+import { AdminCountIcon } from './AdminUiIcons';
 
 type Draft = {
   fisico: string;
@@ -178,7 +179,12 @@ export function ConteoPage({ navigate }: Props) {
       <div className="dk-admin-head" style={{ marginTop: 12 }}>
         <div>
           <p className="dk-eyebrow dk-eyebrow--admin">Inventario</p>
-          <h1>Conteo semanal</h1>
+          <h1 className="dk-admin-title">
+            <span className="dk-admin-title__icon" aria-hidden>
+              <AdminCountIcon size={20} />
+            </span>
+            Conteo semanal
+          </h1>
           <p className="dk-hint">
             Compara el físico con el stock del sistema (ya incluye ventas y correcciones). Si no
             cuadra, escribe la causa o márcalo como fuga.
@@ -274,7 +280,7 @@ export function ConteoPage({ navigate }: Props) {
                     alignItems: 'flex-start',
                     flexWrap: 'wrap',
                     gap: 8,
-                    borderLeft: l.prioridad ? '3px solid #b83d2c' : undefined,
+                    borderLeft: l.prioridad ? '3px solid #2457c5' : undefined,
                     paddingLeft: l.prioridad ? 8 : undefined,
                   }}
                 >
@@ -283,7 +289,7 @@ export function ConteoPage({ navigate }: Props) {
                     <small>
                       {' '}
                       {l.unidad}
-                      {l.prioridad ? ' · prioridad' : ''}
+                      {l.prioridad ? ' - prioridad' : ''}
                     </small>
                   </span>
                   <span style={{ width: 90, textAlign: 'right' }}>
@@ -304,7 +310,7 @@ export function ConteoPage({ navigate }: Props) {
                     style={{
                       width: 80,
                       textAlign: 'right',
-                      color: noCuadra ? '#b83d2c' : undefined,
+                      color: noCuadra ? '#c2410c' : undefined,
                       fontWeight: 700,
                     }}
                   >

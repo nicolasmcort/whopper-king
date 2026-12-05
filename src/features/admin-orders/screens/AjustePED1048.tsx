@@ -259,7 +259,7 @@ export function AjustePED1048() {
           flexShrink: 0,
           alignSelf: "stretch"
         }}>
-        {"Porque sí."}
+        {"Porque…"}
       </span>
     </div>
     <div data-figma-id="792:3137" style={fixedLayer(318, 42, col1)}>

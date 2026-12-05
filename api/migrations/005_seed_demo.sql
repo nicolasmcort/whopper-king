@@ -5,8 +5,8 @@
 -- 1) Personal (receptor de lotes; no es cuenta Cognito admin)
 INSERT INTO personal (cognito_sub, nombre, correo, telefono, rol)
 SELECT * FROM (VALUES
-  ('demo-seed-admin-1', 'Ana Dueña (seed)', 'ana.admin@seed.whopperking.local', '3001110001', 'administrador'),
-  ('demo-seed-admin-2', 'Carlos Admin (seed)', 'carlos.admin@seed.whopperking.local', '3001110002', 'administrador')
+  ('demo-seed-admin-1', 'Ana Dueña', 'ana.admin@seed.whopperking.local', '3001110001', 'administrador'),
+  ('demo-seed-admin-2', 'Carlos Admin', 'carlos.admin@seed.whopperking.local', '3001110002', 'administrador')
 ) AS v(cognito_sub, nombre, correo, telefono, rol)
 WHERE NOT EXISTS (SELECT 1 FROM personal p WHERE p.correo = v.correo);
 
@@ -42,7 +42,9 @@ FROM (VALUES
   ('Lechuga (kg)', 1.2::numeric, 2.0::numeric, 'kg', 'Texana Especial'),
   ('Pechuga pollo (kg)', 6.0::numeric, 3.0::numeric, 'kg', 'Pollo Whopper King'),
   ('Papas congeladas (kg)', 8.0::numeric, 10.0::numeric, 'kg', 'Whopper'),
-  ('Salsa BBQ (L)', 0.4::numeric, 1.0::numeric, 'L', 'Whopper BBQ')
+  ('Salsa BBQ (L)', 0.4::numeric, 1.0::numeric, 'L', 'Whopper BBQ'),
+  ('Tocineta (kg)', 0::numeric, 2.0::numeric, 'kg', 'Whopper BBQ'),
+  ('Tomate (kg)', 0::numeric, 3.0::numeric, 'kg', 'Texana Especial')
 ) AS v(nombre, cant, minimo, unidad, prod)
 WHERE NOT EXISTS (SELECT 1 FROM insumo i WHERE i.nombre = v.nombre);
 
@@ -103,9 +105,9 @@ WHERE l.num_lote = 'CAR-SEED-01'
 -- 8) Clientes demo (no son logins Cognito reales)
 INSERT INTO cliente (cognito_sub, correo, nombre, telefono)
 SELECT * FROM (VALUES
-  ('demo-seed-cli-001', 'maria.cliente@seed.whopperking.local', 'María Pérez (seed)', '3105550101'),
-  ('demo-seed-cli-002', 'juan.cliente@seed.whopperking.local', 'Juan López (seed)', '3105550102'),
-  ('demo-seed-cli-003', 'laura.cliente@seed.whopperking.local', 'Laura Gómez (seed)', '3105550103')
+  ('demo-seed-cli-001', 'maria.cliente@seed.whopperking.local', 'María Pérez', '3105550101'),
+  ('demo-seed-cli-002', 'juan.cliente@seed.whopperking.local', 'Juan López', '3105550102'),
+  ('demo-seed-cli-003', 'laura.cliente@seed.whopperking.local', 'Laura Gómez', '3105550103')
 ) AS v(cognito_sub, correo, nombre, telefono)
 WHERE NOT EXISTS (SELECT 1 FROM cliente c WHERE c.correo = v.correo);
 
@@ -148,7 +150,7 @@ ins AS (
       (SELECT id_cliente FROM cli WHERE correo = 'maria.cliente@seed.whopperking.local'),
       37800::numeric,
       NOW() - INTERVAL '2 hours',
-      'SEED-PED-1048',
+      'PED-1048',
       'local',
       '4',
       'confirmado',
@@ -158,7 +160,7 @@ ins AS (
       (SELECT id_cliente FROM cli WHERE correo = 'juan.cliente@seed.whopperking.local'),
       38800::numeric,
       NOW() - INTERVAL '5 hours',
-      'SEED-PED-1047',
+      'PED-1047',
       'domicilio',
       NULL,
       'pagado',
@@ -168,7 +170,7 @@ ins AS (
       (SELECT id_cliente FROM cli WHERE correo = 'laura.cliente@seed.whopperking.local'),
       24900::numeric,
       NOW() - INTERVAL '1 day',
-      'SEED-PED-1046',
+      'PED-1046',
       'para_llevar',
       NULL,
       'por_cobrar',
@@ -178,7 +180,7 @@ ins AS (
       (SELECT id_cliente FROM cli WHERE correo = 'maria.cliente@seed.whopperking.local'),
       18900::numeric,
       NOW() - INTERVAL '3 days',
-      'SEED-PED-1040',
+      'PED-1040',
       'local',
       '2',
       'entregado',
@@ -188,7 +190,7 @@ ins AS (
       (SELECT id_cliente FROM cli WHERE correo = 'juan.cliente@seed.whopperking.local'),
       56800::numeric,
       NOW() - INTERVAL '6 days',
-      'SEED-PED-1035',
+      'PED-1035',
       'domicilio',
       NULL,
       'entregado',
@@ -198,7 +200,7 @@ ins AS (
       (SELECT id_cliente FROM cli WHERE correo = 'laura.cliente@seed.whopperking.local'),
       29900::numeric,
       NOW() - INTERVAL '12 days',
-      'SEED-PED-1020',
+      'PED-1020',
       'para_llevar',
       NULL,
       'entregado',
@@ -214,15 +216,15 @@ SELECT count(*) AS pedidos_insertados FROM ins;
 INSERT INTO detalle_pedido (id_pedido, id_seleccionable, cantidad, precio_unitario)
 SELECT p.id_pedido, s.id_seleccionable, v.cant, s.precio
 FROM (VALUES
-  ('SEED-PED-1048', 'Whopper', 1),
-  ('SEED-PED-1048', 'Texana Especial', 1),
-  ('SEED-PED-1047', 'Whopper', 2),
-  ('SEED-PED-1047', 'Papas medianas', 1),
-  ('SEED-PED-1046', 'Mini Combo Whopper', 1),
-  ('SEED-PED-1040', 'Whopper', 1),
-  ('SEED-PED-1035', 'Maxi Combo Whopper', 1),
-  ('SEED-PED-1035', 'Whopper BBQ', 1),
-  ('SEED-PED-1020', 'Maxi Combo Whopper', 1)
+  ('PED-1048', 'Whopper', 1),
+  ('PED-1048', 'Texana Especial', 1),
+  ('PED-1047', 'Whopper', 2),
+  ('PED-1047', 'Papas medianas', 1),
+  ('PED-1046', 'Mini Combo Whopper', 1),
+  ('PED-1040', 'Whopper', 1),
+  ('PED-1035', 'Maxi Combo Whopper', 1),
+  ('PED-1035', 'Whopper BBQ', 1),
+  ('PED-1020', 'Maxi Combo Whopper', 1)
 ) AS v(num, nombre, cant)
 JOIN pedido p ON p.numero_pedido = v.num
 JOIN seleccionable s ON s.nombre = v.nombre
@@ -238,30 +240,40 @@ FROM pedido p
 JOIN detalle_pedido d ON d.id_pedido = p.id_pedido
 JOIN seleccionable s ON s.id_seleccionable = d.id_seleccionable AND s.nombre = 'Whopper'
 JOIN insumo i ON i.nombre = 'Carne de res (kg)'
-WHERE p.numero_pedido = 'SEED-PED-1048'
+WHERE p.numero_pedido = 'PED-1048'
   AND NOT EXISTS (
     SELECT 1 FROM modificacion_pedido m WHERE m.id_detalle = d.id_detalle AND m.tipo = 'ajuste'
   );
 
--- 11) PQRS demo
-INSERT INTO pqrs (tipo, descripcion, evidencia, num_radicado, id_cliente)
+-- 11) PQRS de ejemplo (textos realistas; sin marcar “seed/demo” en la UI)
+INSERT INTO pqrs (tipo, descripcion, evidencia, num_radicado, id_cliente, estado, fecha_limite)
 SELECT
   'peticion',
-  'Solicitud seed: confirmar si el mini combo incluye gaseosa 400ml.',
+  'Quisiera confirmar si el mini combo incluye gaseosa de 400 ml o si se cobra aparte.',
   NULL,
-  'PQRS-SEED-001',
-  c.id_cliente
+  'PQRS-20241122-8841',
+  c.id_cliente,
+  'abierta',
+  CURRENT_DATE + 10
 FROM cliente c
 WHERE c.correo = 'maria.cliente@seed.whopperking.local'
-  AND NOT EXISTS (SELECT 1 FROM pqrs q WHERE q.num_radicado = 'PQRS-SEED-001');
+  AND NOT EXISTS (
+    SELECT 1 FROM pqrs q
+    WHERE q.num_radicado IN ('PQRS-SEED-001', 'PQRS-20241122-8841')
+  );
 
-INSERT INTO pqrs (tipo, descripcion, evidencia, num_radicado, id_cliente)
+INSERT INTO pqrs (tipo, descripcion, evidencia, num_radicado, id_cliente, estado, fecha_limite)
 SELECT
   'queja',
-  'Seed: el pedido SEED-PED-1047 llegó sin papas (corrección inventada para demo).',
-  'https://example.invalid/evidencia-seed.png',
-  'PQRS-SEED-002',
-  c.id_cliente
+  'El pedido #PED-1047 llegó incompleto: faltaban las papas a la francesa que pedí con la hamburguesa.',
+  NULL,
+  'PQRS-20241122-8842',
+  c.id_cliente,
+  'abierta',
+  CURRENT_DATE - 2
 FROM cliente c
 WHERE c.correo = 'juan.cliente@seed.whopperking.local'
-  AND NOT EXISTS (SELECT 1 FROM pqrs q WHERE q.num_radicado = 'PQRS-SEED-002');
+  AND NOT EXISTS (
+    SELECT 1 FROM pqrs q
+    WHERE q.num_radicado IN ('PQRS-SEED-002', 'PQRS-20241122-8842')
+  );

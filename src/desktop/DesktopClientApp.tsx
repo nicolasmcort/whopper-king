@@ -15,7 +15,6 @@ import {
 } from '@/shared/checkout/deliveryDraft';
 import { getDefaultAddress, splitAddrParts } from '@/shared/account/addresses';
 import { ClientCartIconOutline } from '@/shared/components/ui/ClientCartIcon';
-import { QrCameraPreview } from '@/shared/components/ui/ClientQrCamera';
 import { SoftImg } from '@/shared/components/ui/SoftImg';
 import {
   getOrderNotifyState,
@@ -36,16 +35,19 @@ import {
 } from '@/shared/account/profile';
 import { VENUE } from '@/shared/venue';
 import {
+  ClientAlertIcon,
   ClientBagIcon,
   ClientBrebIcon,
   ClientBurgerIcon,
   ClientCardIcon,
   ClientCashIcon,
+  ClientCheckIcon,
   ClientChevronRightIcon,
   ClientClockIcon,
   ClientDrinkCupIcon,
   ClientDrumstickIcon,
   ClientFacebookIcon,
+  ClientGoogleIcon,
   ClientHeadsetIcon,
   ClientHeadphonesIcon,
   ClientHelpIcon,
@@ -72,6 +74,7 @@ import {
   formatCOP,
   getCart,
   getOrderForSummary,
+  getOrderTableNumber,
   getTableNumber,
   getTablePlateCode,
   hasTableAssigned,
@@ -90,6 +93,11 @@ import {
   livePriceFor,
   useLiveMenu,
 } from '@/shared/api/useLiveMenu';
+import {
+  buildOrderReceipt,
+  orderSnapshotFromReceipt,
+  readOrderReceipt,
+} from '@/shared/orders/orderReceipt';
 import {
   badgeForCategory,
   CATEGORIES,
@@ -188,7 +196,7 @@ function CategoryButtons({
           type="button"
           className={`dk-cat${c.id === activeId ? ' is-active' : ''}`}
           data-guide={idx === 0 ? 'client-cat-example' : undefined}
-          onClick={() => navigate(c.id)}
+          onClick={() => navigate(c.id === 'menu-burgers' ? 'menu-burgers-00' : c.id)}
         >
           <span className="dk-cat__icon">
             <CatIcon icon={c.icon} />
@@ -249,7 +257,7 @@ function TopBar({ screenId, navigate }: Props) {
         <button
           type="button"
           className={`dk-nav__btn${tab === 'menu' ? ' is-active' : ''}`}
-          onClick={() => navigate('menu-burgers')}
+          onClick={() => navigate('menu-burgers-00')}
         >
           <ClientBagIcon size={18} color={ink(tab === 'menu')} />
           Menú
@@ -313,7 +321,7 @@ function Home({ navigate }: { navigate: NavFn }) {
             del mismo menú que ya conoces.
           </p>
           <div className="dk-page-hero__actions">
-            <button type="button" className="dk-btn" onClick={() => navigate('menu-burgers')}>
+            <button type="button" className="dk-btn" onClick={() => navigate('menu-burgers-00')}>
               Ver menú
             </button>
             <button
@@ -388,8 +396,23 @@ function Home({ navigate }: { navigate: NavFn }) {
 }
 
 function MenuPage({ screenId, navigate }: Props) {
-  const items = productsForScreen(screenId);
-  const activeCat = CATEGORIES.find((c) => c.id === screenId) ?? CATEGORIES[0];
+  const isBurgersArea =
+    screenId === 'menu-burgers' ||
+    screenId === 'menu-burgers-00' ||
+    screenId === 'menu-hamburguesas' ||
+    screenId === 'menu-favoritos' ||
+    screenId === 'menu';
+  const burgerTab: 'hamburguesas' | 'favoritos' =
+    screenId === 'menu-favoritos' || screenId === 'menu-burgers' ? 'favoritos' : 'hamburguesas';
+  const catalogScreen =
+    isBurgersArea && burgerTab === 'favoritos'
+      ? 'menu-favoritos'
+      : isBurgersArea
+        ? 'menu-burgers-00'
+        : screenId;
+  const items = productsForScreen(catalogScreen);
+  const activeCat =
+    CATEGORIES.find((c) => c.id === (isBurgersArea ? 'menu-burgers' : screenId)) ?? CATEGORIES[0];
   const { loading, error, priceByName } = useLiveMenu();
 
   return (
@@ -397,12 +420,7 @@ function MenuPage({ screenId, navigate }: Props) {
       <PageHero
         eyebrow="Carta"
         title={activeCat.label}
-        sub={`${activeCat.hint}. Precios del menú actual.`}
-        actions={
-          <button type="button" className="dk-btn dk-btn--ghost" onClick={() => navigate('whopper-inicio')}>
-            Volver al inicio
-          </button>
-        }
+        sub={activeCat.hint}
       />
       {loading ? (
         <p className="dk-hint">Cargando precios del menú…</p>
@@ -410,11 +428,33 @@ function MenuPage({ screenId, navigate }: Props) {
         <p className="dk-hint">Menú local (servidor no disponible: {error}).</p>
       ) : null}
       <CategoryButtons activeId={activeCat.id} navigate={navigate} />
+      {isBurgersArea ? (
+        <div className="dk-menu-tabs" role="tablist" aria-label="Secciones de Whoppers">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={burgerTab === 'hamburguesas'}
+            className={`dk-menu-tabs__btn${burgerTab === 'hamburguesas' ? ' is-active' : ''}`}
+            onClick={() => navigate('menu-burgers-00')}
+          >
+            Hamburguesas
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={burgerTab === 'favoritos'}
+            className={`dk-menu-tabs__btn${burgerTab === 'favoritos' ? ' is-active' : ''}`}
+            onClick={() => navigate('menu-favoritos')}
+          >
+            Los Favoritos
+          </button>
+        </div>
+      ) : null}
       {items.length === 0 ? (
         <div className="dk-empty-card">
           <h3>Pronto más platos</h3>
           <p>Esta categoría se está armando. Mientras tanto, prueba nuestras Whoppers.</p>
-          <button type="button" className="dk-btn" onClick={() => navigate('menu-burgers')}>
+          <button type="button" className="dk-btn" onClick={() => navigate('menu-burgers-00')}>
             Ver hamburguesas
           </button>
         </div>
@@ -498,7 +538,7 @@ function ProductPage({ screenId, navigate }: Props) {
     return (
       <div className="dk-empty-card">
         <h3>Producto no encontrado</h3>
-        <button type="button" className="dk-btn" onClick={() => navigate('menu-burgers')}>
+        <button type="button" className="dk-btn" onClick={() => navigate('menu-burgers-00')}>
           Ir al menú
         </button>
       </div>
@@ -513,7 +553,8 @@ function ProductPage({ screenId, navigate }: Props) {
   const totalQty = lines.reduce((s, l) => s + l.qty, 0);
   const totalPay = lines.reduce((s, l) => s + l.qty * l.unit, 0);
   const leadPrice = lines.find((l) => l.qty > 0)?.unit ?? lines[0].unit;
-  const backCat = product.category || 'menu-burgers';
+  const backCat =
+    product.category === 'menu-burgers' ? 'menu-burgers-00' : product.category || 'menu-burgers-00';
   const setQty = (id: string, next: number) => {
     const safe = Math.max(0, next);
     const current = qtys[id] || 0;
@@ -675,7 +716,7 @@ function CartPage({ navigate }: { navigate: NavFn }) {
 
           {cart.fulfillment === 'local' ? (
             <p className="dk-hint">
-              Al continuar ingresarás el código de la placa junto al QR de tu mesa.
+              Al continuar ingresarás el código de la placa de tu mesa.
               {table >= 1 ? ` Mesa actual: ${table}.` : ''}
             </p>
           ) : cart.fulfillment === 'para_llevar' ? (
@@ -688,7 +729,7 @@ function CartPage({ navigate }: { navigate: NavFn }) {
             <div className="dk-empty-card dk-empty-card--inset">
               <h3>Tu carrito está vacío</h3>
               <p>Agrega algo del menú para continuar.</p>
-              <button type="button" className="dk-btn" onClick={() => navigate('menu-burgers')}>
+              <button type="button" className="dk-btn" onClick={() => navigate('menu-burgers-00')}>
                 Ver menú
               </button>
             </div>
@@ -784,7 +825,7 @@ function CartPage({ navigate }: { navigate: NavFn }) {
             type="button"
             className="dk-btn dk-btn--soft dk-btn--block"
             style={{ marginTop: 10 }}
-            onClick={() => navigate('menu-burgers')}
+            onClick={() => navigate('menu-burgers-00')}
           >
             Añadir algo más
           </button>
@@ -798,13 +839,13 @@ function QrPage({ navigate }: { navigate: NavFn }) {
   const cart = useLiveCart();
   const table = cart.tableNumber;
   const demo = plateCodeForTable(1);
-  const [code, setCode] = useState('');
+  const [code, setCode] = useState(() => getTablePlateCode() || '');
   const [error, setError] = useState('');
 
   const applyCode = (raw = code) => {
     const ok = setTableFromPlateCode(raw);
     if (!ok) {
-      setError('Código no válido. Revisa el texto impreso junto al QR de la placa.');
+      setError('Código no válido. Revisa el texto impreso en la placa de la mesa.');
       return false;
     }
     setError('');
@@ -816,25 +857,11 @@ function QrPage({ navigate }: { navigate: NavFn }) {
     <div className="dk-center-stage">
       <div className="dk-panel dk-panel--narrow dk-panel--center">
         <p className="dk-eyebrow">En el local</p>
-        <h1>Escanea el QR de tu mesa</h1>
+        <h1>Código de tu mesa</h1>
         <p>
-          Permite el acceso a la cámara para apuntar al QR, o escribe el{' '}
-          <strong>código de la placa</strong> impreso junto a él.
+          Escribe el <strong>código de la placa</strong> que aparece en tu mesa (por ejemplo{' '}
+          {demo}).
         </p>
-
-        <div style={{ marginTop: 16, height: 360, marginLeft: -8, marginRight: -8 }}>
-          <QrCameraPreview
-            rounded={16}
-            minHeight={360}
-            onCodeDetected={(raw) => {
-              setCode(raw);
-              setError('');
-              if (!setTableFromPlateCode(raw)) return;
-              if (getCart().items.length === 0) return;
-              window.setTimeout(() => navigate(payScreenForCart('nequi')), 350);
-            }}
-          />
-        </div>
 
         <div className="dk-qr-manual" style={{ marginTop: 18 }}>
           <label className="dk-qr-manual__label">
@@ -842,12 +869,19 @@ function QrPage({ navigate }: { navigate: NavFn }) {
             <input
               autoComplete="off"
               spellCheck={false}
+              autoFocus
               value={code}
               onChange={(e) => {
                 const next = e.target.value.toUpperCase();
                 setCode(next);
                 setError('');
                 if (setTableFromPlateCode(next)) setError('');
+              }}
+              onKeyDown={(e) => {
+                if (e.key !== 'Enter') return;
+                e.preventDefault();
+                if (!applyCode()) return;
+                navigate(payScreenForCart('nequi'));
               }}
               placeholder={`Ej. ${demo}`}
               aria-label="Código de la placa de la mesa"
@@ -886,40 +920,95 @@ function QrPage({ navigate }: { navigate: NavFn }) {
 }
 
 function PayPage({ screenId, navigate }: Props) {
-  const methods = [
-    {
-      id: 'nequi',
-      label: 'Nequi',
-      hint: 'Paga desde tu app Nequi',
-      icon: <ClientNequiIcon size={22} color="#b83d2c" />,
-    },
-    {
-      id: 'breb',
-      label: 'Bre-B',
-      hint: 'Transferencia con tu llave Bre-B',
-      icon: <ClientBrebIcon size={22} color="#b83d2c" />,
-    },
-    {
-      id: 'efectivo',
-      label: 'Efectivo',
-      hint: 'Paga al recibir o en caja',
-      icon: <ClientCashIcon size={22} color="#b83d2c" />,
-    },
-    {
-      id: 'tarjeta',
-      label: 'Tarjeta',
-      hint: 'Débito o crédito',
-      icon: <ClientCardIcon size={22} color="#b83d2c" />,
-    },
-  ] as const;
   const cart = useLiveCart();
   const { total, count } = cartTotals(cart.items, cart.fulfillment);
+  const methods = (
+    [
+      {
+        id: 'nequi',
+        label: 'Nequi',
+        hint: 'Paga desde tu app Nequi',
+        icon: <ClientNequiIcon size={22} color="#b83d2c" />,
+      },
+      {
+        id: 'breb',
+        label: 'Bre-B',
+        hint: 'Transferencia con tu llave Bre-B',
+        icon: <ClientBrebIcon size={22} color="#b83d2c" />,
+      },
+      {
+        id: 'efectivo',
+        label: 'Efectivo',
+        hint: 'Paga al recibir o en caja',
+        icon: <ClientCashIcon size={22} color="#b83d2c" />,
+      },
+      {
+        id: 'tarjeta',
+        label: 'Tarjeta',
+        hint: 'Débito o crédito',
+        icon: <ClientCardIcon size={22} color="#b83d2c" />,
+      },
+    ] as const
+  ).filter((m) => cart.fulfillment !== 'domicilio' || m.id !== 'tarjeta');
   const active = methods.find((m) => screenId.endsWith(`-${m.id}`)) ?? methods[0];
+  const [busy, setBusy] = useState(false);
+  const canConfirm =
+    count > 0 &&
+    (cart.fulfillment !== 'local' || hasTableAssigned()) &&
+    (cart.fulfillment !== 'domicilio' || hasValidDeliveryDraft());
+
+  const confirmOrder = async () => {
+    if (busy || !canConfirm) {
+      if (count === 0) showAuthToast('Agrega algo al carrito para continuar.');
+      else if (cart.fulfillment === 'local' && !hasTableAssigned()) {
+        showAuthToast('Ingresa el código de tu mesa antes de pagar.');
+      } else if (cart.fulfillment === 'domicilio' && !hasValidDeliveryDraft()) {
+        showAuthToast('Completa la dirección de entrega.');
+      }
+      return;
+    }
+    if (cart.fulfillment === 'domicilio') {
+      const { needsGuestOrderContact } = await import(
+        '@/shared/checkout/guestOrderContact'
+      );
+      if (needsGuestOrderContact('domicilio')) {
+        showAuthToast('Completa nombre, celular y dirección de entrega.');
+        navigate('entrega-domicilio');
+        return;
+      }
+    }
+    setBusy(true);
+    try {
+      const { submitCartOrder, mapPagoScreenToMetodo } = await import(
+        '@/shared/api/submitOrder'
+      );
+      const metodo =
+        mapPagoScreenToMetodo(screenId) ||
+        (active.id === 'tarjeta' ? 'en_linea' : active.id);
+      const id = await submitCartOrder({ metodoPago: metodo });
+      if (id == null) return;
+      commitOrder();
+      navigate(
+        cart.fulfillment === 'domicilio'
+          ? 'pedido-enviado-domicilio'
+          : 'pedido-enviado-local',
+      );
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const fulfillEyebrow =
+    cart.fulfillment === 'domicilio'
+      ? 'A domicilio'
+      : cart.fulfillment === 'para_llevar'
+        ? 'Para llevar'
+        : 'En el local';
 
   return (
     <>
       <PageHero
-        eyebrow={cart.fulfillment === 'domicilio' ? 'A domicilio' : 'En el local'}
+        eyebrow={fulfillEyebrow}
         title="Elige cómo pagar"
         sub={`Total a pagar: ${formatCOP(total)} - ${count} productos`}
       />
@@ -952,14 +1041,10 @@ function PayPage({ screenId, navigate }: Props) {
           <button
             type="button"
             className="dk-btn dk-btn--block"
-            onClick={() => {
-              commitOrder();
-              navigate(
-                cart.fulfillment === 'domicilio' ? 'pedido-enviado-domicilio' : 'pedido-enviado-local',
-              );
-            }}
+            disabled={busy || !canConfirm}
+            onClick={() => void confirmOrder()}
           >
-            Confirmar pedido
+            {busy ? 'Enviando pedido…' : 'Confirmar pedido'}
           </button>
           <button
             type="button"
@@ -976,30 +1061,56 @@ function PayPage({ screenId, navigate }: Props) {
 }
 
 function OrderSuccessPage({ screenId, navigate }: Props) {
-  const order = getOrderForSummary();
+  const liveOrder = getOrderForSummary();
+  const receiptFallback =
+    !liveOrder.items.length
+      ? buildOrderReceipt() || readOrderReceipt()
+      : null;
+  const order =
+    liveOrder.items.length > 0
+      ? liveOrder
+      : receiptFallback?.items.length
+        ? orderSnapshotFromReceipt(receiptFallback)
+        : liveOrder;
   const isDom = screenId.includes('domicilio') || order.fulfillment === 'domicilio';
+  const isEfectivo = /efectivo/i.test(screenId);
   const { snap } = useOrderNotify();
   const estadoLabel = labelForEstado(snap.estado);
   const confirmado =
     !!snap.estado &&
     ['confirmado', 'en_cocina', 'listo', 'en_camino', 'entregado'].includes(snap.estado);
 
+  const preparing =
+    !!snap.estado &&
+    ['en_cocina', 'listo', 'en_camino', 'entregado'].includes(snap.estado);
+
+  const statusCopy = preparing
+    ? `Estado actual: ${estadoLabel}. Te avisamos en pantalla cuando cambie.`
+    : confirmado
+      ? `Estado actual: ${estadoLabel}. La cocina arranca con el pago confirmado.`
+      : isEfectivo && !isDom
+        ? 'Acércate a caja para pagar. Cuando se confirme el pago, empezamos a prepararlo.'
+        : isDom
+          ? 'Tu pedido quedó registrado. Lo preparamos y el domiciliario te llama al llegar.'
+          : getOrderTableNumber() >= 1
+            ? `Tu pedido quedó registrado. Lo preparamos apenas se confirme el pago. Te lo llevamos a la Mesa ${getOrderTableNumber()}.`
+            : 'Tu pedido quedó registrado. Lo preparamos apenas se confirme el pago.';
+  // Sin menciones a «Avisos (campana)» / seguir mirando el menú.
+
   return (
     <div className="dk-center-stage">
       <div className="dk-panel dk-panel--narrow">
         <div className="dk-success-mark" aria-hidden>
-          ✓
+          <ClientCheckIcon size={28} color="#ffffff" />
         </div>
-        <h1>¡Pedido enviado!</h1>
-        <p>
-          {confirmado
-            ? `Estado actual: ${estadoLabel}. Te avisamos en pantalla cuando cambie.`
-            : isDom
-              ? 'Cuando el local avance tu pedido, verás el estado aquí y un aviso en pantalla.'
-              : hasTableAssigned()
-                ? `Mesa ${getTableNumber()}. Te avisamos cuando confirmen el pedido.`
-                : 'Pedido registrado. Te avisamos en pantalla (y en el navegador si lo permites) al confirmar.'}
-        </p>
+        <h1>
+          {preparing
+            ? '¡Pedido en preparación!'
+            : isEfectivo && !isDom
+              ? 'Pedido registrado'
+              : '¡Pedido recibido!'}
+        </h1>
+        <p>{statusCopy}</p>
         {snap.pedidoId ? (
           <div className="dk-order-track" data-guide="client-order-status">
             <span className="dk-order-track__label">Seguimiento</span>
@@ -1029,28 +1140,62 @@ function OrderSuccessPage({ screenId, navigate }: Props) {
             <span>{formatCOP(order.total)}</span>
           </div>
         </div>
+        <div className="dk-actions-row" style={{ display: 'flex', gap: 10, marginBottom: 10 }}>
+          <button
+            type="button"
+            className="dk-btn dk-btn--ghost dk-btn--block"
+            style={{ flex: 1 }}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              void import('@/shared/orders/orderReceipt').then(async (m) => {
+                try {
+                  const ok = await m.downloadOrderReceiptPdf();
+                  showAuthToast(
+                    ok
+                      ? 'PDF del comprobante descargado'
+                      : 'No hay comprobante para descargar',
+                    ok ? 'ok' : 'err',
+                  );
+                } catch {
+                  showAuthToast('No se pudo generar el PDF');
+                }
+              });
+            }}
+          >
+            Descargar PDF
+          </button>
+          <button
+            type="button"
+            className="dk-btn dk-btn--ghost dk-btn--block"
+            style={{ flex: 1 }}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              void import('@/shared/orders/orderReceipt').then(async (m) => {
+                try {
+                  const ok = await m.downloadOrderReceiptImage();
+                  showAuthToast(
+                    ok
+                      ? 'Imagen del comprobante descargada'
+                      : 'No hay comprobante para descargar',
+                    ok ? 'ok' : 'err',
+                  );
+                } catch {
+                  showAuthToast('No se pudo generar la imagen');
+                }
+              });
+            }}
+          >
+            Descargar imagen
+          </button>
+        </div>
         <button
           type="button"
           className="dk-btn dk-btn--block"
-          onClick={() => openAppGuide('client')}
-        >
-          Abrir guía de la app
-        </button>
-        <button
-          type="button"
-          className="dk-btn dk-btn--soft dk-btn--block"
-          style={{ marginTop: 10 }}
           onClick={() => navigate('whopper-inicio')}
         >
-          Volver al inicio
-        </button>
-        <button
-          type="button"
-          className="dk-btn dk-btn--ghost dk-btn--block"
-          style={{ marginTop: 10 }}
-          onClick={() => navigate('menu-burgers')}
-        >
-          Seguir mirando el menú
+          Finalizar
         </button>
       </div>
     </div>
@@ -1130,6 +1275,7 @@ function AccountPage({ navigate }: { navigate: NavFn }) {
                 return;
               }
               void import('@/shared/auth/accountLifecycle').then((m) => {
+                // clearHostedUi via iframe en performLogout; no salir de la SPA
                 m.performLogout();
                 navigate('whopper-inicio');
               });
@@ -1410,26 +1556,48 @@ function PrivacidadPage({ navigate }: { navigate: NavFn }) {
         }
       />
       <div className="dk-prose">
+        <article className="dk-panel dk-privacy-banner">
+          <div className="dk-privacy-banner__icon" aria-hidden>
+            <ClientShieldIcon size={22} color="#b83d2c" />
+          </div>
+          <div>
+            <h2>Tus datos son tuyos</h2>
+            <p>
+              Solo guardamos tu nombre, tu celular y tus direcciones para gestionar tus pedidos.
+              Nunca guardamos datos de tarjetas.
+            </p>
+          </div>
+        </article>
+
         <article className="dk-panel">
-          <h2>Marco legal</h2>
+          <h2>Política y tratamiento de datos</h2>
           <p>
-            En cumplimiento de la <strong>Ley 1581 de 2012</strong> y el Decreto 1377 de 2013,
-            recolectamos solo los datos indispensables para procesar pedidos y atender PQRS.
+            En cumplimiento de la Ley 1581 de 2012 y el Decreto 1377 de 2013, Whopper King recolecta
+            y almacena únicamente los datos indispensables para procesar, facturar y despachar tus
+            pedidos a domicilio.
           </p>
         </article>
+
         <article className="dk-panel">
-          <h2>Finalidades</h2>
+          <h2>Finalidad del tratamiento</h2>
           <ul>
             <li>Identificación y registro de clientes para gestión de pedidos.</li>
-            <li>Envío de notificaciones operativas del estado de entrega vía WhatsApp o SMS.</li>
-            <li>No comercializamos, cedemos ni compartimos tu información personal con terceros ni entidades financieras.</li>
+            <li>
+              Envío de notificaciones operativas del estado de entrega vía WhatsApp o SMS.
+            </li>
+            <li>
+              No comercializamos, cedemos ni compartimos tu información personal con terceros ni
+              entidades financieras.
+            </li>
           </ul>
         </article>
+
         <article className="dk-panel" data-guide="privacy-rights">
-          <h2>Derechos del titular (RNF-28)</h2>
+          <h2>Ejercicio de derechos (ARCO)</h2>
           <p>
-            Puedes consultar, corregir o solicitar la eliminación de tus datos. La autorización
-            de tratamiento se registra con fecha en el servidor.
+            Como titular puedes conocer, actualizar, rectificar y solicitar la supresión de tus
+            datos o revocar esta autorización en cualquier momento mediante solicitud escrita
+            radicada al correo oficial de atención.
           </p>
           <p style={{ marginTop: 8, color: '#635a52' }}>
             {consentFecha
@@ -1464,27 +1632,61 @@ function PrivacidadPage({ navigate }: { navigate: NavFn }) {
             </button>
           </div>
         </article>
+
         <article className="dk-panel">
-          <h2>Responsable</h2>
-          <p>Whopper King Las Cuadras - datos@whopperking.co</p>
+          <p className="dk-eyebrow" style={{ marginBottom: 6 }}>
+            Responsable de tus datos
+          </p>
+          <p>
+            Whopper King Las Cuadras - NIT 000.000.000-0 -
+            <br />
+            datos@whopperking.co
+          </p>
         </article>
-        <article className="dk-panel">
-          <h2>Eliminar cuenta</h2>
-          <p>Esta acción borra tu perfil y cierra la sesión. No se puede deshacer.</p>
-          <button
-            type="button"
-            className="dk-btn dk-btn--soft"
-            style={{ marginTop: 12 }}
-            onClick={() => {
-              if (!window.confirm('¿Confirma la eliminación de tu cuenta?')) return;
-              void import('@/shared/auth/accountLifecycle').then(async (m) => {
-                const ok = await m.performDeleteAccount();
-                if (ok) navigate('login');
-              });
-            }}
-          >
-            Solicitar eliminación de cuenta
-          </button>
+
+        <article className="dk-panel dk-privacy-delete">
+          <div className="dk-privacy-delete__head">
+            <ClientAlertIcon size={16} color="#b83d2c" />
+            <h2>Supresión definitiva de información</h2>
+          </div>
+          {auth ? (
+            <>
+              <p>
+                Al confirmar, se eliminan ahora tu cuenta Cognito y el perfil asociado en Whopper
+                King. Esta acción es irreversible.
+              </p>
+              <button
+                type="button"
+                className="dk-btn dk-btn--block"
+                style={{ marginTop: 12 }}
+                onClick={() => {
+                  if (!window.confirm('¿Eliminar tu cuenta ahora? No se puede deshacer.')) return;
+                  void import('@/shared/auth/accountLifecycle').then(async (m) => {
+                    const ok = await m.performDeleteAccount();
+                    if (ok) navigate('whopper-inicio');
+                  });
+                }}
+              >
+                <ClientTrashIcon size={18} color="#ffffff" />
+                Eliminar mi cuenta
+              </button>
+            </>
+          ) : (
+            <>
+              <p>
+                Para eliminar tu cuenta debes iniciar sesión. Desde aquí solo puedes leer la
+                política de tratamiento de datos.
+              </p>
+              <button
+                type="button"
+                className="dk-btn dk-btn--block"
+                style={{ marginTop: 12 }}
+                onClick={() => navigate('login')}
+              >
+                Iniciar sesión
+              </button>
+            </>
+          )}
         </article>
       </div>
     </>
@@ -1498,23 +1700,18 @@ function ContactosPage({ navigate }: { navigate: NavFn }) {
         eyebrow="Estamos cerca"
         title="Contactos"
         sub="Escríbenos, llámanos o pásate por el local en Las Cuadras."
-        actions={
-          <button type="button" className="dk-btn dk-btn--ghost" onClick={() => navigate('sobre-nosotros')}>
-            Sobre nosotros
-          </button>
-        }
       />
       <div className="dk-contact-grid">
-        <a className="dk-contact-card" href="https://wa.me/573235073227" target="_blank" rel="noreferrer">
+        <a className="dk-contact-card" href={VENUE.whatsapp} target="_blank" rel="noreferrer">
           <ClientWhatsAppIcon size={40} />
           <strong>WhatsApp</strong>
-          <span>+57 323 5073227</span>
+          <span>{VENUE.phoneDisplay}</span>
           <small>Respuesta rápida para pedidos</small>
         </a>
-        <a className="dk-contact-card" href="tel:+573235073227">
+        <a className="dk-contact-card" href={VENUE.phoneTel}>
           <ClientHeadphonesIcon size={28} />
           <strong>Llamada</strong>
-          <span>+57 323 5073227</span>
+          <span>{VENUE.phoneDisplay}</span>
           <small>Lun–Dom 11:00 AM – 9:30 PM</small>
         </a>
         <div className="dk-contact-card">
@@ -1523,12 +1720,26 @@ function ContactosPage({ navigate }: { navigate: NavFn }) {
           <span>11:00 AM – 9:30 PM</span>
           <small>Todos los días</small>
         </div>
-        <div className="dk-contact-card dk-contact-card--map">
+        <a
+          className="dk-contact-card dk-contact-card--map"
+          href={VENUE.mapsPlace}
+          target="_blank"
+          rel="noreferrer"
+        >
           <ClientPinIcon size={28} />
           <strong>Ubicación</strong>
-          <span>Whopper King - Las Cuadras - Pasto - Nariño</span>
-          <small>El mapa no es clicable en el prototipo (como en móvil).</small>
-        </div>
+          <span>{VENUE.addressLine}</span>
+          <small>{VENUE.cityLine} - Abrir en Maps</small>
+        </a>
+      </div>
+      <div className="dk-panel" style={{ marginTop: 16, overflow: 'hidden', padding: 0 }}>
+        <iframe
+          title={`Mapa ${VENUE.name}`}
+          src={VENUE.mapsEmbed}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          style={{ display: 'block', width: '100%', height: 280, border: 0 }}
+        />
       </div>
     </>
   );
@@ -1549,7 +1760,7 @@ function PqrsPage({ screenId, navigate }: Props) {
       <div className="dk-center-stage">
         <div className="dk-panel dk-panel--narrow dk-panel--center">
           <div className="dk-success-mark" aria-hidden>
-            ✓
+            <ClientCheckIcon size={28} color="#ffffff" />
           </div>
           <h1>PQRS radicada</h1>
           <p>
@@ -1702,7 +1913,7 @@ function EntregaDomicilioDesktopPage({ navigate }: { navigate: NavFn }) {
     barrio: lineParts.slice(1).join(' - ') || '',
     apartamento: detailParts[0] || '',
     indicaciones: detailParts.slice(1).join(' - ') || '',
-    resumen: addr ? [addr.line, addr.detail].filter(Boolean).join(' · ') : '',
+    resumen: addr ? [addr.line, addr.detail].filter(Boolean).join(' - ') : '',
   };
 
   const [useAccountInfo, setUseAccountInfo] = useState(
@@ -1814,7 +2025,7 @@ function EntregaDomicilioDesktopPage({ navigate }: { navigate: NavFn }) {
         {loggedIn && useAccountInfo ? (
           <div className="dk-hint" style={{ background: '#f5efe7', padding: 14, borderRadius: 12 }}>
             <strong>
-              {defaults.nombre || '—'} · {defaults.telefono || 'Sin celular'}
+              {defaults.nombre || '—'} - {defaults.telefono || 'Sin celular'}
             </strong>
             <p style={{ margin: '6px 0 0' }}>{defaults.resumen || 'Sin dirección guardada'}</p>
           </div>
@@ -1904,6 +2115,14 @@ function ContactDetailsPage({ navigate }: { navigate: NavFn }) {
   const { auth, cliente } = getAuthState();
   const contact = getAccountContact();
   const withAccount = !!auth;
+  const checkoutResume = (() => {
+    try {
+      return (sessionStorage.getItem('wk-checkout-resume-v1') || '').trim() || null;
+    } catch {
+      return null;
+    }
+  })();
+  const requirePhone = !withAccount || !!checkoutResume;
   const [nombre, setNombre] = useState(
     () =>
       (contact.nombre || '').trim() ||
@@ -1926,10 +2145,17 @@ function ContactDetailsPage({ navigate }: { navigate: NavFn }) {
     );
     const { HU001_NO_GUARDO } = await import('@/shared/api/clientApi');
     const { POST_AUTH_SCREEN } = await import('@/config/appRole');
+    const { consumeCheckoutResume } = await import(
+      '@/shared/checkout/checkoutResume'
+    );
     const name = nombre.trim();
     const phone = normalizeGuestPhone(telefono);
     if (!name) {
       showAuthToast('Falta el nombre.');
+      return;
+    }
+    if (requirePhone && !isValidGuestPhone(phone)) {
+      showAuthToast('Indica un celular con al menos 7 dígitos.');
       return;
     }
     if (phone && !isValidGuestPhone(phone)) {
@@ -1995,9 +2221,15 @@ function ContactDetailsPage({ navigate }: { navigate: NavFn }) {
           detalle: detalle.trim(),
         });
         saveAccountProfile({ nombre: name, telefono: phone, correo: '' });
-        showAuthToast('Puedes pedir sin cuenta. Crea una para guardar direcciones.', 'ok');
+        showAuthToast(
+          checkoutResume
+            ? 'Datos listos. Continúa con el pago.'
+            : 'Puedes pedir sin cuenta. Crea una para guardar direcciones.',
+          'ok',
+        );
       }
-      navigate(POST_AUTH_SCREEN);
+      const resume = consumeCheckoutResume();
+      navigate(resume || POST_AUTH_SCREEN);
     } finally {
       setBusy(false);
     }
@@ -2006,10 +2238,15 @@ function ContactDetailsPage({ navigate }: { navigate: NavFn }) {
   return (
     <>
       <PageHero
-        eyebrow={withAccount ? 'Completa tu perfil' : 'Pedido rápido'}
-        title="Tus datos de contacto"
+        title={
+          checkoutResume ? 'Datos para el domicilio' : 'Tus datos de contacto'
+        }
         actions={
-          <button type="button" className="dk-link" onClick={() => navigate('whopper-inicio')}>
+          <button
+            type="button"
+            className="dk-link"
+            onClick={() => navigate(checkoutResume || 'whopper-inicio')}
+          >
             ← Volver
           </button>
         }
@@ -2032,9 +2269,18 @@ function ContactDetailsPage({ navigate }: { navigate: NavFn }) {
             />
           </label>
           <label>
-            Celular (WhatsApp / SMS)
+            <span>
+              Celular (WhatsApp / SMS)
+              {requirePhone ? (
+                <span className="dk-req" aria-hidden="true">
+                  {' '}
+                  *
+                </span>
+              ) : null}
+            </span>
             <input
               type="tel"
+              required={requirePhone}
               value={telefono}
               onChange={(e) => setTelefono(e.target.value)}
               autoComplete="tel"
@@ -2062,7 +2308,13 @@ function ContactDetailsPage({ navigate }: { navigate: NavFn }) {
           </label>
         </div>
         <button type="submit" className="dk-btn" disabled={busy}>
-          {busy ? 'Guardando…' : withAccount ? 'Guardar y entrar' : 'Continuar al menú'}
+          {busy
+            ? 'Guardando…'
+            : checkoutResume
+              ? 'Guardar y continuar al pago'
+              : withAccount
+                ? 'Guardar y entrar'
+                : 'Continuar al menú'}
         </button>
         {!withAccount ? (
           <button
@@ -2083,6 +2335,36 @@ function AuthPage({ screenId, navigate }: Props) {
   const isLogin = screenId === 'login';
   const [busy, setBusy] = useState(false);
   const [consent, setConsent] = useState(false);
+  const [pendingEmail, setPendingEmail] = useState<string | null>(null);
+  const [confirmCode, setConfirmCode] = useState('');
+
+  const finishAfterAuth = async (
+    session: import('@/shared/auth/cognito').AuthSession,
+    nombre: string,
+    telefono: string,
+    opts?: { register?: boolean },
+  ) => {
+    const { setAuth } = await import('@/shared/auth/session');
+    const { hydrateClienteProfile, needsContactPhone } = await import(
+      '@/shared/auth/accountLifecycle'
+    );
+    const { POST_AUTH_SCREEN, PROFILE_SETUP_SCREEN } = await import('@/config/appRole');
+    setAuth(session);
+    if (opts?.register) {
+      const { storePrivacyConsent } = await import('@/shared/auth/privacyConsent');
+      storePrivacyConsent();
+    }
+    const cliente = await hydrateClienteProfile(session, {
+      nombre: nombre || 'Cliente',
+      ...(telefono ? { telefono } : {}),
+    });
+    showAuthToast(opts?.register ? '¡Cuenta creada!' : '¡Bienvenido!', 'ok');
+    // Tras login (Google/correo): ir al home. Solo pedir datos en registro
+    // nuevo sin celular; cuentas existentes no deben verse interrumpidas.
+    const askContact =
+      !!opts?.register && needsContactPhone(cliente?.telefono || telefono);
+    navigate(askContact ? PROFILE_SETUP_SCREEN : POST_AUTH_SCREEN);
+  };
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -2103,28 +2385,51 @@ function AuthPage({ screenId, navigate }: Props) {
       showAuthToast('Indica un teléfono válido (mín. 7 dígitos).');
       return;
     }
+    if (!isLogin && password.length < 8) {
+      showAuthToast('La contraseña debe tener mínimo 8 caracteres, con mayúscula, minúscula y número.');
+      return;
+    }
 
     setBusy(true);
     try {
       const { confirmSignUp, signIn, signUp } = await import('@/shared/auth/cognito');
-      const { setAuth } = await import('@/shared/auth/session');
-      const { hydrateClienteProfile, needsContactPhone } = await import(
-        '@/shared/auth/accountLifecycle'
-      );
-      const { storePrivacyConsent } = await import('@/shared/auth/privacyConsent');
-      const { POST_AUTH_SCREEN, PROFILE_SETUP_SCREEN } = await import('@/config/appRole');
 
-      if (isLogin) {
-        const session = await signIn(email, password);
-        setAuth(session);
-        const cliente = await hydrateClienteProfile(session, {
-          nombre: email.split('@')[0] || 'Cliente',
-        });
-        showAuthToast('¡Bienvenido!', 'ok');
-        navigate(
-          needsContactPhone(cliente?.telefono) ? PROFILE_SETUP_SCREEN : POST_AUTH_SCREEN,
+      // Confirmación pendiente (registro o login con cuenta sin confirmar)
+      if (pendingEmail) {
+        const code = confirmCode.trim() || String(fd.get('codigo') || '').trim();
+        if (!code) {
+          showAuthToast('Escribe el código que llegó a tu correo.');
+          return;
+        }
+        await confirmSignUp(pendingEmail, code);
+        const session = await signIn(pendingEmail, password);
+        setPendingEmail(null);
+        setConfirmCode('');
+        await finishAfterAuth(
+          session,
+          nombre || pendingEmail.split('@')[0] || 'Cliente',
+          telefono,
+          { register: !isLogin },
         );
         return;
+      }
+
+      if (isLogin) {
+        try {
+          const session = await signIn(email, password);
+          await finishAfterAuth(session, email.split('@')[0] || 'Cliente', '');
+          return;
+        } catch (loginErr) {
+          const code = (loginErr as { code?: string; name?: string }).code
+            || (loginErr as { name?: string }).name
+            || '';
+          if (code === 'UserNotConfirmedException') {
+            setPendingEmail(email);
+            showAuthToast('Confirma tu correo con el código que te enviamos.', 'ok');
+            return;
+          }
+          throw loginErr;
+        }
       }
 
       const result = await signUp({
@@ -2133,25 +2438,26 @@ function AuthPage({ screenId, navigate }: Props) {
         name: nombre || email.split('@')[0],
       });
       if (!result.userConfirmed) {
-        const code = window.prompt(
-          'Te enviamos un código a tu correo. Pégalo aquí para confirmar la cuenta:',
-        );
-        if (!code) {
-          showAuthToast('Registro pendiente de confirmación por correo.');
-          return;
-        }
-        await confirmSignUp(email, code);
+        setPendingEmail(email);
+        showAuthToast('Te enviamos un código al correo. Escríbelo abajo para activar la cuenta.', 'ok');
+        return;
       }
       const session = await signIn(email, password);
-      setAuth(session);
-      storePrivacyConsent();
-      await hydrateClienteProfile(session, {
-        nombre: nombre || email.split('@')[0] || 'Cliente',
-        telefono,
+      await finishAfterAuth(session, nombre || email.split('@')[0] || 'Cliente', telefono, {
+        register: true,
       });
-      showAuthToast('¡Cuenta creada!', 'ok');
-      navigate(POST_AUTH_SCREEN);
     } catch (err) {
+      const code = (err as { code?: string; name?: string }).code
+        || (err as { name?: string }).name
+        || '';
+      if (code === 'UsernameExistsException' && !isLogin) {
+        setPendingEmail(email);
+        showAuthToast(
+          'Ese correo ya está registrado. Si no lo confirmaste, escribe el código del correo aquí.',
+          'ok',
+        );
+        return;
+      }
       const { mapCognitoError } = await import('@/shared/auth/cognito');
       showAuthToast(mapCognitoError(err));
     } finally {
@@ -2163,7 +2469,7 @@ function AuthPage({ screenId, navigate }: Props) {
     <div className="dk-center-stage">
       <form className="dk-panel dk-panel--narrow dk-form" onSubmit={onSubmit}>
         <div className="dk-auth-logo">
-          <BrandMark size={64} />
+          <BrandMark size={140} />
         </div>
         <p className="dk-eyebrow">Cuenta</p>
         <h1>{isLogin ? 'Iniciar sesión' : 'Crear cuenta'}</h1>
@@ -2206,6 +2512,28 @@ function AuthPage({ screenId, navigate }: Props) {
           />
         </label>
         {!isLogin ? (
+          <p className="dk-hint" style={{ marginTop: -4 }}>
+            Mínimo 8 caracteres, con mayúscula, minúscula y número.
+          </p>
+        ) : null}
+        {pendingEmail ? (
+          <label>
+            Código de verificación
+            <input
+              name="codigo"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              placeholder="Código del correo"
+              value={confirmCode}
+              onChange={(ev) => setConfirmCode(ev.target.value)}
+              required
+            />
+            <span className="dk-hint" style={{ fontWeight: 500 }}>
+              Enviado a {pendingEmail}
+            </span>
+          </label>
+        ) : null}
+        {!isLogin ? (
           <label className="dk-consent">
             <input
               type="checkbox"
@@ -2243,48 +2571,30 @@ function AuthPage({ screenId, navigate }: Props) {
         </button>
         <button
           type="button"
-          className="dk-btn dk-btn--ghost dk-btn--block"
+          className="dk-btn dk-btn--google dk-btn--block"
           style={{ marginTop: 10 }}
-          disabled={busy}
+          disabled={busy || (!isLogin && !consent)}
           onClick={() => {
-            void import('@/shared/auth/googleOAuth').then((m) =>
-              m.startGoogleSignIn(),
-            );
+            if (!isLogin && !consent) {
+              showAuthToast('Marca la autorización de datos para continuar con Google.');
+              return;
+            }
+            void import('@/shared/auth/googleOAuth')
+              .then((m) => m.startGoogleSignIn())
+              .catch(() => showAuthToast('No se pudo abrir Google. Intenta de nuevo.'));
           }}
         >
+          <ClientGoogleIcon size={18} />
           Continuar con Google
         </button>
-        {isLogin ? (
-          <button
-            type="button"
-            className="dk-btn dk-btn--ghost dk-btn--block"
-            style={{ marginTop: 10 }}
-            onClick={() => navigate('datos-cliente')}
-          >
-            Pedir sin cuenta
-          </button>
-        ) : null}
-        <p className="dk-hint" style={{ marginTop: 8, textAlign: 'center' }}>
-          Sin cuenta puedes pedir ya. Con cuenta guardas direcciones y agilizas el próximo domicilio.
-        </p>
         <button
           type="button"
           className="dk-btn dk-btn--ghost dk-btn--block"
           style={{ marginTop: 10 }}
           onClick={() => navigate(isLogin ? 'registro' : 'login')}
         >
-          {isLogin ? 'Crear cuenta' : 'Ya tengo cuenta'}
+          {isLogin ? '¿No tienes cuenta? Regístrate aquí' : 'Ya tengo cuenta'}
         </button>
-        {isLogin ? (
-          <button
-            type="button"
-            className="dk-btn dk-btn--ghost dk-btn--block"
-            style={{ marginTop: 10 }}
-            onClick={() => navigate('whopper-inicio')}
-          >
-            Continuar sin cuenta
-          </button>
-        ) : null}
       </form>
     </div>
   );
@@ -2292,48 +2602,65 @@ function AuthPage({ screenId, navigate }: Props) {
 
 function AboutPage({ navigate }: { navigate: NavFn }) {
   return (
-    <>
-      <section className="dk-hero dk-hero--about">
-        <div>
-          <div className="dk-hero__kicker">
-            <BrandMark size={64} />
-            <div>
-              <p className="dk-eyebrow">Nuestra historia</p>
-              <h1 className="dk-hero__title">El sabor artesanal hecho con pasión</h1>
-            </div>
-          </div>
-          <p className="dk-hero__sub">
-            Hamburguesas colosales, ingredientes frescos y recetas secretas en el barrio Las Cuadras,
-            Pasto. Abrimos todos los días de 11:00 AM a 9:30 PM.
-          </p>
-          <div className="dk-page-hero__actions">
-            <button type="button" className="dk-btn" onClick={() => navigate('menu-burgers')}>
-              Ordenar ahora
-            </button>
-            <button type="button" className="dk-btn dk-btn--ghost" onClick={() => navigate('contactos')}>
-              Ver contactos
-            </button>
-          </div>
-        </div>
-        <div className="dk-about-stats">
-          <div>
-            <ClientClockIcon size={18} />
-            <strong>11:00–21:30</strong>
-            <span>Horario diario</span>
-          </div>
-          <div>
-            <ClientPinIcon size={18} />
-            <strong>Las Cuadras</strong>
-            <span>Pasto, Nariño</span>
-          </div>
-          <div>
-            <ClientStoreIcon size={18} />
-            <strong>Local + domicilio</strong>
-            <span>Mismo menú</span>
-          </div>
+    <div className="dk-about">
+      <section className="dk-about__hero">
+        <p className="dk-eyebrow">Nuestra historia</p>
+        <h1 className="dk-hero__title">El sabor artesanal hecho con pasión</h1>
+        <p className="dk-hero__sub dk-about__lead">
+          Hamburguesas colosales, ingredientes frescos de granja y recetas secretas que despiertan
+          tus antojos.
+        </p>
+        <div className="dk-page-hero__actions">
+          <button type="button" className="dk-btn" onClick={() => navigate('menu-burgers-00')}>
+            Ordenar ahora
+          </button>
+          <button type="button" className="dk-btn dk-btn--ghost" onClick={() => navigate('contactos')}>
+            Ver contactos
+          </button>
         </div>
       </section>
-      <div className="dk-split">
+
+      <div className="dk-about-stats dk-about-stats--row">
+        <div>
+          <ClientClockIcon size={18} />
+          <strong>11:00–21:30</strong>
+          <span>Horario diario</span>
+        </div>
+        <div>
+          <ClientPinIcon size={18} />
+          <strong>Las Cuadras</strong>
+          <span>Pasto, Nariño</span>
+        </div>
+        <div>
+          <ClientStoreIcon size={18} />
+          <strong>Local + domicilio</strong>
+          <span>Mismo menú</span>
+        </div>
+      </div>
+
+      <div className="dk-split dk-split--about">
+        <article className="dk-panel">
+          <h2>Nacidos de la pasión por las hamburguesas colosales</h2>
+          <p>
+            Comenzamos con un pequeño asador y un gran sueño: devolverle la dignidad a la comida
+            rápida con ingredientes 100% reales. Cada receta ha sido perfeccionada durante años
+            para ofrecer una mordida jugosa, balanceada y memorable.
+          </p>
+          <ul className="dk-about-pillars">
+            <li>
+              <strong>Carne Angus 100% de calidad</strong>
+              <span>Cortes premium madurados, molidos cada mañana sin aditivos ni preservantes.</span>
+            </li>
+            <li>
+              <strong>Pan brioche artesanal</strong>
+              <span>Horneado diariamente con mantequilla pura, suave como nube y tostado al fuego.</span>
+            </li>
+            <li>
+              <strong>Salsas secretas de la casa</strong>
+              <span>Emulsiones caseras, reducciones de frutas exóticas y ahumados de leña natural.</span>
+            </li>
+          </ul>
+        </article>
         <article className="dk-panel">
           <h2>Redes</h2>
           <div className="dk-feature-list">
@@ -2376,15 +2703,8 @@ function AboutPage({ navigate }: { navigate: NavFn }) {
             </a>
           </div>
         </article>
-        <article className="dk-panel">
-          <h2>¿Por qué Whopper King?</h2>
-          <p>
-            Carne a la parrilla, combos pensados para compartir y un flujo de pedido pensado para
-            mesa o domicilio — la misma experiencia del prototipo móvil, ahora en escritorio.
-          </p>
-        </article>
       </div>
-    </>
+    </div>
   );
 }
 

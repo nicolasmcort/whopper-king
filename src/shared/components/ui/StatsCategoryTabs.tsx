@@ -1,5 +1,7 @@
 /** Selector de categorías de Estadísticas — fiel a Figma 733:8243 (Ventanas de estadisticas). */
 import type { CSSProperties, ReactNode } from 'react';
+import type { StatsPeriod } from '@/desktop/adminCatalog';
+import { STATS_PERIOD_PILLS } from '@/desktop/adminCatalog';
 
 export type StatsTabId = 'ventas-hoy' | 'ventas-canal' | 'platos-insumos';
 
@@ -7,10 +9,13 @@ const BLUE = '#2457c5';
 const GRAY = '#e6e8ea';
 const INK = '#29241f';
 const ICON = '#434655';
+const MUTED = '#434655';
 
 type Props = {
   active: StatsTabId;
 };
+
+const PERIOD_PILLS: { id: StatsPeriod; label: string }[] = STATS_PERIOD_PILLS;
 
 const wrap: CSSProperties = {
   display: 'flex',
@@ -18,10 +23,10 @@ const wrap: CSSProperties = {
   alignItems: 'center',
   justifyContent: 'center',
   width: '100%',
-  maxWidth: 390,
-  alignSelf: 'center',
+  maxWidth: '100%',
+  alignSelf: 'stretch',
   minWidth: 0,
-  padding: '15px 25px',
+  padding: '15px 16px',
   boxSizing: 'border-box',
   gap: 10,
   flexShrink: 0,
@@ -55,10 +60,11 @@ const row: CSSProperties = {
   justifyContent: 'space-between',
   alignItems: 'flex-start',
   width: '100%',
-  maxWidth: 362,
-  padding: '0 30px',
+  maxWidth: '100%',
+  padding: '0 4px',
   boxSizing: 'border-box',
   overflow: 'hidden',
+  gap: 8,
 };
 
 const cell: CSSProperties = {
@@ -140,16 +146,62 @@ function PlatosIcon({ color }: { color: string }) {
   );
 }
 
+const periodRow: CSSProperties = {
+  display: 'flex',
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  justifyContent: 'flex-start',
+  gap: 10,
+  width: '100%',
+  maxWidth: '100%',
+  padding: '4px 4px 0',
+  boxSizing: 'border-box',
+  overflow: 'visible',
+};
+
+const periodChip: CSSProperties = {
+  background: '#ffffff',
+  borderRadius: 9999,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  padding: '6px 14px',
+  boxSizing: 'border-box',
+  cursor: 'pointer',
+  width: 'max-content',
+  height: 32,
+  flexShrink: 0,
+  boxShadow: '0px 1px 2px rgba(0, 0, 0, 0.05)',
+  WebkitTapHighlightColor: 'transparent',
+};
+
+const periodLabel: CSSProperties = {
+  fontFamily: "'Plus Jakarta Sans', 'Manrope', system-ui, sans-serif",
+  fontSize: 12,
+  fontWeight: 600,
+  color: MUTED,
+  letterSpacing: '0.24px',
+  whiteSpace: 'nowrap',
+  pointerEvents: 'none',
+};
+
 export function StatsCategoryTabs({ active }: Props) {
   const c = (on: boolean) => (on ? '#ffffff' : ICON);
 
   return (
-    <div data-figma-id="733:8243" style={wrap}>
+    <div data-figma-id="733:8243" style={{ ...wrap, overflow: 'visible' }}>
       <div style={titleWrap}>
         <div style={title}>¿Que estadisticas quiere ver?</div>
       </div>
       <div style={row}>
-        <div style={cell} data-stats-tab="ventas-hoy">
+        <div
+          style={cell}
+          data-stats-tab="ventas-hoy"
+          data-proto-action="ventas hoy"
+          role="button"
+          tabIndex={0}
+          aria-label="Ventas hoy"
+        >
           <IconBox active={active === 'ventas-hoy'}>
             <ChartIcon color={c(active === 'ventas-hoy')} />
           </IconBox>
@@ -158,7 +210,14 @@ export function StatsCategoryTabs({ active }: Props) {
           </div>
         </div>
 
-        <div style={cell} data-stats-tab="ventas-canal">
+        <div
+          style={cell}
+          data-stats-tab="ventas-canal"
+          data-proto-action="ventas por"
+          role="button"
+          tabIndex={0}
+          aria-label="Ventas por canal"
+        >
           <IconBox active={active === 'ventas-canal'}>
             <CanalIcon color={c(active === 'ventas-canal')} />
           </IconBox>
@@ -168,7 +227,14 @@ export function StatsCategoryTabs({ active }: Props) {
           </div>
         </div>
 
-        <div style={cell} data-stats-tab="platos-insumos">
+        <div
+          style={cell}
+          data-stats-tab="platos-insumos"
+          data-proto-action="platos e"
+          role="button"
+          tabIndex={0}
+          aria-label="Platos e insumos"
+        >
           <IconBox active={active === 'platos-insumos'}>
             <PlatosIcon color={c(active === 'platos-insumos')} />
           </IconBox>
@@ -177,6 +243,21 @@ export function StatsCategoryTabs({ active }: Props) {
             <span>insumos</span>
           </div>
         </div>
+      </div>
+      <div data-proto-stats-period-row="1" role="group" aria-label="Periodo" style={periodRow}>
+        {PERIOD_PILLS.map((p) => (
+          <div
+            key={p.id}
+            role="button"
+            tabIndex={0}
+            data-proto-stats-period={p.id}
+            data-proto-live-ui="1"
+            aria-label={p.label}
+            style={periodChip}
+          >
+            <span style={periodLabel}>{p.label}</span>
+          </div>
+        ))}
       </div>
     </div>
   );

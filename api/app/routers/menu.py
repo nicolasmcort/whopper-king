@@ -10,7 +10,7 @@ router = APIRouter(prefix="/menu", tags=["menu"])
 def listar_menu(
     categoria: str | None = Query(default=None),
 ):
-    """HU-02 · Menú público (sin auth). No expone clientes ni inventario."""
+    """HU-02 - Menú público (sin auth). No expone clientes ni inventario."""
     sql = """
         select id_seleccionable, tipo, nombre, precio::float, descripcion,
                categoria, subcategoria

@@ -106,7 +106,16 @@ export function desktopLayoutFor(id: string): DesktopLayout {
 export function clientTabFor(
   id: string,
 ): 'inicio' | 'menu' | 'buscar' | 'carrito' | 'cuenta' {
-  if (id === 'mi-cuenta' || id.startsWith('mis-') || id === 'privacidad' || id === 'contactos') {
+  // Login / registro viven bajo «Mi cuenta», no Inicio.
+  if (
+    id === 'mi-cuenta' ||
+    id.startsWith('mis-') ||
+    id === 'privacidad' ||
+    id === 'contactos' ||
+    id === 'login' ||
+    id === 'registro' ||
+    id.startsWith('pqrs')
+  ) {
     return 'cuenta';
   }
   if (
@@ -131,8 +140,12 @@ export function clientTabFor(
   return 'inicio';
 }
 
-export function adminNavFor(id: string): 'inventario' | 'historial' | 'estadisticas' {
-  if (id === 'fichas-tecnicas' || id === 'conteo-semana') return 'inventario';
+export function adminNavFor(
+  id: string,
+): 'inventario' | 'historial' | 'estadisticas' | 'fichas' | 'conteo' | 'atencion' {
+  if (id === 'fichas-tecnicas') return 'fichas';
+  if (id === 'conteo-semana') return 'conteo';
+  if (id === 'atencion-pqrs') return 'atencion';
   if (id === 'numeros-negocio' || id === 'ventas-canal' || id === 'platos-insumos') {
     return 'estadisticas';
   }

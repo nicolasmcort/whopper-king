@@ -68,8 +68,16 @@ export function livePriceFor(
 ): number {
   const key = catalogName.trim().toLowerCase();
   if (priceByName.has(key)) return priceByName.get(key)!;
+  // Coincidencia parcial: preferir el nombre API más largo (evita que
+  // «Whopper King» tome el precio de «Whopper»).
+  let bestName = '';
+  let bestPrice = fallback;
   for (const [n, p] of priceByName) {
-    if (key.includes(n) || n.includes(key)) return p;
+    if (!(key.includes(n) || n.includes(key))) continue;
+    if (n.length > bestName.length) {
+      bestName = n;
+      bestPrice = p;
+    }
   }
-  return fallback;
+  return bestName ? bestPrice : fallback;
 }

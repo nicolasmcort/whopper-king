@@ -1,4 +1,4 @@
-"""Días hábiles Colombia (lun–vie). RNF-30 · plazo 15 días hábiles."""
+"""Días hábiles Colombia (lun–vie). RNF-30 - plazo 15 días hábiles."""
 
 from __future__ import annotations
 

@@ -6,14 +6,9 @@ import {
   signIn,
   signUp,
 } from './cognito';
-import {
-  isAdminApp,
-  isClientApp,
-  POST_AUTH_SCREEN,
-  PROFILE_SETUP_SCREEN,
-} from '@/config/appRole';
+import { isAdminApp, isClientApp, POST_AUTH_SCREEN } from '@/config/appRole';
 import { saveAccountProfile } from '@/shared/account/profile';
-import { hydrateClienteProfile, needsContactPhone } from './accountLifecycle';
+import { hydrateClienteProfile } from './accountLifecycle';
 import { startGoogleSignIn } from './googleOAuth';
 import {
   PRIVACY_CONSENT_SUMMARY,
@@ -120,10 +115,8 @@ async function afterAuth(
       });
     }
     showAuthToast('¡Bienvenido!', 'ok');
-    const phone = cliente?.telefono || telefono;
-    navigate?.(
-      needsContactPhone(phone) ? PROFILE_SETUP_SCREEN : POST_AUTH_SCREEN,
-    );
+    // Login: no forzar datos-cliente (cuenta existente). Celular en domicilio/Mi cuenta.
+    navigate?.(POST_AUTH_SCREEN);
     return;
   }
   showAuthToast('¡Bienvenido!', 'ok');

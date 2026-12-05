@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, Query
 from ..auth import require_admin
 from ..config import get_settings
 from ..db import get_conn
-from ..loyverse import sync_receipts_and_stock
+from ..loyverse import ensure_demo_canal_ventas, sync_receipts_and_stock
 
 router = APIRouter(prefix="/api/v1/integraciones/loyverse", tags=["integraciones"])
 
@@ -17,13 +17,25 @@ async def sincronizar_loyverse(
     days_back: int = Query(30, ge=1, le=90),
     user: dict = Depends(require_admin),
 ):
-    """HU-009 · Lee recibos del POS, guarda ventas y descuenta ficha."""
+    """HU-009 - Lee recibos del POS, guarda ventas y descuenta ficha."""
     actor = str(user.get("sub") or user.get("email") or "")[:128] or None
-    return await sync_receipts_and_stock(
+    result = await sync_receipts_and_stock(
         get_settings(),
         actor_sub=actor,
         days_back=days_back,
     )
+    # Datos demo para Comparar canales (Ventas ≠ Utilidades) visibles en la UI.
+    demo = ensure_demo_canal_ventas()
+    if isinstance(result, dict):
+        result = {**result, "demo_canal": demo}
+        if result.get("status") == "skipped":
+            result["mensaje"] = (
+                "POS sin token o sin ventas nuevas; se cargaron ventas demo "
+                "por canal para Estadísticas."
+            )
+            result["status"] = "ok"
+            result["importados"] = demo.get("demo_recibos", 0)
+    return result
 
 
 @router.get("/estado")

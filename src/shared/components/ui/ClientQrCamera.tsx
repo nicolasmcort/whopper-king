@@ -231,19 +231,23 @@ export function QrCameraPreview({
         <div
           style={{
             position: 'absolute',
-            left: 12,
-            right: 12,
-            bottom: fillStage ? 18 : 12,
-            padding: '8px 10px',
+            left: 16,
+            right: 16,
+            // En fillStage el sheet tapa el borde inferior: mensaje al centro del marco
+            ...(fillStage
+              ? { top: '58%', transform: 'translateY(-50%)', bottom: 'auto' }
+              : { bottom: 12 }),
+            padding: '8px 12px',
             borderRadius: 10,
-            background: 'rgba(0,0,0,0.62)',
+            background: 'rgba(0,0,0,0.72)',
             color: '#faf8f5',
             fontFamily: "'Inter', system-ui, sans-serif",
-            fontSize: 16,
+            fontSize: 15,
             fontWeight: 500,
             lineHeight: 1.35,
             textAlign: 'center',
             zIndex: 2,
+            pointerEvents: 'none',
           }}
         >
           {msg}

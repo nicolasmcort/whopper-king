@@ -1,5 +1,5 @@
 """
-RNF-22 · Unidades de medida canónicas y conversiones.
+RNF-22 - Unidades de medida canónicas y conversiones.
 
 Cadena: entrada → stock → receta → producción / merma / venta.
 Se trabaja en la unidad del insumo; si el operador ingresa otra unidad

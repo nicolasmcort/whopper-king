@@ -163,7 +163,7 @@ const col5: React.CSSProperties = {
 };
 const col7: React.CSSProperties = {
   ...col3,
-  padding: "10px 14px 0",
+  padding: "10px 14px 14px",
   boxSizing: "border-box",
   gap: 8
 };
@@ -216,7 +216,8 @@ const font_PlusJakartaS_16: React.CSSProperties = {
 const row6: React.CSSProperties = {
   ...row1,
   minWidth: 0,
-  overflow: "hidden",
+  overflow: "visible",
+  flexWrap: "wrap",
   padding: "5px 4px",
   boxSizing: "border-box",
   gap: 8
@@ -447,18 +448,20 @@ export function Frame1NMerosDelNegocio() {
         background: "#f7f9fb",
         minWidth: 0,
         display: "flex",
-        padding: "10px 20px 96px",
+        padding: "10px 16px 120px",
         boxSizing: "border-box",
         flexDirection: "column",
         position: "relative",
         height: "auto",
         flexShrink: 0,
-        alignSelf: "stretch"
+        alignSelf: "stretch",
+        width: "100%",
+        maxWidth: "100%"
       }}>
       <div data-figma-id="586:2002" style={{
           ...row1,
           minWidth: 0,
-          padding: "14px 20px",
+          padding: "14px 0",
           boxSizing: "border-box",
           flexDirection: "column",
           justifyContent: "flex-start",
@@ -466,14 +469,18 @@ export function Frame1NMerosDelNegocio() {
           position: "relative",
           height: "auto",
           flexShrink: 0,
-          alignSelf: "stretch"
+          alignSelf: "stretch",
+          width: "100%",
+          maxWidth: "100%"
         }}>
-        <div data-figma-id="586:2003" style={fixedLayer(350, "max-content", {
+        <div data-figma-id="586:2003" style={fixedLayer("100%", "max-content", {
             ...row1,
             overflow: "hidden",
             padding: "10px 0",
             boxSizing: "border-box",
-            gap: 15
+            gap: 15,
+            flexWrap: "wrap",
+            maxWidth: "100%"
           })}>
           <div data-figma-id="586:2004" style={fixedLayer("max-content", 32, {
               ...surface1,
@@ -526,21 +533,23 @@ export function Frame1NMerosDelNegocio() {
             </span>
           </div>
         </div>
-        <div data-figma-id="586:2066" style={fixedLayer(350, 397, col3)}>
+        <div data-figma-id="586:2066" style={fixedLayer("100%", "auto", { ...col3, maxWidth: "100%" })}>
           <div data-figma-id="586:2067" style={{
               ...surface1,
               ...surface2,
               minWidth: 0,
-              overflow: "hidden",
+              overflow: "visible",
               display: "flex",
-              padding: 20,
+              padding: 16,
               boxSizing: "border-box",
               flexDirection: "column",
               gap: 14,
               position: "relative",
-              height: 397,
+              height: "auto",
               flexShrink: 0,
-              alignSelf: "stretch"
+              alignSelf: "stretch",
+              width: "100%",
+              maxWidth: "100%"
             }}>
             <div data-figma-id="586:2068" style={{
                 minWidth: 0,
@@ -620,40 +629,57 @@ export function Frame1NMerosDelNegocio() {
                 flexShrink: 0,
                 alignSelf: "stretch"
               }}>
-              <div data-figma-id="733:8179" style={fixedLayer(263, 83.5, col5)}>
-                <span data-figma-id="733:8180" style={fixedLayer(169, 20, {
+              <div data-figma-id="733:8179" style={{
+                  ...col5,
+                  position: "relative",
+                  width: "100%",
+                  height: "auto",
+                  flexShrink: 0,
+                  minWidth: 0
+                }}>
+                <span data-figma-id="733:8180" style={{
                     ...font_PlusJakartaS_12b,
-                    ...row1
-                  })}>
-                  {"Utilidades brutas"}
-                </span>
-                <span data-figma-id="733:8181" style={{
-                    ...font_PlusJakartaS,
-                    ...text1,
-                    color: "#000000",
-                    whiteSpace: "pre",
-                    fontSize: 30,
-                    lineHeight: "37.8px",
-                    letterSpacing: "-0.2px",
                     ...row1,
                     position: "relative",
                     flexShrink: 0
                   }}>
-                  {"$880.000"}
+                  {"Utilidades brutas"}
                 </span>
-                <span data-figma-id="733:8183" style={{
-                    ...font_PlusJakartaS,
-                    ...text1,
-                    ...text5,
-                    color: "#000000",
-                    whiteSpace: "pre",
-                    textAlign: "right",
-                    ...row4,
+                <div style={{
+                    ...row3,
                     position: "relative",
-                    flexShrink: 0
+                    width: "100%",
+                    alignItems: "baseline",
+                    gap: 8
                   }}>
-                  {"62% margen"}
-                </span>
+                  <span data-figma-id="733:8181" style={{
+                      ...font_PlusJakartaS,
+                      ...text1,
+                      color: "#000000",
+                      whiteSpace: "pre",
+                      fontSize: 30,
+                      lineHeight: "37.8px",
+                      letterSpacing: "-0.2px",
+                      ...row1,
+                      position: "relative",
+                      flexShrink: 0
+                    }}>
+                    {"$880.000"}
+                  </span>
+                  <span data-figma-id="733:8183" style={{
+                      ...font_PlusJakartaS,
+                      ...text1,
+                      ...text5,
+                      color: "#434655",
+                      whiteSpace: "pre",
+                      textAlign: "right",
+                      position: "relative",
+                      flexShrink: 0,
+                      marginLeft: "auto"
+                    }}>
+                    {"62% margen"}
+                  </span>
+                </div>
               </div>
             </div>
             <div data-figma-id="586:2039" style={{
@@ -698,17 +724,28 @@ export function Frame1NMerosDelNegocio() {
               </div>
             </div>
             <div data-figma-id="733:8199" style={{
-                ...row3,
+                ...col3,
                 position: "relative",
                 height: "max-content",
                 flexShrink: 0,
-                alignSelf: "stretch"
+                alignSelf: "stretch",
+                gap: 8,
+                minWidth: 0
               }}>
-              <div data-figma-id="733:8200" style={fixedLayer("max-content", 83.5, col5)}>
-                <span data-figma-id="733:8201" style={fixedLayer(252, 20, {
+              <div data-figma-id="733:8200" style={{
+                  ...col5,
+                  position: "relative",
+                  width: "100%",
+                  height: "auto",
+                  flexShrink: 0,
+                  minWidth: 0
+                }}>
+                <span data-figma-id="733:8201" style={{
                     ...font_PlusJakartaS_12b,
-                    ...row1
-                  })}>
+                    ...row1,
+                    position: "relative",
+                    flexShrink: 0
+                  }}>
                   {"Cantidad de pedidos realizados"}
                 </span>
                 <span data-figma-id="733:8202" style={{
@@ -725,6 +762,27 @@ export function Frame1NMerosDelNegocio() {
                   }}>
                   {"50 ordenes"}
                 </span>
+              </div>
+              <div style={{
+                  ...surface3,
+                  ...row1,
+                  minWidth: 0,
+                  padding: "8px 12px",
+                  boxSizing: "border-box",
+                  justifyContent: "space-between",
+                  position: "relative",
+                  height: "max-content",
+                  flexShrink: 0,
+                  alignSelf: "stretch"
+                }}>
+                <span style={{
+                    ...font_PlusJakartaS_12c,
+                    ...row1,
+                    position: "relative",
+                    flexShrink: 0
+                  }}>
+                  {"Ritmo"}
+                </span>
                 <span data-figma-id="733:8203" style={{
                     ...font_PlusJakartaS,
                     ...text1,
@@ -732,30 +790,32 @@ export function Frame1NMerosDelNegocio() {
                     color: "#434655",
                     whiteSpace: "pre",
                     textAlign: "right",
-                    ...row4,
                     position: "relative",
                     flexShrink: 0
                   }}>
-                  {"Ritmo: 4.8 / hr"}
+                  {"4,8 / hr"}
                 </span>
               </div>
             </div>
           </div>
         </div>
-        <div data-figma-id="586:2085" style={fixedLayer(350, 238, col3)}>
+        <div data-figma-id="586:2085" style={fixedLayer("100%", "auto", { ...col3, maxWidth: "100%" })}>
           <div data-figma-id="586:2086" style={{
               ...surface1,
               ...surface2,
               minWidth: 0,
               display: "flex",
-              padding: 20,
+              padding: 16,
               boxSizing: "border-box",
               flexDirection: "column",
               gap: 14,
               position: "relative",
-              height: 238,
+              height: "auto",
               flexShrink: 0,
-              alignSelf: "stretch"
+              alignSelf: "stretch",
+              width: "100%",
+              maxWidth: "100%",
+              overflow: "visible"
             }}>
             <div data-figma-id="586:2087" style={{
                 minWidth: 0,
@@ -951,10 +1011,12 @@ export function Frame1NMerosDelNegocio() {
             </div>
           </div>
         </div>
-        <div data-figma-id="738:8861" style={fixedLayer(350, 297, col6)}>
-          <div data-figma-id="733:8823" style={fixedLayer(350, 297, {
+        <div data-figma-id="738:8861" style={fixedLayer("100%", "auto", { ...col6, maxWidth: "100%" })}>
+          <div data-figma-id="733:8823" style={fixedLayer("100%", "auto", {
               ...surface2,
-              ...col7
+              ...col7,
+              maxWidth: "100%",
+              overflow: "visible"
             })}>
             <div data-figma-id="738:9010" style={{
                 ...row6,
@@ -963,9 +1025,10 @@ export function Frame1NMerosDelNegocio() {
                 flexShrink: 0,
                 alignSelf: "stretch"
               }}>
-              <div data-figma-id="738:9000" style={fixedLayer(69, "max-content", {
+              <div data-figma-id="738:9000" style={fixedLayer("max-content", "max-content", {
                   ...surface4,
-                  ...row7
+                  ...row7,
+                  maxWidth: "100%"
                 })}>
                 <span data-figma-id="738:9001" style={{
                     ...font_Manrope,
@@ -979,10 +1042,11 @@ export function Frame1NMerosDelNegocio() {
                   {"Ventas"}
                 </span>
               </div>
-              <div data-figma-id="738:9002" style={fixedLayer(127, "max-content", {
+              <div data-figma-id="738:9002" style={fixedLayer("max-content", "max-content", {
                   boxShadow: "inset 0 0 0 1px #93afeb",
                   borderRadius: 90,
-                  ...row7
+                  ...row7,
+                  maxWidth: "100%"
                 })}>
                 <span data-figma-id="738:9003" style={{
                     ...font_Manrope,
@@ -1018,9 +1082,12 @@ export function Frame1NMerosDelNegocio() {
             <div data-figma-id="733:8827" style={{
                 ...col8,
                 position: "relative",
-                height: 198,
+                height: "auto",
+                minHeight: 198,
                 flexShrink: 0,
-                alignSelf: "stretch"
+                alignSelf: "stretch",
+                overflow: "visible",
+                paddingBottom: 8
               }}>
               <div data-figma-id="733:8828" style={{
                   ...surface3,
@@ -1213,8 +1280,8 @@ export function Frame1NMerosDelNegocio() {
             </div>
           </div>
         </div>
-        <div data-figma-id="738:8900" style={fixedLayer(350, 333, col6)}>
-          <div data-figma-id="738:8901" style={fixedLayer(350, 323, {
+        <div data-figma-id="738:8900" style={fixedLayer("100%", "auto", { ...col6, maxWidth: "100%" })}>
+          <div data-figma-id="738:8901" style={fixedLayer("100%", "auto", {
               ...surface2,
               ...col7
             })}>
@@ -1225,9 +1292,10 @@ export function Frame1NMerosDelNegocio() {
                 flexShrink: 0,
                 alignSelf: "stretch"
               }}>
-              <div data-figma-id="738:9000~2" style={fixedLayer(69, "max-content", {
+              <div data-figma-id="738:9000~2" style={fixedLayer("max-content", "max-content", {
                   ...surface4,
-                  ...row7
+                  ...row7,
+                  maxWidth: "100%"
                 })}>
                 <span data-figma-id="738:9001~2" style={{
                     ...font_Manrope,
@@ -1241,10 +1309,11 @@ export function Frame1NMerosDelNegocio() {
                   {"Ventas"}
                 </span>
               </div>
-              <div data-figma-id="738:9002~2" style={fixedLayer(127, "max-content", {
+              <div data-figma-id="738:9002~2" style={fixedLayer("max-content", "max-content", {
                   boxShadow: "inset 0 0 0 1px #93afeb",
                   borderRadius: 90,
-                  ...row7
+                  ...row7,
+                  maxWidth: "100%"
                 })}>
                 <span data-figma-id="738:9003~2" style={{
                     ...font_Manrope,
@@ -1271,23 +1340,26 @@ export function Frame1NMerosDelNegocio() {
                     ...font_PlusJakartaS_16,
                     ...row1,
                     position: "relative",
-                    flexShrink: 0
+                    flexShrink: 0,
+                    whiteSpace: "normal",
+                    overflowWrap: "anywhere",
+                    maxWidth: "100%"
                   }}>
-                  {"Ventas por días (Ultimos 7 días)"}
+                  {"Ventas por días (Últimos 7 días)"}
                 </span>
               </div>
             </div>
             <div data-figma-id="738:8905" style={{
                 ...col8,
                 position: "relative",
-                height: 200,
+                height: "auto",
                 flexShrink: 0,
                 alignSelf: "stretch"
               }}>
               <div data-figma-id="738:8940" style={{
                   ...col8,
                   position: "relative",
-                  height: 200,
+                  height: "auto",
                   flexShrink: 0,
                   alignSelf: "stretch"
                 }}>
@@ -1299,22 +1371,17 @@ export function Frame1NMerosDelNegocio() {
                     whiteSpace: "normal",
                     minWidth: 0,
                     position: "relative",
-                    height: 32,
+                    height: "auto",
                     flexShrink: 0,
-                    alignSelf: "stretch"
+                    alignSelf: "stretch",
+                    lineHeight: "20px",
+                    overflowWrap: "anywhere"
                   }}>
-                  <span style={{
-                      position: "absolute",
-                      top: 0,
-                      whiteSpace: "pre",
-                      lineHeight: "16px",
-                      left: 0,
-                      textAlign: "left"
-                    }}>{"El dia con mas ventas de los últimos 7 días ha sido el \njueves. Con $810.000."}</span>
+                  {"El día pico de la semana fue el jueves ($ 980.000)."}
                 </span>
-                <FilaLunes data-figma-id="738:8941" width={52} text="Lunes" text2="$720.000" />
-                <FilaLunes data-figma-id="738:8948" width={58} text="Martes" text2="$690.000" />
-                <FilaLunes data-figma-id="738:8955" width={77} text="Miércoles" text2="$810.000" />
+                <FilaLunes data-figma-id="738:8941" width={52} text="Lunes" text2="$ 720.000" />
+                <FilaLunes data-figma-id="738:8948" width={58} text="Martes" text2="$ 690.000" />
+                <FilaLunes data-figma-id="738:8955" width={77} text="Miércoles" text2="$ 750.000" />
                 <div data-figma-id="738:8973" style={{
                     ...surface3,
                     ...row10,
@@ -1357,7 +1424,7 @@ export function Frame1NMerosDelNegocio() {
                         position: "relative",
                         flexShrink: 0
                       }}>
-                      {"$810.000"}
+                      {"$ 980.000"}
                     </span>
                   </div>
                 </div>
@@ -1365,18 +1432,21 @@ export function Frame1NMerosDelNegocio() {
             </div>
           </div>
         </div>
-        <div data-figma-id="586:2061" style={fixedLayer(350, 68, {
+        <div data-figma-id="586:2061" style={fixedLayer("100%", "auto", {
             display: "flex",
-            padding: "10px 0",
+            padding: "8px 0 0",
             boxSizing: "border-box",
-            flexDirection: "column"
+            flexDirection: "column",
+            maxWidth: "100%",
+            marginBottom: 0
           })}>
-          <div data-figma-id="738:9246" style={fixedLayer(350, 48, {
+          <div data-figma-id="738:9246" style={fixedLayer("100%", 48, {
               background: "#2457c5",
               borderRadius: 9999,
               ...row1,
               justifyContent: "center",
-              gap: 4
+              gap: 4,
+              maxWidth: "100%"
             })}>
             <div data-figma-id="738:9238" style={{
                 background: "rgba(255, 255, 255, 0.002)",

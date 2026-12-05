@@ -5,7 +5,8 @@ import {
   CognitoUserPool,
   CognitoUserSession,
 } from 'amazon-cognito-identity-js';
-import { cognitoConfig } from './config';
+import { cognitoConfig, cognitoDomain } from './config';
+import { repairUtf8Label } from './textEncoding';
 
 const pool = new CognitoUserPool({
   UserPoolId: cognitoConfig.userPoolId,
@@ -44,6 +45,8 @@ const PANEL_STORAGE_KEY = 'wk_staff_panel';
 
 export type AuthSession = {
   email: string;
+  /** Claim `name` / given+family del id token (Google u otros). */
+  name?: string;
   sub: string;
   idToken: string;
   accessToken: string;
@@ -58,11 +61,21 @@ function groupsFromPayload(payload: Record<string, unknown>): string[] {
   return [];
 }
 
+function nameFromPayload(payload: Record<string, unknown>): string {
+  const full = repairUtf8Label(String(payload.name || ''));
+  if (full) return full;
+  const given = repairUtf8Label(String(payload.given_name || ''));
+  const family = repairUtf8Label(String(payload.family_name || ''));
+  return [given, family].filter(Boolean).join(' ').trim();
+}
+
 function sessionToAuth(session: CognitoUserSession): AuthSession {
   const id = session.getIdToken();
   const payload = id.decodePayload() as Record<string, unknown>;
+  const name = nameFromPayload(payload);
   return {
     email: String(payload.email || payload['cognito:username'] || ''),
+    ...(name ? { name } : {}),
     sub: String(payload.sub),
     idToken: id.getJwtToken(),
     accessToken: session.getAccessToken().getJwtToken(),
@@ -209,11 +222,7 @@ export function clearCognitoBrowserStorage(): void {
     }
     keys.forEach((k) => store.removeItem(k));
   }
-  try {
-    sessionStorage.removeItem('wk_pkce_verifier');
-  } catch {
-    /* ignore */
-  }
+  // No borrar wk_pkce_verifier aquí: hace falta al volver de Google/Cognito.
 }
 
 export function signIn(email: string, password: string): Promise<AuthSession> {
@@ -238,13 +247,31 @@ export function getCurrentSession(): Promise<AuthSession | null> {
   const user = pool.getCurrentUser();
   if (!user) return Promise.resolve(null);
   return new Promise((resolve) => {
-    user.getSession((err: Error | null, session: CognitoUserSession | null) => {
-      if (err || !session || !session.isValid()) {
-        resolve(null);
-        return;
-      }
-      resolve(sessionToAuth(session));
-    });
+    let settled = false;
+    const finish = (value: AuthSession | null) => {
+      if (settled) return;
+      settled = true;
+      resolve(value);
+    };
+    // Failsafe: getSession a veces no llama el callback tras limpiezas de storage
+    const timer = window.setTimeout(() => finish(null), 4000);
+    try {
+      user.getSession((err: Error | null, session: CognitoUserSession | null) => {
+        window.clearTimeout(timer);
+        if (err || !session || !session.isValid()) {
+          finish(null);
+          return;
+        }
+        try {
+          finish(sessionToAuth(session));
+        } catch {
+          finish(null);
+        }
+      });
+    } catch {
+      window.clearTimeout(timer);
+      finish(null);
+    }
   });
 }
 
@@ -259,6 +286,20 @@ export function signOut(): void {
     /* ignore */
   }
   clearCognitoBrowserStorage();
+}
+
+/**
+ * URL del endpoint /logout del Hosted UI.
+ * Necesario para soltar la cookie SSO; si no, Google reusa la cuenta anterior.
+ * logout_uri debe coincidir con Allowed sign-out URLs (= callbacks habituales).
+ */
+export function buildCognitoLogoutUrl(logoutUri?: string): string {
+  const uri = logoutUri || `${window.location.origin}/`;
+  const params = new URLSearchParams({
+    client_id: cognitoConfig.clientId,
+    logout_uri: uri.endsWith('/') ? uri : `${uri}/`,
+  });
+  return `${cognitoDomain.replace(/\/$/, '')}/logout?${params}`;
 }
 
 /** Baja del usuario autenticado en Cognito (requiere sesión válida). */
@@ -282,20 +323,37 @@ export function deleteCurrentUser(): Promise<void> {
 export function mapCognitoError(err: unknown): string {
   const e = err as { code?: string; message?: string; name?: string };
   const code = e.code || e.name || '';
+  const raw = (e.message || '').toLowerCase();
   switch (code) {
     case 'UserNotConfirmedException':
       return 'Confirma tu correo con el código que te enviamos.';
     case 'NotAuthorizedException':
       return 'Correo o contraseña incorrectos.';
     case 'UsernameExistsException':
-      return 'Ese correo ya está registrado.';
+      return 'Ese correo ya está registrado. Inicia sesión o recupera la contraseña.';
     case 'InvalidPasswordException':
-      return 'La contraseña no cumple la política (mín. 8, mayúscula, minúscula y número).';
+      return 'La contraseña debe tener mínimo 8 caracteres, con mayúscula, minúscula y número.';
+    case 'InvalidParameterException':
+      if (raw.includes('password')) {
+        return 'La contraseña debe tener mínimo 8 caracteres, con mayúscula, minúscula y número.';
+      }
+      if (raw.includes('email')) {
+        return 'Revisa el correo: debe ser válido (ej. nombre@correo.com).';
+      }
+      return 'Revisa los datos del formulario e intenta de nuevo.';
     case 'CodeMismatchException':
-      return 'Código de verificación incorrecto.';
+      return 'Código de verificación incorrecto. Revisa el correo e intenta otra vez.';
+    case 'ExpiredCodeException':
+      return 'El código expiró. Regístrate de nuevo para recibir uno nuevo.';
     case 'UserNotFoundException':
       return 'No hay una cuenta con ese correo.';
+    case 'LimitExceededException':
+    case 'TooManyRequestsException':
+      return 'Demasiados intentos. Espera un momento e intenta de nuevo.';
     default:
-      return e.message || 'Error de autenticación.';
+      if (raw.includes('password')) {
+        return 'La contraseña debe tener mínimo 8 caracteres, con mayúscula, minúscula y número.';
+      }
+      return e.message || 'No se pudo completar el registro o el inicio de sesión.';
   }
 }

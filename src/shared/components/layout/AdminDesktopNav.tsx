@@ -2,7 +2,7 @@ const BRAND = '#2457c5';
 const INK = '#29241f';
 const MUTED = '#686561';
 
-type NavId = 'inventario' | 'historial' | 'estadisticas';
+type NavId = 'inventario' | 'historial' | 'estadisticas' | 'fichas' | 'conteo' | 'atencion';
 
 type Props = {
   active?: NavId;
@@ -74,13 +74,6 @@ export function AdminDesktopNav({ active = 'inventario' }: Props) {
           );
         })}
       </nav>
-      <button
-        type="button"
-        data-proto-action="Cliente"
-        className="app-sidebar__item app-sidebar__switch"
-      >
-        Ir a cliente
-      </button>
     </aside>
   );
 }
