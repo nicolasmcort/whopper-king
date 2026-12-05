@@ -148,15 +148,20 @@ export function AjusteMOV184() {
         <path id="figma-derived-54" d="M0 0L-0.636 0.636L11.364 12.636L12 12L12.636 11.364L0.636 -0.636L0 0ZM12 0L11.364 -0.636L-0.636 11.364L0 12L0.636 12.636L12.636 0.636L12 0Z" fillRule="nonzero" />
       </defs>
     </svg>
-  <div data-figma-id="713:2263" style={rootLayer("100%", 514, {
+  <div data-figma-id="713:2263" style={rootLayer("100%", "auto", {
       background: "#ffffff",
       boxShadow: "inset 0 0 0 2px #dde5f9",
       borderRadius: 20,
-      ...row1,
+      overflow: "visible",
+      display: "flex",
+      boxSizing: "border-box",
       minWidth: 0,
-      padding: "32px 22px",
+      minHeight: 0,
+      padding: "28px 22px 28px",
       flexDirection: "column",
-      gap: 20
+      gap: 20,
+      width: "100%",
+      maxWidth: "100%"
     })}>
     <div data-figma-id="713:2264" style={{
         minWidth: 0,

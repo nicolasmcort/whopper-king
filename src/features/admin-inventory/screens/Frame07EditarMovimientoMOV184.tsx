@@ -139,11 +139,14 @@ export function Frame07EditarMovimientoMOV184() {
       ...row1,
       minWidth: 0,
       minHeight: 1000,
-      padding: "0 20px",
+      padding: "0 0 36px",
       boxSizing: "border-box",
       flexDirection: "column",
-      alignItems: "center",
-      gap: 30
+      alignItems: "stretch",
+      gap: 24,
+      overflow: "visible",
+      width: "100%",
+      maxWidth: "100%"
     })}>
     <div data-figma-id="788:2741" data-proto-admin-close-header="1" style={{
         position: "relative",

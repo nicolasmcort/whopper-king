@@ -126,27 +126,6 @@ export function PantallaDeEscaneoDeQR() {
           {"Escanea el código QR de tu mesa"}
         </span>
       </div>
-      <div data-figma-id="646:2341" style={absoluteLayer(71.45, 307.5, "max-content", 45, col1)}>
-        <div data-figma-id="646:2342" style={fixedLayer("max-content", 21, {
-          ...row1,
-          flexDirection: "column"
-        })}>
-          <span data-figma-id="646:2343" style={{
-            ...font_Inter,
-            color: "rgba(250, 248, 245, 0.9)",
-            fontSize: 16,
-            fontWeight: 400,
-            fontVariationSettings: "\"wght\" 400",
-            lineHeight: "20.25px",
-            textAlign: "center",
-            ...row2,
-            position: "relative",
-            flexShrink: 0
-          }}>
-            {"Lo encuentras en el centro de la mesa."}
-          </span>
-        </div>
-      </div>
       <div data-figma-id="646:2344" style={absoluteLayer(86, 65.5, 218, 242, col1)}>
         <div data-figma-id="646:2345" style={fixedLayer(218, 218, row2)}>
           <div data-figma-id="646:2346" style={absoluteLayer(-2, -2, 32, 32, {

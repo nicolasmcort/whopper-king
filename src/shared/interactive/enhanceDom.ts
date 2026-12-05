@@ -2521,61 +2521,7 @@ function mountAdminHistoryInteractivity(root: HTMLElement) {
         });
     });
 
-  const ajusteHits = new Set<HTMLElement>();
-  root.querySelectorAll<HTMLElement>('span, div').forEach((el) => {
-    if (el.childElementCount > 0) return;
-    const t = (el.textContent || '').replace(/\s+/g, ' ').trim();
-    if (!/^Ajustes\s*\(\d+\)$/i.test(t)) return;
-    const hit =
-      (el.closest(
-        '[data-figma-id="713:1186"], [data-figma-id="713:1065"], [data-figma-id="713:1066"]',
-      ) as HTMLElement | null) ||
-      (el.parentElement as HTMLElement | null) ||
-      el;
-    if (hit) ajusteHits.add(hit);
-  });
-  ajusteHits.forEach((hit) => {
-    if (hit.getAttribute('data-proto-ajustes-wired') === '1') return;
-    hit.setAttribute('data-proto-ajustes-wired', '1');
-    hit.setAttribute('data-proto-local-ui', '1');
-    hit.style.cursor = 'pointer';
-    markPressable(hit);
-    let open = false;
-    let panel: HTMLElement | null = null;
-    hit.addEventListener(
-      'click',
-      (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        open = !open;
-        if (open) {
-          if (!panel) {
-            panel = document.createElement('div');
-            panel.setAttribute('data-proto-live-ui', '1');
-            Object.assign(panel.style, {
-              marginTop: '8px',
-              padding: '12px 14px',
-              borderRadius: '12px',
-              background: '#eff1f5',
-              color: '#14306c',
-              fontFamily: "'Manrope', system-ui, sans-serif",
-              fontSize: '14px',
-              fontWeight: '600',
-              lineHeight: '1.35',
-            });
-            panel.textContent =
-              'Corrección registrada - no borra el original. Toca Modificar para editar.';
-            const parent = hit.parentElement;
-            if (parent) parent.insertBefore(panel, hit.nextSibling);
-          }
-          panel.style.display = 'block';
-        } else if (panel) {
-          panel.style.display = 'none';
-        }
-      },
-      true,
-    );
-  });
+  // «Ajustes (n)» lo cablea adminHistoryPersist (dato vivo + toast si no hay).
 }
 
 /** Periodo activo en chips de estadísticas (móvil). */
@@ -5336,10 +5282,26 @@ function tightenArtboardBottom(root: HTMLElement, screenId?: string) {
 
   if (artboard && !artboard.closest('[data-proto-live-ui], [data-proto-cart-clone], [data-proto-tabbar-clone]')) {
     const h = Number.parseFloat(artboard.style.height || '');
-    if (!Number.isNaN(h) && h >= 700) {
+    const isAjusteDetail =
+      screenId === 'ajuste-mov-184' ||
+      screenId === 'ajuste-ped-1048' ||
+      artboard.getAttribute('data-figma-id') === '713:2263' ||
+      artboard.getAttribute('data-figma-id') === '713:2306';
+    // Detalle del ajuste (~510px) también recortaba contenido bajo la tab bar.
+    if (isAjusteDetail || (!Number.isNaN(h) && h >= 480)) {
       artboard.style.setProperty('height', 'auto', 'important');
       artboard.style.setProperty('min-height', '0', 'important');
       artboard.style.setProperty('max-height', 'none', 'important');
+      artboard.style.setProperty('overflow', 'visible', 'important');
+    }
+    if (isAjusteDetail) {
+      const sheetScroll = root.querySelector<HTMLElement>('[data-proto-sheet-scroll]');
+      if (sheetScroll) {
+        sheetScroll.style.setProperty('overflow-y', 'auto', 'important');
+        sheetScroll.style.setProperty('overflow-x', 'hidden', 'important');
+        sheetScroll.style.setProperty('-webkit-overflow-scrolling', 'touch', 'important');
+        sheetScroll.style.setProperty('max-height', '100%', 'important');
+      }
     }
   }
 
@@ -7496,17 +7458,33 @@ export function enhanceFrame(
     if (screenId === 'historial-movimientos' || screenId === 'historial-pedidos') {
       void import('@/shared/admin/adminHistoryPersist').then((m) => {
         try {
-          if (screenId === 'historial-movimientos') m.hydrateHistorialMovimientos(root);
-          else m.hydrateHistorialPedidos(root);
+          if (screenId === 'historial-movimientos') {
+            m.hydrateHistorialMovimientos(root, navigate);
+          } else {
+            m.hydrateHistorialPedidos(root, navigate);
+          }
         } catch (err) {
           console.warn('historial hydrate', err);
         }
+      });
+    }
+    if (screenId === 'ajuste-mov-184' || screenId === 'ajuste-ped-1048') {
+      void import('@/shared/admin/adminHistoryPersist').then((m) => {
+        m.hydrateAjusteSheet(root, screenId);
+        window.setTimeout(() => m.hydrateAjusteSheet(root, screenId), 80);
       });
     }
     if (screenId === 'editar-pedido') {
       void import('@/shared/admin/adminHistoryPersist').then((m) =>
         m.mountEditarPedidoLive(root),
       );
+    } else {
+      // Evita que un host huérfano quede sobre el título de otra pantalla.
+      void import('@/shared/admin/adminHistoryPersist').then((m) => {
+        if (root.querySelector('[data-proto-ped-edit-host]')) {
+          m.cleanupEditarPedidoLive(root);
+        }
+      });
     }
     // Reaplicar filtro tras layout de filas (evita que display:flex pise el hide).
     (
@@ -7990,6 +7968,14 @@ export function enhanceFrame(
       return;
     }
 
+    // Ajustes (n): lo maneja adminHistoryPersist (dato del ítem / toast si vacío)
+    if (target.closest('[data-proto-ajustes-btn]')) {
+      return;
+    }
+    if (/^ajustes\s*\(\d+\)$/i.test(normalizeLabel(target.textContent || ''))) {
+      return;
+    }
+
     // Admin ☰ → panel «Más» (antes de resolveNav: no tiene destino de pantalla)
     const adminMoreHit =
       isAdminApp &&
@@ -8195,12 +8181,17 @@ export function enhanceFrame(
         mountAdminHistoryInteractivity(root);
         if (screenId === 'historial-movimientos') {
           void import('@/shared/admin/adminHistoryPersist').then((m) =>
-            m.hydrateHistorialMovimientos(root),
+            m.hydrateHistorialMovimientos(root, navigate),
           );
         }
         if (screenId === 'historial-pedidos') {
           void import('@/shared/admin/adminHistoryPersist').then((m) =>
-            m.hydrateHistorialPedidos(root),
+            m.hydrateHistorialPedidos(root, navigate),
+          );
+        }
+        if (screenId === 'ajuste-mov-184' || screenId === 'ajuste-ped-1048') {
+          void import('@/shared/admin/adminHistoryPersist').then((m) =>
+            m.hydrateAjusteSheet(root, screenId),
           );
         }
       }
@@ -8232,10 +8223,10 @@ export function enhanceFrame(
           if (!(n instanceof HTMLElement)) return true;
           if (
             n.matches?.(
-              '[data-proto-live-ui], [data-proto-stats-loading], [data-proto-insumo-row], [data-proto-insumos-list], [data-proto-stats-extra-actions]',
+              '[data-proto-live-ui], [data-proto-stats-loading], [data-proto-insumo-row], [data-proto-insumos-list], [data-proto-stats-extra-actions], [data-proto-mov-live-list], [data-proto-ped-live-list], [data-proto-mov-filters], [data-proto-ped-filters], [data-proto-mov-detail-badge], [data-proto-ped-detail-badge]',
             ) ||
             n.closest?.(
-              '[data-proto-live-ui], [data-proto-stats-loading], [data-proto-insumos-list], [data-proto-stats-extra-actions]',
+              '[data-proto-live-ui], [data-proto-stats-loading], [data-proto-insumos-list], [data-proto-stats-extra-actions], [data-proto-mov-live-list], [data-proto-ped-live-list], [data-proto-mov-filters], [data-proto-ped-filters]',
             )
           ) {
             return false;

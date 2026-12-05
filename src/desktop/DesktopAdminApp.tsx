@@ -1961,8 +1961,7 @@ function EditMovimientoPage({ navigate }: { navigate: NavFn }) {
         </div>
       </div>
 
-      <div className="dk-split">
-        <div className="dk-panel">
+      <div className="dk-panel" style={{ width: '100%', maxWidth: 'none' }}>
           <div className="dk-detail-stock__top">
             <strong>{m.label}</strong>
             <span className="dk-badge-admin">{m.badge}</span>
@@ -1980,11 +1979,11 @@ function EditMovimientoPage({ navigate }: { navigate: NavFn }) {
             <span>Fecha original</span>
             <strong>{m.originalDate}</strong>
           </div>
-        </div>
+      </div>
 
         <form
           className="dk-panel dk-form dk-form--wide"
-          style={{ maxWidth: 'none' }}
+          style={{ maxWidth: 'none', width: '100%' }}
           onSubmit={(e: FormEvent<HTMLFormElement>) => {
             e.preventDefault();
             const fd = new FormData(e.currentTarget);
@@ -2052,7 +2051,6 @@ function EditMovimientoPage({ navigate }: { navigate: NavFn }) {
             </button>
           </div>
         </form>
-      </div>
     </>
   );
 }

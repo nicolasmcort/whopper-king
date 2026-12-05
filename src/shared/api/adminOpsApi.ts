@@ -93,6 +93,9 @@ export type CorreccionRow = {
   cantidad_anterior: number | null;
   nota: string | null;
   creado_en: string;
+  actor_sub?: string | null;
+  id_detalle?: number;
+  tipo?: string;
 };
 
 export function fetchInsumos(alerta = false) {

@@ -673,12 +673,26 @@ function App() {
                           display: 'flex',
                           alignItems: 'flex-end',
                           justifyContent: 'center',
+                          /* Sobre la tab bar (z 60): el sheet no queda cortado detrás */
+                          zIndex: 70,
                           padding: 16,
                           boxSizing: 'border-box',
-                          zIndex: 5,
+                          overflow: 'hidden',
                         }}
                       >
-                        <div style={{ width: '100%', maxWidth: DESIGN_W }}>
+                        <div
+                          data-proto-sheet-scroll="1"
+                          style={{
+                            width: '100%',
+                            maxWidth: DESIGN_W,
+                            maxHeight: '100%',
+                            overflowY: 'auto',
+                            overflowX: 'hidden',
+                            WebkitOverflowScrolling: 'touch',
+                            overscrollBehavior: 'contain',
+                            borderRadius: 20,
+                          }}
+                        >
                           <Screen />
                         </div>
                       </div>

@@ -44,7 +44,7 @@ async def crear_menu_admin(
     body: MenuItemAdminCreate,
     _user: dict = Depends(require_admin),
 ):
-    """Crea en Neon y empuja al instante a Loyverse (cuenta prueba/producción)."""
+    """Crea en Neon y empuja al instante a Loyverse (cuenta del negocio)."""
     settings = get_settings()
     tipo = body.tipo or (
         "combo" if (body.categoria or "").lower().startswith("combo") else "producto"
