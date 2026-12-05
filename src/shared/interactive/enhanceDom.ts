@@ -2441,15 +2441,65 @@ function mountInventoryInteractiveRows(root: HTMLElement) {
   });
 }
 
+function isHistorialScreen(screenId: string): boolean {
+  return screenId === 'historial-movimientos' || screenId === 'historial-pedidos';
+}
+
+/**
+ * Historial Figma es denso: un pase global de spans dispara TBT alto en Lighthouse.
+ * Solo marcamos chrome/acciones conocidas (tabs, modificar, eliminar, ajustes).
+ */
+function markHistorialPressablesLight(root: HTMLElement, screenId: string) {
+  const markByText = (scope: ParentNode, re: RegExp) => {
+    scope.querySelectorAll<HTMLElement>('span, div, button').forEach((el) => {
+      if (el.childElementCount > 2) return;
+      const t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!re.test(t) || t.length > 28) return;
+      const hit =
+        (el.closest('[data-figma-id]') as HTMLElement | null) ||
+        el.parentElement ||
+        el;
+      if (!hit || hit.closest('[data-proto-dead], [data-proto-status-bar]')) return;
+      if (!hit.getAttribute('data-proto-action')) {
+        hit.setAttribute('data-proto-action', t);
+      }
+      markPressable(hit);
+    });
+  };
+
+  const tabs =
+    root.querySelector<HTMLElement>('[data-figma-id="713:1674"]') ||
+    root.querySelector<HTMLElement>('[data-figma-id="713:2094"]');
+  if (tabs) markByText(tabs, /^(movimientos|pedidos)$/i);
+
+  const actions =
+    root.querySelector<HTMLElement>('[data-figma-id="795:3011"]') ||
+    root.querySelector<HTMLElement>('[data-figma-id="795:3081"]') ||
+    root;
+  markByText(actions, /^(modificar|eliminar)$/i);
+
+  // Cerrar / ☰ / cuenta ya suelen llevar data-proto-action; reforzar hits cortos.
+  root
+    .querySelectorAll<HTMLElement>('[data-proto-action]')
+    .forEach((el) => {
+      if (el.closest('[data-proto-dead], [data-proto-status-bar]')) return;
+      markPressable(el);
+    });
+
+  void screenId;
+}
+
 /** Historial: cards con margen, Ajustes expandible, botones con feedback. */
 function mountAdminHistoryInteractivity(root: HTMLElement) {
   if (!isAdminApp) return;
+  const detailCards = root.querySelectorAll<HTMLElement>(
+    '[data-figma-id="795:3140"], [data-figma-id="795:3174"]',
+  );
+  if (!detailCards.length) return;
+  if (root.getAttribute('data-proto-hist-ui-polished') === '1') return;
+  root.setAttribute('data-proto-hist-ui-polished', '1');
 
-  root
-    .querySelectorAll<HTMLElement>(
-      '[data-figma-id="795:3140"], [data-figma-id="795:3174"]',
-    )
-    .forEach((card) => {
+  detailCards.forEach((card) => {
       card.style.setProperty('overflow', 'visible', 'important');
       card.style.setProperty('height', 'auto', 'important');
       card.style.setProperty('max-height', 'none', 'important');
@@ -7086,7 +7136,11 @@ export function enhanceFrame(
   screenId: string,
   navigate: (target: NavTarget) => void,
 ): () => void {
-  const candidates = root.querySelectorAll<HTMLElement>('div, span, p, button, a, label');
+  const historialScreen = isHistorialScreen(screenId);
+  // Historial: evitar NodeList gigante (div+span de todo el artboard) → TBT.
+  const candidates = historialScreen
+    ? root.querySelectorAll<HTMLElement>('[data-proto-action]')
+    : root.querySelectorAll<HTMLElement>('div, span, p, button, a, label');
 
   // Tab bar Inicio / Buscar / Carrito / Mi cuenta → fija al scrollear
   pinClientTabBar(root, screenId);
@@ -7147,15 +7201,18 @@ export function enhanceFrame(
   }
 
   // Contenido con padding-top bajo header absolute: el padding capturaba el clic de la flecha
-  root.querySelectorAll<HTMLElement>('[data-proto-scroll] div').forEach((el) => {
-    const pt = Number.parseFloat(el.style.paddingTop || '');
-    if (Number.isNaN(pt) || pt < 60 || pt > 140) return;
-    if (el.style.position === 'absolute' || el.style.position === 'fixed') return;
-    el.style.pointerEvents = 'none';
-    Array.from(el.children).forEach((child) => {
-      (child as HTMLElement).style.pointerEvents = 'auto';
+  // Historial: saltar (costoso y no aporta; el header sticky se maneja en hydrate).
+  if (!historialScreen) {
+    root.querySelectorAll<HTMLElement>('[data-proto-scroll] div').forEach((el) => {
+      const pt = Number.parseFloat(el.style.paddingTop || '');
+      if (Number.isNaN(pt) || pt < 60 || pt > 140) return;
+      if (el.style.position === 'absolute' || el.style.position === 'fixed') return;
+      el.style.pointerEvents = 'none';
+      Array.from(el.children).forEach((child) => {
+        (child as HTMLElement).style.pointerEvents = 'auto';
+      });
     });
-  });
+  }
 
   // data-proto-action: marcar hit area (flechas atrás y opciones de combo)
   root.querySelectorAll<HTMLElement>('[data-proto-action]').forEach((el) => {
@@ -7201,7 +7258,10 @@ export function enhanceFrame(
     !!root.querySelector('[data-proto-live-ui="mi-cuenta"]');
 
   // Ficha viva React: no marcar +/− como inertes ni reescribir botones
-  if (!isLiveProductUi) {
+  // Historial: pase ligero (sin escanear todos los nodos Figma).
+  if (historialScreen) {
+    markHistorialPressablesLight(root, screenId);
+  } else if (!isLiveProductUi) {
     candidates.forEach((el) => {
       if (el.closest('[data-proto-dead], [data-proto-status-bar], [data-proto-live-ui]')) {
         return;
@@ -7390,10 +7450,12 @@ export function enhanceFrame(
   };
   const wireMenuRetries = MENU_PRODUCT_SCREENS.has(screenId)
     ? [0, 50, 150, 400, 900, 1800].map((ms) => window.setTimeout(wireMenuNow, ms))
-    : [
-        window.setTimeout(wireMenuNow, 50),
-        window.setTimeout(wireMenuNow, 250),
-      ];
+    : historialScreen
+      ? []
+      : [
+          window.setTimeout(wireMenuNow, 50),
+          window.setTimeout(wireMenuNow, 250),
+        ];
   let wireMenuMo: MutationObserver | null = null;
   let wireMenuTimer = 0;
   if (MENU_PRODUCT_SCREENS.has(screenId)) {
@@ -7423,7 +7485,7 @@ export function enhanceFrame(
     }
   }
 
-  if (!isLiveProductUi) {
+  if (!isLiveProductUi && !historialScreen) {
     enhanceFormFields(root, screenId);
     // Re-forzar lote/campos admin tras layout (el 1er pass a veces mide 0).
     if (
@@ -7454,19 +7516,6 @@ export function enhanceFrame(
     }
     if (screenId === 'detalle-carne') {
       mountStockDetailPanel(root, navigate);
-    }
-    if (screenId === 'historial-movimientos' || screenId === 'historial-pedidos') {
-      void import('@/shared/admin/adminHistoryPersist').then((m) => {
-        try {
-          if (screenId === 'historial-movimientos') {
-            m.hydrateHistorialMovimientos(root, navigate);
-          } else {
-            m.hydrateHistorialPedidos(root, navigate);
-          }
-        } catch (err) {
-          console.warn('historial hydrate', err);
-        }
-      });
     }
     if (screenId === 'ajuste-mov-184' || screenId === 'ajuste-ped-1048') {
       void import('@/shared/admin/adminHistoryPersist').then((m) => {
@@ -7506,6 +7555,26 @@ export function enhanceFrame(
         });
     }
     flattenNestedPressables(root);
+  } else if (historialScreen) {
+    mountAdminHistoryInteractivity(root);
+    const runHydrate = () => {
+      void import('@/shared/admin/adminHistoryPersist').then((m) => {
+        try {
+          if (screenId === 'historial-movimientos') {
+            m.hydrateHistorialMovimientos(root, navigate);
+          } else {
+            m.hydrateHistorialPedidos(root, navigate);
+          }
+        } catch (err) {
+          console.warn('historial hydrate', err);
+        }
+      });
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(runHydrate, { timeout: 350 });
+    } else {
+      window.setTimeout(runHydrate, 0);
+    }
   }
 
   // Inputs nativos: marcar la caja visible como shell (foco = outline del shell)
@@ -8152,19 +8221,24 @@ export function enhanceFrame(
       tightenArtboardBottom(root, screenId);
       pinClientTabBar(root, screenId);
       pinAdminTabBar(root);
-      // Campos login/registro llegan tarde por Suspense
-      if (!isLiveProductUi) {
+      // Campos login/registro llegan tarde por Suspense (no en Historial).
+      if (!isLiveProductUi && !historialScreen) {
         enhanceFormFields(root, screenId);
       }
       // Admin: filtros/periodo/descarga llegan con el artboard lazy
       if (isAdminApp) {
         normalizeAdminCloseHeaders(root);
-        mountStatsMetricTabs(root);
-        mountStatsPeriodTabs(root);
-        wireStatsCategoryTabs(root);
-        wireStatsDownload(root);
-        mountInventoryStockFilter(root);
-        mountInventoryInteractiveRows(root);
+        if (!historialScreen) {
+          mountStatsMetricTabs(root);
+          mountStatsPeriodTabs(root);
+          wireStatsCategoryTabs(root);
+          wireStatsDownload(root);
+          mountInventoryStockFilter(root);
+          mountInventoryInteractiveRows(root);
+          (
+            root as HTMLElement & { __wkApplyInvFilter?: () => void }
+          ).__wkApplyInvFilter?.();
+        }
         if (screenId === 'inventario') {
           hydrateInventoryLiveStock(root);
         }
@@ -8175,19 +8249,26 @@ export function enhanceFrame(
           root.removeAttribute('data-proto-stock-detail');
           mountStockDetailPanel(root, navigate);
         }
-        (
-          root as HTMLElement & { __wkApplyInvFilter?: () => void }
-        ).__wkApplyInvFilter?.();
-        mountAdminHistoryInteractivity(root);
-        if (screenId === 'historial-movimientos') {
-          void import('@/shared/admin/adminHistoryPersist').then((m) =>
-            m.hydrateHistorialMovimientos(root, navigate),
-          );
-        }
-        if (screenId === 'historial-pedidos') {
-          void import('@/shared/admin/adminHistoryPersist').then((m) =>
-            m.hydrateHistorialPedidos(root, navigate),
-          );
+        if (historialScreen) {
+          markHistorialPressablesLight(root, screenId);
+          mountAdminHistoryInteractivity(root);
+          // Si ya está vivo/hidratando, no reimportar en cada mutación.
+          const busy =
+            root.getAttribute('data-proto-mov-live') === '1' ||
+            root.getAttribute('data-proto-ped-live') === '1' ||
+            root.getAttribute('data-proto-mov-hydrating') === '1' ||
+            root.getAttribute('data-proto-ped-hydrating') === '1';
+          if (!busy) {
+            void import('@/shared/admin/adminHistoryPersist').then((m) => {
+              if (screenId === 'historial-movimientos') {
+                m.hydrateHistorialMovimientos(root, navigate);
+              } else {
+                m.hydrateHistorialPedidos(root, navigate);
+              }
+            });
+          }
+        } else {
+          mountAdminHistoryInteractivity(root);
         }
         if (screenId === 'ajuste-mov-184' || screenId === 'ajuste-ped-1048') {
           void import('@/shared/admin/adminHistoryPersist').then((m) =>
@@ -8195,9 +8276,11 @@ export function enhanceFrame(
           );
         }
       }
-      syncHeaderCartBadge(root);
-      syncMenuCartBars(root);
-      wireInicioShortcuts();
+      if (!historialScreen) {
+        syncHeaderCartBadge(root);
+        syncMenuCartBars(root);
+        wireInicioShortcuts();
+      }
       // Por si un enhance previo marcó el scaler/phone como botón gigante
       root
         .querySelectorAll<HTMLElement>(
@@ -8211,7 +8294,8 @@ export function enhanceFrame(
     };
     const scheduleChrome = () => {
       if (chromeTimer) window.clearTimeout(chromeTimer);
-      chromeTimer = window.setTimeout(syncLateChrome, 0);
+      // Historial: debounce más largo → menos ráfagas de main-thread.
+      chromeTimer = window.setTimeout(syncLateChrome, historialScreen ? 80 : 0);
     };
     const scrollEl =
       root.querySelector<HTMLElement>('[data-proto-scroll]') || root;
@@ -8223,10 +8307,10 @@ export function enhanceFrame(
           if (!(n instanceof HTMLElement)) return true;
           if (
             n.matches?.(
-              '[data-proto-live-ui], [data-proto-stats-loading], [data-proto-insumo-row], [data-proto-insumos-list], [data-proto-stats-extra-actions], [data-proto-mov-live-list], [data-proto-ped-live-list], [data-proto-mov-filters], [data-proto-ped-filters], [data-proto-mov-detail-badge], [data-proto-ped-detail-badge]',
+              '[data-proto-live-ui], [data-proto-stats-loading], [data-proto-insumo-row], [data-proto-insumos-list], [data-proto-stats-extra-actions], [data-proto-mov-live-list], [data-proto-ped-live-list], [data-proto-mov-filters], [data-proto-ped-filters], [data-proto-mov-detail-badge], [data-proto-ped-detail-badge], [data-proto-mov-list-host], [data-proto-ped-list-host]',
             ) ||
             n.closest?.(
-              '[data-proto-live-ui], [data-proto-stats-loading], [data-proto-insumos-list], [data-proto-stats-extra-actions], [data-proto-mov-live-list], [data-proto-ped-live-list], [data-proto-mov-filters], [data-proto-ped-filters]',
+              '[data-proto-live-ui], [data-proto-stats-loading], [data-proto-insumos-list], [data-proto-stats-extra-actions], [data-proto-mov-live-list], [data-proto-ped-live-list], [data-proto-mov-filters], [data-proto-ped-filters], [data-proto-mov-list-host], [data-proto-ped-list-host]',
             )
           ) {
             return false;
@@ -8237,8 +8321,8 @@ export function enhanceFrame(
       if (relevant) scheduleChrome();
     });
     chromeMo.observe(scrollEl, { childList: true, subtree: true });
-    const chromeRetries = [0, 50, 150, 400, 900].map((ms) =>
-      window.setTimeout(syncLateChrome, ms),
+    const chromeRetries = (historialScreen ? [0, 120, 400] : [0, 50, 150, 400, 900]).map(
+      (ms) => window.setTimeout(syncLateChrome, ms),
     );
     cleanups.push(() => {
       chromeMo.disconnect();

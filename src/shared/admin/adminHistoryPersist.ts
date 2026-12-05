@@ -1238,10 +1238,10 @@ export function hydrateHistorialMovimientos(
   void (async () => {
     try {
       const api = await import('@/shared/api/adminOpsApi');
-      const rows = await api.fetchMovimientosStock(100);
+      const rows = await api.fetchMovimientosStock(60);
       cacheMovRows(rows);
       // Originales (también ya revertidos) + entradas nuevas; sin filas de compensación.
-      const usable = rows.filter((r) => !r.id_movimiento_origen).slice(0, 50);
+      const usable = rows.filter((r) => !r.id_movimiento_origen).slice(0, 36);
       // Seguir aunque no haya filas: el date picker / búsqueda deben vivir igual
 
       const state = {
@@ -2003,7 +2003,7 @@ export function hydrateHistorialPedidos(
         api.fetchPedidosAdmin('mes'),
         api.fetchCorrecciones().catch(() => [] as import('@/shared/api/adminOpsApi').CorreccionRow[]),
       ]);
-      const usable = pedidos.slice(0, 40);
+      const usable = pedidos.slice(0, 36);
       const corrsFor = (numero: string) =>
         allCorrs.filter((c) => c.numero_pedido === numero);
       // Revalidar anclas por si el artboard se remonta durante el fetch

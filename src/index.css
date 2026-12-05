@@ -1507,6 +1507,20 @@ textarea.proto-field::placeholder {
   overscroll-behavior-y: contain;
 }
 
+/* Historial admin: menos trabajo de paint fuera de viewport (Lighthouse TBT/LCP) */
+.app-shell--admin .phone-scroll [data-proto-mov-live-list],
+.app-shell--admin .phone-scroll [data-proto-ped-live-list] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 280px;
+  contain: layout paint style;
+}
+
+.app-shell--admin .phone-scroll [data-figma-id='795:3140'],
+.app-shell--admin .phone-scroll [data-figma-id='795:3174'] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}
+
 /* —— Admin móvil (Estadísticas y siblings Figma): anti-desborde ——
    Las exportan a 350px fijos + padding anidado → se salen del marco 402. */
 .app-shell--admin .phone-scroll [style*='width: 350px'],
