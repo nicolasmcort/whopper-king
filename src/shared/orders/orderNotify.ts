@@ -98,7 +98,9 @@ function emitChange() {
 }
 
 export function labelForEstado(estado: string | null | undefined): string {
-  if (!estado) return 'Sin pedido';
+  // «Sin pedido» solo tiene sentido cuando no hay pedido activo;
+  // si hay id/número pero aún no llegó el estado del poll, no engañar al cliente.
+  if (!estado) return 'Registrado';
   return ESTADO_LABEL[estado] || estado.replace(/_/g, ' ');
 }
 
@@ -212,7 +214,10 @@ export function rememberPedidoId(id: number, numero?: string | null) {
     ...state,
     pedidoId: id,
     numero: numero || state.numero,
+    // Sembrar estado al instante (antes del poll) para no mostrar vacío en «Seguimiento».
+    estado: state.estado || 'recibido',
   };
+  lastPolledEstado = state.estado;
   emitChange();
   void refreshOrderStatus({ forceNotify: true, seedIfNew: true });
 }

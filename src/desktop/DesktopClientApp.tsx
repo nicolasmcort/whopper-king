@@ -1075,7 +1075,9 @@ function OrderSuccessPage({ screenId, navigate }: Props) {
   const isDom = screenId.includes('domicilio') || order.fulfillment === 'domicilio';
   const isEfectivo = /efectivo/i.test(screenId);
   const { snap } = useOrderNotify();
-  const estadoLabel = labelForEstado(snap.estado);
+  const estadoLabel = snap.pedidoId
+    ? labelForEstado(snap.estado || 'recibido')
+    : 'Sin pedido';
   const confirmado =
     !!snap.estado &&
     ['confirmado', 'en_cocina', 'listo', 'en_camino', 'entregado'].includes(snap.estado);

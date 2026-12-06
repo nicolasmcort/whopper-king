@@ -280,7 +280,7 @@ export function ClientOrderNotifyHost() {
                   }}
                 >
                   {snap.pedidoId
-                    ? `Pedido ${snap.numero || `#${snap.pedidoId}`} - ${labelForEstado(snap.estado)}`
+                    ? `Pedido ${snap.numero || `#${snap.pedidoId}`} - ${labelForEstado(snap.estado || 'recibido')}`
                     : 'Seguimiento de tu pedido en la app'}
                 </div>
               </div>
@@ -347,7 +347,7 @@ export function ClientOrderNotifyHost() {
                       color: INK,
                     }}
                   >
-                    {labelForEstado(snap.estado)}
+                    {labelForEstado(snap.estado || (snap.pedidoId ? 'recibido' : null))}
                   </div>
                   <p
                     style={{
