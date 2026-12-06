@@ -345,25 +345,78 @@ export async function getMenuCached(): Promise<MenuItem[]> {
   }
 }
 
+function foldMenuName(s: string): string {
+  return s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Alias UI/carta → nombres posibles en Neon (sin acentos, minúsculas). */
+const MENU_NAME_ALIASES: Record<string, string[]> = {
+  'jugos en agua': ['jugos en agua', 'jugo en agua', 'jugos', 'jugo'],
+  'jugo en agua': ['jugos en agua', 'jugo en agua', 'jugos', 'jugo'],
+  jugos: ['jugos en agua', 'jugo en agua', 'jugos'],
+  'gaseosas 300 c c': [
+    'gaseosas 300 c c',
+    'gaseosa 300 c c',
+    'gaseosa 400ml',
+    'gaseosa 400 ml',
+    'gaseosas',
+    'gaseosa',
+  ],
+  gaseosas: ['gaseosas 300 c c', 'gaseosa 400ml', 'gaseosa 1 5l', 'gaseosas'],
+  'cheese whopper': ['cheese whopper', 'chesse whopper'],
+  'trucha arco iris': ['trucha arco iris', 'trucha arcoiris', 'almuerzo trucha'],
+  'pollo whopper king': ['pollo whopper king', 'whopper pollo milanesa'],
+};
+
 export function matchSeleccionableId(
   menu: MenuItem[],
   productName: string,
   apiName?: string | null,
 ): number | null {
-  const candidates = [apiName, productName]
-    .filter((x): x is string => Boolean(x && x.trim()))
-    .map((x) => x.trim().toLowerCase());
-  for (const n of candidates) {
-    const exact = menu.find((m) => m.nombre.trim().toLowerCase() === n);
-    if (exact) return exact.id_seleccionable;
+  const foldedMenu = menu.map((m) => ({
+    id: m.id_seleccionable,
+    fold: foldMenuName(m.nombre),
+    raw: m.nombre,
+  }));
+
+  const seeds = [apiName, productName]
+    .filter((x): x is string => Boolean(x && String(x).trim()))
+    .map((x) => foldMenuName(x));
+
+  const tryExact = (n: string) => foldedMenu.find((m) => m.fold === n)?.id ?? null;
+
+  for (const n of seeds) {
+    const hit = tryExact(n);
+    if (hit) return hit;
+    for (const alias of MENU_NAME_ALIASES[n] || []) {
+      const a = tryExact(foldMenuName(alias));
+      if (a) return a;
+    }
   }
-  const n = (apiName || productName).trim().toLowerCase();
-  const partial = menu.find(
-    (m) =>
-      n.includes(m.nombre.trim().toLowerCase()) ||
-      m.nombre.trim().toLowerCase().includes(n),
-  );
-  return partial?.id_seleccionable ?? null;
+
+  // Parcial: evita falsos positivos muy cortos («pollo», «res»).
+  for (const n of seeds) {
+    if (n.length < 4) continue;
+    const partial = foldedMenu.find(
+      (m) =>
+        m.fold.length >= 4 &&
+        (n.includes(m.fold) || m.fold.includes(n)),
+    );
+    if (partial) return partial.id;
+  }
+
+  return null;
+}
+
+/** Invalida caché en memoria (p. ej. tras sincronizar carta). */
+export function clearMenuCache() {
+  menuCache = null;
 }
 
 /** Precio vivo del menú por nombre API (combo/plato). */

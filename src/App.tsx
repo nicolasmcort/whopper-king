@@ -15,7 +15,6 @@ import { AppGuideHost } from '@/shared/guide/AppGuideHost';
 import { GuideFab } from '@/shared/guide/GuideFab';
 import { AdminSyncFab } from '@/shared/admin/AdminSyncFab';
 import { OfflineBanner } from '@/shared/components/ui/OfflineBanner';
-import { enhanceFrame } from '@/shared/interactive/enhanceDom';
 import { shouldReplaceHistory, type NavTarget } from '@/shared/interactive/navMap';
 import {
   HOME_SCREEN,
@@ -506,8 +505,37 @@ function App() {
     if (useNativeDesktop) return;
     const root = shellRef.current;
     if (!root) return;
-    const cleanup = enhanceFrame(root, current.id, navigate);
-    return () => cleanup();
+    let cancelled = false;
+    let cleanup: (() => void) | undefined;
+    let idleId = 0;
+    let timeoutId = 0;
+
+    const runEnhance = () => {
+      void import('@/shared/interactive/enhanceDom').then((m) => {
+        if (cancelled || shellRef.current !== root) return;
+        cleanup = m.enhanceFrame(root, current.id, navigate);
+      });
+    };
+
+    // Historial: diferir enhance al idle → menos TBT en Lighthouse sin quitar UX.
+    const heavy =
+      current.id === 'historial-movimientos' || current.id === 'historial-pedidos';
+    if (heavy && typeof window.requestIdleCallback === 'function') {
+      idleId = window.requestIdleCallback(runEnhance, { timeout: 280 });
+    } else if (heavy) {
+      timeoutId = window.setTimeout(runEnhance, 0);
+    } else {
+      runEnhance();
+    }
+
+    return () => {
+      cancelled = true;
+      cleanup?.();
+      if (idleId && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId) window.clearTimeout(timeoutId);
+    };
   }, [current.id, navigate, bp, scale, useNativeDesktop, screenPaint]);
 
   const heading = pageHeadingFor(current.id, current.name);

@@ -84,7 +84,8 @@ export default defineConfig(({ mode }) => {
     build: {
       outDir,
       emptyOutDir: true,
-      sourcemap: true,
+      // Sin sourceMappingURL en prod: Lighthouse no descarga .map (ahorro de red).
+      sourcemap: false,
       rollupOptions: {
         output: {
           manualChunks(id) {

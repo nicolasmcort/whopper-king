@@ -1,5 +1,4 @@
 import { StrictMode } from 'react';
-import { MotionGlobalConfig } from 'framer-motion';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import App from './App.tsx';
@@ -18,9 +17,11 @@ const shouldSkipAnimations = urlParams.get('shouldSkipAnimations') === 'true';
 const mode = urlParams.get('mode');
 const isEditableMode = mode === 'editable';
 
-// Disable animations for editable mode or when explicitly requested
+// Evita cargar framer-motion en el bundle inicial (Lighthouse TBT).
 if (shouldSkipAnimations || isEditableMode) {
-  MotionGlobalConfig.skipAnimations = true;
+  void import('framer-motion').then(({ MotionGlobalConfig }) => {
+    MotionGlobalConfig.skipAnimations = true;
+  });
 }
 
 // Force light mode by removing dark class and preventing it from being added
