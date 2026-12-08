@@ -7210,7 +7210,9 @@ export function enhanceFrame(
   let layoutRaf = 0;
   let layoutIdle = 0;
   if (typeof window.requestIdleCallback === 'function') {
-    layoutIdle = window.requestIdleCallback(layoutWork, { timeout: 200 });
+    layoutIdle = window.requestIdleCallback(layoutWork, {
+      timeout: isAdminApp ? 600 : 200,
+    });
   } else {
     layoutRaf = window.requestAnimationFrame(layoutWork);
   }
@@ -7542,7 +7544,12 @@ export function enhanceFrame(
     mountInventoryStockFilter(root);
     mountInventoryInteractiveRows(root);
     if (screenId === 'inventario') {
-      hydrateInventoryLiveStock(root);
+      const runInv = () => hydrateInventoryLiveStock(root);
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(runInv, { timeout: 900 });
+      } else {
+        window.setTimeout(runInv, 80);
+      }
     }
     if (screenId === 'detalle-carne') {
       mountStockDetailPanel(root, navigate);
@@ -8270,7 +8277,10 @@ export function enhanceFrame(
           ).__wkApplyInvFilter?.();
         }
         if (screenId === 'inventario') {
-          hydrateInventoryLiveStock(root);
+          const list = inventoryListHost(root);
+          if (list?.getAttribute('data-proto-inv-live') !== '1') {
+            hydrateInventoryLiveStock(root);
+          }
         }
         if (
           screenId === 'detalle-carne' &&
@@ -8325,7 +8335,7 @@ export function enhanceFrame(
     const scheduleChrome = () => {
       if (chromeTimer) window.clearTimeout(chromeTimer);
       // Admin / Historial: debounce más largo → menos ráfagas de main-thread (móvil).
-      const delay = historialScreen || isAdminApp ? 100 : 0;
+      const delay = historialScreen ? 140 : isAdminApp ? 180 : 0;
       chromeTimer = window.setTimeout(syncLateChrome, delay);
     };
     const scrollEl =
@@ -8353,9 +8363,11 @@ export function enhanceFrame(
     });
     chromeMo.observe(scrollEl, { childList: true, subtree: true });
     const chromeRetries = (
-      historialScreen || isAdminApp
-        ? [0, 140, 420]
-        : [0, 50, 150, 400, 900]
+      isAdminApp
+        ? [160, 500]
+        : historialScreen
+          ? [0, 140, 420]
+          : [0, 50, 150, 400, 900]
     ).map((ms) => window.setTimeout(syncLateChrome, ms));
     cleanups.push(() => {
       chromeMo.disconnect();

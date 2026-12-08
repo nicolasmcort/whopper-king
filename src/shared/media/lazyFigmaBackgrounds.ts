@@ -20,7 +20,10 @@ export function mountLazyFigmaBackgrounds(root: HTMLElement): () => void {
 
   const targets: HTMLElement[] = [];
 
-  root.querySelectorAll<HTMLElement>('*').forEach((el) => {
+  // Evitar querySelectorAll('*') (TBT alto en admin móvil Figma).
+  root
+    .querySelectorAll<HTMLElement>('[style*="figma-assets"], [style*="background-image"]')
+    .forEach((el) => {
     if (el.hasAttribute(ATTR) || el.hasAttribute(LOADED)) return;
     const bg = el.style.backgroundImage || '';
     if (!bg || bg === 'none') return;

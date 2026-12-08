@@ -19,6 +19,25 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'wk-admin-html-trim',
+        transformIndexHtml(html) {
+          if (!isAdmin) return html;
+          // El preload del hero del cliente no aplica al admin (roba LCP/red en Lighthouse móvil).
+          return html
+            .replace(
+              /<!--\s*LCP: hero[\s\S]*?<link[\s\S]*?a86a1986[\s\S]*?\/>\s*/i,
+              '',
+            )
+            .replace(
+              'content="Pide hamburguesas, almuerzos y bebidas en Whopper King (Pasto). Menú, carrito y pago en local o a domicilio."',
+              'content="Panel de administración Whopper King: inventario, historial y estadísticas del local."',
+            )
+            .replace('content="#ed6047"', 'content="#2457c5"')
+            .replace('href="/favicon.svg"', 'href="/favicon-admin.svg"')
+            .replace('<title>Inicio - Whopper King</title>', '<title>Admin - Whopper King</title>');
+        },
+      },
       VitePWA({
         registerType: 'autoUpdate',
         includeAssets: isAdmin
@@ -31,7 +50,7 @@ export default defineConfig(({ mode }) => {
             ? 'Panel de personal: inventario, correcciones y cocina (offline-first).'
             : 'Menú y pedidos Whopper King (Pasto). Navega el menú sin internet.',
           theme_color: isAdmin ? '#2457c5' : '#ed6047',
-          background_color: '#fffcf8',
+          background_color: isAdmin ? '#f7f9fb' : '#fffcf8',
           display: 'standalone',
           lang: 'es-CO',
           start_url: '/',
@@ -46,8 +65,10 @@ export default defineConfig(({ mode }) => {
           ],
         },
         workbox: {
-          // App shell + assets estáticos
-          globPatterns: ['**/*.{js,css,html,ico,svg,woff2,webp,png}'],
+          // Admin: no precachear PNGs/WebP Figma (SW pesado → TBT/Lighthouse).
+          globPatterns: isAdmin
+            ? ['**/*.{js,css,html,ico,svg,woff2}']
+            : ['**/*.{js,css,html,ico,svg,woff2,webp,png}'],
           navigateFallback: 'index.html',
           runtimeCaching: [
             {

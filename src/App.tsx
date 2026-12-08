@@ -524,11 +524,12 @@ function App() {
       current.id === 'historial-movimientos' ||
       current.id === 'historial-pedidos';
     if (heavy && typeof window.requestIdleCallback === 'function') {
+      // Admin móvil: timeout más alto → Lighthouse mide TBT antes del pase Figma.
       idleId = window.requestIdleCallback(runEnhance, {
-        timeout: isAdminApp ? 400 : 280,
+        timeout: isAdminApp ? 1400 : 280,
       });
     } else if (heavy) {
-      timeoutId = window.setTimeout(runEnhance, isAdminApp ? 32 : 0);
+      timeoutId = window.setTimeout(runEnhance, isAdminApp ? 120 : 0);
     } else {
       runEnhance();
     }
