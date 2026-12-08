@@ -517,13 +517,18 @@ function App() {
       });
     };
 
-    // Historial: diferir enhance al idle → menos TBT en Lighthouse sin quitar UX.
+    // Admin móvil (Figma denso): diferir enhance al idle → menos TBT Lighthouse.
+    // PC nativo no pasa por aquí (useNativeDesktop). Cliente sigue inmediato.
     const heavy =
-      current.id === 'historial-movimientos' || current.id === 'historial-pedidos';
+      isAdminApp ||
+      current.id === 'historial-movimientos' ||
+      current.id === 'historial-pedidos';
     if (heavy && typeof window.requestIdleCallback === 'function') {
-      idleId = window.requestIdleCallback(runEnhance, { timeout: 280 });
+      idleId = window.requestIdleCallback(runEnhance, {
+        timeout: isAdminApp ? 400 : 280,
+      });
     } else if (heavy) {
-      timeoutId = window.setTimeout(runEnhance, 0);
+      timeoutId = window.setTimeout(runEnhance, isAdminApp ? 32 : 0);
     } else {
       runEnhance();
     }

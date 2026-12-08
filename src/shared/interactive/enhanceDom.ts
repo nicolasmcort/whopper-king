@@ -3656,7 +3656,7 @@ function mountStatsMetricTabs(root: HTMLElement) {
   };
 
   const groups = new Map<'comparativa' | 'dias', HTMLElement[]>();
-  shells.forEach((shell) => {
+    shells.forEach((shell) => {
     const scope = scopeForShell(shell);
     const list = groups.get(scope) || [];
     list.push(shell);
@@ -5796,12 +5796,12 @@ function equalizeSegmentTabs(root: HTMLElement) {
 
 const MENU_PRODUCT_SCREENS = new Set([
   'whopper-inicio',
-  'menu',
-  'menu-almuerzo',
-  'menu-pollo',
-  'menu-carne',
-  'menu-pescado',
-  'menu-bebidas',
+    'menu',
+    'menu-almuerzo',
+    'menu-pollo',
+    'menu-carne',
+    'menu-pescado',
+    'menu-bebidas',
   'menu-burgers',
   'menu-burgers-00',
   'menu-hamburguesas',
@@ -6114,13 +6114,13 @@ const CONTACT_LINKS = {
 };
 
 const MENU_TAB_ONLY = new Set([
-  'pollo',
-  'carne',
-  'pescado',
-  'almuerzo',
-  'menu',
-  'menú',
-  'bebidas',
+    'pollo',
+    'carne',
+    'pescado',
+    'almuerzo',
+    'menu',
+    'menú',
+    'bebidas',
   'hamburguesas',
   'los favoritos',
   'favoritos',
@@ -6594,7 +6594,7 @@ function relaxFixedOptionCards(root: HTMLElement) {
       const pt = el.style.paddingTop || el.style.padding || '';
       if (!/\d/.test(pt)) {
         el.style.padding = '12px 12px 14px';
-      } else {
+    } else {
         el.style.paddingBottom = '14px';
       }
     }
@@ -7137,10 +7137,25 @@ export function enhanceFrame(
   navigate: (target: NavTarget) => void,
 ): () => void {
   const historialScreen = isHistorialScreen(screenId);
-  // Historial: evitar NodeList gigante (div+span de todo el artboard) → TBT.
-  const candidates = historialScreen
-    ? root.querySelectorAll<HTMLElement>('[data-proto-action]')
-    : root.querySelectorAll<HTMLElement>('div, span, p, button, a, label');
+  // Formularios admin aún necesitan escanear shells de texto; el resto del
+  // artboard Figma móvil es demasiado denso para un pase global (TBT Lighthouse).
+  const adminFormScreen =
+    isAdminApp &&
+    (screenId === 'agregar-existente' ||
+      screenId === 'agregar-nuevo' ||
+      screenId === 'detalle-carne' ||
+      screenId === 'editar-movimiento' ||
+      screenId === 'editar-pedido' ||
+      screenId === 'confirmar-correccion' ||
+      screenId === 'confirmar-pedido');
+  const adminLightScan = isAdminApp && !adminFormScreen;
+  // Historial / admin liviano: evitar NodeList gigante (div+span de todo el artboard).
+  const candidates =
+    historialScreen || adminLightScan
+      ? root.querySelectorAll<HTMLElement>(
+          '[data-proto-action], [data-figma-id], button, a',
+        )
+      : root.querySelectorAll<HTMLElement>('div, span, p, button, a, label');
 
   // Tab bar Inicio / Buscar / Carrito / Mi cuenta → fija al scrollear
   pinClientTabBar(root, screenId);
@@ -7201,17 +7216,17 @@ export function enhanceFrame(
   }
 
   // Contenido con padding-top bajo header absolute: el padding capturaba el clic de la flecha
-  // Historial: saltar (costoso y no aporta; el header sticky se maneja en hydrate).
-  if (!historialScreen) {
-    root.querySelectorAll<HTMLElement>('[data-proto-scroll] div').forEach((el) => {
-      const pt = Number.parseFloat(el.style.paddingTop || '');
-      if (Number.isNaN(pt) || pt < 60 || pt > 140) return;
-      if (el.style.position === 'absolute' || el.style.position === 'fixed') return;
-      el.style.pointerEvents = 'none';
-      Array.from(el.children).forEach((child) => {
-        (child as HTMLElement).style.pointerEvents = 'auto';
-      });
+  // Historial / admin liviano: saltar (costoso; headers sticky se manejan aparte).
+  if (!historialScreen && !adminLightScan) {
+  root.querySelectorAll<HTMLElement>('[data-proto-scroll] div').forEach((el) => {
+    const pt = Number.parseFloat(el.style.paddingTop || '');
+    if (Number.isNaN(pt) || pt < 60 || pt > 140) return;
+    if (el.style.position === 'absolute' || el.style.position === 'fixed') return;
+    el.style.pointerEvents = 'none';
+    Array.from(el.children).forEach((child) => {
+      (child as HTMLElement).style.pointerEvents = 'auto';
     });
+  });
   }
 
   // data-proto-action: marcar hit area (flechas atrás y opciones de combo)
@@ -7258,10 +7273,10 @@ export function enhanceFrame(
     !!root.querySelector('[data-proto-live-ui="mi-cuenta"]');
 
   // Ficha viva React: no marcar +/− como inertes ni reescribir botones
-  // Historial: pase ligero (sin escanear todos los nodos Figma).
+  // Historial / admin liviano: pase sin escanear todos los nodos Figma.
   if (historialScreen) {
     markHistorialPressablesLight(root, screenId);
-  } else if (!isLiveProductUi) {
+  } else if (adminLightScan) {
     candidates.forEach((el) => {
       if (el.closest('[data-proto-dead], [data-proto-status-bar], [data-proto-live-ui]')) {
         return;
@@ -7269,30 +7284,44 @@ export function enhanceFrame(
       const figmaId = el.getAttribute('data-figma-id');
       if (figmaId && resolveFigmaNav(screenId, figmaId)) {
         markPressable(el);
-        // Tarjeta favorita del inicio
-        if (figmaId === '342:1172') {
-          el.setAttribute('data-proto-action', 'whopper');
-        }
         return;
       }
-
-      const childElements = el.querySelectorAll('div, span, p, button');
-      const text = leafText(el);
-      if (!text) return;
-      if (text.length > 70) return;
-      if (childElements.length > 6) return;
-
-      const norm = normalizeLabel(text);
-      if (norm === 'agregar al pedido' || norm === 'agregar') {
-        el.setAttribute('data-proto-action', 'agregar');
+      if (el.hasAttribute('data-proto-action')) {
         markPressable(el);
-        expandOptionHitArea(el, 'agregar', root);
+      }
+    });
+  } else if (!isLiveProductUi) {
+  candidates.forEach((el) => {
+      if (el.closest('[data-proto-dead], [data-proto-status-bar], [data-proto-live-ui]')) {
         return;
       }
+    const figmaId = el.getAttribute('data-figma-id');
+    if (figmaId && resolveFigmaNav(screenId, figmaId)) {
+      markPressable(el);
+        // Tarjeta favorita del inicio
+      if (figmaId === '342:1172') {
+        el.setAttribute('data-proto-action', 'whopper');
+      }
+      return;
+    }
 
-      if (STATS_METRIC_LABELS.has(norm)) {
-        return;
-      }
+    const childElements = el.querySelectorAll('div, span, p, button');
+    const text = leafText(el);
+    if (!text) return;
+    if (text.length > 70) return;
+    if (childElements.length > 6) return;
+
+    const norm = normalizeLabel(text);
+    if (norm === 'agregar al pedido' || norm === 'agregar') {
+      el.setAttribute('data-proto-action', 'agregar');
+      markPressable(el);
+      expandOptionHitArea(el, 'agregar', root);
+      return;
+    }
+
+    if (STATS_METRIC_LABELS.has(norm)) {
+      return;
+    }
 
       // − / + / cantidad del stepper: hit local (lockQtySteppers cablea −/+)
       // No aplicar a «5» de Cantidad recibida / Stock mínimo (shells de formulario).
@@ -7315,9 +7344,9 @@ export function enhanceFrame(
         return;
       }
       if (/^\d+$/.test(norm) && !isEditableLabel(text, screenId)) {
-        markInertPressable(el);
-        return;
-      }
+      markInertPressable(el);
+      return;
+    }
 
       // Títulos de plato en menú: no expandir a nav de categoría (rompe el clic)
       if (MENU_PRODUCT_SCREENS.has(screenId) && resolveProduct(text)) {
@@ -7349,7 +7378,7 @@ export function enhanceFrame(
         ) {
           return;
         }
-        markPressable(el);
+      markPressable(el);
         // Login/registro: no fusionar «Iniciar sesión» con «Registra tu cuenta»
         // (expandOptionHitArea subía al contenedor y envenenaba el CTA de Cognito).
         const skipExpand =
@@ -7361,12 +7390,12 @@ export function enhanceFrame(
           !skipExpand &&
           navDest &&
           navDest !== screenId &&
-          text.length <= 40 &&
-          norm !== 'whopper king' &&
-          !el.closest('[data-proto-qty]')
-        ) {
-          expandOptionHitArea(el, text, root);
-        }
+        text.length <= 40 &&
+        norm !== 'whopper king' &&
+        !el.closest('[data-proto-qty]')
+      ) {
+        expandOptionHitArea(el, text, root);
+      }
         // Login admin/cliente: nunca marcar contenedores con inputs (click-anywhere).
         if (
           (screenId === 'login' || screenId === 'registro') &&
@@ -7378,24 +7407,24 @@ export function enhanceFrame(
           el.removeAttribute('data-proto-action');
           return;
         }
-        if (screenId === 'whopper-inicio' && (norm === 'whopper' || norm === 'whopper king')) {
-          const card = el.closest(
-            '[data-figma-id="342:1172"]',
-          ) as HTMLElement | null;
-          if (card) {
+      if (screenId === 'whopper-inicio' && (norm === 'whopper' || norm === 'whopper king')) {
+        const card = el.closest(
+          '[data-figma-id="342:1172"]',
+        ) as HTMLElement | null;
+        if (card) {
             markProductCard(card, 'whopper-king');
           } else if (norm === 'whopper king' && cardHeight(el) < 80) {
             // Logo del header, no navegar
-            el.setAttribute('data-proto-dead', '1');
-            el.classList.remove('proto-pressable');
-            el.removeAttribute('tabindex');
-            el.removeAttribute('role');
-            el.style.cursor = 'default';
-          }
-          return;
+          el.setAttribute('data-proto-dead', '1');
+          el.classList.remove('proto-pressable');
+          el.removeAttribute('tabindex');
+          el.removeAttribute('role');
+          el.style.cursor = 'default';
         }
         return;
       }
+      return;
+    }
 
       if (
         isEditableLabel(text, screenId) &&
@@ -7450,7 +7479,7 @@ export function enhanceFrame(
   };
   const wireMenuRetries = MENU_PRODUCT_SCREENS.has(screenId)
     ? [0, 50, 150, 400, 900, 1800].map((ms) => window.setTimeout(wireMenuNow, ms))
-    : historialScreen
+    : historialScreen || isAdminApp
       ? []
       : [
           window.setTimeout(wireMenuNow, 50),
@@ -7485,7 +7514,8 @@ export function enhanceFrame(
     }
   }
 
-  if (!isLiveProductUi && !historialScreen) {
+  // Admin listados (inventario/stats/historial): enhanceFormFields sobre Figma dispara TBT.
+  if (!isLiveProductUi && !historialScreen && !adminLightScan) {
     enhanceFormFields(root, screenId);
     // Re-forzar lote/campos admin tras layout (el 1er pass a veces mide 0).
     if (
@@ -7540,8 +7570,8 @@ export function enhanceFrame(
       root as HTMLElement & { __wkApplyInvFilter?: () => void }
     ).__wkApplyInvFilter?.();
     mountAdminHistoryInteractivity(root);
-    lockQtySteppers(root);
-    activateInertAndDeadControls(root);
+  lockQtySteppers(root);
+  activateInertAndDeadControls(root);
     // Detalle stock: no dejar muertos Agregar / Guardar / tabs tras inert.
     if (screenId === 'detalle-carne') {
       root
@@ -7554,7 +7584,7 @@ export function enhanceFrame(
           markPressable(el);
         });
     }
-    flattenNestedPressables(root);
+  flattenNestedPressables(root);
   } else if (historialScreen) {
     mountAdminHistoryInteractivity(root);
     const runHydrate = () => {
@@ -7710,7 +7740,7 @@ export function enhanceFrame(
           }
           return;
         }
-        commitOrder();
+      commitOrder();
         navigate(successScreen);
       })();
       return;
@@ -8096,12 +8126,12 @@ export function enhanceFrame(
       return;
     }
     const actionNorm = normalizeLabel(
-      (target.closest('[data-proto-action]') as HTMLElement | null)?.getAttribute(
-        'data-proto-action',
-      ) ||
-        target.textContent ||
-        '',
-    );
+        (target.closest('[data-proto-action]') as HTMLElement | null)?.getAttribute(
+          'data-proto-action',
+        ) ||
+          target.textContent ||
+          '',
+      );
 
     // Login/registro: no navegar a panel/cuenta por el solo clic del CTA de auth.
     // Cognito lo resuelve mountAuthForms / Google Hosted UI.
@@ -8221,8 +8251,8 @@ export function enhanceFrame(
       tightenArtboardBottom(root, screenId);
       pinClientTabBar(root, screenId);
       pinAdminTabBar(root);
-      // Campos login/registro llegan tarde por Suspense (no en Historial).
-      if (!isLiveProductUi && !historialScreen) {
+      // Campos login/registro llegan tarde por Suspense (no en Historial / listados admin).
+      if (!isLiveProductUi && !historialScreen && !adminLightScan) {
         enhanceFormFields(root, screenId);
       }
       // Admin: filtros/periodo/descarga llegan con el artboard lazy
@@ -8294,8 +8324,9 @@ export function enhanceFrame(
     };
     const scheduleChrome = () => {
       if (chromeTimer) window.clearTimeout(chromeTimer);
-      // Historial: debounce más largo → menos ráfagas de main-thread.
-      chromeTimer = window.setTimeout(syncLateChrome, historialScreen ? 80 : 0);
+      // Admin / Historial: debounce más largo → menos ráfagas de main-thread (móvil).
+      const delay = historialScreen || isAdminApp ? 100 : 0;
+      chromeTimer = window.setTimeout(syncLateChrome, delay);
     };
     const scrollEl =
       root.querySelector<HTMLElement>('[data-proto-scroll]') || root;
@@ -8321,9 +8352,11 @@ export function enhanceFrame(
       if (relevant) scheduleChrome();
     });
     chromeMo.observe(scrollEl, { childList: true, subtree: true });
-    const chromeRetries = (historialScreen ? [0, 120, 400] : [0, 50, 150, 400, 900]).map(
-      (ms) => window.setTimeout(syncLateChrome, ms),
-    );
+    const chromeRetries = (
+      historialScreen || isAdminApp
+        ? [0, 140, 420]
+        : [0, 50, 150, 400, 900]
+    ).map((ms) => window.setTimeout(syncLateChrome, ms));
     cleanups.push(() => {
       chromeMo.disconnect();
       if (chromeTimer) window.clearTimeout(chromeTimer);
@@ -8441,7 +8474,7 @@ export function enhanceFrame(
     const paintAdmin = () => {
       tintAdminClientBrand(root);
       // Flecha atrás del login Figma → inicio cliente: no aplica en panel admin.
-      if (screenId === 'login') {
+  if (screenId === 'login') {
         root
           .querySelectorAll<HTMLElement>(
             '[data-figma-id="585:2333"], [data-figma-id="585:2334"]',
@@ -8478,7 +8511,7 @@ export function enhanceFrame(
 
   if (screenId === 'tu-carrito-local' || screenId === 'tu-carrito-domicilio') {
     let unmountLive = mountLiveCart(root, (id) => {
-      navigate(id);
+        navigate(id);
     });
     let cartTimer = 0;
     const tryMountLive = () => {

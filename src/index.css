@@ -1,12 +1,7 @@
-/* Solo latin (+ ext): evita descargar cyrillic/greek/vietnamese en Lighthouse. */
+/* Solo latin (ES-CO): sin latin-ext → menos bytes/TBT en Lighthouse móvil admin. */
 @import '@fontsource/manrope/latin-400.css';
-@import '@fontsource/manrope/latin-ext-400.css';
-@import '@fontsource/manrope/latin-500.css';
-@import '@fontsource/manrope/latin-ext-500.css';
 @import '@fontsource/manrope/latin-600.css';
-@import '@fontsource/manrope/latin-ext-600.css';
 @import '@fontsource/manrope/latin-800.css';
-@import '@fontsource/manrope/latin-ext-800.css';
 @import 'tailwindcss';
 
 @plugin "tailwindcss-animate";
@@ -1512,18 +1507,26 @@ textarea.proto-field::placeholder {
   overscroll-behavior-y: contain;
 }
 
-/* Historial admin: menos trabajo de paint fuera de viewport (Lighthouse TBT/LCP) */
+/* Admin móvil: menos paint fuera de viewport (Historial, Inventario, Stats) */
 .app-shell--admin .phone-scroll [data-proto-mov-live-list],
-.app-shell--admin .phone-scroll [data-proto-ped-live-list] {
+.app-shell--admin .phone-scroll [data-proto-ped-live-list],
+.app-shell--admin .phone-scroll [data-proto-insumos-list] {
   content-visibility: auto;
   contain-intrinsic-size: auto 280px;
   contain: layout paint style;
 }
 
 .app-shell--admin .phone-scroll [data-figma-id='795:3140'],
-.app-shell--admin .phone-scroll [data-figma-id='795:3174'] {
+.app-shell--admin .phone-scroll [data-figma-id='795:3174'],
+.app-shell--admin .phone-scroll [data-proto-insumo-row] {
   content-visibility: auto;
   contain-intrinsic-size: auto 220px;
+}
+
+.app-shell--admin .phone-scroll [data-proto-stats-extra-actions],
+.app-shell--admin .phone-scroll [data-proto-stats-loading] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 120px;
 }
 
 /* —— Admin móvil (Estadísticas y siblings Figma): anti-desborde ——
